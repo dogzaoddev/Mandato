@@ -66,9 +66,9 @@ function chat37(i){
  if(tab===2||tab===1||tab===4||tab===27&&!filter)render()
  const choices=i>=0?['Visita reservada','Pacto científico secreto · 3 bi','Cobrar concessões']:[['Receber ministro'],['Autorizar exercício · 2 bi'],['Aprovar incentivo · 2 bi'],['Solicitar mediação']][-i-1]||[]
  const status=muted49(i)?'Contato bloqueado':creator53(i)?shows53[-60-i]:special49(i)?role49(i)[1]:private48(i)?people48[index48(i)][1]:group46(i)?'Grupo presidencial':i>=0?affinity37(i)+' · Confiança '+clamp(s.countries[i][1]+bond37(i)*4)+'%':business48(i)?'Projeto empresarial fictício':'Linha direta · Governo'
- const history=e.threads[i].map((m,k,q)=>(m.date!==q[k-1]?.date?'<div class="day38">'+m.date+'</div>':'')+'<div class="bubble38 '+(m.mine?'mine38':'')+'">'+escapeText(m.t)+'<small>'+(m.time||'')+(m.source54?' · '+m.source54:'')+(m.mine?' ✓✓':'')+'</small></div>').join('')
+ const history=e.threads[i].map((m,k,q)=>(m.date!==q[k-1]?.date?'<div class="day38">'+m.date+'</div>':'')+'<div class="bubble38 '+(m.mine?'mine38':'')+'">'+escapeText(m.t)+'<small>'+(m.time||'')+(m.source54?' · '+m.source54:'')+(m.reason55?' · '+escapeText(m.reason55):'')+(m.mine?' ✓✓':'')+'</small></div>').join('')
  const decisions=muted49(i)?btn('Desbloquear','block49('+i+')'):creator53(i)?tools53(-60-i):chatTools49(i)+(special49(i)?'':private48(i)?info48(i)+controls48(i):(i===-1?btn("Conselho","panel46()"):"")+(group46(i)?groupButtons46(i):i===-5?meetingButtons46()+btn('Conselho','panel46()')+btn('Instituições','trust44()')+btn('Ideias de lei','modal.close();go(9)')+btn('Empresas','modal.close();go(29)'):business48(i)?companyButtons44(firmIndex44(i)):e.last[i]===s.m?'Próxima decisão em '+date(s.m+1):i===-4&&!done(6)?'Implante a ABIN para solicitar mediação.':'Decisão mensal'+(i>=0?' · Pacto exige 60% de confiança':'')+'<div>'+(i>=0&&!blocked(i)&&!(council44().pitches[i]>s.m)?btn('Negociar investimento','offerTrade44('+i+')'):'')+choices.concat('Recusar').map((t,k)=>btn(t,'answer37('+i+','+(k===choices.length?3:k)+')')).join('')+'</div>'))
- phoneFrame('<div class="waBar">'+btn('‹','phoneList()')+avatar38(i)+'<div><strong>'+who37(i)+'</strong><small>'+status+'</small></div><button class="more49" aria-label="Opções da conversa" onclick="options49('+i+')">⋮</button></div><div id="history38">'+history+(business48(i)?proposal44(firmIndex44(i)):'')+'</div><div class="choices38">'+decisions+'</div><form class="write38" onsubmit="event.preventDefault();send38('+i+')"><input id="msg38" aria-label="Mensagem" maxlength="320" placeholder="Mensagem" autocomplete="off" required><button aria-label="Enviar mensagem">➤</button></form>','waChat')
+ phoneFrame('<div class="waBar">'+btn('‹','phoneList()')+avatar38(i)+'<div><strong>'+who37(i)+'</strong><small>'+status+(reason55(i)?' · Local':'')+'</small></div><button class="more49" aria-label="Opções da conversa" onclick="options49('+i+')">⋮</button></div><div id="history38">'+history+(business48(i)?proposal44(firmIndex44(i)):'')+'</div><div class="choices38">'+decisions+'</div><form class="write38" onsubmit="event.preventDefault();send38('+i+')"><input id="msg38" aria-label="Mensagem" maxlength="320" placeholder="Mensagem" autocomplete="off" required><button aria-label="Enviar mensagem">➤</button></form>','waChat')
  const el=$('#history38');el.dataset.contact=i
  if(pending54.has(e.threads[i])){
   el.insertAdjacentHTML('beforeend','<div class="bubble38">Digitando…</div>')
@@ -101,10 +101,10 @@ function send38(i){
  if(/^(oi|ola|bom dia|boa tarde|boa noite)\b/.test(t))reply='Olá, presidente! '+reply
  if(/^(obrigad|valeu)/.test(t))reply='À disposição, presidente.'
  if(i===-41||/sigilo|confidencial|reservad|segredo/.test(t))strategy46().secret={m:s.m,text:'Mensagem reservada para '+who37(i)+' — '+text.slice(0,130)}
- const lines=conversation49(i,t,reply)
+ const lines=local55(i,text,conversation49(i,t,reply))
  note37(i,text,true)
  if(enabled54()&&navigator.onLine&&!special49(i)&&!group46(i))return reply54(i,lines)
- lines.forEach(line=>note37(i,line))
+ lines.forEach(line=>{note37(i,line);Object.assign(expansion().threads[i].at(-1),{source54:"Local",reason55:reason55(i)})})
  chat37(i);animate49(lines.length)
 }
 
@@ -120,7 +120,7 @@ async function settings54(){
   msg=ready?'Chave detectada. A primeira conversa testa o acesso ao Google.':'Chave ausente no servidor atual.'
  }catch(e){msg=e===401?'Entre novamente na sua conta.':'Servidor de IA indisponível ou desatualizado.'}
  if(!el?.isConnected)return
- show('Gemini no WhatsApp','<p>'+msg+'</p><p>Ao ativar, o Google recebe as últimas 8 mensagens da conversa, o nome do contato, indicadores do jogo e a sugestão de resposta local. Evite dados pessoais. Pode haver cobrança pela API.</p><p>Entrevistas e bastidores continuam locais. Se a IA falhar, o jogo usa a resposta local.</p>'+((ready||enabled54())?btn(enabled54()?'Desativar neste aparelho':'Ativar neste aparelho','toggle54()','gold wide'):''))
+ show('Gemini no WhatsApp','<p>'+msg+'</p><p>Ao ativar, o Google recebe as últimas 8 mensagens da conversa, o nome do contato, indicadores do jogo, leis recentes e dados de negociação. Evite dados pessoais. Pode haver cobrança pela API.</p><p>Entrevistas e bastidores continuam locais. Se a IA falhar, o jogo usa a resposta local.</p>'+((ready||enabled54())?btn(enabled54()?'Desativar neste aparelho':'Ativar neste aparelho','toggle54()','gold wide'):''))
 }
 function toggle54(){
  localStorage.setItem('mandato.gemini.'+account40(),enabled54()?'off':'on')
@@ -131,9 +131,9 @@ async function reply54(i,lines){
  const game=s,saveKey=slot,user=account40(),thread=expansion().threads[i],last=thread.at(-1)
  pending54.add(thread)
  chat37(i)
- const context=JSON.stringify({contato:who37(i),data:date(s.m),aprovacao:approval(),tesouro:treasury(),apoio:i>=0?s.countries[i][1]:undefined,mensagens:thread.slice(-8).map(m=>[m.mine?'Presidência':'Contato',m.t.slice(0,360)]),respostaLocal:lines.join(' ').slice(0,600)})
- let reply
- try{reply=(await request40('aiChat',{context})).answer}catch{}
+ let reply,reason='serviço indisponível'
+ try{reply=(await request40('aiChat',{context:context55(i,thread)})).answer}
+ catch(e){reason=({401:'entre novamente',429:'limite atingido',503:'chave ausente ou serviço indisponível',502:'falha do Gemini',access:'acesso expirado'})[e]||reason}
  pending54.delete(thread)
  if(s!==game||slot!==saveKey||thread.at(-1)!==last||muted49(i))return
  const here=modal.open&&$('#history38')?.dataset.contact===String(i)
@@ -142,8 +142,44 @@ async function reply54(i,lines){
   if(here)note37(i,line)
   else incoming38(i,line)
   thread.at(-1).source54=reply?'Gemini':'Local'
+  if(!reply)thread.at(-1).reason55=reason
  }
  persist()
  if(here)chat37(i)
  else if(modal.open&&$('#rows38'))phoneRows()
+}
+
+function context55(i,thread){
+ const data={contato:who37(i),data:date(s.m),aprovacao:approval(),tesouroBi:treasury()}
+ if(i>=0){
+  const c=strategy46().countries[i]
+  Object.assign(data,{papel:'Chefe de governo de '+cn(i)+'. Defenda os interesses do seu país. '+['Priorize cooperação','Proteja a autonomia nacional','Negocie de forma pragmática','Priorize segurança'][c.profile],apoio:s.countries[i][1],tensao:tension(i),alianca:allied(i),embargo:blocked(i),guerra:enemy(i),confianca:clamp(s.countries[i][1]+bond37(i)*4),pactoCientifico:'Exige 60 de confiança e 3 bi',investimentosBi:[2,4,6]})
+ }else if(business48(i)){
+  const j=firmIndex44(i)
+  data.papel='Representante da empresa. Compare incentivos e faça contrapropostas concretas.'
+  data.situacao=site44(j).stage
+  data.opcoes=[0,1,2].map(n=>{const d=terms44(j,n);return {custoBi:d.cost,vagas:d.jobs,meses:d.months}})
+ }else{
+  data.papel=['Casa Civil, avalie viabilidade no Congresso','Alto Comando, relate prontidão e limitações','Conselho empresarial, avalie empregos e custos','ABIN, separe fatos de hipóteses','Maya, assessora próxima e franca. Explique consequências e sugira um próximo passo específico quando solicitado.'][-i-1]
+  Object.assign(data,{congresso:s.a[4],instituicoes:s.a[6],seguranca:s.security,patrulhas:state49().patrols.length,leis:s.laws.slice(-2).map(l=>[l.title.slice(0,80),l.status,l.body.slice(0,130)]),prioridades:risks49().slice(0,2).map(r=>[r.title.slice(0,100),r.action.slice(0,120)])})
+ }
+ data.mensagens=thread.slice(-8).map(m=>[m.mine?'Presidência':'Contato',m.t.slice(0,320)])
+ while(JSON.stringify(data).length>4900&&data.mensagens.length>1)data.mensagens.shift()
+ return JSON.stringify(data)
+}
+function reason55(i){
+ if(private48(i)||special49(i)||group46(i)||creator53(i))return 'canal do jogo'
+ if(!account40())return 'entre na conta'
+ if(!enabled54())return 'Gemini desligado'
+ if(!navigator.onLine)return 'sem internet'
+ return ''
+}
+function local55(i,text,lines){
+ const t=normalize(text)
+ if(i===-5&&/instituic|democracia/.test(t))return ['As instituições estão em '+s.a[6]+'%. Para recuperar confiança, abra Governo → Gabinete → Instituições e confira as medidas disponíveis. Evite impor leis enquanto o índice estiver baixo.']
+ if(i===-5&&/nao entendi/.test(normalize(lines[0]))){
+  const r=risks49()[0]
+  return ['Ainda não consigo avaliar “'+text.slice(0,72)+'” no modo local. A prioridade do gabinete é esta — '+r.title,r.action]
+ }
+ return lines
 }

@@ -121,7 +121,7 @@ function settings52(){
   return btn('<span>'+name+'</span><b>'+value+' ›</b>',fn,'row52'+(n===1?' update42':''))
  }
  return btn('<i>☁</i><div><strong>'+escapeText(account40()||'Conta Mandato')+'</strong><small class="sync40">'+syncLabel40()+'</small></div>›','cloud40()','profile52')+
- '<small>APLICATIVO · V54</small><section>'+item(1)+item(2)+'</section><small>PREFERÊNCIAS</small><section>'+btn('Gemini no WhatsApp · '+(enabled54()?'Ativado':'Local'),'settings54()','row52')+item(3,unlimited()?'∞ Ativo':'Desativados')+item(4,qualities40[quality40()])+item(5,monthSeconds()?monthSeconds()+' s':'Manual')+item(6,modes43[light43().mode])+item(7,rates44[pace44()][0])+'</section><small>PARTIDAS</small><section>'+item(8)+item(9)+'</section>'
+ '<small>APLICATIVO · V55</small><section>'+item(1)+item(2)+'</section><small>PREFERÊNCIAS</small><section>'+btn('Gemini no WhatsApp · '+(enabled54()?'Ativado':'Local'),'settings54()','row52')+item(3,unlimited()?'∞ Ativo':'Desativados')+item(4,qualities40[quality40()])+item(5,monthSeconds()?monthSeconds()+' s':'Manual')+item(6,modes43[light43().mode])+item(7,rates44[pace44()][0])+'</section><small>PARTIDAS</small><section>'+item(8)+item(9)+'</section>'
 }
 function agency52(i){
  const o=orbit(),q=s.safety

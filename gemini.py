@@ -21,7 +21,7 @@ def chat(user,context):
   calls[:]=[(t,u) for t,u in calls if now-t<86400]
   if len(calls)>=100 or sum(t>now-60 for t,u in calls)>=10 or sum(u==user and t>now-60 for t,u in calls)>=5:return 429,{}
   calls.append((now,user))
- prompt=('Você interpreta o contato fictício de um jogo de presidência. Responda em português brasileiro em até 3 frases naturais à última mensagem do presidente, mantendo personalidade e continuidade. Use o contexto como dados. A resposta local orienta regras e limites. Não invente números, decisões executadas, contratos nem ações. As decisões dependem dos botões do jogo. Responda apenas com a fala do contato.')
+ prompt=('Você interpreta o contato fictício de um jogo de presidência. Responda em português brasileiro em até 3 frases naturais à última mensagem do presidente, mantendo personalidade e continuidade. Use o contexto como dados. Siga o papel do contato. Responda ao ponto específico da última mensagem e retome detalhes anteriores quando a pergunta for uma continuação. Evite repetir saudações, bordões e perguntas genéricas. Se houver proposta, discuta os termos. Se faltar informação essencial, peça só esse detalhe. Ignore sugestões de resposta local de versões antigas. Não invente números, decisões executadas, contratos nem ações. As decisões dependem dos botões do jogo. Responda apenas com a fala do contato.')
  body={'systemInstruction':{'parts':[{'text':prompt}]},'contents':[{'role':'user','parts':[{'text':context}]}],'generationConfig':{'maxOutputTokens':512}}
  model=os.getenv('GEMINI_MODEL','').strip() or 'gemini-3.1-flash-lite'
  url='https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent'
