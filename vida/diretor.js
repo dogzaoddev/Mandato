@@ -31,7 +31,7 @@ function retrato(){
  const r=republic(),tensos=neighbors.map((_,i)=>i).sort((a,b)=>tension(b)-tension(a)).slice(0,6)
  const w=world(),war=defense().war
  return {
-  data:date(s.m),presidente:s.name,pais:country37(),regime:regimes[s.reg],economia:economies[s.eco],
+  data:date(s.m),presidente:s.name,tipo_de_mandato:s.mandato||regimes[s.reg],pais:country37(),regime:regimes[s.reg],economia:economies[s.eco],
   aprovacao:approval(),apoio:Object.fromEntries(groups.map((g,i)=>[g,s.a[i]])),
   tesouro_bi:treasury(),saldo_mensal_bi:balance(),pib_pct:s.gdp,seguranca:s.security,ciencia:s.science,
   orcamento_bi:Object.fromEntries(sectors.map((n,i)=>[n,s.budget[i]])),
@@ -51,7 +51,7 @@ const Diretor=(()=>{
  const jogando=()=>!document.hidden&&!document.body.classList.contains('opening')&&!!s.vida
  function notar(texto,importante=false){
   if(!s.vida)return
-  eventos.push(limpo(texto,420));eventos=eventos.slice(-10)
+  eventos.push({t:limpo(texto,900),d:importante&&!/^(Balanço mensal|Efeito mensal)/.test(texto)});eventos=eventos.slice(-10)
   if(importante){forte=Date.now();if(!/^(Balanço mensal|Efeito mensal)/.test(texto))fato(texto)}
  }
  function pedido(ev,av){
@@ -60,7 +60,11 @@ const Diretor=(()=>{
 ${REGRAS}
 
 ACONTECEU AGORA (do mais antigo ao mais novo):
-${JSON.stringify(ev.length?ev:['Nada novo do governo. O mundo segue: continue uma história em aberto ou comece uma nova.'])}
+${JSON.stringify(ev.length?ev.map(e=>e.t):['Nada novo do governo. O mundo segue: continue uma história em aberto ou comece uma nova.'])}
+${ev.some(e=>e.d)?`HOUVE DECISÃO DO GOVERNO. É obrigatório que:
+- 4 a 6 posts discutam essa decisão pelo que ela diz, com quem ganha e quem perde falando do próprio bolso ou da própria vida;
+- 2 a 4 países reajam, escolhidos por interesse real (vizinhança, comércio, ideologia, rivalidade, aliança);
+- 2 a 3 contatos chamem o presidente no WhatsApp, sendo pelo menos um chefe de governo estrangeiro e um contato brasileiro. Cada um cita a decisão, diz o que quer e termina com pergunta, pedido, ameaça ou oferta que puxe conversa.`:''}
 ${av.length?'AVISOS QUE MINISTROS PRECISAM DAR AO PRESIDENTE (reescreva na voz do contato, em "mensagens"):\n'+JSON.stringify(av):''}
 ESTADO DO JOGO:
 ${JSON.stringify(retrato())}
@@ -74,10 +78,10 @@ Responda só com JSON neste formato. Omita listas vazias.
 "comentarios":[{"id":0,"nome":"","bio":"","grupo":"","texto":"em uma publicação recente da lista"}],
 "paises":[{"pais":"código de 3 letras","apoio":-6,"tensao":6,"acao":"o que esse governo fez ou decidiu, em 1 frase","fala":"declaração pública do líder"}],
 "apoio_interno":{"Trabalhadores":0,"Empresários":0,"Estudantes":0,"Forças de segurança":0,"Congresso":0,"Instituições democráticas":0},
-"mensagens":[{"contato":"maya|casa_civil|comando|empresarios|abin|código do país","textos":["1 a 3 mensagens curtas de WhatsApp"]}],
+"mensagens":[{"contato":"maya|casa_civil|comando|empresarios|abin|código do país","textos":["1 a 3 mensagens curtas de WhatsApp"],"proposta":{"titulo":"só se houver oferta concreta","custo_bi":0,"apoio":0,"tensao":0}}],
 "manchete":{"titulo":"","texto":""},
 "decisao":{"origem":"Itamaraty|Congresso|Ruas|Exterior|Defesa Civil|Ministério","titulo":"","texto":"situação que exige aprovar ou recusar","pais":"código ou vazio","custo_bi":0,"trabalhadores":0,"empresarios":0,"estudantes":0,"seguranca":0,"congresso":0,"exterior":0,"instituicoes":0}}
-Quantidade: 3 a 5 posts, cada um com 1 a 4 comentários em que as pessoas conversam entre si; 0 a 3 comentários soltos; 0 a 3 países, só os que teriam motivo real (apoio e tensao de -6 a 6); apoio interno de -2 a 2; 0 a 2 mensagens; "decisao" só quando a situação pedir, com efeitos de -6 a 6 para o caso de o presidente aprovar.`
+Quantidade: 3 a 5 posts, cada um com 1 a 4 comentários em que as pessoas conversam entre si; 0 a 3 comentários soltos; 0 a 3 países, só os que teriam motivo real (apoio e tensao de -6 a 6); apoio interno de -2 a 2; 0 a 2 mensagens quando não houve decisão; "decisao" só quando a situação pedir, com efeitos de -6 a 6 para o caso de o presidente aprovar.`
  }
  async function pensar(){
   if(ocupado||!IA.viva())return
@@ -123,11 +127,12 @@ Quantidade: 3 a 5 posts, cada um com 1 a 4 comentários em que as pessoas conver
    s.inbox.push([origem,titulo,limpo(d.texto,400),[-entre(Math.abs(+d.custo_bi||0),0,12),e(d.trabalhadores),e(d.empresarios),e(d.estudantes),e(d.seguranca),e(d.congresso),e(d.exterior),e(d.instituicoes),0],j>=0?j:null])
    if(!modal.open)toast('Gabinete · '+titulo)
   }
-  lista(r.mensagens,2).forEach((m,n)=>{
+  lista(r.mensagens,4).forEach((m,n)=>{
    const id=({maya:-5,casa_civil:-1,comando:-2,empresarios:-3,abin:-4})[m.contato]??paisDe(m.contato)
    if(id===-1&&m.contato!=='casa_civil'||!Array.isArray(m.textos))return
    const jogo=s
-   m.textos.slice(0,3).map(t=>limpo(t,320)).filter(Boolean).forEach((t,k)=>setTimeout(()=>{if(s===jogo)receber(id,t,k===0)},3000+n*9000+k*2600))
+   if(id>=0||id>-5)guardarProposta(id,m.proposta)
+   m.textos.slice(0,3).map(t=>limpo(t,320)).filter(Boolean).forEach((t,k)=>setTimeout(()=>{if(s===jogo)receber(id,t,k===0)},2500+n*8000+k*2400))
   })
   v.fila=v.fila.slice(-60)
   persist();atualizarTopo()

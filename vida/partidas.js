@@ -1,0 +1,108 @@
+// Tela inicial, tipos de mandato e partidas salvas.
+const MANDATOS=[
+ {id:'democracia',nome:'Democracia',reg:0,form:0,frase:'Governe com voto, Congresso e Supremo.',regra:'Leis precisam de votos. O STF pode contestar. O mundo confia mais em você.',a:[0,0,0,0,4,4,6]},
+ {id:'forte',nome:'Presidencialismo forte',reg:1,form:0,frase:'O Planalto manda mais do que os outros poderes.',regra:'O Congresso ainda vota. As instituições perdem 1 ponto por mês.',a:[0,0,-2,4,-3,-4,-10]},
+ {id:'ditadura',nome:'Ditadura',reg:2,form:0,frase:'O poder vem dos quartéis.',regra:'A votação é controlada e você pode desafiar o STF. Protestos crescem e o apoio militar decide se você fica.',a:[-4,0,-9,12,-8,-14,-24]},
+ {id:'ferro',nome:'Ditadura de mão de ferro',reg:3,form:0,frase:'A sua palavra é lei, no mesmo dia.',regra:'Leis impostas na hora. O STF só dá parecer. O isolamento externo é forte e as instituições perdem 3 pontos por mês.',a:[-8,2,-14,17,-10,-22,-36]},
+ {id:'monarquia',nome:'Monarquia absoluta',reg:3,form:2,frase:'O Brasil volta a ter coroa.',regra:'Mesmos poderes da mão de ferro, com um trono no lugar da farda.',a:[2,0,-10,10,-8,-15,-30]},
+ {id:'parlamento',nome:'Parlamentarismo',reg:0,form:3,house:2,frase:'Sem maioria, nada anda.',regra:'Cada lei exige 65% de apoio no Congresso. É o modo mais difícil.',a:[0,0,2,0,2,5,8]}
+]
+const nomeMandato=a=>a.mandato||regimes[a.reg]||'Democracia'
+const listaPartidas=()=>Object.keys(localStorage).filter(k=>k.startsWith(prefix)).map(k=>{try{return [k,JSON.parse(localStorage.getItem(k))]}catch{return null}}).filter(Boolean).sort((a,b)=>(b[1].saved||0)-(a[1].saved||0))
+const salvoHa=t=>!t?'':Date.now()-t<864e5?'salva há '+faz60(t).replace('agora','instantes'):'salva em '+new Date(t).toLocaleDateString('pt-BR')
+let mostradas61=[]
+function cartaoPartida(k,a,n,atual){
+ const ap=clamp(a.a.slice(0,4).reduce((x,y)=>x+y)/4)
+ return '<div class="save61 '+(atual?'atual61':'')+'"><button onclick="abrirPartida('+n+')"><small>'+escapeText(nomeMandato(a))+(atual?' · em jogo':'')+'</small><strong>'+escapeText(a.rotulo||a.name)+'</strong>'+(a.rotulo?'<span>Presidente '+escapeText(a.name)+'</span>':'')+'<span>'+date(a.m)+' · aprovação '+ap+'% · '+salvoHa(a.saved)+'</span></button><button aria-label="Opções desta partida" onclick="opcoesPartida('+n+')">⋮</button></div>'
+}
+function cartoes(){
+ mostradas61=listaPartidas()
+ return mostradas61.map(([k,a],n)=>cartaoPartida(k,a,n,k===slot&&!document.body.classList.contains('opening'))).join('')
+}
+function abrirPartida(n){
+ const [k]=mostradas61[n]
+ if(k===slot&&!document.body.classList.contains('opening'))return modal.close()
+ if(!document.body.classList.contains('opening'))persist()
+ modal.open&&modal.close();exit52(false);loadSlot(k)
+}
+function atualizarPartidas(){document.body.classList.contains('opening')?home():telaPartidas()}
+function opcoesPartida(n){
+ const [k,a]=mostradas61[n]
+ show(escapeText(a.rotulo||a.name),'<form id="nome61"><label for="rotulo61">Nome desta partida</label><input id="rotulo61" maxlength="32" value="'+escapeText(a.rotulo||a.name).replaceAll('"','')+'"><button class="gold wide">Salvar nome</button></form>'+btn('Fazer uma cópia','copiarPartida('+n+')','wide')+btn('Excluir','excluirPartida('+n+')','danger wide'))
+ $('#nome61').onsubmit=e=>{
+  e.preventDefault()
+  const nome=$('#rotulo61').value.replace(/[<>]/g,'').trim()
+  if(!nome)return
+  if(k===slot&&s.name){s.rotulo=nome}
+  const o=JSON.parse(localStorage.getItem(k));o.rotulo=nome;localStorage.setItem(k,JSON.stringify(o));modal.close();atualizarPartidas()
+ }
+}
+function gravarCopia(obj,rotulo){
+ if(listaPartidas().length>=12){toast('Limite de 12 partidas. Exclua uma antes.');return false}
+ const c=structuredClone(obj);c.rotulo=rotulo.slice(0,32);c.saved=Date.now()
+ try{localStorage.setItem(prefix+Date.now()+Math.floor(Math.random()*1e4),JSON.stringify(c));return true}catch{toast('Sem espaço neste navegador. Exclua uma partida ou baixe uma cópia.');return false}
+}
+function copiarPartida(n){
+ const [,a]=mostradas61[n]
+ modal.close()
+ if(gravarCopia(a,(a.rotulo||a.name)+' · '+date(a.m)))toast('Cópia criada.')
+ atualizarPartidas()
+}
+function excluirPartida(n){
+ const [k,a]=mostradas61[n]
+ if(k===slot&&!document.body.classList.contains('opening'))return toast('Esta partida está aberta. Volte à tela inicial para excluir.')
+ show('Excluir partida?','<p>O mandato de <strong>'+escapeText(a.rotulo||a.name)+'</strong> ('+date(a.m)+') será apagado deste navegador e da cópia na nuvem. Não dá para desfazer.</p>'+actions(btn('Cancelar','modal.close()'),'<button class="danger" id="erase">Excluir partida</button>'))
+ $('#erase').onclick=()=>{if(k===legacy)localStorage.removeItem(key);localStorage.removeItem(k);apagarNuvem(k);modal.close();atualizarPartidas();toast('Partida excluída')}
+}
+function telaPartidas(){
+ persist()
+ show('Partidas salvas','<p>O jogo salva sozinho na partida aberta. Guarde um ponto antes de uma decisão arriscada para poder voltar a ele.</p><form id="ponto61"><label for="nomePonto61">Guardar este momento como</label><input id="nomePonto61" maxlength="32" placeholder="Ex.: Antes da guerra"><button class="gold wide">Guardar ponto</button></form><h3>'+listaPartidas().length+' de 12 espaços</h3>'+cartoes()+actions(btn('Nova partida','modal.close();exit52(false);newGame()'),btn('Tela inicial','modal.close();exit52(false);home()')))
+ $('#ponto61').onsubmit=e=>{
+  e.preventDefault()
+  if(gravarCopia(s,$('#nomePonto61').value.replace(/[<>]/g,'').trim()||'Ponto de '+date(s.m)))telaPartidas()
+ }
+}
+function home(){
+ exit52(false);document.body.classList.add('opening')
+ const tem=listaPartidas().length
+ opening('<div class="eyebrow">República Federativa do Brasil</div><h2>Bem-vindo, presidente.</h2><p>O Palácio do Planalto espera por você. Povo, imprensa e outros países vão reagir a cada decisão.</p>'+
+ btn('Começar novo mandato','newGame()','gold wide')+(tem?'<h3>Partidas salvas</h3>'+cartoes():'')+
+ '<div id="nuvem60"></div>'+btn('✦ Inteligência artificial · '+escapeText(IA.rotulo()),'telaIA()','wide')+btn('Restaurar partida de um arquivo','restaurarArquivo()','link wide'))
+ mostrarNuvem()
+}
+const scenarios=[
+ ['Recessão','O PIB encolheu. Empresas pedem crédito para manter empregos e o Congresso está dividido.',-1.6,64,[41,33,50,52,43,56,65],[6,8,2]],
+ ['Crescimento','O país cresce e há dinheiro em caixa. Deputados disputam recursos para energia limpa e educação.',4.2,245,[72,78,60,66,62,70,82],[0,3,9]],
+ ['Crise no Sul','Enchentes atingiram famílias no Sul. Governadores pedem socorro e a população cobra respostas.',.6,105,[38,55,49,43,51,62,70],[4,7,0]],
+ ['Tensão comercial','A indústria perdeu mercados. A Argentina e a União Europeia querem renegociar tarifas.',1.3,146,[57,40,61,58,54,38,78],[2,5,6]]
+]
+let escolha61={}
+function newGame(){
+ if(listaPartidas().length>=12)return show('Espaços cheios','<p>Você já tem 12 partidas. Exclua uma para começar outra.</p>'+btn('Entendi','modal.close()','gold'))
+ escolha61={}
+ opening('<div class="eyebrow">Novo mandato · 1 de 2</div><h2>Que tipo de governo será o seu?</h2><p>Isso define as regras da partida e como o mundo vê você desde o primeiro dia.</p><div class="tipos61">'+MANDATOS.map((m,n)=>'<button onclick="tipoMandato('+n+')"><strong>'+m.nome+'</strong><em>'+m.frase+'</em><span>'+m.regra+'</span></button>').join('')+'</div>'+btn('Voltar','home()','link wide'))
+}
+function tipoMandato(n){
+ const m=MANDATOS[n];escolha61={n}
+ opening('<div class="eyebrow">Novo mandato · 2 de 2</div><h2>'+m.nome+'</h2><p>'+m.frase+'</p><form onsubmit="begin(event)"><label for="president">'+(m.form===2?'Nome de quem vai reinar':'Seu nome')+'</label><input id="president" maxlength="36" placeholder="Como o país vai te chamar" required pattern=".*[^ ].*" autocomplete="given-name"><label for="eco61">Modelo econômico</label><select id="eco61">'+economies.map((e,i)=>'<option value="'+i+'">'+e+'</option>').join('')+'</select><label for="cen61">Como está o país</label><select id="cen61"><option value="-1">Surpresa</option>'+scenarios.map((c,i)=>'<option value="'+i+'">'+c[0]+'</option>').join('')+'</select><button class="gold wide">Receber relatório de posse　→</button></form>'+btn('Trocar o tipo de governo','newGame()','link wide'))
+}
+function begin(e){
+ e.preventDefault()
+ const name=$('#president').value.replace(/[<>]/g,'').trim(),m=MANDATOS[escolha61.n??0]
+ if(!name)return
+ const c=+$('#cen61').value,eco=+$('#eco61').value,[scenario,report,gdp,cash,a,ids]=scenarios[c<0?Math.floor(Math.random()*scenarios.length):c]
+ slot=prefix+(crypto.randomUUID?.()||Date.now())
+ // Mesmo peso social que o jogo usa quando o modelo econômico muda no meio da partida.
+ const j=[0,-1,1,2][eco],ajuste=[4*j,-4*j,2*j,0,0,0,0]
+ s={...initial(),clockV2:true,monthSeconds:180,remaining:180,name,scenario,report,gdp,cash,mandato:m.nome,reg:m.reg,eco,changed:0,a:a.map((x,i)=>clamp(Math.max(12,x+m.a[i]+ajuste[i]))),brief:true,inbox:ids.map(i=>structuredClone(catalog[i]).slice(0,4).concat([catalog[i][4]??null,null,true]))}
+ if(ids[0]===4)s.security=34
+ if(ids[0]===2)s.countries[0][1]=36
+ // Vizinhos e potências já recebem o governo de acordo com o regime.
+ const externo=[2,-3,-9,-15][m.reg]
+ s.countries.forEach(c=>c[1]=clamp(c[1]+externo))
+ Object.assign(charter(),{form:m.form,house:m.house||0})
+ prepararVida()
+ log('Posse de '+name,report+' Tipo de mandato: '+m.nome+'. Economia '+economies[eco].toLowerCase()+'. '+m.regra)
+ fato('Posse de '+name+' em um governo do tipo '+m.nome+', economia '+economies[eco].toLowerCase()+'. Cenário: '+scenario)
+ persist();briefing()
+}

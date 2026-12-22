@@ -44,6 +44,7 @@ function ratify37(){
  c.name=clean37($('#nation37').value)||'Brasil';c.flag=flags37[value37('flag')]
  for(const k of ['form','house','court'])c[k]=value37(k)
 
+ delete s.mandato
  if(c.form===2)s.reg=3
  if(c.form===3){s.reg=0;c.house=2}
  releaseCourtCases()
@@ -123,16 +124,17 @@ function edition37(){
  const foreign=j?{title:crisisName(j),text:stages[j.stage]+' · '+j.cause}:{title:'Exterior · '+cn(i),text:'Apoio ao Brasil em '+s.countries[i][1]+'%. Crescimento de '+signed(s.countries[i][0])+'%.'}
  const news=[lead.find(a=>/lei|vigor|acordo|obra|missão/i.test(a.title))||lead[0]||{title:'Balanço da presidência',text:'Aprovação em '+approval()+'%.'},foreign,...lead]
  const issue={when,score:approval(),news:news.filter((a,k)=>news.findIndex(b=>a.title===b.title)===k).slice(0,6).map(a=>({title:a.title,text:a.text}))}
+ if(e.papers[0]?.ia&&e.papers[0].when===when)return
  if(e.papers[0]?.when===when)e.papers.shift()
  e.papers.unshift(issue);e.papers.length=Math.min(24,e.papers.length)
 }
 function paper37(){
- edition37()
+ edition37();escreverJornal()
  return '<select aria-label="Edição" onchange="document.getElementById(\'paper37\').innerHTML=print37(+this.value)">'+options37(expansion().papers.map(a=>a.when),0)+'</select><div id="paper37">'+print37(0)+'</div>'+btn('Convocar coletiva','pressRoom()','gold wide')
 }
 function print37(i){
  const p=expansion().papers[i]
- return '<section class="gazette37"><h2>Correio Nacional</h2><small>'+p.when+'　/　Aprovação '+p.score+'%</small><svg viewBox="0 0 320 95"><rect width="320" height="95" fill="#86b4b8"/><circle cx="'+(45+i*8)+'" cy="36" r="25" fill="#f7d279"/><path fill="#23515a" d="M0 74H320V95H0ZM136 14H151V76H136ZM155 14H170V76H155Z"/><path fill="ivory" d="M28 68H292V77H28ZM52 65Q87 15 122 65ZM182 42Q225 95 268 42Z"/></svg>'+p.news.map((a,k)=>'<h3>'+escapeText(a.title)+'</h3><p>'+escapeText(a.text)+'</p>'+btn(k?'Responder matéria':'Dar entrevista','pressRoom(expansion().papers['+i+'].news['+k+'].title)','link')).join('')+'</section>'
+ return '<section class="gazette37"><h2>Correio Nacional</h2><small>'+p.when+'　/　Aprovação '+p.score+'%</small><svg viewBox="0 0 320 95"><rect width="320" height="95" fill="#86b4b8"/><circle cx="'+(45+i*8)+'" cy="36" r="25" fill="#f7d279"/><path fill="#23515a" d="M0 74H320V95H0ZM136 14H151V76H136ZM155 14H170V76H155Z"/><path fill="ivory" d="M28 68H292V77H28ZM52 65Q87 15 122 65ZM182 42Q225 95 268 42Z"/></svg>'+p.news.map((a,k)=>(a.fonte?'<small class="fonte61">'+escapeText(a.fonte)+'</small>':'')+'<h3>'+escapeText(a.title)+'</h3><p>'+escapeText(a.text)+'</p>'+btn(k?'Responder matéria':'Dar entrevista','pressRoom(expansion().papers['+i+'].news['+k+'].title)','link')).join('')+'</section>'
 }
 const builds37=[
  ['Trem-bala Rio–SP',534,537,14,4,'Trabalhadores +6'],['Transamazônica',375,238,12,5,'Empresários +6'],['Cidades inteligentes',659,372,11,3,'Segurança +7'],['Nova capital no Cerrado',475,347,24,8,'Sede federal e Congresso +8'],['Centro espacial de Alcântara',548,201,15,4,'Ciência +6'],['Fábrica de chips',333,190,14,5,'Ciência +8'],['Complexo de defesa',440,522,16,5,'10 drones e produção a 2 bi por unidade'],['Internet nacional gratuita',698,290,18,5,'Estudantes +10'],

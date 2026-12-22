@@ -115,17 +115,18 @@ function aplicarChat(i,r,texto){
  if(i>=0){
   s.countries[i][1]=clamp(s.countries[i][1]+entre(r.apoio,-3,3));s.safety.tension[i]=clamp(tension(i)+entre(r.tensao,-3,3))
  }
- const p=r.proposta,titulo=limpo(p?.titulo,90)
- if(titulo&&!private48(i)&&!business48(i)){
-  const e=(n,m)=>entre(n,-m,m)
-  v.propostas[i]={titulo,custo:entre(Math.abs(+p.custo_bi||0),0,15),apoio:i>=0?e(p.apoio,6):0,tensao:i>=0?e(p.tensao,8):0,congresso:e(p.congresso,4),empresarios:e(p.empresarios,3),trabalhadores:e(p.trabalhadores,3),m:s.m}
- }
+ if(!private48(i)&&!business48(i))guardarProposta(i,r.proposta)
  const g=state49(),lei=limpo(r.lei,300)
  if(lei&&!/^vazio$/i.test(lei))g.memory[i]={open:'lei',label:'Criar essa lei',ideia:lei}
  else if(Object.hasOwn(ABRIR60,r.abrir)){const [open,label]=ABRIR60[r.abrir];g.memory[i]={open,label}}
  const eco=limpo(r.repercute,200)
  if(eco&&!/^(vazio|nada|ninguem|nenhum)/i.test(normalize(eco)))Diretor.notar('Depois de uma conversa com '+who37(i)+': '+eco,true)
  return falas
+}
+function guardarProposta(i,p){
+ const titulo=limpo(p?.titulo,90),e=(n,m)=>entre(n,-m,m)
+ if(!titulo||/^(vazio|nenhum|so se)/i.test(normalize(titulo)))return
+ vida().propostas[i]={titulo,custo:entre(Math.abs(+p.custo_bi||0),0,15),apoio:i>=0?e(p.apoio,6):0,tensao:i>=0?e(p.tensao,8):0,congresso:e(p.congresso,4),empresarios:e(p.empresarios,3),trabalhadores:e(p.trabalhadores,3),m:s.m}
 }
 const resumoAcordo=p=>[p.custo?'Custa R$ '+p.custo+' bi':'Sem custo',p.apoio&&'apoio '+signed(p.apoio),p.tensao&&'tensão '+signed(p.tensao),p.congresso&&'Congresso '+signed(p.congresso),p.empresarios&&'empresários '+signed(p.empresarios),p.trabalhadores&&'trabalhadores '+signed(p.trabalhadores)].filter(Boolean).join(' · ')
 function fechar60(i){

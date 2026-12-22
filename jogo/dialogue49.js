@@ -218,20 +218,6 @@ function erase49(i,seq){
  if(msg){msg.t='Mensagem apagada';msg.removed=true}
  persist();chat37(i)
 }
-function call49(i,ring=false){
- if(muted49(i))return toast('Contato bloqueado.')
- const g=state49()
- if(ring)g.ringing=i
- else{
-  delete g.ringing
-  const r=risks49()[0]
-  const msg=i>=0?'Presidente, aqui é '+who37(i)+'. '+(enemy(i)?'Precisamos negociar a paz. Podemos abrir o canal diplomático?':blocked(i)?'Quero discutir as restrições ao nosso comércio.':tension(i)>50?'A tensão entre nossos governos chegou a '+tension(i)+'%. Podemos conversar antes que piore?':allied(i)?'Gostaria de rever nossa cooperação militar. Tem um minuto?':'Podemos conversar sobre um investimento bilateral?'):i===-4?intelBrief49():i===-2?fleetBrief49():i===-5?r.title+' '+r.action:brief37(i)
-  note37(i,'Ligação · '+msg)
-  g.calls.unshift({i,m:s.m,msg});g.calls.length=Math.min(15,g.calls.length)
- }
- persist()
- phoneFrame('<div class="call49"><small>WHATSAPP · LIGAÇÃO SIMULADA</small>'+avatar38(i)+'<h2>'+escapeText(who37(i))+'</h2>'+(ring?'<p>Ligação recebida…</p>'+actions(btn('Atender','call49('+i+')','gold'),btn('Recusar','decline49('+i+')')):'<p>'+escapeText(g.calls[0].msg)+'</p>'+btn(i>=0?'Negociar por mensagem':'Responder por mensagem','chat37('+i+')','wide')+btn('Encerrar','modal.close()','danger wide'))+'</div>','wall38')
-}
 function decline49(i){
  delete state49().ringing;note37(i,'Chamada recusada');persist();modal.close()
 }

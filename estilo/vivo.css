@@ -1,7 +1,7 @@
 /* Mundo Vivo: rede social, conversa e celular em tela cheia. */
 .selo60{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:4px 12px;border-radius:20px;font-size:13px;font-weight:600}
 .selo60 i{width:8px;height:8px;border-radius:50%;background:#d9a441}.selo60.on60 i{background:#3ddc97}
-.handset .selo60{margin:0 15px 6px!important;padding:6px 12px!important;background:#eff2f4!important;color:#33484b!important;align-self:flex-start;font-size:13px!important}
+.waList .selo60{margin:0 15px 6px!important;padding:6px 12px!important;background:#eff2f4!important;color:#33484b!important;align-self:flex-start;font-size:13px!important}
 .pub60{display:grid;grid-template-columns:42px minmax(0,1fr);gap:11px;padding:15px 0;margin:0;background:none!important;border:0!important;border-bottom:1px solid #ffffff1f!important;border-radius:0!important}
 .pub60 .avatar,.fala60 .avatar,#falasTopo60 .avatar,.escrever60 .avatar{width:42px;height:42px;font-size:15px;color:#10242f}
 .linha60{display:flex;flex-wrap:wrap;align-items:center;gap:0 7px;line-height:1.3}.linha60 small,.bio60,.assunto60{color:#a3b8bd!important;font-size:13px}
@@ -37,11 +37,6 @@ dialog:has(.conversa60){height:min(760px,94dvh);display:flex;flex-direction:colu
 .digita60 i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:#7b8f92;animation:digita60 1.1s infinite}.digita60 i:nth-child(2){animation-delay:.15s}.digita60 i:nth-child(3){animation-delay:.3s}
 .filters38{overflow-x:auto;scrollbar-width:none;flex:none}.filters38 button{flex:none;padding:8px 12px!important;font-size:13px!important}
 #chave60,#modelo60,#post60{width:100%;font-size:16px}
-@media(max-width:600px){
- dialog:has(.handset),#device52{width:100vw!important;max-width:100vw!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;inset:0}
- .handset{height:100dvh;border:0;border-radius:0;box-shadow:none;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
- .status38{display:none}.waBar{padding-top:4px}dialog .exit38{top:calc(10px + env(safe-area-inset-top))}
-}
 @media(prefers-reduced-motion:no-preference){.novo60{animation:novo60 .5s ease-out}.bubble38:last-of-type{animation:novo60 .22s ease-out}}
 @keyframes novo60{from{opacity:0;transform:translateY(-12px)}}@keyframes amei60{50%{transform:scale(1.35)}}@keyframes digita60{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
 @media(prefers-reduced-motion:reduce){.digita60 i,.amei60 svg{animation:none}}
@@ -52,3 +47,43 @@ dialog:has(.conversa60){height:min(760px,94dvh);display:flex;flex-direction:colu
 .handset .write38 button{background:#00896d!important;color:#fff!important;border-radius:50%!important;width:46px!important;height:46px!important;flex:none}
 .acordo60 b{color:#3a3110!important}.acordo60 small{color:#6d5f2b!important}.waChat .acordo60 button{border-radius:12px!important}
 .mini60{display:flex;align-items:center}
+
+/* Celular com moldura, em qualquer tela. Todos os aplicativos usam o mesmo aparelho. */
+:root{--cel-l:min(402px,calc(100vw - 20px));--cel-a:min(844px,calc(100dvh - 20px));--cel-r:52px}
+dialog:has(.handset),#device52{position:fixed;inset:0;margin:auto!important;width:var(--cel-l)!important;max-width:none!important;height:var(--cel-a)!important;max-height:none!important;padding:0;border:0;background:none;overflow:visible}
+dialog:has(.handset)::backdrop,#device52::backdrop,.folha61::backdrop{background:#020a10d9;backdrop-filter:blur(7px)}
+.handset{position:relative;width:100%;height:100%;border:9px solid #0a0d11;border-radius:var(--cel-r);box-shadow:0 0 0 2px #8d959b,0 0 0 3.5px #3c4247,0 24px 60px #000b;padding:0}
+dialog:has(.handset)::before,#device52::before,.folha61::before{content:'';position:absolute;z-index:-1;right:-6px;top:24%;width:5px;height:74px;border-radius:3px;background:#59616a;box-shadow:calc(-1*var(--cel-l) - 7px) -34px 0 #59616a,calc(-1*var(--cel-l) - 7px) 52px 0 #59616a}
+.status38{display:flex;height:44px;padding:4px 26px 0;font-size:14px;position:relative;z-index:3}
+.status38 i{top:9px;width:94px;height:27px;border-radius:20px;background:#05070a}
+.dock38{height:26px}.dock38 i{width:128px;height:5px}
+dialog .exit38{top:58px;right:20px}
+.case52 .bar52{padding:4px 12px 9px}#device52 aside{padding:14px 13px 26px}
+/* Janelas abertas a partir de um aplicativo ocupam a tela do mesmo aparelho. */
+.folha61[open]{position:fixed;inset:0;margin:auto;width:var(--cel-l);max-width:none;height:var(--cel-a);max-height:none;padding:48px 16px 26px;border:9px solid #0a0d11;border-radius:var(--cel-r);box-shadow:0 0 0 2px #8d959b,0 0 0 3.5px #3c4247,0 24px 60px #000b;overflow:auto;scrollbar-width:none}
+.folha61:has(.conversa60){padding-bottom:16px}
+.folha61>.row:first-child{position:sticky;top:-48px;margin:-48px -16px 8px;padding:44px 16px 8px;background:#0d2b38;z-index:2}
+.folha61>.row:first-child:before{content:'';position:absolute;top:9px;left:50%;translate:-50%;width:94px;height:27px;border-radius:20px;background:#05070a}
+.folha61 h2{font:700 21px/1.2 system-ui}
+@media(max-height:560px){.status38{height:30px}.status38 i{height:18px;top:6px}:root{--cel-r:34px}}
+#alert44{z-index:130}#device52 #alert44,dialog:has(.handset) #alert44{position:absolute;top:50px;left:16px;right:16px;width:auto}
+/* Tela inicial e partidas */
+.tipos61{display:grid;gap:10px;margin:14px 0}.tipos61 button{display:grid;gap:4px;text-align:left;padding:15px 16px;border-radius:16px;background:linear-gradient(130deg,#173b48,#0e2934);border-color:#cbab6055}
+.tipos61 strong{font:700 20px Georgia,serif;color:#ffdc8f}.tipos61 em{font-style:normal;color:#fff;font-weight:600}.tipos61 span{color:#bdcfd2;font-weight:400;font-size:14px;line-height:1.4}
+.cover select{width:100%;font-size:17px;margin-bottom:4px}.cover form .gold{margin-top:22px}
+.save61{display:grid;grid-template-columns:minmax(0,1fr) 50px;gap:6px;margin:8px 0}.save61 button{border-radius:15px}.save61 button:first-child{display:grid;gap:2px;text-align:left;padding:12px 15px;font-weight:400}.save61 small{color:#ffd98a}.save61 strong{font-size:17px}.save61 span{font-size:13px;color:#bdcfd2}.save61 button+button{font-size:22px;padding:0}.atual61 button:first-child{border-color:#ffd98a}
+#rotulo61,#nomePonto61{width:100%;font-size:16px;margin-bottom:8px}
+/* Leis, jornal e ligação */
+.some61{display:none}.espera61{display:flex;align-items:center;gap:12px}.espera61 i{flex:none;width:22px;height:22px;border-radius:50%;border:3px solid #ffffff33;border-top-color:#ffd98a;animation:gira61 .9s linear infinite}.jornal61{font-size:14px}
+@keyframes gira61{to{rotate:360deg}}
+.parecer61{display:grid;gap:12px;margin:14px 0;font-size:15px;line-height:1.45}.parecer61>*{margin:0}.parecer61 b{color:#ffd98a}.parecer61 span{display:block;margin-top:4px}.parecer61 u{text-decoration:none;font-weight:700}.ganha61 b{color:#78e3bb}.perde61 b{color:#ff9d90}
+.fonte61{display:block;margin-top:14px}.gazette37 p{white-space:pre-line}
+.fala61{display:flex;flex-direction:column;align-items:center;flex:1;min-height:0;padding:14px 16px 8px;text-align:center}.fala61 h2{color:#fff;margin:8px 0 0;font:700 22px system-ui}.fala61 small,.fala61 p{color:#fff}
+#legenda61{flex:1;min-height:0;width:100%;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:10px 0}#legenda61 p{margin:0;padding:10px 14px;border-radius:16px;background:#04202fcc;text-align:left;font-size:16px;line-height:1.4;align-self:flex-start;max-width:90%}#legenda61 .eu61{align-self:flex-end;background:#0b6b45e6}
+#falar61{display:flex;gap:8px;width:100%;align-items:center}#falar61 input{flex:1;min-width:0;background:#fff!important;color:#15292c}.fala61 #falar61 button{width:48px;height:48px;flex:none;border-radius:50%;background:#0b8a5c!important;color:#fff!important;font-size:20px}
+.ouvindo61{animation:ouvindo61 1s infinite}@keyframes ouvindo61{50%{box-shadow:0 0 0 9px #ffffff44}}
+.rodape61{display:flex;gap:10px;margin-top:10px}.fala61 .rodape61 button{padding:11px 18px!important;border-radius:22px;background:#04202fcc!important;color:#fff!important}.fala61 .rodape61 .danger{background:#c8372f!important}
+@media(prefers-reduced-motion:reduce){.espera61 i,.ouvindo61{animation:none}}
+.case52 aside button.nome60{background:none!important;color:var(--brand)!important;font-size:15px}
+.handset .launcher51 .notice38{padding:13px 16px!important;margin-top:20px!important;background:#0919299c!important}
+.save61+h3,.espera61+h3,form+h3{margin-top:18px}

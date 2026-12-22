@@ -114,10 +114,3 @@ function checkPromises(){
 function showPromises(){
  show('Compromissos',socialState().promises.map(p=>'<article><b>'+p.label+'</b><p>'+escapeText(p.topic)+' · '+date(p.due)+'</p>'+(p.result||'Em acompanhamento')+'</article>').join('')||'<p>Ao responder, selecione uma meta para acompanhar aqui.</p>')
 }
-function pressRoom(article){
- if(socialState().press===s.m)return toast('Coletiva já realizada neste mês.')
- const topic=article||s.laws.at(-1)?.title||s.scenario||'Orçamento'
- const p={author:social+3,topic,text:'Presidente, sobre '+topic+', qual resultado a população pode cobrar e em que prazo?',when:date(s.m),press:true}
- if(socialState().press!==s.m){const aberta=s.posts.find(q=>q.press&&!q.answered&&q.when===date(s.m));if(aberta)return discussion(aberta.uid)}
- stamp(p);deliver(p);persist();discussion(p.uid)
-}

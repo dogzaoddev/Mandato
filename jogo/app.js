@@ -11,7 +11,7 @@ function toast(msg){
   el.textContent=msg;clearTimeout(el.timer);el.timer=setTimeout(()=>el.textContent='',3000);return
  }
  clearTimeout(timer);$('output').textContent=msg;timer=setTimeout(()=>$('output').textContent='',4000)}
-function show(title,body){delete modal.dataset.conversation;modal.innerHTML='<div class="row"><h2>'+title+'</h2>'+btn('✕','modal.close()','plain')+'</div>'+body;modal.showModal();modal.scrollTop=0}
+function show(title,body){delete modal.dataset.conversation;modal.classList.toggle('folha61',!!device52||modal.open&&!!modal.querySelector('.handset'));modal.innerHTML='<div class="row"><h2>'+title+'</h2>'+btn('✕','modal.close()','plain')+'</div>'+body;modal.showModal();modal.scrollTop=0}
 function go(t){if(t===4)return phoneHome();if(t===0&&modal.querySelector('.launcher51'))modal.close();if(t===28)return backstage48();$('output').textContent='';tab=t;filter=0;render();$('aside').scrollTop=0}
 function save(msg,t=tab){
  modal.close();setupDev();persist();if(t===32)render();else if(t===23)desk(filter);else if(t===10&&tab===10)agencyTab(filter);else go(t)
@@ -19,6 +19,7 @@ function save(msg,t=tab){
 
 }
 function render(){
+ abrirNoCelular()
  sync52()
  setupDev()
  initPulse()
@@ -212,14 +213,16 @@ function createLaw(){
 function review(){
  const text=$('#idea').value.trim()
  if(!text)return $('#idea').focus()
- openReview(draft(text))
+ escreverLei(text)
 }
 function estimate(){
+ if(proposal.ia)return estimarIA()
  const id=+$('#theme').value,v=themes[id][2].map(x=>$('#reverse').selectedIndex?-x:x)
  Object.assign(proposal,{id,v,reverse:!!$('#reverse').selectedIndex,required:charter().house===2?65:50+Math.max(0,-v[5])})
  $('#impact').textContent=summary(v)+(charter().house===1?'':' • Apoio na Câmara '+s.a[4]+'% de '+proposal.required+'% necessários'+(s.reg>=2&&!charter().house?' (votação controlada)':''))
 }
 function submitLaw(decree){
+ if(proposal.ia&&textoMudou())return recalcularLei()
  if(charter().house===1)decree=true
  const l=file39(decree)
  if(!l)return
@@ -264,7 +267,7 @@ function govCost(){
  const v=[0,4*j-r*2,-4*j,2*j-r*4,5*r,-4*r,-6*r,-12*r,round(-j*.2)]
  $('#cost').textContent=summary(v)+' • Receita base R$ '+(29+[0,2,-1,-2][e])+' bi/mês';return v
 }
-function changeGov(){const v=govCost();s.reg=$('#reg').selectedIndex;s.eco=$('#eco').selectedIndex;s.changed=s.m;respond(regimes[s.reg]+' • '+economies[s.eco],v,{text:'O Brasil adota o regime '+regimes[s.reg]+' e o modelo econômico '+economies[s.eco]+'.'});releaseCourtCases();save('Modelo alterado')}
+function changeGov(){const v=govCost();delete s.mandato;s.reg=$('#reg').selectedIndex;s.eco=$('#eco').selectedIndex;s.changed=s.m;respond(regimes[s.reg]+' • '+economies[s.eco],v,{text:'O Brasil adota o regime '+regimes[s.reg]+' e o modelo econômico '+economies[s.eco]+'.'});releaseCourtCases();save('Modelo alterado')}
 function budget(){
  return '<h2>Orçamento</h2>'+btn('Agências federais ›','go(10)','link')+'<p>'+(unlimited()?'Dinheiro ilimitado ativo. O saldo projetado é apenas informativo.':'Valores mensais em bilhões de reais. O Tesouro cobre déficits até entrar em dívida.')+'</p><article><div class="row">Receita <b>R$ '+income()+' bi</b></div><div class="row">Gestão nacional <b>'+signed(devNet())+' bi</b></div><div class="row">Saldo projetado <b id="net">'+signed(balance())+' bi</b></div>'+sectors.map((n,i)=>'<label class="row">'+n+'<b id="v'+i+'">'+s.budget[i]+' bi</b></label><input aria-label="'+n+'" type="range" min="0" max="15" value="'+s.budget[i]+'" oninput="budgetPreview()">').join('')+actions(btn('Salvar orçamento','setBudget()','gold'))+'</article><h2>Projetos nacionais</h2><p>Os projetos usam a verba da área. Dobrar o mínimo dobra o ritmo.</p>'+projects.map(([n,d,need,min],i)=>'<article><span class="eyebrow">'+sectors[i]+' · Mínimo '+min+' bi/mês</span><h3>'+n+'</h3><p>'+d+'</p>'+(done(i)?'<b>Concluído</b>':s.running.includes(i)?meter(s.budget[i]<min?'Pausado por falta de verba':'Em andamento',Math.floor(s.progress[i]/need*100)):btn('Iniciar projeto','start('+i+')'))+'</article>').join('')
 }

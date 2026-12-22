@@ -81,13 +81,14 @@ function document39(l){
 }
 function openReview(data){
  proposal=data
- const [summary,rule]=wording39(data)
+ const [summary,rule]=data.ia?[data.ia.ementa,data.ia.artigos[0]]:wording39(data)
  const direct=charter().house===1
  show('Revisar minuta','<div class="law39"><small>PROCESSO LEGISLATIVO　 /　'+(2027+Math.floor(s.m/12))+'</small><h3>'+ (direct?'Decreto':'Projeto de lei')+' nº '+(s.laws.length+1)+'</h3><label for="summary39">Ementa</label><textarea id="summary39" rows="2" maxlength="650" required oninput="refresh39()">'+escapeText(summary)+'</textarea><section id="parts39"></section><div class="add39">'+['Artigo','Parágrafo','Inciso'].map((n,i)=>btn('+ '+n,"add39('"+['art','par','item'][i]+"')")).join('')+'</div><p id="term39"></p></div>'+
  '<label for="duration">Vigência em meses · 0 para permanente</label><input type="number" id="duration" min="0" max="1200" required oninput="refresh39()" value="'+data.duration+'">'+
  '<details class="read39"><summary>Conferir texto integral</summary>'+(direct?'':'<select aria-label="Prévia do instrumento" id="route39" onchange="refresh39()"><option value="0">Projeto de lei</option><option value="1">Decreto</option></select>')+'<div class="law39 pre" id="preview39"></div></details>'+
- '<label for="theme">Área de impacto</label><select onchange="estimate()" id="theme">'+themes.map(([n],i)=>'<option value="'+i+'" '+(data.id===i?'selected':'')+'>'+n+'</option>').join('')+'</select><label for="reverse">Sentido dos efeitos</label><select id="reverse" onchange="estimate()"><option>Aplicar</option><option '+(data.reverse?'selected':'')+'>Inverter</option></select><p id="impact"></p><small>'+(direct?'Congresso consultivo. ': 'A Câmara vota no mês seguinte. ')+(advisory()?'A imposição tem efeito imediato. O STF só emite parecer.':'O decreto tem efeito imediato e será analisado pelo STF.')+'</small>'+actions(direct?'':btn('Enviar à Câmara','submitLaw(false)'),btn(advisory()?'Impor lei':'Assinar decreto','submitLaw(true)','gold')))
+ '<div id="parecer61"></div><div class="'+(data.ia?'some61':'')+'"><label for="theme">Área de impacto</label><select onchange="estimate()" id="theme">'+themes.map(([n],i)=>'<option value="'+i+'" '+(data.id===i?'selected':'')+'>'+n+'</option>').join('')+'</select><label for="reverse">Sentido dos efeitos</label><select id="reverse" onchange="estimate()"><option>Aplicar</option><option '+(data.reverse?'selected':'')+'>Inverter</option></select></div><p id="impact"></p><small>'+(direct?'Congresso consultivo. ': 'A Câmara vota no mês seguinte. ')+(advisory()?'A imposição tem efeito imediato. O STF só emite parecer.':'O decreto tem efeito imediato e será analisado pelo STF.')+'</small>'+actions(direct?'':btn('Enviar à Câmara','submitLaw(false)'),btn(advisory()?'Impor lei':'Assinar decreto','submitLaw(true)','gold')))
  $('#parts39').innerHTML=provision39('art',rule)
+ if(data.ia)for(const a of data.ia.artigos.slice(1))$('#parts39').insertAdjacentHTML('beforeend',provision39('art',a))
  proposal.original39=refresh39().provisions
  estimate()
 }

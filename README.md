@@ -19,6 +19,11 @@ Para testar no computador: `python3 -m http.server 3000` e abra http://localhost
 - `vida/diretor.js` observa cada decisão, consulta a IA e aplica as reações de países, povo, imprensa e ministros.
 - `vida/conversa.js` cuida do WhatsApp: papel, memória e humor de cada contato, e propostas de acordo.
 - `vida/pulso.js` cuida da rede social.
+- `vida/leis.js` escreve a lei e calcula o impacto dela.
+- `vida/imprensa.js` escreve o jornal e as perguntas da coletiva.
+- `vida/ligacao.js` faz as ligações por voz.
+- `vida/partidas.js` tem a tela inicial, os tipos de mandato e as partidas salvas.
+- `vida/aparelho.js` abre os aplicativos dentro do celular.
 - `vida/reserva.js` mantém o jogo andando sem IA.
 - `vida/salvar.js` salva no navegador, em arquivo e, no link do Claude, em cópia privada na nuvem.
 - `jogo/` tem as regras: economia, leis, mapa, defesa, diplomacia.
@@ -29,3 +34,5 @@ As mudanças que a IA faz nos números têm limites fixos no código. Pessoas e 
 Mapas do Natural Earth, em domínio público. Textura do mapa inicial da coleção de exemplos do three.js.
 
 A versão anterior (v58, com servidor Python) está guardada na branch `versao-antiga`.
+
+Ao publicar mudanças, aumente o número `?v=` no `index.html` e o nome do cache no `sw.js`.

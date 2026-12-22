@@ -36,7 +36,7 @@ const treasury=(cost=0)=>unlimited()?'∞':s.cash-cost
 function transfer(amount){if(!unlimited())s.cash+=amount}
 const income=()=>Math.round(29+s.gdp+[0,2,-1,-2][s.eco])
 const balance=()=>income()+(typeof devNet==="function"?devNet():0)-s.budget.reduce((a,b)=>a+b)
-function log(title,body,v,notice){if(typeof Diretor!=='undefined')Diretor.notar(title+' — '+body+(notice?.text?' '+notice.text.slice(0,240):''),!!(v||notice));if(typeof reportPulse==="function")reportPulse(title,body,v,notice);s.log.unshift([date(s.m),title,body]);s.log.length=Math.min(200,s.log.length)}
+function log(title,body,v,notice){if(typeof Diretor!=='undefined')Diretor.notar(title+' — '+body+(notice?.law?' TEXTO DA LEI: '+notice.law.body.slice(0,500):notice?.text?' '+notice.text.slice(0,300):''),!!(v||notice));if(typeof reportPulse==="function")reportPulse(title,body,v,notice);s.log.unshift([date(s.m),title,body]);s.log.length=Math.min(200,s.log.length)}
 function apply(v,reason='Decisão de governo'){
  const previous=s.a[6]
  transfer(v[0]);s.a=s.a.map((n,i)=>clamp(n+v[i+1]));s.gdp=round(Math.max(-8,Math.min(12,s.gdp+v[8])))
@@ -123,12 +123,13 @@ function decideLaw(l){
  if(s.dev&&patrolText(l.body))s.dev.override=null
  l.status='Em vigor';l.start=s.m;if(l.ementa)l.signer=s.name;l.address='pending';if(typeof scene40==='function')setTimeout(()=>scene40(1,l.title),50)
  respond(l.title+' • Em vigor',l.v,{law:l})
- if(l.id===0)s.countries.forEach(c=>c[1]=clamp(c[1]+l.v[6]))
+ if(l.ia)efeitoExterior(l,1)
+ else if(l.id===0)s.countries.forEach(c=>c[1]=clamp(c[1]+l.v[6]))
  if(typeof advisory==="function"?advisory():s.reg===3){
   if(typeof courtComment==='function')courtComment(l)
   return
  }
- if(l.decree||[0,6].includes(l.id)){
+ if(l.decree||(l.ia?l.ia.stf:[0,6].includes(l.id))){
   l.status='Sob contestação'
   s.inbox.unshift(['STF',l.title,'O Supremo questiona a constitucionalidade da medida. Decida antes de avançar o mês.',null,null,s.laws.indexOf(l)])
  }
@@ -136,7 +137,8 @@ function decideLaw(l){
 function repeal(l,status){
  l.status=status
  apply(l.v.map((n,i)=>i?-n:0),status+' · '+l.title)
- if(l.id===0)s.countries.forEach(c=>c[1]=clamp(c[1]-l.v[6]))
+ if(l.ia)efeitoExterior(l,-1)
+ else if(l.id===0)s.countries.forEach(c=>c[1]=clamp(c[1]-l.v[6]))
  log(l.title,status+' • Efeitos políticos e econômicos revertidos. Gastos já realizados foram mantidos.',null,{text:'A medida “'+l.title+'” deixou de vigorar. Motivo — '+status+'.'})
 }
 // Identidades estáveis para propostas, inclusive nos saves anteriores ao registro de decisões.

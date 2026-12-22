@@ -20,49 +20,6 @@ function opening(content){
  welcome.innerHTML='<div class="cover"><div class="crest"><img src="img/192.png" width="48" height="48" alt="">MANDATO <small style="margin-left:auto;letter-spacing:0">Mundo Vivo</small></div>'+content+'</div>'
  window.scrollTo(0,0)
 }
-function home(){
- const saves=Object.keys(localStorage).filter(k=>k.startsWith(prefix)).map(k=>[k,JSON.parse(localStorage.getItem(k))]).sort((a,b)=>(b[1].saved||0)-(a[1].saved||0))
- opening('<div class="eyebrow">República Federativa do Brasil</div><h2>Bem-vindo, presidente.</h2><p>O Palácio do Planalto espera por você. A cada mês, decida quais propostas aprovar e acompanhe a reação do país.</p>'+
- (saves.length?'<h3>Minhas partidas</h3>'+saves.map(([,a],i)=>'<div class="saveRow">'+btn('<strong>'+escapeText(a.name)+'</strong>'+origin46(a)+'<small>'+date(a.m)+' · '+(a.brief?'Posse':escapeText(a.scenario||regimes[a.reg]))+'</small><b>Continuar →</b>','resume('+i+')','card slot')+btn('Excluir','askDelete('+i+')','danger removeSlot')+'</div>').join('')+btn('＋ Nova partida','newGame()','gold wide'):nameForm())+
- '<div id="nuvem60"></div>'+btn('✦ Inteligência artificial · '+escapeText(IA.rotulo()),'telaIA()','wide')+btn('Restaurar partida de um arquivo','restaurarArquivo()','link wide'))
- mostrarNuvem()
- window.resume=i=>loadSlot(saves[i][0])
- window.askDelete=i=>{
-  const [id,a]=saves[i]
-  show('Excluir partida?', '<p>O mandato de <strong>'+escapeText(a.name)+'</strong> ('+date(a.m)+') e todo o histórico desta partida serão apagados deste navegador e da cópia na nuvem. Esta ação não pode ser desfeita.</p>'+actions(btn('Cancelar','modal.close()'),'<button class="danger" id="erase">Excluir partida</button>'))
-  $('#erase').onclick=()=>{
-   if(id===legacy)localStorage.removeItem(key)
-   localStorage.removeItem(id);apagarNuvem(id)
-   home()
-   toast('Partida excluída')
-  }
- }
-}
-function nameForm(){
- return '<form onsubmit="begin(event)"><label for="president">Como devemos chamar você, presidente?</label><input id="president" maxlength="36" placeholder="Seu nome" required pattern=".*[^ ].*" autocomplete="given-name"><button class="gold wide">Receber relatório de posse　→</button></form>'
-}
-function newGame(){
- opening('<div class="eyebrow">Nova partida</div><h2>Um novo mandato</h2><p>Suas outras partidas continuam salvas neste navegador.</p>'+nameForm()+btn('Voltar','home()','link wide'))
-}
-const scenarios=[
- ['Recessão','O PIB encolheu. Empresas pedem crédito para manter empregos e o Congresso está dividido.',-1.6,64,[41,33,50,52,43,56,65],[6,8,2]],
- ['Crescimento','O país cresce e há dinheiro em caixa. Deputados disputam recursos para energia limpa e educação.',4.2,245,[72,78,60,66,62,70,82],[0,3,9]],
- ['Crise no Sul','Enchentes atingiram famílias no Sul. Governadores pedem socorro e a população cobra respostas.',.6,105,[38,55,49,43,51,62,70],[4,7,0]],
- ['Tensão comercial','A indústria perdeu mercados. A Argentina e a União Europeia querem renegociar tarifas.',1.3,146,[57,40,61,58,54,38,78],[2,5,6]]
-]
-function begin(e){
- e.preventDefault()
- const name=$('#president').value.trim()
- if(!name)return
- const [scenario,report,gdp,cash,a,ids]=scenarios[Math.floor(Math.random()*scenarios.length)]
- slot=prefix+(crypto.randomUUID?.()||Date.now())
- s={...initial(),clockV2:true,monthSeconds:180,remaining:180,name,scenario,report,gdp,cash,a:[...a],brief:true,inbox:ids.map(i=>structuredClone(catalog[i]).slice(0,4).concat([catalog[i][4]??null,null,true]))}
- if(ids[0]===4)s.security=34
- if(ids[0]===2)s.countries[0][1]=36
- prepararVida()
- log('Posse de '+name,report)
- persist();briefing()
-}
 function loadSlot(k){
  slot=k;s=JSON.parse(localStorage.getItem(k))
  prepararVida()
