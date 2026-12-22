@@ -17,13 +17,13 @@ create('Joana')
 click('Assumir')
 p.evaluate("persist()")
 p.goto('http://localhost:3000/atualizar.html')
-p.wait_for_url('**/?v=57',timeout=16000)
+p.wait_for_url('**/?v=58',timeout=16000)
 click('Joana')
 assert p.locator('.citycar').count()==2
 a=p.locator('.citycar').first.bounding_box()
 p.wait_for_timeout(800)
 assert p.locator('.citycar').first.bounding_box()!=a
-p.screenshot(path='/tmp/v57.png')
+p.screenshot(path='/tmp/v58.png')
 click('Polícia ·')
 assert p.locator('h2').first.inner_text()=='Segurança e prisões'
 p.context.set_offline(True)

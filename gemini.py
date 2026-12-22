@@ -18,7 +18,7 @@ def configure(user,key):
  if key is None:
   personal.pop(user,None)
   return 200
- if not isinstance(key,str) or not 24<=len(key)<=256 or not key.isascii() or not key.isalnum() and not key.replace('_','').replace('-','').isalnum():return 400
+ if not isinstance(key,str) or not 24<=len(key)<=256 or not key.isascii() or not key.isalnum() and not key.replace('.','').replace('_','').replace('-','').isalnum():return 400
  code,_=chat(user,'Responda apenas OK',key)
  if code==200:personal[user]=key
  return code

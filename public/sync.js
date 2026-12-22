@@ -93,12 +93,13 @@ async function send47(k,key){
  paintSync40()
 }
 function login40(message='',create=false){
+ const keyField=$('#auth42')?.keyField
  const back57=$('#auth42')?.dataset.gemini
  const old=$('#user40')?.value||(!create&&account40())||''
  const primary=create?'Criar conta':'Entrar'
  const secondary=create?'Já tenho conta · Entrar':'Criar conta'
- show(create?'Criar conta · v57':'Entrar · v57','<p>Use o mesmo usuário e senha nos dois aparelhos.</p><form id="auth42"><label for="user40">Nome de usuário</label><input autocomplete="username" autocapitalize="none" spellcheck="false" id="user40" placeholder="Ex. presidente_01"><small>3 a 32 caracteres. Use letras sem acento, números, ponto, hífen ou sublinhado.</small><label for="pw40">Senha</label><input type="password" id="pw40" autocomplete="'+(create?'new-password':'current-password')+'" placeholder="10 a 128 caracteres"><small>Guarde a senha. Não há recuperação por e-mail.</small><p id="err40" role="status" style="color:var(--gold)">'+message+'</p><div class="actions"><button type="submit" class="gold wide">'+primary+'</button></div></form>'+btn(secondary,'login40(undefined,'+(!create)+')','link wide'))
- if(back57)$('#auth42').dataset.gemini='1'
+ show(create?'Criar conta · v58':'Entrar · v58','<p>Use o mesmo usuário e senha nos dois aparelhos.</p><form id="auth42"><label for="user40">Nome de usuário</label><input autocomplete="username" autocapitalize="none" spellcheck="false" id="user40" placeholder="Ex. presidente_01"><small>3 a 32 caracteres. Use letras sem acento, números, ponto, hífen ou sublinhado.</small><label for="pw40">Senha</label><input type="password" id="pw40" autocomplete="'+(create?'new-password':'current-password')+'" placeholder="10 a 128 caracteres"><small>Guarde a senha. Não há recuperação por e-mail.</small><p id="err40" role="status" style="color:var(--gold)">'+message+'</p><div class="actions"><button type="submit" class="gold wide">'+primary+'</button></div></form>'+btn(secondary,'login40(undefined,'+(!create)+')','link wide'))
+ if(back57){$('#auth42').dataset.gemini='1';$('#auth42').keyField=keyField}
  $('#user40').value=old
  $('#auth42').onsubmit=e=>{e.preventDefault();auth40(create)}
 }
@@ -121,7 +122,7 @@ async function auth40(create){
    localStorage.setItem('mandato.user',user)
   }catch{return status.textContent='A conta existe, mas não foi possível salvar a sessão. Libere espaço e use Entrar.'}
   paintSync40()
-  if(status.closest("form")?.dataset.gemini)return settings54()
+  if(status.closest("form")?.dataset.gemini)return settings54(status.closest("form").keyField)
   await retry45(true)
   if(status.isConnected)cloud40()
  }catch(code){

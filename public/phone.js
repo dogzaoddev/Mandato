@@ -112,18 +112,22 @@ function enabled54(){
  return !!account40()&&localStorage.getItem('mandato.gemini.'+account40())==='on'
 }
 function login57(){
+ const field=$('#secret57')
  login40()
+ $('#auth42').keyField=field
  $('#auth42').dataset.gemini='1'
 }
 function refresh57(){
  if(!document.body.classList.contains('opening'))render()
 }
-async function settings54(){
- show('Gemini no WhatsApp','<p id="ai54">Consultando servidor…</p><form id="key56" autocomplete="off"><label for="secret57">Chave do Gemini</label><input id="secret57" type="password" autocomplete="off" placeholder="Cole sua chave aqui" required maxlength="256" disabled><div id="action57"></div></form><p id="result56" role="status"></p><p>A chave fica na memória do servidor até ser removida ou o servidor reiniciar. O teste envia uma mensagem curta ao Google.</p><p>Ao ativar, o Google recebe até 8 mensagens, nome do contato, indicadores, leis recentes e dados de negociação. Evite dados pessoais. Pode haver cobrança pela API.</p>')
+async function settings54(previous){
+ show('Gemini no WhatsApp','<p id="ai54">Consultando servidor…</p><form id="key56" autocomplete="off"><label for="secret57">Chave do Gemini</label><input id="secret57" type="password" autocomplete="off" placeholder="Cole sua chave aqui" required maxlength="512" autocapitalize="none" spellcheck="false" style="font-size:16px"><div id="action57"></div></form><p id="result56" role="status"></p><p>A chave fica na memória do servidor até ser removida ou o servidor reiniciar. O teste envia uma mensagem curta ao Google.</p><p>Ao ativar, o Google recebe até 8 mensagens, nome do contato, indicadores, leis recentes e dados de negociação. Evite dados pessoais. Pode haver cobrança pela API.</p>')
  const el=$('#ai54'),form=$('#key56'),action=$('#action57')
+ form.onsubmit=e=>e.preventDefault()
+ if(previous)$('#secret57').value=previous.value
  const login=()=>{action.innerHTML=btn('Entrar na Conta Mandato','login57()','gold wide');action.firstChild.type='button'}
- if(!isSecureContext){el.textContent='Abra o jogo por HTTPS para configurar a chave.';return}
- if(!account40()){el.textContent='Entre para liberar o campo.';login();return}
+ if(!isSecureContext){form.hidden=true;el.textContent='Abra o jogo por HTTPS para configurar a chave.';return}
+ if(!account40()){el.textContent='Entre na conta para testar sua chave.';login();return}
  let result
  try{result=await request40('aiStatus')}catch(e){
   if(!el.isConnected)return
@@ -138,7 +142,7 @@ async function settings54(){
  else{
   form.querySelector('input').disabled=false
   action.innerHTML='<button class="gold wide">Testar e ativar Gemini</button>'
-  form.onsubmit=e=>{e.preventDefault();const input=form.querySelector('input'),key=input.value.trim();input.value='';key56(key)}
+  form.onsubmit=e=>{e.preventDefault();const input=form.querySelector('input'),key=input.value.trim();key56(key)}
  }
  if(result.configured||enabled54())form.insertAdjacentHTML('afterend',btn(enabled54()?'Desativar neste aparelho':'Ativar neste aparelho','toggle54()','wide'))
 }

@@ -17,7 +17,7 @@ function opening(content){
  $('output').textContent=''
  modal.close()
  document.body.className='opening';motion50()
- welcome.innerHTML='<div class="cover"><div class="crest"><img src="192.png" width="48" height="48" alt="">MANDATO <small style="margin-left:auto;letter-spacing:0">v57</small></div>'+content+'</div>'
+ welcome.innerHTML='<div class="cover"><div class="crest"><img src="192.png" width="48" height="48" alt="">MANDATO <small style="margin-left:auto;letter-spacing:0">v58</small></div>'+content+'</div>'
  window.scrollTo(0,0)
 }
 function home(){

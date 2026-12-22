@@ -50,6 +50,7 @@ p.fill('#msg38','Olá')
 p.press('#msg38','Enter')
 p.wait_for_function("expansion().threads[-5].at(-1).source54==='Local'")
 with patch.object(gemini,'api_key',return_value=''),patch.object(gemini,'chat',return_value=(200,{})):
+ assert gemini.configure('one','AQ.'+'a_B-'*12)==200
  assert gemini.configure('one','a'*36)==200 and gemini.status('one') and not gemini.status('two')
  assert gemini.configure('one',None)==200 and not gemini.status('one')
 def personal(route):
