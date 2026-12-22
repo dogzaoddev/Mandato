@@ -67,8 +67,8 @@ function home(){
  const tem=listaPartidas().length
  opening('<div class="eyebrow">República Federativa do Brasil</div><h2>Bem-vindo, presidente.</h2><p>O Palácio do Planalto espera por você. Povo, imprensa e outros países vão reagir a cada decisão.</p>'+
  btn('Começar novo mandato','newGame()','gold wide')+(tem?'<h3>Partidas salvas</h3>'+cartoes():'')+
- '<div id="nuvem60"></div>'+btn('✦ Inteligência artificial · '+escapeText(IA.rotulo()),'telaIA()','wide')+btn('Restaurar partida de um arquivo','restaurarArquivo()','link wide'))
- mostrarNuvem()
+ '<div id="nuvem60"></div>'+btn('✦ Inteligência artificial · '+escapeText(IA.rotulo()),'telaIA()','wide')+(IA.noClaude?'':'<button id="botaoAt61" class="wide" onclick="atualizarJogo()">↻ Atualizar jogo · versão '+VERSAO+'</button>')+btn('Restaurar partida de um arquivo','restaurarArquivo()','link wide'))
+ mostrarNuvem();avisarVersao()
 }
 const scenarios=[
  ['Recessão','O PIB encolheu. Empresas pedem crédito para manter empregos e o Congresso está dividido.',-1.6,64,[41,33,50,52,43,56,65],[6,8,2]],

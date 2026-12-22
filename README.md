@@ -35,4 +35,4 @@ Mapas do Natural Earth, em domínio público. Textura do mapa inicial da coleç�
 
 A versão anterior (v58, com servidor Python) está guardada na branch `versao-antiga`.
 
-Ao publicar mudanças, aumente o número `?v=` no `index.html` e o nome do cache no `sw.js`.
+Ao publicar mudanças, aumente juntos o número `?v=` no `index.html`, o `v` do `versao.json` e o nome do cache no `sw.js`. O botão **Atualizar jogo** usa esse número.
