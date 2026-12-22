@@ -31,7 +31,7 @@ with sync_playwright() as w:
  p.unroute('**/api/save')
  assert 'Renovar acesso' in p.inner_text('dialog button.gold.sync40')
  p.locator('dialog button.gold.sync40').click()
- p.wait_for_url('**/?v=56*')
+ p.wait_for_url('**/?v=57*')
  p.get_by_text('Envios locais em dia.',exact=True).wait_for()
  assert p.evaluate("request40('get',{id:remote40[0].id}).then(r=>r.save.cash===432)")
  p.locator('#cloud40 button').first.click()

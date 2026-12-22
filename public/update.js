@@ -68,6 +68,7 @@ function afterUpdate42(){
   toast('Aplicativo atualizado · v'+info.version)
  }
  const route=location.hash
+ if(route==='#gemini'){history.replaceState(null,'',location.pathname+location.search);return settings54()}
  if(route==='#cadastro'||route==='#entrar'){
   history.replaceState(null,'',location.pathname+location.search)
   if(account40())cloud40()
