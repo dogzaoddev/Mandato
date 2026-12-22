@@ -13,7 +13,7 @@ function pessoa(nome,bio,grupo){
  nome=limpo(nome,34)||'Ana Prado';bio=limpo(bio,46)||'Brasil'
  const chave=normalize(nome).replace(/^(dep|sen)\. /,'')
  // Só a conta oficial fala em nome do presidente.
- if(/^(republica federativa|presidencia$|@?brasil$)/.test(chave)||chave===normalize(s.name))nome='Observador do Planalto'
+ if(/^(reino do brasil|republica federativa|presidencia$|@?brasil$)/.test(chave)||chave===normalize(s.name))nome='Observador do Planalto'
  const i=authors.findIndex(([n],j)=>j!==12&&normalize(n).replace(/^(dep|sen)\. /,'')===normalize(nome).replace(/^(dep|sen)\. /,''))
  if(i>=0)return i
  const v=vida()
@@ -31,7 +31,7 @@ function retrato(){
  const r=republic(),tensos=neighbors.map((_,i)=>i).sort((a,b)=>tension(b)-tension(a)).slice(0,6)
  const w=world(),war=defense().war
  return {
-  data:date(s.m),presidente:s.name,tipo_de_mandato:s.mandato||regimes[s.reg],pais:country37(),regime:regimes[s.reg],economia:economies[s.eco],
+  data:date(s.m),presidente:s.name,tratamento:tituloDe(s),tipo_de_mandato:s.mandato||regimes[s.reg],pais:country37(),regime:regimes[s.reg],economia:economies[s.eco],
   aprovacao:approval(),apoio:Object.fromEntries(groups.map((g,i)=>[g,s.a[i]])),
   tesouro_bi:treasury(),saldo_mensal_bi:balance(),pib_pct:s.gdp,seguranca:s.security,ciencia:s.science,
   orcamento_bi:Object.fromEntries(sectors.map((n,i)=>[n,s.budget[i]])),

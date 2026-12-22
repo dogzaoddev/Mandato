@@ -36,13 +36,14 @@ function select37(id,title,items,v){return '<label>'+title+'<select id="'+id+'37
 const flags37=['🇧🇷','🟩','🟦','🟨','🟥','🏴','🏳️','🚩']
 function constitution37(){
  const c=charter()
- return '<label>Nome no mapa e na presidência<input id="nation37" maxlength="24" value="'+country37()+'"></label>'+select37('flag','Bandeira',flags37,flags37.indexOf(c.flag))+select37('form','Estado',forms37,c.form)+select37('house','Congresso',['Normal','Consultivo · promulgação direta','Forte · exige 65% na Câmara'],c.house)+select37('court','STF',['Revisão judicial','Apenas pareceres'],c.court)+'<p>Monarquia absoluta inicia em mão de ferro, parlamentarismo em democracia com Congresso forte. Mão de ferro sempre limita o STF a pareceres. A presidência não tem calendário eleitoral.</p>'+btn('Promulgar Constituição','ratify37()','gold wide')+'<h3>Ministérios</h3>'+expansion().ministries.map(m=>'<article>'+m.name+' · '+groups[m.i]+'</article>').join('')+'<input id="office37" placeholder="Nome do ministério" maxlength="28">'+select37('focus','Público atendido · +1 por trimestre',groups,0)+btn('Criar ministério · 2 bi','office37add()')
+ return '<label>Nome no mapa e na presidência<input id="nation37" maxlength="24" value="'+country37()+'"></label>'+select37('flag','Bandeira',flags37,flags37.indexOf(c.flag))+select37('form','Estado',forms37,c.form)+select37('titulo','Título na monarquia',['Rei','Rainha'],s.titulo==='Rainha'?1:0)+select37('house','Congresso',['Normal','Consultivo · promulgação direta','Forte · exige 65% na Câmara'],c.house)+select37('court','STF',['Revisão judicial','Apenas pareceres'],c.court)+'<p>Monarquia absoluta inicia em mão de ferro, parlamentarismo em democracia com Congresso forte. Mão de ferro sempre limita o STF a pareceres. A presidência não tem calendário eleitoral.</p>'+btn('Promulgar Constituição','ratify37()','gold wide')+'<h3>Ministérios</h3>'+expansion().ministries.map(m=>'<article>'+m.name+' · '+groups[m.i]+'</article>').join('')+'<input id="office37" placeholder="Nome do ministério" maxlength="28">'+select37('focus','Público atendido · +1 por trimestre',groups,0)+btn('Criar ministério · 2 bi','office37add()')
 }
 const value37=id=>+$('#'+id+'37').value
 function ratify37(){
  const c=charter()
  c.name=clean37($('#nation37').value)||'Brasil';c.flag=flags37[value37('flag')]
  for(const k of ['form','house','court'])c[k]=value37(k)
+ s.titulo=['Rei','Rainha'][value37('titulo')]
 
  delete s.mandato
  if(c.form===2)s.reg=3

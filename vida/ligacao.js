@@ -30,7 +30,7 @@ function voz61(t){
  const v=window.speechSynthesis
  if(!v||!chamada61?.som)return
  v.cancel()
- const u=new SpeechSynthesisUtterance(t),lista=v.getVoices().filter(x=>/^pt/i.test(x.lang)),br=lista.filter(x=>/br/i.test(x.lang))
+ const u=new SpeechSynthesisUtterance(tratar(t)),lista=v.getVoices().filter(x=>/^pt/i.test(x.lang)),br=lista.filter(x=>/br/i.test(x.lang))
  u.lang='pt-BR';if((br[0]||lista[0]))u.voice=br[Math.abs(chamada61.i)%(br.length||1)]||lista[0]
  u.pitch=[.85,1,1.12,.94][Math.abs(chamada61.i)%4];v.speak(u)
 }
