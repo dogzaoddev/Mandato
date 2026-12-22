@@ -65,7 +65,7 @@ function startResearch(i){
 }
 function barracks(){
  const d=defense()
- show('Divisões brasileiras','<p>Uma divisão reúne até 5.000 militares. Tropas em casa recuperam efetivo a cada mês.</p>'+btn('Criar divisão · 4 bi','raiseDivision()','gold wide')+
+ show('Divisões brasileiras',btn('Patentes do Exército','panel46(1)','link')+'<p>Uma divisão reúne até 5.000 militares. Tropas em casa recuperam efetivo a cada mês.</p>'+btn('Criar divisão · 4 bi','raiseDivision()','gold wide')+
  d.units.map(u=>'<article><b>'+divisionName(u)+'</b><p>'+(u.duty|| (u.location==null?'Brasil':cn(u.location)+' · '+(enemy(u.location)?'Campanha':'Guarnição')))+' · '+(u.gear==null?'Sem equipamento adicional':arsenal[u.gear])+'</p><small>'+honors(u)+'</small>'+
  (u.duty?btn('Ver missão','modal.close();go(26)','link'):u.location==null?actions(btn('Equipar','gearMenu('+u.id+')'),btn('Mobilizar','dispatchMenu('+u.id+')')):actions(btn('Mapa','forcesMap('+u.location+')'),btn('Repatriar','recall('+u.id+')')) )+'</article>').join(''))
 }

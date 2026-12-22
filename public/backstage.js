@@ -40,7 +40,7 @@ function backstageMonth(){
 }
 function backstagePage(){
  const b=backstage(),o=offers40[b.offer]
- return '<h2>Bastidores</h2><div class="tab40">'+['Recebidas','Fazer proposta','Histórico'].map((n,i)=>btn(n,'filter='+i+';render()',i===filter?'chosen':'')).join('')+'</div><div class="envelope40"></div>'+
+ return btn('Conselho · Risco de crise','panel46()','worldLink')+'<h2>Bastidores</h2><div class="tab40">'+['Recebidas','Fazer proposta','Histórico'].map((n,i)=>btn(n,'filter='+i+';render()',i===filter?'chosen':'')).join('')+'</div><div class="envelope40"></div>'+
  (filter===0?o?'<h2>'+o[0]+'</h2><span class="tag40">PROPOSTA DE CORRUPÇÃO</span><p>'+o[1]+'</p>'+meter('Risco de investigação',o[3])+'<p>Até '+date(b.next)+' · Uma denúncia pode gerar CPI, repercussão no Pulso e impeachment.</p>'+actions(btn('Aceitar','offer40(0)','gold'),btn('Recusar','offer40(1)'),btn('Denunciar','offer40(2)')):'<p>Sem propostas pendentes. Nova rodada em '+date(b.next)+'.</p>':filter===1?'<p>Uma tentativa por mês. O contato pode recusar ou denunciar a oferta. O valor sai do patrimônio pessoal.</p>'+favors40.map(([n,t,c,g,r],i)=>'<article><small>'+n+'</small><h3>'+t+'</h3><p>Se aceitar, +'+g+' pontos · Risco de exposição '+r+'%</p>'+btn('Oferecer R$ '+c+' mi','offer40(3,'+i+')','wide')+'</article>').join(''):b.log.map(t=>'<p>'+escapeText(t)+'</p>').join('')||'<p>Nenhuma decisão registrada.</p>')+
  '<article><small>Patrimônio pessoal · separado do Tesouro</small><h3>R$ '+b.wealth+' milhões</h3>'+b.cases.length+' caso(s) em aberto'+(world().challenge?'<p>Votação de destituição em '+date(world().challenge)+'</p>':'')+'</article>'+btn('Controladoria','go(17)','link')
 }

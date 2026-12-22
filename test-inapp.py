@@ -19,7 +19,7 @@ with sync_playwright() as w:
  p.context.set_offline(False)
  p.evaluate("""document.querySelector('script[src^="welcome.js"]').setAttribute('src','welcome.js?v=41');s.cash=154""")
  click('Atualizar aplicativo')
- p.wait_for_url('**/?v=45')
+ p.wait_for_url('**/?v=46')
  p.wait_for_function("s.name==='Teste' && s.cash===154 && tab===0")
  print('Atualização OK')
  b.close()

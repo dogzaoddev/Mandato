@@ -102,6 +102,10 @@ function foreignNews(){
    expansion().mem[i].score=Math.trunc(bond37(i)/2)
    remember37(i,0,'Posse de '+w.leaders[i])
   }
+  const gov=strategy46().countries[i]
+  gov.profile=coup?3:pick([0,1,2,3].filter(n=>n!==gov.profile))
+  gov.regime=coup?'Junta militar':'República'
+  strategy46().ledger.unshift({m:s.m,title:cn(i),text:gov.regime+' · '+w.leaders[i]+' · '+profiles46[gov.profile],foreign:true})
   syncExecutives()
   post(leaderID(i),'Novo governo em '+cn(i),'Assumo a presidência e convido o Brasil a discutir o futuro da nossa relação.')
   w.stability[i]=coup?42:72
@@ -200,7 +204,7 @@ function worldMonth(){
   c.left--
  }
  w.contracts=w.contracts.filter(c=>c.left>0)
- orbitalMonth();regionalMonth();militaryMonth();serviceMonth();intelligenceMonth();backstageMonth();domesticMonth();electionMonth();expansionMonth();councilMonth44();follow44();if(s.launchMonth===s.m)setTimeout(()=>scene40(3,'Alcântara'),80)
+ orbitalMonth();regionalMonth();militaryMonth();serviceMonth();intelligenceMonth();backstageMonth();domesticMonth();expansionMonth();councilMonth44();strategyMonth46();follow44();if(s.launchMonth===s.m)setTimeout(()=>scene40(3,'Alcântara'),80)
 }
 function crisisDecision(index,k){
  const w=world(),c=w.wars[index]
@@ -275,7 +279,7 @@ function trade(i,j,k,q,total){
 }
 function alliances(){
  const w=world(),i=counterpart
- return chooseCountry()+btn('Bases e defesa','foreignCommand('+i+')','link')+meter('Tensão',tension(i))+'<p>'+escapeText(w.leaders[i]||presidents[i])+' · Estabilidade '+w.stability[i]+'%</p>'+
+ return btn('Diplomacia e blocos econômicos','panel46(3)','worldLink')+chooseCountry()+btn('Bases e defesa','foreignCommand('+i+')','link')+meter('Tensão',tension(i))+'<p>'+escapeText(w.leaders[i]||presidents[i])+' · Estabilidade '+w.stability[i]+'%</p>'+
  btn(blocked(i)?'Retirar embargo':'Impor embargo','embargo('+i+')','danger')+
  deals.map((name,j)=>'<article><h3>'+name+'</h3><p>'+['Reduz a margem na negociação.','Pedidos de apoio durante guerras.','+1 de prontidão do Exército por mês.','+1 de ciência por mês.','−3 de tensão por mês.','+1 bi por mês e melhora o PIB do parceiro.'][j]+' Apoio mínimo '+[50,70,60,55,40,80][j]+'%.</p>'+btn(pact(i,j)?'Romper tratado':'Propor acordo · 3 bi','treaty('+i+','+j+')')+'</article>').join('')+
  '<h3>Bloco internacional</h3>'+(w.bloc?'<p>'+escapeText(w.bloc)+' · Brasil, '+w.members.map(cn).join(', ')+'</p>'+btn('Convidar '+cn(i),'inviteBloc('+i+')'):'<p>Crie um bloco de defesa e convide parceiros com pelo menos 65% de apoio.</p>'+btn('Criar aliança','nameBloc()'))

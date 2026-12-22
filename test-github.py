@@ -17,7 +17,7 @@ with sync_playwright() as w:
  def asset(r):
   name=r.request.url.split('/')[-1]
   data=(Path('public')/name).read_bytes()
-  if name=='index.html':data=data.replace(b'?v=45',b'?v=46')
+  if name=='index.html':data=data.replace(b'?v=46',b'?v=47')
   r.fulfill(headers=headers,body=data)
  p.route('https://raw.githubusercontent.com/**',asset)
  p.route('https://raw.githubusercontent.com/**/welcome.js',lambda r:r.abort())
@@ -25,9 +25,9 @@ with sync_playwright() as w:
  assert p.evaluate("caches.open('mandato-gh-46').then(c=>c.match('./index.html')).then(r=>!r)")
  p.unroute('https://raw.githubusercontent.com/**/welcome.js')
  p.evaluate('void updateApp42()')
- p.wait_for_url('**/?v=46')
+ p.wait_for_url('**/?v=47')
  p.wait_for_function("s.name==='Teste'&&s.cash===127")
- assert p.evaluate("document.querySelector('script[src^=\"welcome.js\"]').src.endsWith('v=46')")
+ assert p.evaluate("document.querySelector('script[src^=\"welcome.js\"]').src.endsWith('v=47')")
  p.context.set_offline(True)
  p.reload()
  p.get_by_text('Teste',exact=False).first.wait_for()

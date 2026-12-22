@@ -43,6 +43,7 @@ function keyDetails44(){
 }
 const extra44=[['Rede de hospitais universitários',17,4,'Saúde regional +15'],['Parque eólico nacional',15,4,'Ciência +5'],['Porto de águas profundas',22,6,'Emprego regional +12'],['Aqueduto do Sertão',19,5,'Apoio regional +10']]
 for(const [name,cost,time,benefit] of extra44)builds37.push([name,0,0,cost,time,benefit])
+builds37.push(['Canal interoceânico · corredor binacional',234,325,32,9,'Empresários +8 e apoio externo +4'],['Cidade tecnológica de Manaus',231,196,20,5,'Ciência +10 e emprego no AM +15'],['Superporto do Atlântico',625,466,28,7,'Apoio externo +8 e receita de 3 bi/mês',16])
 function place44(i){
  const p=expansion().works[i]
  return p?.point||builds37[i].slice(1,3)
@@ -71,8 +72,10 @@ function pin44(i,firm=false){
  const p=firm?site44(i):expansion().works[i],done=firm?p.stage!=='building':built37(i)
  const [x,y]=firm?[p.x,p.y]:place44(i)
  const name=firm?firms44[i][0]:builds37[i][0]
- const shape=firm?8:i<8?i:i>=14?i-5:13
- return '<g class="country pin44" role="button" tabindex="0" aria-label="'+name+'" onclick="pinInfo44('+i+','+firm+')" onkeydown="if(event.key===\'Enter\')this.onclick()" transform="translate('+x+' '+y+') scale('+Math.min(1.6,1.35/zoom)+')"><title>'+name+'</title><circle r="17" fill="'+(!done?'#c28021':firm?'#453a82':'#135965')+'" stroke="white" stroke-width="2"/><path fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="'+shapes44[shape]+'"/></g>'
+ const shape=firm?8:i<8?i:i>=18?[11,2,11][i-18]:i>=14?i-5:13
+ const fraction=done?1:firm?1-(p.end-s.m)/p.deal.months:(s.m-p.start)/(p.end-p.start)
+ const progress=done?'':'<circle r="21" fill="none" stroke="#ffc448" stroke-width="4" pathLength="100" stroke-dasharray="'+clamp(fraction*100)+' 100" transform="rotate(-90)"/>'
+ return '<g class="country pin44" role="button" tabindex="0" aria-label="'+name+'" onclick="pinInfo44('+i+','+firm+')" onkeydown="if(event.key===\'Enter\')this.onclick()" transform="translate('+x+' '+y+') scale('+Math.min(1.6,1.35/zoom)+')"><title>'+name+'</title>'+progress+'<circle r="17" fill="'+(!done?'#c28021':firm?'#453a82':'#135965')+'" stroke="white" stroke-width="2"/><path fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="'+shapes44[shape]+'"/></g>'
 }
 function pins44(){
  if(![0,3,4].includes(layer))return ''

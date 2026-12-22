@@ -191,6 +191,7 @@ function checkPromises(){
  for(const p of st.promises){
   if(p.result||s.m<p.due)continue
   const ok=({request:p.approved,budget:s.budget[p.sector]>p.base,open:!frontierClosed(),press:st.press>=p.due-2&&st.pressSeq>=(p.pressSeq||1),law:s.laws.slice(p.lawCount).some(l=>activeLaw(l)&&subject(l.body)[1]===p.tag)})[p.key]
+  record46('Promessa · '+(ok?'Cumprida':'Não cumprida'),p.label)
   p.result=ok?'Cumprida':'Não cumprida'
   const n=ok?4:-6
   s.a[p.idx]=clamp(s.a[p.idx]+n);st.trust[p.author]=ok?3:-4

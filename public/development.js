@@ -35,7 +35,8 @@ function devNet(){
  if(!s.dev)return 0
  const d=s.dev
  const revenue=d.build.reduce((n,b)=>n+(b.left?0:plans[b.id][4]),0)
- return revenue-securityCost()-d.funds[0]-d.funds[1]-(d.atomic?1:0)-(patrolActive()?1:0)
+ const g=s.strategy46
+ return revenue+(g?g.union.filter(i=>!blocked(i)).length-(g.sanctions||0):0)+(s.expansion?.works[20]?.done?3:0)-securityCost()-d.funds[0]-d.funds[1]-(d.atomic?1:0)-(patrolActive()?1:0)
 }
 function finishBuild(b){
  const id=b.id
@@ -137,7 +138,7 @@ function works(){
 function worksMap(){layer=3;resetView();go(0)}
 function site(i){show(hubs[i][0],planList([0,1,2,3],i))}
 function atomic(){
- return meter('Autonomia energética',energy())+'<p>Agência Nacional de Energia Civil · ANEC</p>'+(s.dev.atomic?'<b>Sede em '+hubs[s.dev.sites[7]][0]+' · R$ 1 bi/mês</b>'+planList([7,8],s.dev.sites[7]):btn('Fundar ANEC · R$ 1 bi/mês','foundEnergy()','gold'))
+ return btn('Diplomacia e programa militar nuclear','panel46(2)','worldLink')+meter('Autonomia energética',energy())+'<p>Agência Nacional de Energia Civil · ANEC</p>'+(s.dev.atomic?'<b>Sede em '+hubs[s.dev.sites[7]][0]+' · R$ 1 bi/mês</b>'+planList([7,8],s.dev.sites[7]):btn('Fundar ANEC · R$ 1 bi/mês','foundEnergy()','gold'))
 }
 function foundEnergy(){
  s.dev.atomic=true;setupDev()
@@ -210,6 +211,7 @@ function negotiate(k,partnerIndex){
  if(k&&!canPay(k===1?4:3))return toast('Saldo insuficiente')
  s.safety.tension[i]=clamp(tension(i)+(k?-8:6));c[1]=clamp(c[1]+(k?7:-5));if(d.invite?.i===i)d.invite=null
  const title=['Convite recusado','Acordo comercial','Parceria científica'][k]+' • '+name
+ if(k)visit46(i,partnerIndex==null)
  remember37(i,k?2:-1,title);if(k){c[3]=s.m;d.pacts[i]=title+' · '+date(s.m)}
  if(k===2)s.science=clamp(s.science+6)
  respond(title,k?[k===1?-4:-3,1,3,2,0,2,4,0,k===1?.3:0]:[0,0,-1,0,0,0,-3,0,0],{text:['Recusamos o convite de ','Firmamos um acordo comercial com ','Firmamos uma parceria científica com '][k]+name+'.'})
@@ -223,7 +225,7 @@ function patrolActive(){
  return order?!/retirar|suspender|encerrar|cancelar/.test(normalize(order.body)):s.dev.patrol
 }
 function forces(){
- return btn('Produção militar · +100','agencyTab(1)','worldLink')+btn('Compras nacionais','go(21)','link')+btn('Ver bases e patrulhas no mapa','openBases()','link')+'<article><h3>Fronteiras</h3><p>Patrulha '+(patrolActive()?'ativa':'inativa')+' · Custo adicional de R$ 1 bi/mês quando ativa. Melhora a segurança.</p>'+btn(patrolActive()?'Recolher patrulhas':'Patrulhar fronteiras','togglePatrol()','gold')+'</article>'+branches.map((n,i)=>'<article><span class="eyebrow">Base · '+bases[i][0]+'</span><h3>'+n+'</h3>'+meter('Prontidão',s.dev.readiness[i])+'<p>'+[s.budget[0],...s.dev.funds][i]+' bi/mês · '+['Apoia a segurança das fronteiras','Favorece relações exteriores','Favorece o avanço científico'][i]+'</p>'+btn('Definir verba','forceBudget('+i+')')+'</article>').join('')
+ return btn('Patentes e comando do Exército','panel46(1)','worldLink')+btn('Produção militar · +100','agencyTab(1)','worldLink')+btn('Compras nacionais','go(21)','link')+btn('Ver bases e patrulhas no mapa','openBases()','link')+'<article><h3>Fronteiras</h3><p>Patrulha '+(patrolActive()?'ativa':'inativa')+' · Custo adicional de R$ 1 bi/mês quando ativa. Melhora a segurança.</p>'+btn(patrolActive()?'Recolher patrulhas':'Patrulhar fronteiras','togglePatrol()','gold')+'</article>'+branches.map((n,i)=>'<article><span class="eyebrow">Base · '+bases[i][0]+'</span><h3>'+n+'</h3>'+meter('Prontidão',s.dev.readiness[i])+'<p>'+[s.budget[0],...s.dev.funds][i]+' bi/mês · '+['Apoia a segurança das fronteiras','Favorece relações exteriores','Favorece o avanço científico'][i]+'</p>'+btn('Definir verba','forceBudget('+i+')')+'</article>').join('')
 }
 function togglePatrol(){
  s.dev.override=!patrolActive()

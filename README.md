@@ -110,3 +110,11 @@ O botão Atualizar aplicativo consulta o servidor e, quando ele não tem versão
 Contas e partidas continuam na origem do jogo. A API usa SQLite fora da pasta do projeto. O PWA tenta reenviar alterações após falhas temporárias e permite renovar o acesso à hospedagem. A sincronização exige que o servidor esteja disponível e que o navegador tenha uma sessão válida. GitHub Pages sozinho não executa a API Python.
 
 Os testes test-github.py e test-reconnect.py simulam falha de acesso, pacote incompleto, atualização offline e reconexão. Execute os testes de conta com um banco descartável, por exemplo iniciando o servidor com MANDATO_DB=/tmp/mandato-test.sqlite python server.py.
+
+## Versão 46
+
+Em Mais → Poder e crises, o Conselho reúne os alertas da Maya, os acordos com bancadas e as investigações. A aba Exército mostra um quadro de representantes por patente, separado do efetivo das divisões. O posto de marechal exige guerra. Não há eleições brasileiras. Crises de governo ainda podem causar sucessão. O cartão da partida identifica também quem iniciou a campanha.
+
+A aba Nuclear usa um indicador fictício de progresso e simula decisões políticas, inspeções, sanções e desarmamento. A ANEC continua dedicada à energia civil. Em Diplomacia, acompanhe ultimatos, novos governos e blocos econômicos. A memória da partida inclui compromissos e ajuda internacional. A baixa lealdade pode provocar vazamentos de conversas marcadas como reservadas no próprio jogo.
+
+No WhatsApp, abra Grupos. Em Mundo e presidência → Megaprojetos, confira as obras e o progresso no mapa. Os nomes, declarações e cenários representam uma simulação local por regras. Teste de integração em test-strategy.py.

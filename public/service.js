@@ -158,6 +158,7 @@ function serviceMonth(){
   }
   credit(u,o.drill?8:10,o.drill?'Cooperação internacional':'Mérito humanitário')
   if(o.foreign){
+   if(!o.drill)strategy46().countries[o.i].aid=s.m+24
    remember37(o.i,o.drill?1:3,o.drill?'Treino conjunto':'Ajuda humanitária')
    s.countries[o.i][1]=clamp(s.countries[o.i][1]+(o.drill?5:9))
    s.a[5]=clamp(s.a[5]+(o.drill?1:4))

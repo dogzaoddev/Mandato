@@ -24,12 +24,12 @@ function recordNews(title,text,place=null,kind='Brasil'){
  r.news.unshift({id:++r.serial,title,text,place,kind,when:date(s.m)})
  if(r.news.length>60)r.news.pop()
 }
-const sections=['Agora','Estados','Defesa','ABIN','Eleições','Legado']
+const sections=['Agora','Estados','Defesa','ABIN','Conselho','Legado']
 function desk(i=0){
  modal.close();tab=23;filter=i;render();$('aside').scrollTop=0
 }
 function republicPage(){
- return '<h2>Central da República</h2><div class="tabs pulseTabs desks">'+sections.map((n,i)=>btn(n,'desk('+i+')',filter===i?'active':'')).join('')+'</div>'+[newsPage,regionPage,commandPage,secretPage,votePage,legacyPage][filter]()
+ return '<h2>Central da República</h2><div class="tabs pulseTabs desks">'+sections.map((n,i)=>btn(n,'desk('+i+')',filter===i?'active':'')).join('')+'</div>'+[newsPage,regionPage,commandPage,secretPage,advisory46,legacyPage][filter]()
 }
 function newsPage(){
  const r=republic()
@@ -161,7 +161,7 @@ function appointChief(i){
 function productionOrder(i,amount){
  const types=i===null?arsenal.map((_,j)=>j):[i]
  const count=types.length*amount
- return {types,count,cost:count*3}
+ return {types,count,cost:count*(built37(6)?2:3)}
 }
 function reviewBatch(i){
  const {count,cost}=productionOrder(i,100)
@@ -364,42 +364,6 @@ function trend29(){
 function following29(){
  show('Seguindo',republic().following.map(i=>btn(escapeText(authors[i][0]),'publicProfile('+i+')','card')).join('')||'<p>Toque no nome de um autor no Pulso para acompanhar o perfil.</p>')
 }
-function poll29(){
- const r=republic()
- return clamp(approval()*.65+r.regions.reduce((a,u)=>a+u.pop,0)/27*.35+r.campaign)
-}
-function votePage(){
- const r=republic()
- return '<h3>'+escapeText(s.name)+' × '+r.rival+'</h3>'+meter('Intenção de voto',poll29())+
- '<p>Prefeituras · '+date(nextLocal())+'<br>Estados e Presidência · '+date(nextNational())+'</p>'+
- (!hasVote()?'<p>Eleições suspensas. A oposição organiza manifestações.</p>':actions(btn('Campanha · 2 bi','campaign29(0)'),btn('Debate','debate29()','gold')))+
- '<p>Uma ação eleitoral por mês. O efeito diminui a cada semestre.</p>'+meter('Pressão da oposição',world().opposition)+
- (world().challenge?'<p>Destituição em análise até '+date(world().challenge)+'.</p>':'')+
- btn('Negociar com partidos','go(22);worldTab(3)','worldLink')+
- '<h3>Constituição</h3>'+btn('Regras e ministérios','hub37(5)','worldLink')+'<p>'+(r.limit?'Mandato único':'Reeleição permitida')+' · emenda exige 60% no Congresso ou regime de força.</p>'+btn(r.limit?'Permitir reeleição':'Limitar a um mandato','amend29()','card')+
- r.history.slice(0,6).map(h=>'<p>'+h+'</p>').join('')
-}
-function amend29(){
- const r=republic()
- if(s.a[4]<60&&s.reg<2)return toast('Falta apoio no Congresso')
- if(r.amend===s.m)return toast('Aguarde a próxima sessão')
- r.limit=!r.limit;r.amend=s.m
- log('Emenda constitucional',r.limit?'O mandato presidencial será único.':'A reeleição volta a ser permitida.',null,{question:'A regra já vale na próxima eleição?'})
- save('Emenda promulgada')
-}
-function debate29(){
- show('Debate com '+republic().rival,'<p>Qual deve ser a prioridade do próximo governo? O resultado depende do apoio de cada grupo.</p>'+groups.slice(0,4).map((n,i)=>btn(n+' · '+s.a[i]+'%','campaign29('+(i+1)+')','card')).join(''))
-}
-function campaign29(i){
- const r=republic()
- if(r.action===s.m){modal.close();return toast('Ação eleitoral já realizada')}
- if(!i&&!paySimple(2))return
- r.action=s.m
- const delta=i?(s.a[i-1]>=55?3:-2):2
- r.campaign=Math.max(-12,Math.min(12,r.campaign+delta))
- post(7,i?'Debate presidencial':'Campanha',s.name+' registra '+signed(delta)+' pontos na disputa contra '+r.rival+'.')
- save('Pesquisa · '+poll29()+'%')
-}
 function succession(reason,name){
  if(name!==s.name){backstage().wealth=3;scene40(0,name)}
  const r=republic()
@@ -408,34 +372,6 @@ function succession(reason,name){
  s.name=name;r.rival=pick(candidates.filter(n=>n!==name))
  recordNews(reason,'Presidência assumida por '+name+'. Você continua no comando da nova gestão.',9,'Sucessão')
  log(reason,'Presidente em exercício — '+name+'.',null,{question:'Quais serão as prioridades deste mandato?'})
-}
-function electionMonth(){
- const r=republic()
- r.result=''
- if(s.m%6===0)r.campaign=Math.trunc(r.campaign*.8)
- if(!hasVote()){
-  if(s.m%3===0)protest(Math.floor(Math.random()*27))
-  if(nationalDue()){succession('Mandato prolongado',s.name);r.result='Mandato prolongado sem eleições.'}
-  return
- }
- if(!nationalDue()&&s.m%24)return
- const national=nationalDue()
- let wins=0
- for(const [i,u] of r.regions.entries()){
-  if(!national&&i===9)continue
-  const win=u.pop+r.campaign+Math.random()*16>=58
-  if(national){if(win!==u.ally)u.gov=governor(i+Math.floor(s.m/12)*27);u.ally=win}
-  else u.mayor=win
-  wins+=Number(win)
- }
- const msg=date(s.m)+' · '+wins+(national?' governos estaduais e distrital':' prefeituras de capitais')+' na base.'
- r.history.unshift(msg);recordNews('Resultado das eleições',msg,9,'Eleições')
- if(national&&r.term!==s.m){
-  const score=poll29(),win=score>=50&&!r.limit
-  const result=r.limit?'Fim do mandato único':win?'Reeleição':'Vitória da oposição'
-  succession(result,win?s.name:r.rival)
-  r.result=result+' · '+score+'% de apoio. Presidente — '+s.name
- }
 }
 function legacyPage(){
  const r=republic()

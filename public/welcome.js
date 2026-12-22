@@ -16,13 +16,13 @@ function opening(content){
  $('output').textContent=''
  modal.close()
  document.body.className='opening'
- welcome.innerHTML='<div class="cover"><div class="crest"><img src="192.png" width="48" height="48" alt="">MANDATO <small style="margin-left:auto;letter-spacing:0">v45</small></div>'+content+'</div>'
+ welcome.innerHTML='<div class="cover"><div class="crest"><img src="192.png" width="48" height="48" alt="">MANDATO <small style="margin-left:auto;letter-spacing:0">v46</small></div>'+content+'</div>'
  window.scrollTo(0,0)
 }
 function home(){
  const saves=Object.keys(localStorage).filter(k=>k.startsWith(prefix)).map(k=>[k,JSON.parse(localStorage.getItem(k))]).sort((a,b)=>(b[1].saved||0)-(a[1].saved||0))
  opening('<div class="eyebrow">República Federativa do Brasil</div><h2>Bem-vindo, presidente.</h2><p>O Palácio do Planalto espera por você. A cada mês, decida quais propostas aprovar e acompanhe a reação do país.</p>'+
- (saves.length?'<h3>Minhas partidas</h3>'+saves.map(([,a],i)=>'<div class="saveRow">'+btn('<strong>'+escapeText(a.name)+'</strong><small>'+date(a.m)+' · '+(a.brief?'Posse':escapeText(a.scenario||regimes[a.reg]))+'</small><b>Continuar →</b>','resume('+i+')','card slot')+btn('Excluir','askDelete('+i+')','danger removeSlot')+'</div>').join('')+btn('＋ Nova partida','newGame()','gold wide'):nameForm())+
+ (saves.length?'<h3>Minhas partidas</h3>'+saves.map(([,a],i)=>'<div class="saveRow">'+btn('<strong>'+escapeText(a.name)+'</strong>'+origin46(a)+'<small>'+date(a.m)+' · '+(a.brief?'Posse':escapeText(a.scenario||regimes[a.reg]))+'</small><b>Continuar →</b>','resume('+i+')','card slot')+btn('Excluir','askDelete('+i+')','danger removeSlot')+'</div>').join('')+btn('＋ Nova partida','newGame()','gold wide'):nameForm())+
  updateButton42()+btn('☁ Conta e partidas sincronizadas','cloud40()','wide')+btn('Instalar aplicativo','installApp()','link wide'))
  window.resume=i=>resume40(saves[i][0])
  window.askDelete=i=>{
@@ -77,9 +77,11 @@ function enter(t,i){
  if(old){newInvite();persist()}
  world()
  council44()
+ const g=strategy46()
+ commands[0]='Gen. '+roster46()[g.command??15].name
  seats[9]=expansion().works[3]?.done?[475,347]:[516,413]
  initPeace()
- if(!republic().news.length){recordNews('Central da República','Acompanhe notícias, eleições e obras estaduais.',9);persist()}
+ if(!republic().news.length){recordNews('Central da República','Acompanhe notícias, crises e obras estaduais.',9);persist()}
  restoreAgenda()
  persist()
  defense()
@@ -113,3 +115,8 @@ async function installApp(){
 }
 home()
 afterUpdate42()
+
+function origin46(a){
+ const first=a.republic?.press?.at(-1)?.name
+ return first&&first!==a.name?'<small>Partida de '+escapeText(first)+'</small>':''
+}

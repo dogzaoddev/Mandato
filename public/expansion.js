@@ -22,16 +22,13 @@ function expansion(){
  return s.expansion??={rules:{name:'',flag:'🇧🇷',form:0,term:48,vote:0,house:0,court:0},ministries:[],uniform:'#456942',ensign:'★',works:{},mem:{},threads:{},last:{},papers:[],sides:{},alert:null,night:true,teams:[],tech:[],launch:s.m,unread:1}
 }
 const charter=()=>expansion().rules,advisory=()=>s.reg===3||charter().court===1
-const hasVote=()=>charter().vote===1||!charter().vote&&s.reg<2
-const nationalDue=()=>s.m%charter().term===0,nextNational=()=>s.m+charter().term-s.m%charter().term
-function nextLocal(){let n=s.m+24-s.m%24;return n%charter().term?n:n+24}
 const clean37=t=>t.replace(/[^\p{L}\p{N} .'-]/gu,'').trim().slice(0,29)
 const section37=['Jornal da República','Celular · WhatsApp','Megaprojetos','Exploração espacial','Identidade militar','Constituição','Clima e alertas','Potências mundiais','Memória política']
 function hub37(i=-1){if(i===1)return phoneHome();modal.close();tab=27;filter=i+1;render();$('aside').scrollTop=0}
 function expansionPage(){
  if(filter)return btn('‹ Mundo e presidência','hub37()','link')+'<h2>'+section37[filter-1]+'</h2>'+[paper37,phoneHome,()=>works37(false),()=>works37(true),forces37,constitution37,climate37,ranking37,memory37][filter-1]()
  const e=expansion()
- return '<div class="mast37"><small>MANDATO　/　37</small><h2>'+country37()+'</h2>'+forms37[charter().form]+' · '+tier37()+'</div>'+btn('Explorar mapa mundial ↗','go(0);flyTo(9)','gold wide')+section37.map((n,i)=>btn('<small>0'+(i+1)+'</small>　'+n+(i===1&&e.unread?' • '+e.unread:i===6&&e.alert?' • Alerta':'')+'　›','hub37('+i+')','card')).join('')
+ return '<div class="mast37"><small>MANDATO　/　46</small><h2>'+country37()+'</h2>'+forms37[charter().form]+' · '+tier37()+'</div>'+btn('Explorar mapa mundial ↗','go(0);flyTo(9)','gold wide')+section37.map((n,i)=>btn('<small>0'+(i+1)+'</small>　'+n+(i===1&&e.unread?' • '+e.unread:i===6&&e.alert?' • Alerta':'')+'　›','hub37('+i+')','card')).join('')
 }
 const forms37=['República','Monarquia constitucional','Monarquia absoluta','Federação parlamentar']
 const country37=()=>charter().name||'Brasil'
@@ -40,18 +37,18 @@ function select37(id,title,items,v){return '<label>'+title+'<select id="'+id+'37
 const flags37=['🇧🇷','🟩','🟦','🟨','🟥','🏴','🏳️','🚩']
 function constitution37(){
  const c=charter()
- return '<label>Nome no mapa e na presidência<input id="nation37" maxlength="24" value="'+country37()+'"></label>'+select37('flag','Bandeira',flags37,flags37.indexOf(c.flag))+select37('form','Estado',forms37,c.form)+select37('term','Mandato',['3 anos','4 anos','5 anos','6 anos','8 anos'],[36,48,60,72,96].indexOf(c.term))+select37('vote','Eleições',['Conforme o regime','Ativas','Suspensas'],c.vote)+select37('house','Congresso',['Normal','Consultivo · promulgação direta','Forte · exige 65% na Câmara'],c.house)+select37('court','STF',['Revisão judicial','Apenas pareceres'],c.court)+'<p>Monarquia absoluta inicia em mão de ferro, parlamentarismo em democracia com Congresso forte. Mão de ferro sempre limita o STF a pareceres. Calendário contado desde jan/2027.</p>'+btn('Promulgar Constituição','ratify37()','gold wide')+'<h3>Ministérios</h3>'+expansion().ministries.map(m=>'<article>'+m.name+' · '+groups[m.i]+'</article>').join('')+'<input id="office37" placeholder="Nome do ministério" maxlength="28">'+select37('focus','Público atendido · +1 por trimestre',groups,0)+btn('Criar ministério · 2 bi','office37add()')
+ return '<label>Nome no mapa e na presidência<input id="nation37" maxlength="24" value="'+country37()+'"></label>'+select37('flag','Bandeira',flags37,flags37.indexOf(c.flag))+select37('form','Estado',forms37,c.form)+select37('house','Congresso',['Normal','Consultivo · promulgação direta','Forte · exige 65% na Câmara'],c.house)+select37('court','STF',['Revisão judicial','Apenas pareceres'],c.court)+'<p>Monarquia absoluta inicia em mão de ferro, parlamentarismo em democracia com Congresso forte. Mão de ferro sempre limita o STF a pareceres. A presidência não tem calendário eleitoral.</p>'+btn('Promulgar Constituição','ratify37()','gold wide')+'<h3>Ministérios</h3>'+expansion().ministries.map(m=>'<article>'+m.name+' · '+groups[m.i]+'</article>').join('')+'<input id="office37" placeholder="Nome do ministério" maxlength="28">'+select37('focus','Público atendido · +1 por trimestre',groups,0)+btn('Criar ministério · 2 bi','office37add()')
 }
 const value37=id=>+$('#'+id+'37').value
 function ratify37(){
  const c=charter()
  c.name=clean37($('#nation37').value)||'Brasil';c.flag=flags37[value37('flag')]
- for(const k of ['form','vote','house','court'])c[k]=value37(k)
- c.term=[36,48,60,72,96][value37('term')]
+ for(const k of ['form','house','court'])c[k]=value37(k)
+
  if(c.form===2)s.reg=3
  if(c.form===3){s.reg=0;c.house=2}
  releaseCourtCases()
- headline('Nova Constituição',country37()+' · '+forms37[c.form]+'. '+(hasVote()?'Próxima eleição nacional em '+date(nextNational()):'Eleições suspensas')+'.','O que muda na atuação do Congresso?')
+ headline('Nova Constituição',country37()+' · '+forms37[c.form]+'. '+'Governo contínuo'+'.','O que muda na atuação do Congresso?')
  save('Constituição promulgada',27);hub37(5)
 }
 function office37add(){
@@ -60,6 +57,7 @@ function office37add(){
  if(paySimple(2)){list.push({name,i});persist();render()}
 }
 function remember37(i,delta,text){
+ record46(cn(i),text)
  const m=expansion().mem[i]??={score:0,events:[]}
  m.score=Math.max(-10,Math.min(10,m.score+delta))
  m.events.unshift(date(s.m)+' · '+text);m.events.length=Math.min(m.events.length,10)
@@ -72,7 +70,7 @@ function memory37(){
  return '<h3>Bancadas</h3>'+partiesNames.map((n,i)=>'<p>'+n+' · '+(e.sides[i]||'Independente')+' · '+world().parties[i]+'%</p>').join('')+'<h3>Governos anteriores</h3>'+(r.press.map(h=>'<p>'+escapeText(h.name)+' · '+h.score+'% de aprovação · '+h.laws+' leis</p>').join('')||'<p>Primeiro mandato</p>')+'<h3>Relações pessoais</h3><p>Acordos, ajuda e rupturas pesam nas negociações privadas e no apoio anual.</p>'+Object.keys(e.mem).map(i=>'<article>'+cn(i)+' · '+(world().leaders[i]||presidents[i])+contactButton(+i)+e.mem[i].events.join('<br>')+'</article>').join('')
 }
 const aides37=['Casa Civil','Alto Comando','Conselho empresarial','ABIN']
-const who37=i=>i===-5?'Maya · Assessora':i<=-10?firms44[firmIndex44(i)][0]:i<0?aides37[-i-1]:(world().leaders[i]||presidents[i])+' · '+cn(i)
+const who37=i=>group46(i)?groupNames46[-i-6]:i===-5?'Maya · Assessora':i<=-10?firms44[firmIndex44(i)][0]:i<0?aides37[-i-1]:(world().leaders[i]||presidents[i])+' · '+cn(i)
 function note37(i,t,mine=false){
  const e=expansion(),q=e.threads[i]??=[]
  e.phoneSeq=(e.phoneSeq||0)+1
@@ -80,6 +78,7 @@ function note37(i,t,mine=false){
  if(q.length>24)q.shift()
 }
 function brief37(i){
+ if(group46(i))return groupBrief46(i)
  if(i===-5)return mayaReply44('')
  if(i<=-10)return briefFirm44(firmIndex44(i))
  if(i>=0)return 'Canal reservado aberto. '+(expansion().mem[i]?.events[0]||'Podemos conversar sobre cooperação.')
@@ -98,6 +97,8 @@ function answer37(i,k){
   if(k===1&&ok)s.science=clamp(s.science+5)
   text=[d?'Visita confirmada. Agradecemos a iniciativa.':'Em guerra, visitas ficam suspensas.',ok?'Pesquisa autorizada. Ciência +5.':'Sem acordo. Confira a confiança, embargos e conflitos.','Rejeitamos a pressão. A tensão aumentou.',text][k]
   c[1]=clamp(c[1]+d);s.safety.tension[i]=clamp(tension(i)-d)
+  if(k===0&&d)visit46(i)
+  if(k===1&&ok)strategy46().secret={m:s.m,text:'Acordo sigiloso de ciência com '+cn(i)}
   remember37(i,Math.sign(d),text)
  }else if(k!==3){
   if((i===-2||i===-3)&&!paySimple(2))return
@@ -132,7 +133,7 @@ function print37(i){
  return '<section class="gazette37"><h2>Correio Nacional</h2><small>'+p.when+'　/　Aprovação '+p.score+'%</small><svg viewBox="0 0 320 95"><rect width="320" height="95" fill="#86b4b8"/><circle cx="'+(45+i*8)+'" cy="36" r="25" fill="#f7d279"/><path fill="#23515a" d="M0 74H320V95H0ZM136 14H151V76H136ZM155 14H170V76H155Z"/><path fill="ivory" d="M28 68H292V77H28ZM52 65Q87 15 122 65ZM182 42Q225 95 268 42Z"/></svg>'+p.news.map((a,k)=>'<h3>'+escapeText(a.title)+'</h3><p>'+escapeText(a.text)+'</p>'+btn(k?'Responder matéria':'Dar entrevista','pressRoom(expansion().papers['+i+'].news['+k+'].title)','link')).join('')+'</section>'
 }
 const builds37=[
- ['Trem-bala Rio–SP',534,537,14,4,'Trabalhadores +6'],['Transamazônica',375,238,12,5,'Empresários +6'],['Cidades inteligentes',659,372,11,3,'Segurança +7'],['Nova capital no Cerrado',475,347,24,8,'Sede federal e Congresso +8'],['Centro espacial de Alcântara',548,201,15,4,'Ciência +6'],['Fábrica de chips',333,190,14,5,'Ciência +8'],['Complexo de defesa',440,522,16,5,'10 drones nacionais'],['Internet nacional gratuita',698,290,18,5,'Estudantes +10'],
+ ['Trem-bala Rio–SP',534,537,14,4,'Trabalhadores +6'],['Transamazônica',375,238,12,5,'Empresários +6'],['Cidades inteligentes',659,372,11,3,'Segurança +7'],['Nova capital no Cerrado',475,347,24,8,'Sede federal e Congresso +8'],['Centro espacial de Alcântara',548,201,15,4,'Ciência +6'],['Fábrica de chips',333,190,14,5,'Ciência +8'],['Complexo de defesa',440,522,16,5,'10 drones e produção a 2 bi por unidade'],['Internet nacional gratuita',698,290,18,5,'Estudantes +10'],
  ['Corpo de astronautas',560,185,6,2,'Ciência +3',4],['Estação orbital',609,129,14,5,'Ciência +6',8],['Expedição lunar',672,65,18,6,'Prestígio +8',9],['Expedição a Marte',763,22,28,9,'Prestígio +12',10],['Telescópio espacial',447,126,8,3,'Ciência +5',4],['Constelação Aurora',333,91,13,4,'Ciência +7',12]]
 const legacy37=i=>s.dev.build.find(b=>b.id===({4:9,8:10,10:11}[i]))
 const built37=i=>expansion().works[i]?.done||({4:9,8:10,10:11}[i]!=null&&finished({4:9,8:10,10:11}[i]))
@@ -149,7 +150,7 @@ function start37(i){
  if(legacy37(i)||built37(i)||e.works[i]||i>=8&&i<14&&!spaceReady(5)||req!=null&&!built37(req)||!paySimple(c))return
  const partner=i>=8&&i<14&&neighbors.findIndex((_,j)=>pact(j,3)&&!enemy(j)&&!blocked(j))
  e.works[i]={start:s.m,end:s.m+d-(partner!==false&&partner>=0?1:0)}
- if(i>=14)placeExtra44(i,e.works[i])
+ if(i>=14&&i<=17)placeExtra44(i,e.works[i])
  if(partner!==false&&partner>=0)remember37(partner,2,n)
  headline('Início · '+n,'Entrega prevista para '+date(e.works[i].end)+(partner!==false&&partner>=0?' em parceria com '+cn(partner):''))
  persist();render()
@@ -163,7 +164,10 @@ function complete37(i){
  if(i===3)seats[9]=[475,347]
  if(i===6)republic().equipment[3]+=10
  const a=[0,1,null,4,null,null,null,2,null,null,5,5][i],gain=+b.match(/\d+/)[0]
- if(i>=14){
+ if(i===18){s.a[1]=clamp(s.a[1]+8);s.a[5]=clamp(s.a[5]+4)}
+ else if(i===19){s.science=clamp(s.science+10);republic().regions[3].jobs=clamp(republic().regions[3].jobs+15)}
+ else if(i===20){s.a[5]=clamp(s.a[5]+8)}
+ else if(i>=14){
   const r=republic().regions[expansion().works[i].region]
   if(i===15)s.science=clamp(s.science+gain)
   else {const key=i===14?'health':i===16?'jobs':'pop';r[key]=clamp(r[key]+gain)}
@@ -175,7 +179,7 @@ function complete37(i){
 const palette37=['#456942','#195889','#943b38','#282a32','#bf9131'],symbols37=['★','⚓','◆','✦']
 function forces37(){
  const e=expansion(),r=republic()
- return btn('Criar e equipar divisões','barracks()','worldLink')+btn('Mapa de tropas','troopMap()','link')+select37('color','Uniforme',['Verde','Azul','Bordô','Grafite','Areia'],palette37.indexOf(e.uniform))+select37('badge','Estandarte',symbols37,symbols37.indexOf(e.ensign))+defense().units.map(u=>'<label>'+u.id+'ª Divisão<input maxlength="28" id="div37'+u.id+'" value="'+(u.alias||'')+'"></label>').join('')+btn('Salvar identidade','uniform37()','gold wide')+'<h3>Frotas e esquadrões</h3><p>Reserve uma unidade para patrulha. Cada formação soma 2 pontos em campanha, até 12.</p>'+e.teams.map((t,j)=>btn(t.name+' · '+arsenal[t.i]+' · Desmobilizar','disband37('+j+')','card')).join('')+'<input placeholder="Nome da nave ou formação" maxlength="28" id="team37">'+select37('gear','Equipamento',arsenal.map((n,i)=>n+' · '+r.equipment[i]),4)+actions(btn('Formar patrulha','team37add()'),btn('Produção','go(24)','link'))+'<h3>Pesquisa nacional</h3><p>Cada protótipo libera duas unidades e +2 em ciência.</p>'+arsenal.map((n,i)=>e.tech.includes(i)?'<p>✓ '+n+'</p>':btn(n+' · 6 bi','research37('+i+')','card')).join('')
+ return btn('Patentes do Exército','panel46(1)','worldLink')+btn('Criar e equipar divisões','barracks()','worldLink')+btn('Mapa de tropas','troopMap()','link')+select37('color','Uniforme',['Verde','Azul','Bordô','Grafite','Areia'],palette37.indexOf(e.uniform))+select37('badge','Estandarte',symbols37,symbols37.indexOf(e.ensign))+defense().units.map(u=>'<label>'+u.id+'ª Divisão<input maxlength="28" id="div37'+u.id+'" value="'+(u.alias||'')+'"></label>').join('')+btn('Salvar identidade','uniform37()','gold wide')+'<h3>Frotas e esquadrões</h3><p>Reserve uma unidade para patrulha. Cada formação soma 2 pontos em campanha, até 12.</p>'+e.teams.map((t,j)=>btn(t.name+' · '+arsenal[t.i]+' · Desmobilizar','disband37('+j+')','card')).join('')+'<input placeholder="Nome da nave ou formação" maxlength="28" id="team37">'+select37('gear','Equipamento',arsenal.map((n,i)=>n+' · '+r.equipment[i]),4)+actions(btn('Formar patrulha','team37add()'),btn('Produção','go(24)','link'))+'<h3>Pesquisa nacional</h3><p>Cada protótipo libera duas unidades e +2 em ciência.</p>'+arsenal.map((n,i)=>e.tech.includes(i)?'<p>✓ '+n+'</p>':btn(n+' · 6 bi','research37('+i+')','card')).join('')
 }
 function uniform37(){
  const e=expansion();e.uniform=palette37[value37('color')];e.ensign=symbols37[value37('badge')]
@@ -272,7 +276,7 @@ function expansionMonth(){
 }
 function expansionArt(){
  const e=expansion()
- let out=pins44()
+ let out=scenery46()+pins44()
  if([0,3,4].includes(layer))builds37.forEach(([n,a,b],i)=>{
  if(!built37(i)&&!e.works[i])return
  if(i<2&&built37(i))out+='<path d="'+(i?'M190 320L375 238L580 245L707 295':'M534 537L589 514')+'" fill="none" stroke="#956237" stroke-width="5" stroke-dasharray="8 3"/>'

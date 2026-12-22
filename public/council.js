@@ -92,6 +92,8 @@ function locateFirm44(i){
 }
 function mayaReply44(t){
  const c=council44(),r=republic()
+ if(/nuclear|bomba|atomica/.test(t))return 'Brasil · '+stages46[strategy46().br.phase]+'. Sanções de '+(strategy46().sanctions||0)+' bi por mês. Veja Poder e crises → Nuclear.'
+ if(/risco|crise|relatorio|comand|militar|reuniao/.test(t))return advice46()
  if(/institu|democra|stf|confianca|regime|ditadura/.test(t))return advice44()
  if(/obra|constru|projeto/.test(t)){
   const list=Object.entries(expansion().works).filter(([,w])=>!w.done)
@@ -113,7 +115,7 @@ function mayaReply44(t){
 function pitch44(i,k){
  const c=council44(),e=expansion()
  if(blocked(i)||e.last[i]===s.m)return chat37(i)
- const score=s.countries[i][1]+bond37(i)*3
+ const score=s.countries[i][1]+bond37(i)*3+stance46(i)
  const cost=[2,4,6][k],need=[70,50,35][k],ok=score>=need
  if(ok&&!paySimple(cost))return
  note37(i,'Proponho cooperação comercial com investimento de R$ '+cost+' bi.',true)
