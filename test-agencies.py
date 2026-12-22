@@ -15,23 +15,24 @@ def create(name):
  assert p.locator('.priority').count()==3
 create('Joana')
 click('Assumir')
-click('Mais');click('Agências federais')
-assert p.locator('.agency').count()==7
+p.locator('nav').get_by_text('Celular',exact=True).click();click('Agências')
+assert p.locator('.agCard51').count()==8
 p.screenshot(path='/tmp/agencias.png')
-click('Criar agência');click('Confirmar criação')
+p.get_by_role('button',name='Abrir ABIN').click();click('Criar agência');click('Confirmar criação')
 assert p.evaluate('s.running.includes(6)&&s.budget[6]===3')
 p.evaluate('for(let m=0;m<4;m++)month();render()')
 click('Relatório estratégico');click('Autorizar missão')
 assert p.evaluate('s.forecastUntil===s.m+2')
 p.context.set_offline(True);p.reload();click('Joana')
-click('Mais');click('Agências federais')
+p.locator('nav').get_by_text('Celular',exact=True).click();click('Agências')
+p.get_by_role('button',name='Abrir ABIN').click()
 assert p.get_by_text('Previsão da ABIN').count()==1
-click('Criar agência');p.select_option('#allocation',index=12);click('Confirmar criação')
+p.locator('.agencyTabs').get_by_text('AEB').click();click('Criar agência');p.select_option('#allocation',index=12);click('Confirmar criação')
 p.evaluate('month();month();render()')
 click('Lançar satélite');click('Autorizar missão')
 click('Mapa')
 assert p.locator('.rocket').count()==1
 p.evaluate("s.progress=projects.map(p=>p[2]);s.budget=projects.map(p=>p[3]);s.cash=200;go(10)")
-assert p.locator('.agency').count()==7
+assert p.locator('.agCard51').count()==8
 print('ok')
 b.close()

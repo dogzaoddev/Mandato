@@ -29,14 +29,23 @@ function agencyTab(index){
  tab=10;filter=index;render();$('aside').scrollTop=0
 }
 function agencyPage(){
- const total=agencies.filter((_,i)=>done(i)).length
  const selected=agencySections[filter][1]
- const directory=selected==null
+ if(selected==null)return directory51()
  const panel=selected===0?'<article class="hq"><small>ADE · DEFESA</small>'+industryPage()+btn('Identidade militar','hub37(4)','worldLink')+btn('Alto comando','desk(2)','link')+'</article>':selected===5?btn('Exploração espacial','hub37(3)','worldLink')+networkPanel():selected===6?observerPanel():''
  const tabs=agencySections.map(([name],i)=>btn(name,'agencyTab('+i+')',filter===i?'active':'')).join('')
- return '<div class="row"><h2>Agências federais</h2><small>v50</small></div><div class="agencyTabs">'+tabs+'</div>'+panel+
- (directory?'<p>'+total+' de 7 implantadas · Tesouro de R$ '+treasury()+' bi</p>'+btn('Bases e sedes','openBases()','link')+btn('Energia civil','go(14)','link'):'')+
- (directory?[6,5,0,3,4,1,2]:[selected]).map(i=>{
+ return '<div class="row"><h2>Agências federais</h2><small>v51</small></div><div class="agencyTabs">'+tabs+'</div>'+agencyLinks51(selected)+agencyCard51(selected)+panel
+}
+function directory51(){
+ const total=agencies.filter((_,i)=>done(i)).length+Number(!!s.dev.atomic)
+ const colors=['#507146','#26848c','#8456a4','#2265ac','#aa495c','#4658aa','#305477','#a07124']
+ return '<h2>Agências federais</h2><p>'+total+' de 8 implantadas · Tesouro de R$ '+treasury()+' bi</p><div class="agGrid51">'+[6,5,0,1,2,3,4,7].map(i=>{
+  const name=agencyName(i),ready=i===7?s.dev.atomic:done(i)
+  const state=ready?'Implantada':founded(i)?'Em implantação':'Disponível'
+  const path=i===7?'M14 2L4 14H11L10 22L20 10H13Z':agencies[i][2]
+  return '<button class="agCard51" aria-label="Abrir '+name+'" onclick="'+(i===7?'go(14)':'agencyTab('+agencySections.findIndex(a=>a[1]===i)+')')+'">'+appIcon51([name,colors[i],path])+'<strong>'+name+'</strong>'+departments[i]+'<small>'+state+'</small></button>'
+ }).join('')+'</div>'+btn('Bases e sedes','openBases()','worldLink')+btn('Organograma e diretores','go(11)','worldLink')
+}
+function agencyCard51(i){
   const [name,title,path]=agencies[i], [project,desc,need,min]=projects[i]
   const active=s.running.includes(i),ready=done(i),pace=Math.floor(s.budget[i]/min)
   const eta=pace?Math.ceil((need-s.progress[i])/pace)+' meses para concluir':'Aguardando verba'
@@ -44,11 +53,8 @@ function agencyPage(){
   return `<article class="agency"><div class="row"><strong><svg width="26" height="26" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"><path d="${path}"/></svg>${name}</strong><small>${state}</small></div><h3>${title}</h3>${active?'<small>Sede em '+hubs[s.dev.sites[i]][0]+'</small>':''}<p>${desc}</p>
   ${active&&!ready?meter(eta,Math.floor(s.progress[i]*100/need)):''}
   <p>${sectors[i]} · R$ ${s.budget[i]} bi/mês<br><small>Mínimo de R$ ${min} bi/mês · ${ready?'Missões':project}</small></p>
-  ${i===6?btn('Espiões e tensões','go(20)','link'):i===1?btn('Segurança e prisões','go(19)','link'):''}
-  ${directory&&[0,5,6].includes(i)?btn(i===0?'Produção militar · +100':i===5?'Rede Cruzeiro · Internet por satélite':'Sentinela · Observação por satélite','agencyTab('+agencySections.findIndex(t=>t[1]===i)+')','worldLink'):''}
   ${ready?operations(i):''}
   ${btn(active||ready?'Ajustar verba':'Criar agência','agencyBudget('+i+')',active||ready?'link':'gold')}</article>`
- }).join('')
 }
 function agencyBudget(i){
  const [name,title]=agencies[i],min=projects[i][3],active=s.running.includes(i)||done(i)

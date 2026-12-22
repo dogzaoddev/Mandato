@@ -25,7 +25,7 @@ def impose(button,idea='Ampliar a educação pública'):
 impose('Assinar decreto')
 click('Não publicar')
 assert p.evaluate("s.inbox.some(e=>e[0]==='STF')")
-click('Mais');click('Governo e apoio');click('Mudar governo')
+p.locator('nav').get_by_text('Celular',exact=True).click();click('Governo');click('Governo e apoio');click('Mudar governo')
 p.select_option('#reg',index=3);click('Confirmar mudança')
 assert p.evaluate("s.laws[0].status==='Em vigor'&&!s.inbox.some(e=>e[0]==='STF')")
 impose('Impor lei')

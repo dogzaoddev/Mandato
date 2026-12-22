@@ -100,10 +100,6 @@ function newInvite(){
  d.invite={i:Math.floor((s.m-d.cycle)/3)%neighbors.length}
  log('Convite presidencial • '+neighbors[d.invite.i][1],'O Itamaraty aguarda sua resposta em Encontros presidenciais.')
 }
-function devMenu(){
- const d=setupDev()
- return '<div class="devMenu">'+btn('Segurança e prisões','go(19)')+btn('ABIN · Exterior','go(20)')+btn('Compras nacionais','go(21)')+btn('Mapa de segurança','securityLayer()')+'</div><h3>Gestão nacional</h3><div class="devMenu">'+divisions.map((n,i)=>btn(n+(i===6&&d.scandal?' ●':i===7&&d.invite?' ●':''),'go('+(11+i)+')')).join('')+'</div>'
-}
 function devPage(){
  const i=tab-11
  return '<h2>'+divisions[i]+'</h2><p>Tesouro · R$ '+treasury()+' bi　 Saldo '+signed(balance())+' bi/mês</p>'+[team,works,()=>planList([4,5,6]),atomic,space,forces,audit,summit][i]()
@@ -138,7 +134,7 @@ function works(){
 function worksMap(){layer=3;resetView();go(0)}
 function site(i){show(hubs[i][0],planList([0,1,2,3],i))}
 function atomic(){
- return btn('Diplomacia e programa militar nuclear','panel46(2)','worldLink')+meter('Autonomia energética',energy())+'<p>Agência Nacional de Energia Civil · ANEC</p>'+(s.dev.atomic?'<b>Sede em '+hubs[s.dev.sites[7]][0]+' · R$ 1 bi/mês</b>'+planList([7,8],s.dev.sites[7]):btn('Fundar ANEC · R$ 1 bi/mês','foundEnergy()','gold'))
+ return btn('Equipe da ANEC','go(11);focusTeam51(7)','worldLink')+btn('Diplomacia e programa militar nuclear','panel46(2)','worldLink')+meter('Autonomia energética',energy())+'<p>Agência Nacional de Energia Civil · ANEC</p>'+(s.dev.atomic?'<b>Sede em '+hubs[s.dev.sites[7]][0]+' · R$ 1 bi/mês</b>'+planList([7,8],s.dev.sites[7]):btn('Fundar ANEC · R$ 1 bi/mês','foundEnergy()','gold'))
 }
 function foundEnergy(){
  s.dev.atomic=true;setupDev()
@@ -153,17 +149,26 @@ function candidate(i,j){
 }
 const roleName=k=>(k[0]==='d'?'Diretoria · '+agencyName(+k[1]):'Ministério · '+departments[+k[1]])
 function team(){
- const payroll=Object.values(s.dev.staff).reduce((sum,p)=>sum+p.salary,0)
- return '<b>Folha mensal · R$ '+payroll+' mil</b>'+ '<p>Perfis fictícios. Competência a partir de 80 melhora ciência ou segurança com verba suficiente. Lealdade abaixo de 50 aumenta o risco de denúncias. O salário mensal é acumulado na folha federal.</p>'+departments.map((_,i)=>['m','d'].map(kind=>{
-  const role=kind+i,p=s.dev.staff[role]
-  if(kind==='d'&&!founded(i))return ''
-  return '<article><span class="eyebrow">'+roleName(role)+'</span>'+(p?'<h3>'+p.name+'</h3><p>'+p.style+' · R$ '+p.salary+' mil/mês</p>'+meter('Competência',p.skill)+meter('Lealdade',p.loyalty)+'<p>'+(p.report||'Relatório previsto no próximo trimestre.')+'</p>'+btn('Substituir','hire(\''+role+'\')','link'):btn('Nomear','hire(\''+role+'\')','card'))+'</article>'
- }).join('')).join('')
+ const staff=s.dev.staff,people=Object.values(staff)
+ const payroll=people.reduce((sum,p)=>sum+p.salary,0)
+ function node(kind,i){
+  const role=kind+i,p=staff[role],title=roleName(role)
+  const choose="hire('"+role+"')"
+  if(kind==='d'&&!founded(i))return '<div class="direct51"><small>'+title+'</small>'+btn('Implantar '+agencyName(i),i===7?'go(14)':'agencyTab('+agencySections.findIndex(a=>a[1]===i)+')','link')+'</div>'
+  return '<div class="'+(kind==='d'?'direct51':'minister51')+'"><small>'+title+'</small>'+
+   (p?'<h3>'+escapeText(p.name)+'</h3><p>'+p.style+' · R$ '+p.salary+' mil/mês</p>'+meter('Competência',p.skill)+meter('Lealdade',p.loyalty)+
+   (p.report?'<details><summary>Relatório</summary><p>'+escapeText(p.report)+'</p></details>':'')+
+   actions(btn('Substituir',choose),btn('Demitir',"dismiss51('"+role+"')",'danger')):btn('Nomear · Cargo vago',choose,'wide'))+'</div>'
+ }
+ return '<div class="root51"><small>PRESIDÊNCIA</small><h3>'+escapeText(s.name)+'</h3>'+people.length+' titulares · R$ '+payroll+' mil/mês</div>'+
+ '<p>Ministros respondem à Presidência. Cada diretoria abre com a implantação da agência. Competência a partir de 80 melhora ciência ou segurança com verba suficiente. Lealdade abaixo de 50 aumenta o risco de denúncias.</p>'+
+ '<div class="tree51">'+departments.map((_,i)=>'<article id="team51-'+i+'">'+node('m',i)+node('d',i)+'</article>').join('')+'</div>'
 }
 function hire(role){
  const i=+role[1]+(role[0]==='d'?8:0)
  show(roleName(role),[0,1,2].map(j=>{
   const p=candidate(i,j)
+  if(s.dev.staff[role]?.name===p.name)return ''
   return '<article><h3>'+p.name+'</h3><p>'+p.style+' · R$ '+p.salary+' mil/mês<br>Competência '+p.skill+' · Lealdade '+p.loyalty+'</p>'+btn('Nomear '+p.name,'appoint(\''+role+'\','+i+','+j+')')+'</article>'
  }).join(''))
 }
@@ -172,7 +177,7 @@ function appoint(role,i,j){
  if(s.dev.staff[role]?.name===p.name)return toast('Esta pessoa já ocupa o cargo.')
  s.dev.staff[role]=p
  log('Nomeação • '+p.name,roleName(role))
- save('Nomeação registrada')
+ save('Nomeação registrada');focusTeam51(+role[1])
 }
 function audit(){
  const d=s.dev,c=d.scandal
@@ -280,7 +285,7 @@ function facilities(){
  return html
 }
 function headquarters(i){
- show(agencyName(i)+' · '+hubs[s.dev.sites[i]][0],'<p>'+(i===7?'Agência Nacional de Energia Civil':agencies[i][1])+'</p><p>Direção · '+(s.dev.staff['d'+i]?.name||'Cargo vago')+'</p>'+actions(btn('Gerenciar','modal.close();go('+(i===7?14:10)+')','gold'),btn('Equipe','modal.close();go(11)')))
+ show(agencyName(i)+' · '+hubs[s.dev.sites[i]][0],'<p>'+(i===7?'Agência Nacional de Energia Civil':agencies[i][1])+'</p><p>Direção · '+(s.dev.staff['d'+i]?.name||'Cargo vago')+'</p>'+actions(btn('Gerenciar','modal.close();'+(i===7?'go(14)':'agencyTab('+agencySections.findIndex(a=>a[1]===i)+')'),'gold'),btn('Equipe','modal.close();go(11);focusTeam51('+i+')')))
 }
 function baseInfo(i){
  show(branches[i]+' · '+bases[i][0],meter('Prontidão',s.dev.readiness[i])+'<p>Instalação fictícia da simulação.</p>'+btn('Comando das forças','modal.close();go(16)','gold'))

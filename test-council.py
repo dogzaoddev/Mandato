@@ -22,7 +22,7 @@ p.on('pageerror',lambda e:errors.append(str(e)))
 p.set_default_timeout(5000)
 def dialog(t):p.locator('dialog button').filter(has_text=t).first.click()
 ev=p.evaluate
-ev('s.cash=600;s.a[6]=12;go(4)')
+ev('s.cash=600;s.a[6]=12;launch51(12)')
 click('Como melhorar');dialog('Financiar auditoria')
 assert ev('s.a[6]===21')
 ev('chat37(-5)')

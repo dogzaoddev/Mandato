@@ -114,6 +114,12 @@ function regionalMonth(){
   }
   u.crime=clamp(u.crime+Math.sign(100-s.security-u.crime)+pick([-1,0,1]))
   u.jobs=clamp(u.jobs+pick([-2,0,1,2]))
+  if(u.training51!=null&&s.m>=u.training51){
+   const gain=Math.min(4,100-u.jobs)
+   u.jobs+=gain;delete u.training51
+   recordNews('Formação concluída · '+u.uf,'Índice de emprego +'+gain+' pontos.',i)
+   incoming38(-3,'A turma de '+u.uf+' concluiu a formação. O desemprego local está em '+(100-u.jobs)+'%.')
+  }
   const services=(u.health+u.edu+u.jobs+100-u.crime)/4
   u.pop=clamp(u.pop*.8+approval()*.12+services*.08+(u.ally?1:-1)+(u.mayor ? .5 : -.5)-(u.protest?2:0)-(s.reg>=2?1:0))
  })

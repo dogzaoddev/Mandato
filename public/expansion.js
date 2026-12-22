@@ -26,9 +26,8 @@ const clean37=t=>t.replace(/[^\p{L}\p{N} .'-]/gu,'').trim().slice(0,29)
 const section37=['Jornal da República','Celular · WhatsApp','Megaprojetos','Exploração espacial','Identidade militar','Constituição','Clima e alertas','Potências mundiais','Memória política']
 function hub37(i=-1){if(i===1)return phoneHome();modal.close();tab=27;filter=i+1;render();$('aside').scrollTop=0}
 function expansionPage(){
- if(filter)return btn('‹ Mundo e presidência','hub37()','link')+'<h2>'+section37[filter-1]+'</h2>'+[paper37,phoneHome,()=>works37(false),()=>works37(true),forces37,constitution37,climate37,ranking37,memory37][filter-1]()
- const e=expansion()
- return '<div class="mast37"><small>MANDATO　/　48</small><h2>'+country37()+'</h2>'+forms37[charter().form]+' · '+tier37()+'</div>'+btn('Explorar mapa mundial ↗','go(0);flyTo(9)','gold wide')+section37.map((n,i)=>btn('<small>0'+(i+1)+'</small>　'+n+(i===1&&e.unread?' • '+e.unread:i===6&&e.alert?' • Alerta':'')+'　›','hub37('+i+')','card')).join('')
+ if(!filter)return launcher51()
+ return '<h2>'+section37[filter-1]+'</h2>'+[paper37,phoneHome,()=>works37(false),()=>works37(true),forces37,constitution37,climate37,ranking37,memory37][filter-1]()
 }
 const forms37=['República','Monarquia constitucional','Monarquia absoluta','Federação parlamentar']
 const country37=()=>charter().name||'Brasil'

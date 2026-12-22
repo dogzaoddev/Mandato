@@ -24,7 +24,7 @@ def dialog(t):p.locator('dialog button').filter(has_text=t).first.click()
 ev=p.evaluate
 ev("delete s.strategy46;s.cash=1000;persist()")
 p.reload();click('Joana')
-click('Mais');click('Poder e crises')
+p.locator('nav').get_by_text('Celular',exact=True).click();click('Governo');click('Poder e crises')
 click('Nuclear')
 click('Abrir debate')
 click('Impor programa')

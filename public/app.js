@@ -9,7 +9,7 @@ function toast(msg){clearTimeout(timer);$('output').textContent=msg;timer=setTim
 function show(title,body){delete modal.dataset.conversation;modal.innerHTML='<div class="row"><h2>'+title+'</h2>'+btn('✕','modal.close()','plain')+'</div>'+body;modal.showModal();modal.scrollTop=0}
 function go(t){if(t===28)return backstage48();$('output').textContent='';tab=t;filter=0;render();$('aside').scrollTop=0}
 function save(msg,t=tab){
- modal.close();setupDev();persist();if(t===23)desk(filter);else if(t===10&&tab===10)agencyTab(filter);else go(t)
+ modal.close();setupDev();persist();if(t===32)launch51(filter);else if(t===23)desk(filter);else if(t===10&&tab===10)agencyTab(filter);else go(t)
  toast(msg)
 
 }
@@ -21,12 +21,12 @@ function render(){
  if(fresh){s.unread=0;persist()}
  document.body.className=tab===0?'home':''
  $('header').innerHTML=`<h1><span>${charter().name?charter().flag:"★"}</span> ${charter().name||"MANDATO"}</h1>${pulseButton()}<div class="stats">${[['Aprovação',approval()+'%',5],['PIB',signed(s.gdp)+'%',5],['Tesouro',unlimited()?'∞ Livre':'R$ '+s.cash+' bi',6]].map(([t,n,j])=>btn('<small>'+t+'</small><strong>'+n+'</strong>','go('+j+')','plain')).join('')}</div><button class="timeControl" aria-label="Tempo do jogo" onclick="clockSettings()">${date(s.m)}<span id="countdown">${clockLabel()}</span></button>${btn('Avançar mês　›','advance()','gold desktop')}`
- const navigation=['Mapa','Leis','Gabinete','Relações','Mais'].map((n,i)=>btn(icon(i)+n+(i===2&&s.inbox.length?'<em>'+s.inbox.length+'</em>':''),'go('+i+')',tab===i?'active':'')).join('')
- paint50('navigation50',navigation+btn('<span>◈</span>Bastidores','go(28)','desktop extra40'+(tab===28?' active':''))+btn('<span>▣</span>Celular','phoneHome()','desktop extra40'))
+ const navigation=['Mapa','Leis','Gabinete','Relações','Celular'].map((n,i)=>btn((i===4?'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 18H14"/></svg>':icon(i))+n+(i===2&&s.inbox.length?'<em>'+s.inbox.length+'</em>':''),'go('+i+')',tab===i||i===4&&[32,33,10,11].includes(tab)?'active':'')).join('')
+ paint50('navigation50',navigation)
  map()
- const pages=[cabinet,laws,cabinet,relations,more,support,budget,diary,()=>pulse(fresh),advisor,agencyPage,...divisions.map(()=>devPage),safetyPage,foreignDesk,shop,worldPage,republicPage,industryPage,spacePage,servicePage,expansionPage,null,business44,strategyPage46,page49]
+ const pages=[cabinet,laws,cabinet,relations,launcher51,support,budget,diary,()=>pulse(fresh),advisor,agencyPage,...divisions.map(()=>devPage),safetyPage,foreignDesk,shop,worldPage,republicPage,industryPage,spacePage,servicePage,expansionPage,null,business44,strategyPage46,page49,section51,jobs51]
  if(tab===0&&compact50.matches){updateBriefs();$('aside').replaceChildren();return}
- $('aside').innerHTML=(tab===9?btn('‹ Gabinete','go(2)','link'):tab>4&&tab!==8?btn('‹ Mais','go(4)','link'):'')+pages[tab]()
+ $('aside').innerHTML=(tab===9?btn('‹ Gabinete','go(2)','link'):tab>4&&tab!==8?btn('‹ Celular','go(4)','link'):'')+pages[tab]()
  if(tab===27&&filter===8)$('#rank37').onchange=()=>$('#scores37').innerHTML=scores37(value37('rank'))
 }
 // Keep the SVG and its paths alive across tab changes, zoom and state updates.
@@ -273,7 +273,6 @@ function setBudget(){
  log('Orçamento alterado',s.budgetChange+'. Saldo previsto '+signed(balance())+' bi/mês',null,{});save('Orçamento salvo')}
 function start(i){if(budgetPreview().some((n,j)=>n!==s.budget[j]))return toast('Salve o orçamento antes de iniciar.');s.running.push(i);setupDev();log(projects[i][0]+' • Projeto iniciado','A presidência destinou R$ '+s.budget[i]+' bi por mês à área de '+sectors[i]+'.');persist();render();toast(s.budget[i]<projects[i][3]?'Projeto iniciado. Aumente a verba da área.':'Projeto iniciado')}
 function diary(){return '<h2>Diário oficial</h2>'+(s.log.map(([d,t,b])=>'<article><small>'+d+'</small><h3>'+escapeText(t)+'</h3><p>'+escapeText(b)+'</p></article>').join('')||'<p>As decisões aparecerão aqui.</p>')}
-function more(){return updateButton42()+btn('Presidência Viva · v50','hub49()','gold wide')+btn('Sala de guerra · Patrulhas','hub49(1)','worldLink')+btn('Organização Mundial','hub49(2)','worldLink')+btn('Poder e crises · Conselho','panel46()','gold wide')+btn('Exército · Patentes','panel46(1)','worldLink')+btn('Programa nuclear mundial','panel46(2)','worldLink')+btn('Maya · Orientação presidencial','chat37(-5)','worldLink')+btn('Empresas e empregos','go(29)','worldLink')+btn('Instituições · '+s.a[6]+'% · Como melhorar','trust44()','worldLink')+btn('Bastidores · WhatsApp','go(28)','gold wide')+btn('☁ '+syncLabel40(),'cloud40()','sync40 worldLink')+btn('Gráficos e animações','graphics40()','worldLink')+ '<h2>Presidência</h2><p>Presidente '+escapeText(s.name)+'</p>'+btn('Mundo e presidência · v50','go(27)','gold wide')+btn('Agências federais','go(10)','gold wide')+btn('Agenda militar','go(26)','worldLink')+btn('Mapa de tropas','troopMap()','worldLink')+btn('Defesa · produção em lote','agencyTab(1)','worldLink')+btn('AEB · Rede Cruzeiro','agencyTab(2)','worldLink')+btn('ABIN · Sentinela','agencyTab(3)','worldLink')+btn(unlimited()?'MODs · ∞ Dinheiro ilimitado':'MODs','modSettings()','card')+btn('Minhas partidas','home()','card')+btn('Produção militar · +100','go(24)','worldLink')+btn('Satélites · AEB e ABIN','go(25)','worldLink')+btn('Central da República','desk()','gold wide')+btn('Mundo Vivo','go(22)','worldLink')+devMenu()+['Governo e apoio','Orçamento e projetos','Diário oficial'].map((n,i)=>btn(n+'　›','go('+(5+i)+')','card')).join('')+btn('Pronunciamento','speech()','card')+btn('Instalar aplicativo','installApp()','card')+'<p>Partida salva neste navegador. Simulação fictícia com regras simplificadas. Cartografia Natural Earth.</p>'+btn('Nova partida','newGame()','gold')}
 function advance(auto=false){
  if(s.inbox.some(e=>e[0]==='STF')){go(2);return toast('Responda ao STF antes de avançar.')}
  s.remaining=monthSeconds()

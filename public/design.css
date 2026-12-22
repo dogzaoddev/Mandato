@@ -215,3 +215,49 @@ header .stats{background:none}
 @media(max-width:850px){#alert44{top:max(124px,env(safe-area-inset-top))}}
 @media(max-height:680px){#alert44{top:max(100px,env(safe-area-inset-top))}}
 @media(max-height:520px){#alert44{top:max(62px,env(safe-area-inset-top))}}
+
+/* Celular presidencial */
+.launcher51{container-type:inline-size;min-height:100%;color:#f9fbff;padding:20px 12px;background:radial-gradient(ellipse at 100% 105%,#1b766a 0 29%,transparent 29.2%),radial-gradient(ellipse at 85% 125%,#145d61 0 49%,transparent 49.2%),linear-gradient(155deg,#112f49,#0c2339 50%,#103748);border:1px solid #c1e9ef29;border-radius:24px}
+.handset:has(.launcher51){background:#112f49}
+.handset .launcher51{min-height:0;overflow-y:auto;overscroll-behavior:contain;flex:1;border:0;border-radius:0;padding-top:10px}
+.phoneTitle51{padding:0 8px 16px}
+.phoneTitle51 small{font:600 12px system-ui;color:#9cddcc}
+.phoneTitle51 h2{font:600 29px/1.3 Georgia;color:white}
+.launcher51 input[type=search]{display:block;padding:10px 14px;margin:0 0 22px;width:100%;font:15px system-ui;border-radius:24px;border:1px solid #b6e1e344;color:white;background:#03172760;min-height:42px}
+.launcher51 input::placeholder{color:#c1d7df}
+.launcher51 .apps38{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:18px 3px;padding:0;margin:0;background:none}
+.launcher51 .apps38 .app51{position:relative;display:grid;justify-items:center;gap:7px;background:none;border:0;box-shadow:none;color:white;padding:0;margin:0;min-width:0;font:600 clamp(10px,3.45cqw,13px)/1.25 system-ui}
+.launcher51 .apps38 .app51 span{max-width:100%;overflow-wrap:anywhere}
+.launcher51 .apps38 .app51 .tile51,.tile51{display:grid;place-items:center;height:52px;width:52px;margin:0;border-radius:15px;color:white;background:linear-gradient(145deg,#ffffff24,#0002),var(--tile);box-shadow:inset 0 1px #fff4,0 4px 9px #031a2b66;flex:none}
+.launcher51 .apps38 .app51 em{right:calc(50% - 31px);top:-5px;min-width:19px;font:700 11px system-ui;padding:3px 5px}
+.launcher51 .apps38 .app51:first-child svg{width:32px;height:32px}
+.launcher51 .notice38{display:block;width:100%;text-align:left;padding:13px 16px;border-radius:17px;background:#0919299c;border:1px solid #bbefde2e;color:white;margin:22px 0 0;font-size:13px}
+.launcher51 .notice38 div{display:-webkit-box;-webkit-line-clamp:2}
+.launcher51.searching51 :is(.apps38,.notice38){display:none}
+.launcher51 .result51{width:100%;padding:12px 8px;min-height:44px;background:none;border:0;border-bottom:1px solid #ffffff2b;border-radius:0;text-align:left;font:600 14px system-ui}
+.launcher51 .result51:after{content:'›';float:right;color:#97edcd}
+.head51{display:flex;gap:14px;align-items:center;margin:8px 0 20px}.head51 h2{font-size:26px}
+.root51{background:#1d4747;border:1px solid #82c3ae;color:#fcf7e7;text-align:center;padding:15px;border-radius:15px}
+.tree51{margin-left:7px;padding:1px 0 1px 15px;border-left:2px solid #628b8a}
+.tree51 article{position:relative;padding:14px;scroll-margin:12px}
+.tree51 article:before{content:'';position:absolute;left:-17px;top:25px;width:17px;border-top:2px solid #628b8a}
+.tree51 small{color:#ffda8e;font-weight:700}
+.tree51 .wide{margin-top:8px}.tree51 details{margin:8px 0}
+.tree51 .actions button{padding:9px 5px;font-size:13px}
+.direct51{padding:13px 0 0 14px;margin:14px 0 0 6px;border-left:2px solid #76c2ae;border-top:1px solid #ffffff22}
+.direct51 small,.direct51 .link{display:block}
+@container (max-width:320px){
+ .launcher51 .apps38 .app51{font-size:10px}
+ .launcher51 .apps38 .app51 .tile51{width:46px;height:46px}
+ .launcher51 .apps38 .app51:nth-child(4) span{font-size:9px}
+}
+@container (max-width:259px){.launcher51 .apps38{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:850px){aside:has(>.launcher51){padding:0}aside>.launcher51{border:none;border-radius:0;padding:18px 14px 28px}}
+.launcher51 .apps38 .app51:nth-child(4) span{font-size:clamp(9px,3cqw,12px);letter-spacing:-.2px}
+.tree51 .actions{margin-top:10px}
+.agGrid51{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.agCard51{display:grid;grid-template-columns:1fr;justify-items:center;gap:3px;padding:11px 4px;border-radius:18px;background:#123344;color:#e8f1ef;font:13px system-ui}
+.agCard51 .tile51{width:39px;height:39px;border-radius:12px;margin-bottom:3px}
+.agCard51 strong{font-size:15px;color:#fff4d7}
+.agCard51 small{font-size:11px;color:var(--mint)}
+@media(max-width:850px){body.home #alert44{top:clamp(178px,28dvh,240px);width:min(320px,calc(100vw - 24px))}body.home #alert44 button:first-child{max-height:105px;overflow:hidden}}

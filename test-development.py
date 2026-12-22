@@ -15,8 +15,8 @@ def create(name):
  assert p.locator('.priority').count()==3
 create('Joana')
 click('Assumir')
-click('Mais');click('Equipe e diretores');click('Nomear');click('Nomear Ana')
-p.evaluate("s.cash=800;s.reg=3;go(10)")
+p.locator('nav').get_by_text('Celular',exact=True).click();click('Equipe');click('Nomear');click('Nomear Ana')
+p.evaluate("s.cash=800;s.reg=3;agencyTab(3)")
 click("Criar agência");click("Confirmar criação")
 city=p.evaluate("s.dev.sites[6]")
 click('Leis');click('Criar lei');p.fill('#idea','Ordeno ao Exército patrulhar as fronteiras do Brasil')
@@ -25,9 +25,9 @@ click('Mapa')
 assert p.locator('.soldier').count()==5
 assert p.locator('.frontier').count()==0
 p.evaluate('go(16)')
-click('Recolher patrulhas')
+click('Recolher patrulhas');click('Mapa')
 assert p.locator('.soldier').count()==0
-click('Patrulhar fronteiras')
+p.evaluate('go(16)');click('Patrulhar fronteiras')
 p.evaluate('s.dev.funds=[4,4];go(14)')
 click('Fundar ANEC');click('Iniciar ·');click('Confirmar investimento')
 p.evaluate('go(13)');click('Iniciar ·');click('Confirmar investimento')

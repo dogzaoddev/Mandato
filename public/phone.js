@@ -30,10 +30,7 @@ function phoneFrame(content,mode){
 }
 function phoneHome(){
  phoneGroup=0;phoneQuery=''
- const e=phoneState(),i=phoneContacts().filter(i=>e.badges[i]).sort((a,b)=>(e.threads[b]?.at(-1)?.seq||0)-(e.threads[a]?.at(-1)?.seq||0))[0]
- const alert=i==null?'':btn('<span>WhatsApp · '+e.unread+' nova'+(e.unread>1?'s':'')+'</span><strong>'+who37(i)+'</strong><div>'+escapeText(e.threads[i]?.at(-1)?.t||brief37(i))+'</div>','chat37('+i+')','notice38')
- const apps=[['WhatsApp',waLogo,'phoneList()'],['Pulso','◉','modal.close();go(8)'],['Jornal','CN','hub37(0)'],['Mapa','⌖','modal.close();go(0)']]
- phoneFrame('<div class="home38"><div class="clock38">'+phoneTime()+'</div><div>'+date(s.m)+' · Presidência</div>'+alert+'<div class="apps38">'+apps.map(([name,icon,fn],k)=>btn('<div>'+icon+(!k&&e.unread?'<em>'+e.unread+'</em>':'')+'</div>'+name,fn)).join('')+'</div></div>','wall38')
+ phoneFrame(launcher51(),'wall38');modal.querySelector('.exit38').focus({preventScroll:true})
 }
 function avatar38(i){
  const letters=who37(i).split(' ').slice(0,2).map(n=>n[0]).join('').toUpperCase()
@@ -64,7 +61,7 @@ function chat37(i){
  e.unread=Math.max(0,e.unread-(e.badges[i]||0));delete e.badges[i];persist()
  const badge=$('.cell40 em')
  if(badge){if(e.unread)badge.textContent=e.unread;else badge.remove()}
- if(tab===2||tab===1||tab===27&&!filter)render()
+ if(tab===2||tab===1||tab===4||tab===27&&!filter)render()
  const choices=i>=0?['Visita reservada','Pacto científico secreto · 3 bi','Cobrar concessões']:[['Receber ministro'],['Autorizar exercício · 2 bi'],['Aprovar incentivo · 2 bi'],['Solicitar mediação']][-i-1]||[]
  const status=muted49(i)?'Contato bloqueado':special49(i)?role49(i)[1]:private48(i)?people48[index48(i)][1]:group46(i)?'Grupo presidencial':i>=0?affinity37(i)+' · Confiança '+clamp(s.countries[i][1]+bond37(i)*4)+'%':business48(i)?'Projeto empresarial fictício':'Linha direta · Governo'
  const history=e.threads[i].map((m,k,q)=>(m.date!==q[k-1]?.date?'<div class="day38">'+m.date+'</div>':'')+'<div class="bubble38 '+(m.mine?'mine38':'')+'">'+escapeText(m.t)+'<small>'+(m.time||'')+(m.mine?' ✓✓':'')+'</small></div>').join('')

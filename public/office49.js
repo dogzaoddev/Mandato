@@ -1,9 +1,8 @@
-const hubs49=['Gabinete','Sala de guerra','Organização Mundial','Inteligência','Tecnologia','Redes','Cidades']
 function hub49(j=0){
  modal.close();tab=31;filter=j;render();$('aside').scrollTop=0
 }
 function page49(){
- return (filter?btn('‹ Gabinete presidencial','hub49()','link'):'')+[office49,room49,assembly49,intel49,science49,studio49,cities49][filter]()
+ return [office49,room49,assembly49,intel49,science49,studio49,cities49][filter]()
 }
 function office49(){
  const g=state49(),r=risks49()[0],rain=g.rain
@@ -28,7 +27,7 @@ function office49(){
  '<small>Brasília · '+timeText43(lightMinutes43())+(rain?' · Chuva':' · Céu aberto')+'</small>'+
  '<article class="focus46"><small>MAYA · BRIEFING</small><h3>'+escapeText(r.title)+'</h3><p>'+escapeText(r.action)+'</p>'+actions(btn('Ouvir Maya','chat37(-5)'),btn('Reunir equipe','chat37(-42)'))+'</article>'+
  (republic().news[0]?btn('TV · '+escapeText(republic().news[0].title),'desk(0)','worldLink'):'')+
- hubs49.slice(1).map((n,i)=>btn(n,'hub49('+(i+1)+')','worldLink')).join('')+
+ btn('Celular · Todos os aplicativos','phoneHome()','gold wide')+
  btn('Chamadas recentes','calls49()','wide')
 }
 function vault49(){

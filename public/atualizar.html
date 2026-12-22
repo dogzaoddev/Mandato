@@ -1,6 +1,6 @@
 <!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Atualizar Mandato</title>
 <style>body{background:#102437;color:white;text-align:center;font:16px system-ui;padding:20vh 15px}h1,a{color:#ffda8e}</style>
-<h1>MANDATO</h1><p>Atualizando o jogo…</p><a href="./?v=50">Abrir Mandato v50</a>
+<h1>MANDATO</h1><p>Atualizando o jogo…</p><a href="./?v=51">Abrir Mandato v51</a>
 <script>
 (async()=>{
  try{
@@ -9,6 +9,6 @@
   const end=Date.now()+12000
   while((r.installing||r.waiting||!r.active)&&Date.now()<end)await new Promise(ok=>setTimeout(ok,100))
  }catch{}
- location.replace('./?v=50'+(location.search==='?cadastro'?'#cadastro':['?entrar','?renovar'].includes(location.search)?'#entrar':''))
+ location.replace('./?v=51'+(location.search==='?cadastro'?'#cadastro':['?entrar','?renovar'].includes(location.search)?'#entrar':''))
 })()
 </script></html>

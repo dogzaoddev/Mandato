@@ -96,7 +96,7 @@ function login40(message='',create=false){
  const old=$('#user40')?.value||(!create&&account40())||''
  const primary=create?'Criar conta':'Entrar'
  const secondary=create?'Já tenho conta · Entrar':'Criar conta'
- show(create?'Criar conta · v50':'Entrar · v50','<p>Use o mesmo usuário e senha nos dois aparelhos.</p><form id="auth42"><label for="user40">Nome de usuário</label><input autocomplete="username" autocapitalize="none" spellcheck="false" id="user40" placeholder="Ex. presidente_01"><small>3 a 32 caracteres. Use letras sem acento, números, ponto, hífen ou sublinhado.</small><label for="pw40">Senha</label><input type="password" id="pw40" autocomplete="'+(create?'new-password':'current-password')+'" placeholder="10 a 128 caracteres"><small>Guarde a senha. Não há recuperação por e-mail.</small><p id="err40" role="status" style="color:var(--gold)">'+message+'</p><div class="actions"><button type="submit" class="gold wide">'+primary+'</button></div></form>'+btn(secondary,'login40(undefined,'+(!create)+')','link wide'))
+ show(create?'Criar conta · v51':'Entrar · v51','<p>Use o mesmo usuário e senha nos dois aparelhos.</p><form id="auth42"><label for="user40">Nome de usuário</label><input autocomplete="username" autocapitalize="none" spellcheck="false" id="user40" placeholder="Ex. presidente_01"><small>3 a 32 caracteres. Use letras sem acento, números, ponto, hífen ou sublinhado.</small><label for="pw40">Senha</label><input type="password" id="pw40" autocomplete="'+(create?'new-password':'current-password')+'" placeholder="10 a 128 caracteres"><small>Guarde a senha. Não há recuperação por e-mail.</small><p id="err40" role="status" style="color:var(--gold)">'+message+'</p><div class="actions"><button type="submit" class="gold wide">'+primary+'</button></div></form>'+btn(secondary,'login40(undefined,'+(!create)+')','link wide'))
  $('#user40').value=old
  $('#auth42').onsubmit=e=>{e.preventDefault();auth40(create)}
 }
@@ -154,7 +154,7 @@ async function cloud40(){
   const pending=linked.filter(k=>meta40(k).dirty)
   const status=pending.length?pending.length+' partida(s) pendente(s).':linked.length?'Envios locais em dia.':'Conectado ao servidor.'
   pane.innerHTML='<p role="status">'+status+'</p>'+pending.map(k=>btn(escapeText(JSON.parse(localStorage.getItem(k)).name)+' · '+(meta40(k).conflict?'Revisar versões':meta40(k).error||'Enviar agora'),'pending47('+linked.indexOf(k)+')','card')).join('')+
-   (items.map((o,j)=>btn(escapeText(o.name)+' · '+date(o.m)+' · revisão '+o.rev+' · Abrir','pull40('+j+')','card')).join('')||'<p>Abra uma partida local e toque em Vincular partida no menu Mais.</p>')
+   (items.map((o,j)=>btn(escapeText(o.name)+' · '+date(o.m)+' · revisão '+o.rev+' · Abrir','pull40('+j+')','card')).join('')||'<p>Abra uma partida local e toque em Vincular partida em Celular → Configurações.</p>')
   window.pending47=j=>meta40(linked[j])?.conflict?conflict40(linked[j]):push40(linked[j]).then(cloud40)
  }catch(code){
   if(!pane.isConnected||user!==account40())return

@@ -18,7 +18,7 @@ create('Ana');p.screenshot(path='/tmp/posse.png',full_page=True)
 click("01");click("Aprovar");
 if p.locator("dialog").get_by_text("Não publicar").count():click("Não publicar")
 click("Continuar")
-click("Mais");click("Nova partida");create("Luis");click('Assumir');p.reload()
+p.locator('nav').get_by_text('Celular',exact=True).click();click('Configurações');click("Nova partida");create("Luis");click('Assumir');p.reload()
 assert p.locator('.slot').count()==2
 click('Ana');assert p.evaluate("s.name==='Ana'&&s.inbox.length===2")
 p.evaluate("localStorage.setItem(key,JSON.stringify(initial()))")

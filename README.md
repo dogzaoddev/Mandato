@@ -144,3 +144,13 @@ Execute python test-presidency.py com o servidor local na porta 3000 para testar
 O mapa mantém a geometria dos países e reaproveita camadas que não mudaram. O zoom aplica a escala imediatamente e recalcula rótulos depois de 135 ms sem novos cliques. A movimentação usa o ritmo de atualização do navegador. O mapa pausa animações quando fica oculto, inclusive em diálogos. O Pulso reaproveita as publicações inalteradas ao receber mensagens.
 
 Com o servidor local em execução, rode `python test-performance.py` para verificar arraste, zoom, pausa de animações, adaptação dos controles a diferentes telas e atualização de uma lista com 150 publicações.
+
+## Aplicativos da Presidência · v51
+
+O botão Celular ocupa o lugar do antigo Mais. O atalho do mapa e o telefone do escritório abrem a mesma grade de 16 aplicativos. Use a busca para localizar funções como patrulhas, organograma, satélites e MODs. Em Configurações ficam a atualização, instalação, conta, sincronização, partidas, gráficos e ritmo da simulação.
+
+Agências mostra as oito instituições e o estágio de implantação. Cada diretoria depende da criação da respectiva agência. Em Equipe, o organograma liga a Presidência aos ministérios e diretorias. Demitir deixa o cargo vago e encerra os efeitos do titular nos próximos meses. Substituir permite fazer a troca diretamente.
+
+Empregos separa as contratações efetivadas das vagas previstas por empresas em obras. Uma turma de formação por estado pode estar ativa de cada vez. O investimento de 1 bi melhora o índice local de emprego em até quatro pontos depois de dois meses. O índice continua sujeito às demais variações mensais da simulação.
+
+O teste `python test-apps.py` cobre o celular, buscas, nomeações, demissões, trocas, formação profissional e retomada offline.
