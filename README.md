@@ -102,3 +102,11 @@ Durante a partida, empresas ficticiamente representadas por executivos enviam co
 Maya usa regras locais, palavras-chave e indicadores da partida. O histórico em Mais → Instituições começa com o valor da partida na atualização. No mapa, toque em Legenda para consultar as faixas e os dados da região. Em Pulso → Ritmo, escolha a frequência das reações simuladas.
 
 Com o servidor em execução, use python test-offer.py, python test-council.py e python test-rhythm.py para testar as novidades no Chromium.
+
+## Versão 45
+
+O botão Atualizar aplicativo consulta o servidor e, quando ele não tem versão mais nova ou o acesso falha, consulta o repositório público dogzaoddev/Mandato. O PWA já instalado com o service worker da v45 baixa os arquivos estáticos da revisão de main por HTTPS. O pacote só fica disponível quando todos os arquivos são gravados. A primeira instalação e alterações no próprio service worker dependem do servidor original. Cada nova versão precisa aumentar o número no HTML, no instalador e no service worker. O repositório é uma fonte de código confiável do aplicativo. Restrinja quem pode enviar alterações para main.
+
+Contas e partidas continuam na origem do jogo. A API usa SQLite fora da pasta do projeto. O PWA tenta reenviar alterações após falhas temporárias e permite renovar o acesso à hospedagem. A sincronização exige que o servidor esteja disponível e que o navegador tenha uma sessão válida. GitHub Pages sozinho não executa a API Python.
+
+Os testes test-github.py e test-reconnect.py simulam falha de acesso, pacote incompleto, atualização offline e reconexão. Execute os testes de conta com um banco descartável, por exemplo iniciando o servidor com MANDATO_DB=/tmp/mandato-test.sqlite python server.py.
