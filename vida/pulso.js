@@ -50,16 +50,25 @@ function assuntos60(){
  const alta=Object.keys(conta).sort((a,b)=>conta[b]-conta[a]).slice(0,4)
  return alta.length?'<div class="alta60"><small>Em alta</small>'+alta.map(t=>'<span>#'+escapeText(t)+'</span>').join('')+'</div>':''
 }
+// Quem está lendo não vê o feed andar: as novas esperam em um botão no topo.
+const retidos60=new Set()
+function botaoNovas(){
+ let b=$('#novas60')
+ if(!retidos60.size){b?.remove();return}
+ if(!b){b=document.createElement('button');b.id='novas60';b.onclick=()=>{render();$('aside').scrollTop=0};$('#feed50')?.before(b)}
+ b.textContent=retidos60.size===1?'1 nova publicação':retidos60.size+' novas publicações'
+}
 function pulse(count,refresh=false){
+ if(!refresh)retidos60.clear()
  const abas=['Tudo','Povo','Política','Imprensa','Exterior','Repostados','Governo','Influenciadores'],aba=abas[filter]
  const oficial=filter===6,meus=filter===5,infl=filter===7
  const base=meus?reposts():oficial?pulseHistory().filter(p=>p.author===12&&!isRepost(p)):s.posts
  // Comentário aparece dentro da publicação de origem. Só vira cartão se a origem já saiu do histórico.
- const lista=base.filter(p=>meus||oficial||((!p.thread||p.thread===p.uid||isRepost(p)||!byId(p.thread))&&(infl?voices53.includes(p.author):!filter||authors[p.author]?.[2]===aba))).slice(0,60)
+ const lista=base.filter(p=>!retidos60.has(p.uid)&&(meus||oficial||((!p.thread||p.thread===p.uid||isRepost(p)||!byId(p.thread))&&(infl?voices53.includes(p.author):!filter||authors[p.author]?.[2]===aba)))).slice(0,60)
  const topo='<div class="row"><h2>Pulso</h2>'+seloIA()+'</div><button class="escrever60" onclick="publicar60()">'+rosto60(12)+'<span>O que está acontecendo, presidente?</span></button>'+(filter?'':assuntos60())+
  (republic().rumor!=null?btn('Checar e desmentir boato','refute()','gold wide'):'')+
  '<div class="tabs pulseTabs">'+abas.map((n,i)=>btn(n,n==='Governo'?'openGovernment()':'filter='+i+';render()',filter===i?'active':'')).join('')+'</div>'+(infl?panel53():'')+
- '<div class="atalhos60">'+btn('Coletiva','pressRoom()','link')+btn('Promessas ('+socialState().promises.filter(p=>!p.result).length+')','showPromises()','link')+btn('Seguindo','following29()','link')+btn('Estúdio','hub49(5)','link')+btn('Avisos','preferences44()','link')+'</div>'
+ '<div class="atalhos60">'+btn('Coletiva','pressRoom()','link')+btn('Promessas ('+socialState().promises.filter(p=>!p.result).length+')','showPromises()','link')+btn('Seguindo','following29()','link')+btn('Estúdio','hub49(5)','link')+btn('Ritmo','preferences44()','link')+'</div>'
  const cards=new Map(lista.map(p=>[String(stamp(p).uid),cartao60(p)]))
  if(!cards.size)cards.set('vazio','<p data-post="vazio">'+(meus?'Você ainda não repostou nada nesta partida.':IA.viva()?'A rede está acordando. As primeiras publicações chegam em instantes.':'Ainda não há publicações aqui.')+'</p>')
  const antes=cards50,feed=$('#feed50')
@@ -84,9 +93,11 @@ function mostrarPost(p){
  stamp(p);vozNoMapa61(p)
  if(tab===8){
   s.unread=0
-  const a=$('aside'),y=a.scrollTop,h=a.scrollHeight
-  pulse(1,true)
-  if(y>120&&!p.thread)a.scrollTop=y+a.scrollHeight-h
+  if(p.author!==12&&!(p.thread&&byId(p.thread))){retidos60.add(p.uid);botaoNovas()}
+  else{
+   const a=$('aside'),y=a.scrollTop
+   pulse(1,true);botaoNovas();a.scrollTop=y
+  }
  }else if(!modal.open&&!s.quiet44&&!device52&&!$('#alert44')&&(!p.thread||byId(p.thread)?.author===12)){
   toast('Pulso')
   $('output').innerHTML=btn('◉ '+escapeText(authors[p.author][0])+' · '+escapeText(p.text.slice(0,82))+(p.text.length>82?'…':''),'go(8)','flash')
@@ -188,7 +199,7 @@ Responda só com JSON: {"comentarios":[{"nome":"","bio":"ocupação · cidade","
   for(const c of (Array.isArray(r.comentarios)?r.comentarios:[]).slice(0,7)){
    if(!limpo(c?.texto))continue
    const item={author:pessoa(c.nome,c.bio,c.grupo),topic:o.topic,text:limpo(c.texto,260),when:date(s.m),thread:raiz,ia:1}
-   vida().fila.push({item,due:Date.now()+(t+=900+Math.random()*2600)})
+   vida().fila.push({item,direto:1,due:Date.now()+(t+=900+Math.random()*2600)})
   }
   ;['trabalhadores','empresarios','estudantes'].forEach((k,i)=>s.a[i]=clamp(s.a[i]+entre(r[k],-1,1)))
   persist();atualizarTopo()

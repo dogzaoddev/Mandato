@@ -54,5 +54,5 @@ function reservaReacao(raiz,texto){
  const f={'Hostilidade':['Que falta de respeito com o povo','Presidente batendo boca na internet, era o que faltava','kkkkk ele respondeu mesmo'],'Recusa':['Pelo menos foi sincero','Então a resposta é não. Anotado.','E o povo que se vire, né'],'Promessa':['Printei. Quero ver cumprir','Se fizer mesmo, tem meu apoio','Promessa eu já tenho de sobra em casa'],'Explicação':['Agora sim, explicou direito','Entendi melhor. Só falta acontecer','Tá, mas e o prazo?'],'Acolhimento':['Gostei do tom','Pelo menos ouviu','Obrigado por responder, presidente'],'Resposta vaga':['Li três vezes e não entendi','Falou, falou e não disse nada','Isso é sim ou não?']}[k]
  const donos=[0,1,2,3,10,social,social+4,commentators,commentators+2].sort(()=>Math.random()-.5)
  if(o&&o.author!==12)donos.unshift(o.author)
- f.slice().sort(()=>Math.random()-.5).forEach((t,n)=>vida().fila.push({item:{author:donos[n],topic:o?.topic||'',text:t,when:date(s.m),thread:raiz},due:Date.now()+1500+n*3500}))
+ f.slice().sort(()=>Math.random()-.5).forEach((t,n)=>vida().fila.push({item:{author:donos[n],topic:o?.topic||'',text:t,when:date(s.m),thread:raiz},direto:1,due:Date.now()+1500+n*3500}))
 }

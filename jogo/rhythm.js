@@ -1,14 +1,17 @@
 // Uma entrega de cada vez, inclusive após uma pausa ou troca de aparelho.
-const rates44=[['Tranquilo',80,110],['Normal',40,60],['Movimentado',18,30]]
+// nome, intervalo entre publicações, intervalo entre comentários (segundos), publicações por rodada da IA
+const rates44=[['Tranquilo',90,140,25,45,2],['Normal',45,70,12,22,3],['Movimentado',18,30,5,10,5],['Bem devagar',240,360,60,90,1]]
+const sorteio44=(a,b)=>Math.round((a+Math.random()*(b-a))*1000)
 const pace44=()=>s.pace44??1
 const wait44=()=>{const [,lo,hi]=rates44[pace44()];return Math.round((lo+Math.random()*(hi-lo))*1000)}
+const tempo44=n=>n<90?n+' s':String(Math.round(n/30)/2).replace('.',',')+' min'
 function preferences44(){
- show('Ritmo do Pulso','<p>Intervalo entre mensagens simuladas. Suas publicações oficiais continuam imediatas.</p>'+rates44.map(([name,a,b],i)=>btn((i===pace44()?'✓ ':'')+name+' · '+a+' a '+b+' s','change44('+i+')','card')).join('')+btn('Avisos na tela · '+(s.quiet44?'Desligados':'Ativos'),'s.quiet44=!s.quiet44;persist();preferences44()','wide'))
+ show('Ritmo do Pulso','<p>Intervalo entre publicações de outras pessoas. Respostas ao que você escreve continuam chegando na hora.</p>'+[3,0,1,2].map(i=>{const [name,a,b]=rates44[i];return btn((i===pace44()?'✓ ':'')+name+' · uma a cada '+tempo44(a)+' a '+tempo44(b),'change44('+i+')','card')}).join('')+btn('Avisos na tela · '+(s.quiet44?'Desligados':'Ativos'),'s.quiet44=!s.quiet44;persist();preferences44()','wide'))
 }
 function change44(i){
  s.pace44=i;s.next44=Date.now()+wait44()
- if(s.pendingPosts)for(const q of s.pendingPosts)q.due=Math.min(q.due,s.next44)
- schedulePulse();persist();modal.close();render()
+ for(const q of s.pendingPosts||[])q.due=s.next44
+ Diretor.remarcar();schedulePulse();persist();modal.close();render();toast('Ritmo do Pulso · '+rates44[i][0])
 }
 function rank44(p){
  if(p.direct44||p.issue||p.repostId)return 6
