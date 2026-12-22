@@ -1,0 +1,37 @@
+from playwright.sync_api import sync_playwright
+w=sync_playwright().start()
+b=w.chromium.launch_persistent_context('',executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+p=b.new_page();p.set_viewport_size({'width':390,'height':844})
+p.on('pageerror',lambda e:print('error',e))
+p.set_default_timeout(3000)
+c=p.context.new_cdp_session(p)
+c.send('Page.enable')
+p.goto('http://localhost:3000')
+p.wait_for_timeout(600)
+print(c.send('Page.getInstallabilityErrors'),c.send('Page.getAppManifest')['errors'],p.evaluate('!!navigator.serviceWorker.controller'))
+def click(t):p.locator('button:visible').filter(has_text=t).first.click()
+def create(name):
+ p.fill('#president',name);click("Receber")
+ assert p.locator('.priority').count()==3
+p.clock.install()
+create('Joana')
+click('Assumir')
+errors=[]
+p.on('pageerror',lambda e:errors.append(str(e)))
+p.set_default_timeout(5000)
+def dialog(t):p.locator('dialog button').filter(has_text=t).first.click()
+ev=p.evaluate
+ev("""s.pendingPosts=[];s.posts=[];s.next44=0;go(8);for(let j=0;j<10;j++)post(0,'Tema '+j,'Teste '+j);s.pendingPosts.forEach(q=>q.due=0);flushPulse()""")
+assert ev('s.posts.length===1&&s.pendingPosts.length===4')
+ev('flushPulse()')
+assert ev('s.posts.length===1')
+click('Ritmo');dialog('Tranquilo')
+p.clock.fast_forward(79000)
+assert ev('s.posts.length===1')
+p.clock.fast_forward(32000)
+assert ev('s.posts.length===2')
+ev("""s.pendingPosts=[];s.reg=0;let l={...draft('Construir escolas no interior'),title:'Escola',v:themes[1][2]};s.laws.push(l);decideLaw(l);month();persist()""")
+assert ev("s.pendingPosts.some(q=>q.item.text.includes('escolas')&&q.item.thread===s.laws[0].pulseId)&&s.pendingPosts.some(q=>q.item.topic==='Balanço · Escola')")
+assert not errors, errors
+print('ok')
+b.close()

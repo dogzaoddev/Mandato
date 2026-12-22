@@ -1,0 +1,38 @@
+from playwright.sync_api import sync_playwright
+import uuid
+w=sync_playwright().start()
+b=w.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+user='test'+uuid.uuid4().hex[:10]
+pw=uuid.uuid4().hex
+def start(new):
+ p=b.new_page(viewport={'width':390 if new else 1300,'height':850})
+ p.set_default_timeout(20000)
+ p.on('pageerror',lambda e:print('error',e))
+ p.goto('http://localhost:3000')
+ p.evaluate("cloud40()")
+ p.fill('#user40',user)
+ p.fill('#pw40',pw)
+ p.evaluate('auth40('+str(new).lower()+')')
+ p.wait_for_selector('#cloud40')
+ return p
+a=start(True)
+a.evaluate('modal.close()')
+a.fill('#president','Sofia')
+a.get_by_text('Receber relatório').click()
+a.get_by_text('Assumir o cargo').click()
+a.evaluate('bind40()')
+a.wait_for_function("meta40(slot)?.rev>=1")
+a.evaluate('modal.close()')
+c=start(False)
+c.locator('#cloud40 button').first.click()
+c.wait_for_function("s.name==='Sofia' && !!clockHandle")
+c.evaluate('s.cash=107;persist()')
+c.wait_for_function("meta40(slot).rev>=2 && !meta40(slot).dirty")
+a.evaluate('s.cash=145;persist()')
+a.wait_for_function("meta40(slot).conflict")
+assert a.evaluate('s.cash===145')
+a.evaluate('conflict40(slot);split40()')
+a.wait_for_function('s.cash===107')
+assert a.evaluate("Object.keys(localStorage).filter(k=>k.startsWith(prefix)).length===2")
+print('Sync OK')
+b.close()

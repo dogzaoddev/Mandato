@@ -1,0 +1,89 @@
+// Telefone da partida. As mensagens ficam no save local.
+const phoneContacts=()=>[-1,-5,-2,-3,-4,...firms44.map((_,i)=>firmID44(i)),...neighbors.map((_,i)=>i)]
+let phoneGroup=0,phoneQuery=''
+function phoneState(){
+ const e=expansion()
+ if(!e.badges){
+  e.badges={}
+  if(e.unread){
+   const ids=Object.keys(e.threads).filter(i=>!e.threads[i].at(-1)?.mine)
+   for(let n=0;n<e.unread;n++){
+    const i=ids[n%ids.length]??-1
+    e.badges[i]=(e.badges[i]||0)+1
+   }
+  }
+ }
+ return e
+}
+function incoming38(i,t){
+ const e=phoneState()
+ note37(i,t);e.badges[i]=(e.badges[i]||0)+1;e.unread++
+}
+const phoneTime=()=>new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})
+const waLogo='<svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><path d="M8 33a18 18 0 1 1 7 7L5 43Z" stroke="white" stroke-width="3.5" fill="none"/><path fill="white" d="M16 13q-6 5 1 14t15 8q5-2 4-6l-7-3-3 3q-5-2-8-8l3-3-3-6Z"/></svg>'
+function phoneFrame(content,mode){
+ delete modal.dataset.conversation
+ modal.innerHTML='<div class="handset '+mode+'"><div class="status38">'+phoneTime()+'<i></i><span>▴ 5G ▰</span></div>'+content+'<div class="dock38"><button aria-label="Tela inicial do celular" onclick="phoneHome()"><i></i></button></div></div><button class="exit38" aria-label="Fechar celular" onclick="modal.close()">×</button>'
+ if(!modal.open)modal.showModal()
+ modal.scrollTop=0
+}
+function phoneHome(){
+ phoneGroup=0;phoneQuery=''
+ const e=phoneState(),i=phoneContacts().filter(i=>e.badges[i]).sort((a,b)=>(e.threads[b]?.at(-1)?.seq||0)-(e.threads[a]?.at(-1)?.seq||0))[0]
+ const alert=i==null?'':btn('<span>WhatsApp · '+e.unread+' nova'+(e.unread>1?'s':'')+'</span><strong>'+who37(i)+'</strong><div>'+escapeText(e.threads[i]?.at(-1)?.t||brief37(i))+'</div>','chat37('+i+')','notice38')
+ const apps=[['WhatsApp',waLogo,'phoneList()'],['Pulso','◉','modal.close();go(8)'],['Jornal','CN','hub37(0)'],['Mapa','⌖','modal.close();go(0)']]
+ phoneFrame('<div class="home38"><div class="clock38">'+phoneTime()+'</div><div>'+date(s.m)+' · Presidência</div>'+alert+'<div class="apps38">'+apps.map(([name,icon,fn],k)=>btn('<div>'+icon+(!k&&e.unread?'<em>'+e.unread+'</em>':'')+'</div>'+name,fn)).join('')+'</div></div>','wall38')
+}
+function avatar38(i){
+ const letters=who37(i).split(' ').slice(0,2).map(n=>n[0]).join('').toUpperCase()
+ return '<span class="face38" style="background:'+['#246e64','#50649a','#964858','#95602e','#6e537e'][Math.abs(i)%5]+'">'+letters+'</span>'
+}
+function phoneList(){
+ phoneFrame('<div class="waBar">'+btn('‹','phoneHome()')+'WhatsApp</div><input id="find38" placeholder="Pesquisar conversas" aria-label="Pesquisar conversas" oninput="phoneQuery=this.value;phoneRows()"><div class="filters38"></div><div id="rows38"></div>','waList')
+ $('#find38').value=phoneQuery;phoneRows()
+}
+function phoneRows(){
+ const e=phoneState()
+ $('.filters38').innerHTML=['Todas','Não lidas','Governo','Exterior','Empresas'].map((n,j)=>btn(n,'phoneGroup='+j+';phoneRows()',j===phoneGroup?'sel38':'')).join('')
+ const last=i=>e.threads[i]?.at(-1)
+ const order=i=>(e.badges[i]?1e9:0)+(last(i)?.seq||0)
+ $('#rows38').innerHTML=phoneContacts().filter(i=>[true,e.badges[i],i<0&&i>-10,i>=0,i<=-10][phoneGroup]&&normalize(who37(i)).includes(normalize(phoneQuery))).sort((a,b)=>order(b)-order(a)).map(i=>{
+ const m=last(i)
+ return btn(avatar38(i)+'<div><strong>'+who37(i)+'</strong><span>'+escapeText(m?.t||(i<0?brief37(i):'Toque para conversar'))+'</span></div><small>'+(m?.time||'')+(e.badges[i]?'<b>'+e.badges[i]+'</b>':'')+'</small>','chat37('+i+')','contact38')
+ }).join('')||'<div class="empty38">Nenhuma conversa encontrada.</div>'
+}
+function chat37(i){
+ $('#alert44')?.remove()
+ if(i<=-10&&!expansion().threads[i]&&site44(firmIndex44(i)).stage==='open')present44(firmIndex44(i))
+ const e=phoneState()
+ if(!e.threads[i]||i<0&&i>-10&&e.threads[i].at(-1)?.date!==date(s.m))note37(i,brief37(i))
+ e.unread=Math.max(0,e.unread-(e.badges[i]||0));delete e.badges[i];persist()
+ const badge=$('.cell40 em')
+ if(badge){if(e.unread)badge.textContent=e.unread;else badge.remove()}
+ if(tab===2||tab===1||tab===27&&!filter)render()
+ const choices=i>=0?['Visita reservada','Pacto científico secreto · 3 bi','Cobrar concessões']:[['Receber ministro'],['Autorizar exercício · 2 bi'],['Aprovar incentivo · 2 bi'],['Solicitar mediação']][-i-1]||[]
+ const status=i>=0?affinity37(i)+' · Confiança '+clamp(s.countries[i][1]+bond37(i)*4)+'%':i<=-10?'Projeto empresarial fictício':'Linha direta · Governo'
+ const history=e.threads[i].map((m,k,q)=>(m.date!==q[k-1]?.date?'<div class="day38">'+m.date+'</div>':'')+'<div class="bubble38 '+(m.mine?'mine38':'')+'">'+escapeText(m.t)+'<small>'+(m.time||'')+(m.mine?' ✓✓':'')+'</small></div>').join('')
+ const decisions=i===-5?btn('Instituições','trust44()')+btn('Ideias de lei','modal.close();go(9)')+btn('Empresas','modal.close();go(29)'):i<=-10?companyButtons44(firmIndex44(i)):e.last[i]===s.m?'Próxima decisão em '+date(s.m+1):i===-4&&!done(6)?'Implante a ABIN para solicitar mediação.':'Decisão mensal'+(i>=0?' · Pacto exige 60% de confiança':'')+'<div>'+(i>=0&&!blocked(i)&&!(council44().pitches[i]>s.m)?btn('Negociar investimento','offerTrade44('+i+')'):'')+choices.concat('Recusar').map((t,k)=>btn(t,'answer37('+i+','+(k===choices.length?3:k)+')')).join('')+'</div>'
+ phoneFrame('<div class="waBar">'+btn('‹','phoneList()')+avatar38(i)+'<div><strong>'+who37(i)+'</strong><small>'+status+'</small></div></div><div id="history38">'+history+(i<=-10?proposal44(firmIndex44(i)):'')+'</div><div class="choices38">'+decisions+'</div><form class="write38" onsubmit="event.preventDefault();send38('+i+')"><input id="msg38" aria-label="Mensagem" maxlength="320" placeholder="Mensagem" autocomplete="off" required><button aria-label="Enviar mensagem">➤</button></form>','waChat')
+ const el=$('#history38');el.scrollTop=el.scrollHeight
+}
+function send38(i){
+ const text=$('#msg38').value.trim()
+ if(!text)return
+ const t=normalize(text)
+ let reply=brief37(i)
+ if(i>=0){
+  const score=clamp(s.countries[i][1]+bond37(i)*4)
+  reply=enemy(i)?'Pedimos que as tratativas de paz sejam feitas pelo canal diplomático.':blocked(i)?'O embargo precisa ser resolvido antes de retomarmos as negociações.':/pacto|ciencia|pesquisa|tecnologia/.test(t)?'Nossa confiança está em '+score+'%. '+(score>=60?'Podemos avançar. Envie a proposta pela decisão mensal.':'Antes do pacto, precisamos de 60%. Sugiro uma visita.'):/militar|alianca|base/.test(t)?(allied(i)?'Já somos aliados.':'Podemos discutir defesa na área Relações.'):'Nossa relação com '+country37()+' está em '+s.countries[i][1]+'% de apoio. '+(bond37(i)<0?'Ainda há divergências entre nós.':'Em que podemos cooperar?')
+ }else if(i===-4&&!done(6))reply='Aguardando implantação da ABIN.'
+ if(i===maya44)reply=mayaReply44(t)
+ else if(i<=-10)reply=firmReply44(firmIndex44(i),t)
+ else if(i>=0&&!blocked(i)&&/negocia|comerc|invest|proposta/.test(t))reply=council44().pitches[i]>s.m?'Acordo vigente até '+date(council44().pitches[i])+'.':'Posso avaliar de 2 a 6 bilhões. Toque em Negociar investimento para formalizar.'
+ else if(i===-1&&/lei|ideia|apoio|institui/.test(t))reply=mayaReply44(t)
+ else if(i===-2&&/tropa|prontidao|defesa/.test(t))reply=branches.map((n,j)=>n+' · '+s.dev.readiness[j]+'% de prontidão').join(' / ')
+ else if(i===-3)reply=mayaReply44('emprego')
+ if(/^(oi|ola|bom dia|boa tarde|boa noite)\b/.test(t))reply='Olá, presidente! '+reply
+ if(/^(obrigad|valeu)/.test(t))reply='À disposição, presidente.'
+ note37(i,text,true);note37(i,reply);chat37(i)
+}
