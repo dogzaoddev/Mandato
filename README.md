@@ -118,3 +118,9 @@ Em Mais → Poder e crises, o Conselho reúne os alertas da Maya, os acordos com
 A aba Nuclear usa um indicador fictício de progresso e simula decisões políticas, inspeções, sanções e desarmamento. A ANEC continua dedicada à energia civil. Em Diplomacia, acompanhe ultimatos, novos governos e blocos econômicos. A memória da partida inclui compromissos e ajuda internacional. A baixa lealdade pode provocar vazamentos de conversas marcadas como reservadas no próprio jogo.
 
 No WhatsApp, abra Grupos. Em Mundo e presidência → Megaprojetos, confira as obras e o progresso no mapa. Os nomes, declarações e cenários representam uma simulação local por regras. Teste de integração em test-strategy.py.
+
+## Versão 47
+
+O botão Renovar acesso abre a página de renovação na janela atual do PWA. A hospedagem exige autenticação no navegador do proprietário. Após o retorno, a conta verifica as gravações pendentes. Uma sessão expirada do Mandato pede novo login no jogo. Se a hospedagem estiver inacessível, mantenha os dados do app e abra o link de renovação no mesmo perfil do Chrome.
+
+Cada envio possui um recibo para reconhecer a gravação após uma queda de conexão. O app serializa envios por vínculo entre abas com Web Locks quando disponível. Alterações divergentes continuam exigindo revisão. O teste test-renew.py simula os dois tipos de expiração e o caso em que a resposta de uma gravação se perde.

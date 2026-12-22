@@ -4,12 +4,12 @@ with sync_playwright() as w:
  b=w.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
  p=b.new_page(viewport={'width':360,'height':760})
  p.goto('http://localhost:3000/atualizar.html?cadastro')
- p.wait_for_url('**/?v=46')
+ p.wait_for_url('**/?v=47')
  def click(t):p.locator('button:visible').filter(has_text=t).first.click()
  def error(t):
   click('Criar conta')
   p.locator('#err40').filter(has_text=t).wait_for()
- p.get_by_text('Criar conta · v46').wait_for()
+ p.get_by_text('Criar conta · v47').wait_for()
  p.fill('#user40','nome inválido')
  error('Escolha um usuário')
  user='test'+uuid.uuid4().hex[:10]

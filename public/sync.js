@@ -2,7 +2,7 @@
 const account40=()=>localStorage.getItem('mandato.user')
 const link40=(k,user=account40())=>'mandato.sync.'+user+'.'+k
 const meta40=k=>JSON.parse(localStorage.getItem(link40(k))||'null')
-let pending40=new Map(),running40=new Set(),remote40=[]
+let pending40=new Map(),running40=new Map(),remote40=[]
 async function request40(op,data={}){
  const controller=new AbortController()
  const timeout=setTimeout(()=>controller.abort(),25000)
@@ -33,17 +33,48 @@ function queue40(k){
  pending40.set(k,setTimeout(()=>push40(k),350))
  paintSync40()
 }
-async function push40(k){
- const m=meta40(k),key=link40(k),raw=localStorage.getItem(k)
- if(!raw||!account40()||!m?.dirty||m.conflict||running40.has(key))return
+// Uma gravação por vínculo, inclusive com duas abas abertas.
+function push40(k){
+ const key=link40(k)
+ if(running40.has(key))return running40.get(key)
+ const write=()=>key===link40(k)?send47(k,key):undefined
+ const job=(navigator.locks?navigator.locks.request(key,write):Promise.resolve().then(write))
+  .finally(()=>running40.delete(key))
+ running40.set(key,job)
+ return job
+}
+async function send47(k,key){
+ const m=meta40(k),raw=localStorage.getItem(k)
+ if(!raw||!account40()||!m?.dirty||m.conflict)return
  clearTimeout(pending40.get(k))
  pending40.delete(k)
- running40.add(key)
  delete m.pause
  delete m.retryAt
  try{
-  const result=await request40('put',{id:m.id,rev:m.rev,save:JSON.parse(raw)})
-  m.failures=0;m.rev=result.rev;m.dirty=localStorage.getItem(k)!==raw;m.error=''
+  // Se o servidor gravou antes de uma interrupção, reconheça o recibo
+  // anterior sem descartar alterações locais feitas durante a queda.
+  if(m.receipt){
+   const remote=await request40('get',{id:m.id})
+   if(remote.rev!==m.rev){
+    if(remote.rev!==m.rev+1||remote.save?.receipt47!==m.receipt)throw 409
+    m.rev=remote.rev
+    if(remote.save.saved===JSON.parse(raw).saved){
+     const saved={...remote.save}
+     delete saved.receipt47
+     if(JSON.stringify(saved)===raw)m.dirty=false
+    }
+   }
+  }
+  if(key!==link40(k)||meta40(k)?.id!==m.id)return
+  if(m.dirty){
+   m.receipt=crypto.randomUUID()
+   localStorage.setItem(key,JSON.stringify(m))
+   const result=await request40('put',{id:m.id,rev:m.rev,save:{...JSON.parse(raw),receipt47:m.receipt}})
+   m.rev=result.rev
+  }
+  delete m.receipt
+  m.confirmed=Date.now()
+  m.failures=0;m.dirty=localStorage.getItem(k)!==raw;m.error=''
  }catch(code){
   m.conflict=code===409
   m.pause=code===401||code===413||code===400||code==='access'
@@ -55,7 +86,6 @@ async function push40(k){
    setTimeout(()=>{if(key===link40(k)&&meta40(k)?.retryAt===m.retryAt&&navigator.onLine&&!document.hidden)push40(k)},delay)
   }
  }
- running40.delete(key)
  const current=JSON.parse(localStorage.getItem(key)||'null')
  if(current?.id!==m.id||current.rev>m.rev)return
  localStorage.setItem(key,JSON.stringify(m))
@@ -63,10 +93,10 @@ async function push40(k){
  paintSync40()
 }
 function login40(message='',create=false){
- const old=$('#user40')?.value||''
+ const old=$('#user40')?.value||(!create&&account40())||''
  const primary=create?'Criar conta':'Entrar'
  const secondary=create?'Já tenho conta · Entrar':'Criar conta'
- show(create?'Criar conta · v46':'Entrar · v46','<p>Use o mesmo usuário e senha nos dois aparelhos.</p><form id="auth42"><label for="user40">Nome de usuário</label><input autocomplete="username" autocapitalize="none" spellcheck="false" id="user40" placeholder="Ex. presidente_01"><small>3 a 32 caracteres. Use letras sem acento, números, ponto, hífen ou sublinhado.</small><label for="pw40">Senha</label><input type="password" id="pw40" autocomplete="'+(create?'new-password':'current-password')+'" placeholder="10 a 128 caracteres"><small>Guarde a senha. Não há recuperação por e-mail.</small><p id="err40" role="status" style="color:var(--gold)">'+message+'</p><div class="actions"><button type="submit" class="gold wide">'+primary+'</button></div></form>'+btn(secondary,'login40(undefined,'+(!create)+')','link wide'))
+ show(create?'Criar conta · v47':'Entrar · v47','<p>Use o mesmo usuário e senha nos dois aparelhos.</p><form id="auth42"><label for="user40">Nome de usuário</label><input autocomplete="username" autocapitalize="none" spellcheck="false" id="user40" placeholder="Ex. presidente_01"><small>3 a 32 caracteres. Use letras sem acento, números, ponto, hífen ou sublinhado.</small><label for="pw40">Senha</label><input type="password" id="pw40" autocomplete="'+(create?'new-password':'current-password')+'" placeholder="10 a 128 caracteres"><small>Guarde a senha. Não há recuperação por e-mail.</small><p id="err40" role="status" style="color:var(--gold)">'+message+'</p><div class="actions"><button type="submit" class="gold wide">'+primary+'</button></div></form>'+btn(secondary,'login40(undefined,'+(!create)+')','link wide'))
  $('#user40').value=old
  $('#auth42').onsubmit=e=>{e.preventDefault();auth40(create)}
 }
@@ -89,8 +119,8 @@ async function auth40(create){
    localStorage.setItem('mandato.user',user)
   }catch{return status.textContent='A conta existe, mas não foi possível salvar a sessão. Libere espaço e use Entrar.'}
   paintSync40()
-  retry45(true)
-  cloud40()
+  await retry45(true)
+  if(status.isConnected)cloud40()
  }catch(code){
   if(code==='access'){
    status.textContent='Acesso ao servidor expirou ou foi bloqueado. Reabra o Mandato no navegador com sua sessão do ChatGPT.'
@@ -111,22 +141,36 @@ function logout40(){
 async function cloud40(){
  if(!account40())return login40()
  const active=!document.body.classList.contains('opening')
+ const user=account40()
  show('Conta · '+escapeText(account40()),(active?btn('☁ '+syncLabel40(),'bind40()','gold wide sync40'):'')+'<p>Para trocar de aparelho, feche o jogo no primeiro depois de sincronizar. No outro, abra a partida abaixo.</p><div id="cloud40">Consultando…</div>'+btn('Sair da conta','logout40()','link'))
  const pane=$('#cloud40')
  try{
+  await retry45(true)
+  if(!pane.isConnected||user!==account40())return
   const {items}=await request40('list')
-  if(!pane.isConnected)return
-  retry45(true)
+  if(!pane.isConnected||user!==account40())return
   remote40=items
-  if($('#cloud40'))$('#cloud40').innerHTML=items.map((o,j)=>btn(escapeText(o.name)+' · '+date(o.m)+' · Abrir','pull40('+j+')','card')).join('')||'<p>Abra uma partida local e toque em Vincular partida no menu Mais.</p>'
+  const linked=Object.keys(localStorage).filter(k=>k.startsWith(prefix)&&meta40(k))
+  const pending=linked.filter(k=>meta40(k).dirty)
+  const status=pending.length?pending.length+' partida(s) pendente(s).':linked.length?'Envios locais em dia.':'Conectado ao servidor.'
+  pane.innerHTML='<p role="status">'+status+'</p>'+pending.map(k=>btn(escapeText(JSON.parse(localStorage.getItem(k)).name)+' · '+(meta40(k).conflict?'Revisar versões':meta40(k).error||'Enviar agora'),'pending47('+linked.indexOf(k)+')','card')).join('')+
+   (items.map((o,j)=>btn(escapeText(o.name)+' · '+date(o.m)+' · revisão '+o.rev+' · Abrir','pull40('+j+')','card')).join('')||'<p>Abra uma partida local e toque em Vincular partida no menu Mais.</p>')
+  window.pending47=j=>meta40(linked[j])?.conflict?conflict40(linked[j]):push40(linked[j]).then(cloud40)
  }catch(code){
-  if(!pane.isConnected)return
+  if(!pane.isConnected||user!==account40())return
   if(code===401)return login40('Sessão do jogo expirada. Entre novamente para enviar o progresso local.')
+  if(code==='access'&&active){
+   const button=modal.querySelector('button.sync40')
+   button.textContent='☁ Renovar acesso'
+   button.onclick=()=>renew47()
+  }
   pane.innerHTML=recovery45(code,'cloud40()')
  }
 }
 async function bind40(){
  let m=meta40(slot)
+ if(m?.error==='Renovar acesso')return renew47()
+ if(m?.error==='Entre novamente')return login40('Entre novamente para sincronizar esta partida.')
  if(m?.conflict)return conflict40(slot)
  if(!m)localStorage.setItem(link40(slot),JSON.stringify({rev:0,id:crypto.randomUUID()}))
  persist();await push40(slot);cloud40()
@@ -142,6 +186,7 @@ async function download40(id,k){
  try{
   const r=await request40('get',{id})
   if(!r.save)throw 404
+  delete r.save.receipt47
   if(k&&meta40(k)?.dirty&&meta40(k).rev!==r.rev)return conflict40(k)
   if(k&&meta40(k)?.dirty){modal.close();return loadSlot(k)}
   k=k||prefix+crypto.randomUUID()
@@ -158,6 +203,11 @@ async function resume40(k){
  const m=meta40(k)
  if(!m||!account40()||!navigator.onLine)return loadSlot(k)
  try{
+  if(m.dirty&&!m.conflict){
+   await push40(k)
+   if(meta40(k)?.conflict)return conflict40(k)
+   return loadSlot(k)
+  }
   const r=await request40('list'),remote=r.items.find(it=>it.id===m.id)
   if(remote&&remote.rev!==m.rev)return m.dirty?conflict40(k):download40(m.id,k)
  }catch{}
@@ -165,23 +215,53 @@ async function resume40(k){
 }
 function recovery45(code,retry){
  const message=!navigator.onLine?'Sem conexão com o servidor de atualização e sincronização. Reconecte o aparelho.':
- code==='access'?'O acesso ao endereço do jogo expirou ou foi bloqueado. Abra o link abaixo no mesmo navegador e entre no ChatGPT se solicitado.':
+ code==='access'?'A hospedagem pede acesso pelo ChatGPT. Toque em Renovar acesso e use o mesmo perfil do Chrome do aplicativo. Se aparecer 401, abra o link do jogo pela conversa no ChatGPT. Ao voltar, o envio será conferido.':
  code==='cache'?'Não foi possível instalar o pacote offline. Verifique o espaço disponível.':
  'O servidor não respondeu. Se o jogo estiver suspenso, reabra o link do Mandato pelo ChatGPT.'
  return '<p>'+message+' Seus dados locais foram mantidos.</p>'+btn('Tentar novamente',retry,'gold wide')+
- (navigator.onLine?'<p><a class="worldLink" href="./atualizar.html?renovar" target="_blank" rel="noopener">Renovar acesso ao jogo ↗</a></p>':'')
+ (navigator.onLine?'<p><a class="worldLink" href="./atualizar.html?renovar" onclick="event.preventDefault();renew47()">Renovar acesso ao jogo ↗</a></p>':'')
 }
-function retry45(force=false){
+async function retry45(force=false){
+ const jobs=[]
  if(!account40()||!navigator.onLine||document.hidden)return
  for(const k of Object.keys(localStorage)){
   if(!k.startsWith('mandato.slot.'))continue
   const m=meta40(k)
-  if(m?.dirty&&!m.conflict&&(!m.pause||force&&['Renovar acesso','Entre novamente'].includes(m.error))&&(force||!(m.retryAt>Date.now())))push40(k)
+  if(m?.dirty&&!m.conflict&&(!m.pause||force&&['Renovar acesso','Entre novamente'].includes(m.error))&&(force||!(m.retryAt>Date.now())))jobs.push(push40(k))
  }
+ await Promise.all(jobs)
 }
-addEventListener('online',()=>retry45(true))
+function renew47(){
+ if(!navigator.onLine)return toast('Conecte o aparelho à internet para renovar o acesso.')
+ if(!document.body.classList.contains('opening')){
+  try{persist()}catch{return toast('Libere espaço antes de continuar.')}
+ }
+ // Navegação direta fora do cache. O Android pode bloquear uma nova aba no PWA.
+ const url=new URL('./atualizar.html?renovar',location.href)
+ location.assign(url.href)
+}
+let lastProbe47=0
+function reconnect47(){
+ if(document.hidden||!navigator.onLine||!account40())return
+ if(modal.open&&$('#cloud40 a[href*="renovar"]'))return cloud40()
+ retry45(true)
+}
+addEventListener('online',reconnect47)
+addEventListener('focus',reconnect47)
+addEventListener('storage',event=>{
+ if(event.key?.startsWith('mandato.sync.'))paintSync40()
+ if(event.key==='mandato.token'&&event.newValue)reconnect47()
+})
+// A sessão da hospedagem pode voltar sem disparar o evento online.
+setInterval(async()=>{
+ if(document.hidden||!navigator.onLine||!account40()||Date.now()-lastProbe47<60000)return
+ const paused=Object.keys(localStorage).some(k=>k.startsWith(prefix)&&meta40(k)?.error==='Renovar acesso')
+ if(!paused)return
+ lastProbe47=Date.now()
+ try{await request40('list');reconnect47()}catch{}
+},15000)
 addEventListener('pageshow',()=>retry45(true))
 document.addEventListener('visibilitychange',()=>{
- if(!document.hidden)return retry45(true)
+ if(!document.hidden)return reconnect47()
  if(typeof slot!=='undefined'&&slot&&meta40(slot)?.dirty&&!meta40(slot)?.pause)push40(slot)
 })
