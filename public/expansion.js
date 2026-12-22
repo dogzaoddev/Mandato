@@ -28,7 +28,7 @@ function hub37(i=-1){if(i===1)return phoneHome();modal.close();tab=27;filter=i+1
 function expansionPage(){
  if(filter)return btn('‹ Mundo e presidência','hub37()','link')+'<h2>'+section37[filter-1]+'</h2>'+[paper37,phoneHome,()=>works37(false),()=>works37(true),forces37,constitution37,climate37,ranking37,memory37][filter-1]()
  const e=expansion()
- return '<div class="mast37"><small>MANDATO　/　46</small><h2>'+country37()+'</h2>'+forms37[charter().form]+' · '+tier37()+'</div>'+btn('Explorar mapa mundial ↗','go(0);flyTo(9)','gold wide')+section37.map((n,i)=>btn('<small>0'+(i+1)+'</small>　'+n+(i===1&&e.unread?' • '+e.unread:i===6&&e.alert?' • Alerta':'')+'　›','hub37('+i+')','card')).join('')
+ return '<div class="mast37"><small>MANDATO　/　48</small><h2>'+country37()+'</h2>'+forms37[charter().form]+' · '+tier37()+'</div>'+btn('Explorar mapa mundial ↗','go(0);flyTo(9)','gold wide')+section37.map((n,i)=>btn('<small>0'+(i+1)+'</small>　'+n+(i===1&&e.unread?' • '+e.unread:i===6&&e.alert?' • Alerta':'')+'　›','hub37('+i+')','card')).join('')
 }
 const forms37=['República','Monarquia constitucional','Monarquia absoluta','Federação parlamentar']
 const country37=()=>charter().name||'Brasil'
@@ -70,7 +70,7 @@ function memory37(){
  return '<h3>Bancadas</h3>'+partiesNames.map((n,i)=>'<p>'+n+' · '+(e.sides[i]||'Independente')+' · '+world().parties[i]+'%</p>').join('')+'<h3>Governos anteriores</h3>'+(r.press.map(h=>'<p>'+escapeText(h.name)+' · '+h.score+'% de aprovação · '+h.laws+' leis</p>').join('')||'<p>Primeiro mandato</p>')+'<h3>Relações pessoais</h3><p>Acordos, ajuda e rupturas pesam nas negociações privadas e no apoio anual.</p>'+Object.keys(e.mem).map(i=>'<article>'+cn(i)+' · '+(world().leaders[i]||presidents[i])+contactButton(+i)+e.mem[i].events.join('<br>')+'</article>').join('')
 }
 const aides37=['Casa Civil','Alto Comando','Conselho empresarial','ABIN']
-const who37=i=>group46(i)?groupNames46[-i-6]:i===-5?'Maya · Assessora':i<=-10?firms44[firmIndex44(i)][0]:i<0?aides37[-i-1]:(world().leaders[i]||presidents[i])+' · '+cn(i)
+const who37=i=>private48(i)?people48[index48(i)][0]:group46(i)?groupNames46[-i-6]:i===-5?'Maya · Assessora':i<=-10?firms44[firmIndex44(i)][0]:i<0?aides37[-i-1]:(world().leaders[i]||presidents[i])+' · '+cn(i)
 function note37(i,t,mine=false){
  const e=expansion(),q=e.threads[i]??=[]
  e.phoneSeq=(e.phoneSeq||0)+1
@@ -78,6 +78,7 @@ function note37(i,t,mine=false){
  if(q.length>24)q.shift()
 }
 function brief37(i){
+ if(private48(i))return i===-34?people48[4][2]:i===contact48(backstage().offer)&&backstage().offer!=null?people48[index48(i)][2]:people48[index48(i)][1]+" · Toque para conversar"
  if(group46(i))return groupBrief46(i)
  if(i===-5)return mayaReply44('')
  if(i<=-10)return briefFirm44(firmIndex44(i))

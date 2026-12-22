@@ -29,6 +29,7 @@ function tick(){
  if(document.hidden||modal.open||document.body.classList.contains('opening'))return
  const label=$('#countdown')
  if(!label)return
+ check48()
  outreach44()
  if(!clockStatus()){
   campaignTick()

@@ -91,3 +91,8 @@ h2,h3{color:#fff2da}button.gold{background:linear-gradient(155deg,#ffe69d,#edba5
 article.focus46{background:linear-gradient(115deg,#0b403e,#132c41);color:#fff;border:1px solid #38726d;border-radius:16px;padding:16px}
 .focus46 small{color:#f4cf84;letter-spacing:1.2px}.focus46 button{margin-top:7px}
 .writing46{color:#08775b;font-style:italic}.bubble38[hidden]{display:none}
+.terms48{padding:5px 8px;font-size:11px;color:#44554f;line-height:1.35}
+.private48 .bubble38{white-space:pre-line;overflow-wrap:anywhere}
+.waChat:has(.private48) .choices38 button{color:#076951}
+.waChat:has(.private48) .choices38 button[onclick*="report"]{color:#a23434}
+.waChat:has(.private48) .choices38 button[onclick*="accept"]{background:#076951;color:#fff}

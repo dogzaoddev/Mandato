@@ -219,7 +219,7 @@ function outreach44(){
  c.seconds=140+Math.floor(Math.random()*101)
  const e=phoneState()
  const pool=firms44.map((_,i)=>i).filter(i=>!site44(i).asked&&site44(i).stage==='open')
- const waiting=Object.keys(e.badges).filter(id=>id<=-10&&e.badges[id]).length
+ const waiting=Object.keys(e.badges).filter(id=>business48(+id)&&e.badges[id]).length
  if(waiting>=3)return
  if(pool.length&&(!c.lastCall||Math.random()<.65)){
   const i=pick(pool)

@@ -124,3 +124,9 @@ No WhatsApp, abra Grupos. Em Mundo e presidência → Megaprojetos, confira as o
 O botão Renovar acesso abre a página de renovação na janela atual do PWA. A hospedagem exige autenticação no navegador do proprietário. Após o retorno, a conta verifica as gravações pendentes. Uma sessão expirada do Mandato pede novo login no jogo. Se a hospedagem estiver inacessível, mantenha os dados do app e abra o link de renovação no mesmo perfil do Chrome.
 
 Cada envio possui um recibo para reconhecer a gravação após uma queda de conexão. O app serializa envios por vínculo entre abas com Web Locks quando disponível. Alterações divergentes continuam exigindo revisão. O teste test-renew.py simula os dois tipos de expiração e o caso em que a resposta de uma gravação se perde.
+
+## Versão 48
+
+Bastidores fica no WhatsApp presidencial. Abra o filtro Bastidores ou o atalho de mesmo nome no Gabinete. Uma mensagem do contato inicia cada rodada. Responda “Pode falar”, peça detalhes ou pergunte pelo prazo. As respostas rápidas e comandos explícitos como “aceito”, “recuso” e “denunciar” registram decisões. Perguntas não confirmam um acordo. As conversas são fictícias e ficam na partida.
+
+A assessora jurídica Lívia Reis informa o patrimônio pessoal, as apurações e o histórico pelo chat. Para iniciar uma proposta, procure um contato disponível e confirme o envio. A antiga proposta de financiamento eleitoral agora altera o apoio empresarial. O teste test-private.py cobre a migração de partidas, denúncias, expiração, decisões e retomada offline.
