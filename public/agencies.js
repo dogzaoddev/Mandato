@@ -35,7 +35,7 @@ function agencyPage(){
  const panel=selected===0?'<article class="hq"><small>ADE · DEFESA</small>'+industryPage()+btn('Identidade militar','hub37(4)','worldLink')+btn('Alto comando','desk(2)','link')+'</article>':selected===5?btn('Exploração espacial','hub37(3)','worldLink')+networkPanel():selected===6?observerPanel():''
  if(device52)return agency52(selected)+panel
  const tabs=agencySections.map(([name],i)=>btn(name,'agencyTab('+i+')',filter===i?'active':'')).join('')
- return '<div class="row"><h2>Agências federais</h2><small>v53</small></div><div class="agencyTabs">'+tabs+'</div>'+agencyLinks51(selected)+agencyCard51(selected)+panel
+ return '<div class="row"><h2>Agências federais</h2><small>v54</small></div><div class="agencyTabs">'+tabs+'</div>'+agencyLinks51(selected)+agencyCard51(selected)+panel
 }
 function directory51(){
  const total=agencies.filter((_,i)=>done(i)).length+Number(!!s.dev.atomic)

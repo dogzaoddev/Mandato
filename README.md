@@ -170,3 +170,9 @@ Abra **Celular → Pulso → Influenciadores** ou busque “influenciadores” n
 O primeiro convite chega no mês seguinte. Outras edições são propostas a cada quatro meses se houver contato disponível e nenhuma entrevista pendente. Em **WhatsApp → Influenciadores**, também é possível sugerir uma pauta. Aceitar inicia a gravação. A próxima mensagem será publicada no Pulso, salvo se a participação for cancelada antes do envio.
 
 Os posts aguardam a fila do Pulso. A cada três meses, uma campanha pode alterar a aprovação na entrega da publicação, em até dois pontos percentuais. A posição muda com leis, respostas, entrevistas e aprovação. Todos esses dados pertencem à partida. Execute `python test-creators.py` com o servidor local para testar as interações e o retorno offline.
+
+## Gemini no WhatsApp · v54
+
+Defina GEMINI_API_KEY no processo do servidor. Para desenvolvimento privado, há suporte opcional ao arquivo .mandato.env no diretório pai do projeto, com a linha GEMINI_API_KEY= seguida do valor. Mantenha esse arquivo fora do Git, com acesso restrito ao proprietário. GEMINI_MODEL permite trocar o modelo padrão gemini-2.5-flash-lite.
+
+Em Celular → Configurações → Gemini no WhatsApp, entre na conta e ative por aparelho. A integração envia ao Google até oito mensagens, contato, indicadores e resposta local sugerida. O modelo só fornece texto. Grupos, bastidores, canais especiais e influenciadores usam o sistema local. Falhas de rede e de cota também usam respostas locais. A chave é compartilhada por todas as contas autenticadas que ativarem o recurso. O servidor limita a cinco pedidos por minuto por conta, dez por minuto e cem por dia no total por processo, com reinício dos limites ao reiniciar o servidor. Restrinja o acesso ao servidor e configure cotas no Google antes de disponibilizar para outras pessoas.

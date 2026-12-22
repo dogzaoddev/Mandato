@@ -66,10 +66,15 @@ function chat37(i){
  if(tab===2||tab===1||tab===4||tab===27&&!filter)render()
  const choices=i>=0?['Visita reservada','Pacto científico secreto · 3 bi','Cobrar concessões']:[['Receber ministro'],['Autorizar exercício · 2 bi'],['Aprovar incentivo · 2 bi'],['Solicitar mediação']][-i-1]||[]
  const status=muted49(i)?'Contato bloqueado':creator53(i)?shows53[-60-i]:special49(i)?role49(i)[1]:private48(i)?people48[index48(i)][1]:group46(i)?'Grupo presidencial':i>=0?affinity37(i)+' · Confiança '+clamp(s.countries[i][1]+bond37(i)*4)+'%':business48(i)?'Projeto empresarial fictício':'Linha direta · Governo'
- const history=e.threads[i].map((m,k,q)=>(m.date!==q[k-1]?.date?'<div class="day38">'+m.date+'</div>':'')+'<div class="bubble38 '+(m.mine?'mine38':'')+'">'+escapeText(m.t)+'<small>'+(m.time||'')+(m.mine?' ✓✓':'')+'</small></div>').join('')
+ const history=e.threads[i].map((m,k,q)=>(m.date!==q[k-1]?.date?'<div class="day38">'+m.date+'</div>':'')+'<div class="bubble38 '+(m.mine?'mine38':'')+'">'+escapeText(m.t)+'<small>'+(m.time||'')+(m.source54?' · '+m.source54:'')+(m.mine?' ✓✓':'')+'</small></div>').join('')
  const decisions=muted49(i)?btn('Desbloquear','block49('+i+')'):creator53(i)?tools53(-60-i):chatTools49(i)+(special49(i)?'':private48(i)?info48(i)+controls48(i):(i===-1?btn("Conselho","panel46()"):"")+(group46(i)?groupButtons46(i):i===-5?meetingButtons46()+btn('Conselho','panel46()')+btn('Instituições','trust44()')+btn('Ideias de lei','modal.close();go(9)')+btn('Empresas','modal.close();go(29)'):business48(i)?companyButtons44(firmIndex44(i)):e.last[i]===s.m?'Próxima decisão em '+date(s.m+1):i===-4&&!done(6)?'Implante a ABIN para solicitar mediação.':'Decisão mensal'+(i>=0?' · Pacto exige 60% de confiança':'')+'<div>'+(i>=0&&!blocked(i)&&!(council44().pitches[i]>s.m)?btn('Negociar investimento','offerTrade44('+i+')'):'')+choices.concat('Recusar').map((t,k)=>btn(t,'answer37('+i+','+(k===choices.length?3:k)+')')).join('')+'</div>'))
  phoneFrame('<div class="waBar">'+btn('‹','phoneList()')+avatar38(i)+'<div><strong>'+who37(i)+'</strong><small>'+status+'</small></div><button class="more49" aria-label="Opções da conversa" onclick="options49('+i+')">⋮</button></div><div id="history38">'+history+(business48(i)?proposal44(firmIndex44(i)):'')+'</div><div class="choices38">'+decisions+'</div><form class="write38" onsubmit="event.preventDefault();send38('+i+')"><input id="msg38" aria-label="Mensagem" maxlength="320" placeholder="Mensagem" autocomplete="off" required><button aria-label="Enviar mensagem">➤</button></form>','waChat')
- const el=$('#history38');el.scrollTop=el.scrollHeight
+ const el=$('#history38');el.dataset.contact=i
+ if(pending54.has(e.threads[i])){
+  el.insertAdjacentHTML('beforeend','<div class="bubble38">Digitando…</div>')
+  $('#msg38').disabled=true
+ }
+ el.scrollTop=el.scrollHeight
  el.classList.add('chat49')
  if(muted49(i))$('#msg38').disabled=true
  if(creator53(i))el.classList.add('creatorChat53')
@@ -77,7 +82,7 @@ function chat37(i){
 }
 function send38(i){
  const text=$('#msg38').value.trim()
- if(!text||muted49(i))return
+ if(!text||muted49(i)||pending54.has(expansion().threads[i]))return
  if(creator53(i))return message53(-60-i,text)
  if(private48(i))return reply48(i,null,text)
  const t=normalize(text)
@@ -98,6 +103,47 @@ function send38(i){
  if(i===-41||/sigilo|confidencial|reservad|segredo/.test(t))strategy46().secret={m:s.m,text:'Mensagem reservada para '+who37(i)+' — '+text.slice(0,130)}
  const lines=conversation49(i,t,reply)
  note37(i,text,true)
+ if(enabled54()&&navigator.onLine&&!special49(i)&&!group46(i))return reply54(i,lines)
  lines.forEach(line=>note37(i,line))
  chat37(i);animate49(lines.length)
+}
+
+function enabled54(){
+ return !!account40()&&localStorage.getItem('mandato.gemini.'+account40())==='on'
+}
+async function settings54(){
+ show('Gemini no WhatsApp','<p>Consultando servidor…</p><div id="ai54"></div>')
+ const el=$('#ai54')
+ let msg='Entre na Conta Mandato para consultar a IA.',ready=false
+ if(account40())try{
+  ready=(await request40('aiStatus')).configured
+  msg=ready?'Chave detectada. A primeira conversa testa o acesso ao Google.':'Chave ausente no servidor atual.'
+ }catch(e){msg=e===401?'Entre novamente na sua conta.':'Servidor de IA indisponível ou desatualizado.'}
+ if(!el?.isConnected)return
+ show('Gemini no WhatsApp','<p>'+msg+'</p><p>Ao ativar, o Google recebe as últimas 8 mensagens da conversa, o nome do contato, indicadores do jogo e a sugestão de resposta local. Evite dados pessoais. Pode haver cobrança pela API.</p><p>Entrevistas e bastidores continuam locais. Se a IA falhar, o jogo usa a resposta local.</p>'+((ready||enabled54())?btn(enabled54()?'Desativar neste aparelho':'Ativar neste aparelho','toggle54()','gold wide'):''))
+}
+function toggle54(){
+ localStorage.setItem('mandato.gemini.'+account40(),enabled54()?'off':'on')
+ modal.close();render()
+}
+const pending54=new WeakSet()
+async function reply54(i,lines){
+ const game=s,saveKey=slot,user=account40(),thread=expansion().threads[i],last=thread.at(-1)
+ pending54.add(thread)
+ chat37(i)
+ const context=JSON.stringify({contato:who37(i),data:date(s.m),aprovacao:approval(),tesouro:treasury(),apoio:i>=0?s.countries[i][1]:undefined,mensagens:thread.slice(-8).map(m=>[m.mine?'Presidência':'Contato',m.t.slice(0,360)]),respostaLocal:lines.join(' ').slice(0,600)})
+ let reply
+ try{reply=(await request40('aiChat',{context})).answer}catch{}
+ pending54.delete(thread)
+ if(s!==game||slot!==saveKey||thread.at(-1)!==last||muted49(i))return
+ const here=modal.open&&$('#history38')?.dataset.contact===String(i)
+ if(!enabled54()||account40()!==user)reply=null
+ for(const line of reply?[reply]:lines){
+  if(here)note37(i,line)
+  else incoming38(i,line)
+  thread.at(-1).source54=reply?'Gemini':'Local'
+ }
+ persist()
+ if(here)chat37(i)
+ else if(modal.open&&$('#rows38'))phoneRows()
 }

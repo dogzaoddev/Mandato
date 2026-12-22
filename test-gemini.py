@@ -1,0 +1,47 @@
+from playwright.sync_api import sync_playwright
+w=sync_playwright().start()
+b=w.chromium.launch_persistent_context('',executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+p=b.new_page();p.set_viewport_size({'width':390,'height':844})
+p.on('pageerror',lambda e:print('error',e))
+p.set_default_timeout(3000)
+c=p.context.new_cdp_session(p)
+c.send('Page.enable')
+p.goto('http://localhost:3000')
+p.wait_for_timeout(600)
+print(c.send('Page.getInstallabilityErrors'),c.send('Page.getAppManifest')['errors'],p.evaluate('!!navigator.serviceWorker.controller'))
+def click(t):p.locator('button:visible').filter(has_text=t).first.click()
+def create(name):
+ p.fill('#president',name);click("Receber")
+ assert p.locator('.priority').count()==3
+p.clock.install()
+create('Joana')
+click('Assumir')
+errors=[]
+p.on('pageerror',lambda e:errors.append(str(e)))
+from unittest.mock import patch,MagicMock
+import sys
+sys.path.insert(0,'public/..')
+import gemini
+with patch.object(gemini,'api_key',return_value='dummy'),patch.object(gemini.urllib.request,'urlopen') as remote:
+ remote.return_value.__enter__.return_value.read.return_value=b'{"candidates":[{"content":{"parts":[{"text":"Teste"}]}}]}'
+ assert gemini.chat('demo','oi')==(200,{'answer':'Teste'})
+assert p.request.post('http://localhost:3000/api/save',data={'op':'aiChat','context':'oi'}).status==401
+ev=p.evaluate
+ev("localStorage.setItem('mandato.user','teste');chat37(-5)")
+def mock(route):
+ op=route.request.post_data_json['op']
+ route.fulfill(json={'configured':True} if op=='aiStatus' else {'answer':'Resposta simulada do modelo.'})
+p.route('**/api/save',mock)
+ev("settings54()")
+click('Ativar neste aparelho')
+ev('chat37(-5)')
+p.fill('#msg38','Boa tarde!')
+p.press('#msg38','Enter')
+p.get_by_text('Resposta simulada do modelo.',exact=False).first.wait_for()
+p.unroute('**/api/save')
+p.fill('#msg38','Olá')
+p.press('#msg38','Enter')
+p.wait_for_function("expansion().threads[-5].at(-1).source54==='Local'")
+assert not errors,errors
+print('Gemini OK')
+b.close()

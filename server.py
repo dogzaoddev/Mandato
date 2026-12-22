@@ -1,4 +1,5 @@
 """Mandato. Run behind HTTPS. Only public/ is served."""
+import gemini
 import hashlib, secrets, sqlite3, time, json, re, os, threading
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -62,6 +63,10 @@ class Game(SimpleHTTPRequestHandler):
     row=db.execute('SELECT user FROM sessions WHERE token=? AND expires>?',(token,now)).fetchone()
     if not row:return self.reply(401)
     user=row[0]
+    if op=='aiStatus':return self.reply(200,configured=gemini.status())
+    if op=='aiChat':
+     code,answer=gemini.chat(user,d.get('context'))
+     return self.reply(code,**answer)
     if op=='logout':
      db.execute('DELETE FROM sessions WHERE token=?',(token,))
      return self.reply(200)
