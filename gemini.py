@@ -11,10 +11,20 @@ def api_key():
  return ""
 lock=threading.Lock()
 calls=[]
-def status():
- return bool(api_key())
-def chat(user,context):
- if not status():return 503,{}
+personal={}
+def status(user=None):
+ return bool(personal.get(user) or api_key())
+def configure(user,key):
+ if key is None:
+  personal.pop(user,None)
+  return 200
+ if not isinstance(key,str) or not 24<=len(key)<=256 or not key.isascii() or not key.isalnum() and not key.replace('_','').replace('-','').isalnum():return 400
+ code,_=chat(user,'Responda apenas OK',key)
+ if code==200:personal[user]=key
+ return code
+def chat(user,context,candidate=None):
+ key=candidate or personal.get(user) or api_key()
+ if not key:return 503,{}
  if not isinstance(context,str) or not 1<=len(context)<=5000:return 400,{}
  with lock:
   now=time.monotonic()
@@ -26,12 +36,13 @@ def chat(user,context):
  model=os.getenv('GEMINI_MODEL','').strip() or 'gemini-3.1-flash-lite'
  url='https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent'
  try:
-  req=urllib.request.Request(url,json.dumps(body).encode(),{'Content-Type':'application/json','x-goog-api-key':api_key()})
+  req=urllib.request.Request(url,json.dumps(body).encode(),{'Content-Type':'application/json','x-goog-api-key':key})
   with urllib.request.urlopen(req,timeout=12) as resp:
    parts=json.load(resp)['candidates'][0]['content']['parts']
    answer=' '.join(p.get('text','') for p in parts if not p.get('thought')).strip()
    if answer:return 200,{'answer':answer[:1200]}
  except urllib.error.HTTPError as exc:
+  if candidate and exc.code in (400,403):return 422,{}
   return (429 if exc.code==429 else 502),{}
  except (OSError,ValueError,KeyError,TypeError,IndexError,AttributeError):pass
  return 502,{}

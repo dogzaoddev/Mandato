@@ -49,6 +49,22 @@ p.unroute('**/api/save')
 p.fill('#msg38','Olá')
 p.press('#msg38','Enter')
 p.wait_for_function("expansion().threads[-5].at(-1).source54==='Local'")
+with patch.object(gemini,'api_key',return_value=''),patch.object(gemini,'chat',return_value=(200,{})):
+ assert gemini.configure('one','a'*36)==200 and gemini.status('one') and not gemini.status('two')
+ assert gemini.configure('one',None)==200 and not gemini.status('one')
+def personal(route):
+ d=route.request.post_data_json
+ if d['op']=='aiKey':
+  assert d['key']=='a'*36
+  personal.ready=True
+ route.fulfill(json={'configured':personal.ready,'personal':personal.ready})
+personal.ready=False
+p.route('**/api/save',personal)
+ev("localStorage.removeItem('mandato.gemini.teste');settings54()")
+p.fill('#key56 input','a'*36)
+click('Testar e ativar')
+p.get_by_text('Chave pessoal validada.',exact=False).first.wait_for()
+assert ev('enabled54()') and 'a'*36 not in ev('JSON.stringify(localStorage)')
 assert not errors,errors
 print('Gemini OK')
 b.close()

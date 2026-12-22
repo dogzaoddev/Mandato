@@ -63,7 +63,10 @@ class Game(SimpleHTTPRequestHandler):
     row=db.execute('SELECT user FROM sessions WHERE token=? AND expires>?',(token,now)).fetchone()
     if not row:return self.reply(401)
     user=row[0]
-    if op=='aiStatus':return self.reply(200,configured=gemini.status())
+    if op=='aiStatus':return self.reply(200,configured=gemini.status(user),personal=user in gemini.personal)
+    if op=='aiKey':
+     if 'key' not in d:return self.reply(400)
+     return self.reply(gemini.configure(user,d['key']))
     if op=='aiChat':
      code,answer=gemini.chat(user,d.get('context'))
      return self.reply(code,**answer)
