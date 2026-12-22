@@ -70,7 +70,7 @@ const business48=i=>i<=-10&&i>-10-firms44.length
 const favor48=[1,0,2]
 function intro48(notify=false){
  const b=backstage(),j=b.offer
- if(j==null||b.delivered===b.next||s.m>=b.next)return
+ if(j==null||muted49(contact48(j))||b.delivered===b.next||s.m>=b.next)return
  b.delivered=b.next
  b.opened=false
  const i=contact48(j),q=people48[j]

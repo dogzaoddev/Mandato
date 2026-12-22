@@ -64,7 +64,7 @@ function focusRegion(i){
 }
 function regionPage(){
  const r=republic()
- return btn('Mapa de aprovação ↗','resetView();layer=13;go(0)','gold wide')+'<p>Escolha onde investir. As obras terminam no mês seguinte.</p>'+r.regions.map((u,i)=>btn('<b>'+u.uf+'　'+u.pop+'%</b> · '+u.gov+'<br><small>'+(u.ally?'Base':'Oposição')+' · '+(u.work!=null?localWorks[u.work]+' em obra':u.protest?'Manifestação':'Desemprego '+(100-u.jobs)+'%')+'</small>','regional('+i+')','card')).join('')
+ return btn('Projetos urbanos','hub49(6)','worldLink')+btn('Mapa de aprovação ↗','resetView();layer=13;go(0)','gold wide')+'<p>Escolha onde investir. As obras terminam no mês seguinte.</p>'+r.regions.map((u,i)=>btn('<b>'+u.uf+'　'+u.pop+'%</b> · '+u.gov+'<br><small>'+(u.ally?'Base':'Oposição')+' · '+(u.work!=null?localWorks[u.work]+' em obra':u.protest?'Manifestação':'Desemprego '+(100-u.jobs)+'%')+'</small>','regional('+i+')','card')).join('')
 }
 function regional(i){
  const u=republic().regions[i]
@@ -278,7 +278,7 @@ function classified(title,text){
 function secretPage(){
  const r=republic()
  if(!done(6))return '<article><h3>Relatórios confidenciais</h3><p>Conclua o projeto da ABIN para acessar os dossiês.</p>'+btn('Implantar ABIN','go(10)','gold')+'</article>'
- return btn('Sentinela · Satélites da ABIN','agencyTab(3)','worldLink')+btn('Missões no exterior ↗','go(20)','worldLink')+r.spies.map((a,i)=>'<article><b>'+fieldAgents[i]+' · '+a.xp+' XP</b>'+meter('Confiança',a.trust)+'</article>').join('')+
+ return btn('Central de inteligência','hub49(3)','worldLink')+btn('Sentinela · Satélites da ABIN','agencyTab(3)','worldLink')+btn('Missões no exterior ↗','go(20)','worldLink')+r.spies.map((a,i)=>'<article><b>'+fieldAgents[i]+' · '+a.xp+' XP</b>'+meter('Confiança',a.trust)+'</article>').join('')+
  '<h3>Dossiês</h3><select id="dossier">'+optionsOf(partiesNames.map((n,i)=>[-i-1,n]).concat(neighbors.map((n,i)=>[i,n[1]])))+'</select>'+actions(btn('Consultar','readDossier()'),btn('Contraespionagem · 2 bi','shield29()','gold'))+
  (r.shield>=s.m?'<p>Proteção até '+date(r.shield)+'</p>':'')+r.briefs.map(b=>'<article><small>RESERVADO · '+b.when+'</small><h3>'+escapeText(b.title)+'</h3><p>'+escapeText(b.text)+'</p></article>').join('')
 }

@@ -18,7 +18,7 @@ function headline(title,text,question){
 }
 const partiesNames=['Dep. Rosa Lins','Dep. Alice Bragares','Dep. Paulo Meira']
 const pact=(i,j)=>world().treaties.some(p=>p.i===i&&p.j===j)
-const blocked=i=>annexed(i)||enemy(i)||world().embargo.includes(i)
+const blocked=i=>s.strategy46?.countries[i]?.collective>s.m||annexed(i)||enemy(i)||world().embargo.includes(i)
 const inWar=i=>world().wars.some(c=>c.stage===2&&[c.a,c.b].includes(i))
 function crisisName(c){return cn(c.a)+' × '+cn(c.b)}
 const stages=['Trégua','Tensão','Guerra','Negociação de paz']
@@ -204,7 +204,7 @@ function worldMonth(){
   c.left--
  }
  w.contracts=w.contracts.filter(c=>c.left>0)
- orbitalMonth();regionalMonth();militaryMonth();serviceMonth();intelligenceMonth();backstageMonth();domesticMonth();expansionMonth();councilMonth44();strategyMonth46();follow44();if(s.launchMonth===s.m)setTimeout(()=>scene40(3,'Alcântara'),80)
+ orbitalMonth();regionalMonth();militaryMonth();serviceMonth();intelligenceMonth();backstageMonth();domesticMonth();expansionMonth();councilMonth44();strategyMonth46();national49();follow44();if(s.launchMonth===s.m)setTimeout(()=>scene40(3,'Alcântara'),80)
 }
 function crisisDecision(index,k){
  const w=world(),c=w.wars[index]
@@ -296,6 +296,7 @@ function inviteBloc(i){
  w.members.push(i);headline('Novo aliado • '+cn(i),'O parceiro ingressou no bloco de defesa brasileiro.','Que compromissos assumimos com o novo aliado?');persist();render()
 }
 function embargo(i){
+ if(s.strategy46?.countries[i]?.collective>s.m)return toast('Sanções coletivas até '+date(s.strategy46.countries[i].collective))
  if(annexed(i))return forceDetail(i)
  if(enemy(i))return toast('Negocie a paz para retomar o comércio.')
  const w=world()

@@ -130,3 +130,11 @@ Cada envio possui um recibo para reconhecer a gravação após uma queda de cone
 Bastidores fica no WhatsApp presidencial. Abra o filtro Bastidores ou o atalho de mesmo nome no Gabinete. Uma mensagem do contato inicia cada rodada. Responda “Pode falar”, peça detalhes ou pergunte pelo prazo. As respostas rápidas e comandos explícitos como “aceito”, “recuso” e “denunciar” registram decisões. Perguntas não confirmam um acordo. As conversas são fictícias e ficam na partida.
 
 A assessora jurídica Lívia Reis informa o patrimônio pessoal, as apurações e o histórico pelo chat. Para iniciar uma proposta, procure um contato disponível e confirme o envio. A antiga proposta de financiamento eleitoral agora altera o apoio empresarial. O teste test-private.py cobre a migração de partidas, denúncias, expiração, decisões e retomada offline.
+
+## Presidência Viva · v49
+
+Em Gabinete → Abrir escritório, use os objetos da sala ou acesse as áreas de Defesa, Organização Mundial, Inteligência, Tecnologia, Redes e Cidades. O WhatsApp simula conversas e ligações por texto. As respostas usam regras locais, contexto por contato e indicadores da partida. Não há envio de mensagens para um modelo externo.
+
+Em Mais → Sala de guerra · Patrulhas, escolha uma das 12 regiões, o equipamento e a quantidade. Produzir e enviar são decisões separadas. Cada envio custa 2 bi e retira as unidades do estoque. A missão dura até três meses, com retorno de um mês e manutenção por um ou dois meses. O comando avisa quando as unidades voltam a ficar disponíveis. Recolher antecipa o retorno.
+
+Execute python test-presidency.py com o servidor local na porta 3000 para testar conversas, patrulhas simultâneas, recuperação, votação, projetos e retomada offline.

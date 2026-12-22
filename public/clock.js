@@ -29,6 +29,7 @@ function tick(){
  if(document.hidden||modal.open||document.body.classList.contains('opening'))return
  const label=$('#countdown')
  if(!label)return
+ ring49()
  check48()
  outreach44()
  if(!clockStatus()){
@@ -72,6 +73,7 @@ function updateLight43(){
  const m=lightMinutes43(),mode=light43().mode,h=m/60
  const night=mode?mode===2:h<6||h>=18
  const shade=mode?Number(night):Math.max(0,Math.min(1,(Math.abs(h-12)-5)/2))
+ document.body.style.setProperty('--night49',shade)
  atlas.style.setProperty('--shade',shade)
  atlas.style.setProperty('--dusk',4*shade*(1-shade))
  atlas.classList.toggle('afterDark43',night)

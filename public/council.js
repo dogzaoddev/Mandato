@@ -146,7 +146,7 @@ function councilMonth44(){
   headline(firms44[i][0]+' · inauguração em '+r.uf,men(f.jobs)+' empregos criados.')
  }
  if(s.m%3===1){
-  const i=[6,7,8,9,10,11,12,13,0,1,2,3,4,5].find(i=>c.sites[i].stage==='open'&&!c.sites[i].asked)
+  const i=[6,7,8,9,10,11,12,13,0,1,2,3,4,5].find(i=>!muted49(firmID44(i))&&c.sites[i].stage==='open'&&!c.sites[i].asked)
   if(i!=null){present44(i,true);return}
  }
  if(s.m%3===2){
@@ -198,6 +198,7 @@ function proposal44(i){
  return '<div class="offer44"><b>'+(f.counter?'Contraproposta':'Proposta inicial')+' · '+provinces[f.r]+'</b><strong>'+men(t.jobs)+' vagas em '+t.months+' meses</strong>'+t.label+' · R$ '+t.cost+' bi'+btn('Comparar condições ›','negotiate44('+i+')')+'</div>'
 }
 function alert44(id,preview){
+ if(muted49(id))return
  $('#alert44')?.remove()
  const box=document.createElement('div')
  box.id='alert44'
@@ -218,7 +219,7 @@ function outreach44(){
  if(--c.seconds>0)return
  c.seconds=140+Math.floor(Math.random()*101)
  const e=phoneState()
- const pool=firms44.map((_,i)=>i).filter(i=>!site44(i).asked&&site44(i).stage==='open')
+ const pool=firms44.map((_,i)=>i).filter(i=>!muted49(firmID44(i))&&!site44(i).asked&&site44(i).stage==='open')
  const waiting=Object.keys(e.badges).filter(id=>business48(+id)&&e.badges[id]).length
  if(waiting>=3)return
  if(pool.length&&(!c.lastCall||Math.random()<.65)){

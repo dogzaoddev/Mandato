@@ -32,6 +32,11 @@ function stationDivision(id,i){
 }
 function troopSummary(){
  const all=defense().units,home=all.filter(u=>u.location==null&&!service().orders.some(o=>o.foreign&&o.id===u.id))
+ const active=s.live49?.patrols||[]
+ if(active.length){
+  const away=active.filter(p=>p.phase!==2),total=away.reduce((n,p)=>n+p.qty,0)
+  return '<div class="bulletins">'+btn('<b>Patrulhas</b> · '+total+' em missão · '+(active.filter(p=>p.phase===2).reduce((n,p)=>n+p.qty,0))+' em revisão','hub49(1)')+btn('Divisões ›','barracks()')+'</div>'
+ }
  const count=list=>men(list.reduce((a,u)=>a+u.size,0))
  return '<div class="bulletins">'+btn('<b>BRASIL</b> '+count(home)+'　·　Exterior '+count(all.filter(u=>!home.includes(u))),'overseasMenu()')+btn('Divisões ›','barracks()')+'</div>'
 }

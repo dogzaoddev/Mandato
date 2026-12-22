@@ -32,6 +32,7 @@ p.locator('#alert44 button').first.click()
 assert ev('directors44['+str(i)+']') in p.inner_text('#history38')
 p.fill('#msg38','Tem como reduzir o incentivo?')
 p.press('#msg38','Enter')
+p.clock.fast_forward(3200)
 assert 'Contraproposta' in p.inner_text('.offer44')
 assert ev('site44('+str(i)+').stage==="open"')
 assert not errors,errors

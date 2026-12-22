@@ -1,5 +1,5 @@
 // Telefone da partida. As mensagens ficam no save local.
-const phoneContacts=()=>[-1,-5,-2,-3,-4,-6,-7,-8,...people48.map((_,j)=>contact48(j)),...firms44.map((_,i)=>firmID44(i)),...neighbors.map((_,i)=>i)]
+const phoneContacts=()=>[-1,-5,-2,-3,-4,-6,-7,-8,-40,-41,-42,...people48.map((_,j)=>contact48(j)),...firms44.map((_,i)=>firmID44(i)),...neighbors.map((_,i)=>i)]
 let phoneGroup=0,phoneQuery=''
 function phoneState(){
  const e=expansion()
@@ -16,6 +16,7 @@ function phoneState(){
  return e
 }
 function incoming38(i,t){
+ if(muted49(i))return
  const e=phoneState()
  note37(i,t);e.badges[i]=(e.badges[i]||0)+1;e.unread++
 }
@@ -48,7 +49,7 @@ function phoneRows(){
  $('.filters38').innerHTML=['Todas','Não lidas','Governo','Exterior','Empresas','Grupos','Bastidores'].map((n,j)=>btn(n,'phoneGroup='+j+';phoneRows()',j===phoneGroup?'sel38':'')).join('')
  const last=i=>e.threads[i]?.at(-1)
  const order=i=>(e.badges[i]?1e9:0)+(last(i)?.seq||0)
- $('#rows38').innerHTML=phoneContacts().filter(i=>[true,e.badges[i],i<0&&i>=-5,i>=0,business48(i),group46(i),private48(i)][phoneGroup]&&normalize(who37(i)).includes(normalize(phoneQuery))).sort((a,b)=>order(b)-order(a)).map(i=>{
+ $('#rows38').innerHTML=phoneContacts().filter(i=>[true,e.badges[i],i<0&&i>=-5,i>=0,business48(i),group46(i)||i===-41||i===-42,private48(i)||i===-40][phoneGroup]&&normalize(who37(i)).includes(normalize(phoneQuery))).sort((a,b)=>order(b)-order(a)).map(i=>{
  const m=last(i)
  return btn(avatar38(i)+'<div><strong>'+who37(i)+'</strong><span>'+escapeText(m?.t||(i<0?brief37(i):'Toque para conversar'))+'</span></div><small>'+(m?.time||'')+(e.badges[i]?'<b>'+e.badges[i]+'</b>':'')+'</small>','chat37('+i+')','contact38')
  }).join('')||'<div class="empty38">Nenhuma conversa encontrada.</div>'
@@ -65,16 +66,18 @@ function chat37(i){
  if(badge){if(e.unread)badge.textContent=e.unread;else badge.remove()}
  if(tab===2||tab===1||tab===27&&!filter)render()
  const choices=i>=0?['Visita reservada','Pacto científico secreto · 3 bi','Cobrar concessões']:[['Receber ministro'],['Autorizar exercício · 2 bi'],['Aprovar incentivo · 2 bi'],['Solicitar mediação']][-i-1]||[]
- const status=private48(i)?people48[index48(i)][1]:group46(i)?'Grupo presidencial':i>=0?affinity37(i)+' · Confiança '+clamp(s.countries[i][1]+bond37(i)*4)+'%':business48(i)?'Projeto empresarial fictício':'Linha direta · Governo'
+ const status=muted49(i)?'Contato bloqueado':special49(i)?role49(i)[1]:private48(i)?people48[index48(i)][1]:group46(i)?'Grupo presidencial':i>=0?affinity37(i)+' · Confiança '+clamp(s.countries[i][1]+bond37(i)*4)+'%':business48(i)?'Projeto empresarial fictício':'Linha direta · Governo'
  const history=e.threads[i].map((m,k,q)=>(m.date!==q[k-1]?.date?'<div class="day38">'+m.date+'</div>':'')+'<div class="bubble38 '+(m.mine?'mine38':'')+'">'+escapeText(m.t)+'<small>'+(m.time||'')+(m.mine?' ✓✓':'')+'</small></div>').join('')
- const decisions=private48(i)?info48(i)+controls48(i):(i===-1?btn("Conselho","panel46()"):"")+(group46(i)?groupButtons46(i):i===-5?meetingButtons46()+btn('Conselho','panel46()')+btn('Instituições','trust44()')+btn('Ideias de lei','modal.close();go(9)')+btn('Empresas','modal.close();go(29)'):business48(i)?companyButtons44(firmIndex44(i)):e.last[i]===s.m?'Próxima decisão em '+date(s.m+1):i===-4&&!done(6)?'Implante a ABIN para solicitar mediação.':'Decisão mensal'+(i>=0?' · Pacto exige 60% de confiança':'')+'<div>'+(i>=0&&!blocked(i)&&!(council44().pitches[i]>s.m)?btn('Negociar investimento','offerTrade44('+i+')'):'')+choices.concat('Recusar').map((t,k)=>btn(t,'answer37('+i+','+(k===choices.length?3:k)+')')).join('')+'</div>')
- phoneFrame('<div class="waBar">'+btn('‹','phoneList()')+avatar38(i)+'<div><strong>'+who37(i)+'</strong><small>'+status+'</small></div></div><div id="history38">'+history+(business48(i)?proposal44(firmIndex44(i)):'')+'</div><div class="choices38">'+decisions+'</div><form class="write38" onsubmit="event.preventDefault();send38('+i+')"><input id="msg38" aria-label="Mensagem" maxlength="320" placeholder="Mensagem" autocomplete="off" required><button aria-label="Enviar mensagem">➤</button></form>','waChat')
+ const decisions=muted49(i)?btn('Desbloquear','block49('+i+')'):chatTools49(i)+(special49(i)?'':private48(i)?info48(i)+controls48(i):(i===-1?btn("Conselho","panel46()"):"")+(group46(i)?groupButtons46(i):i===-5?meetingButtons46()+btn('Conselho','panel46()')+btn('Instituições','trust44()')+btn('Ideias de lei','modal.close();go(9)')+btn('Empresas','modal.close();go(29)'):business48(i)?companyButtons44(firmIndex44(i)):e.last[i]===s.m?'Próxima decisão em '+date(s.m+1):i===-4&&!done(6)?'Implante a ABIN para solicitar mediação.':'Decisão mensal'+(i>=0?' · Pacto exige 60% de confiança':'')+'<div>'+(i>=0&&!blocked(i)&&!(council44().pitches[i]>s.m)?btn('Negociar investimento','offerTrade44('+i+')'):'')+choices.concat('Recusar').map((t,k)=>btn(t,'answer37('+i+','+(k===choices.length?3:k)+')')).join('')+'</div>'))
+ phoneFrame('<div class="waBar">'+btn('‹','phoneList()')+avatar38(i)+'<div><strong>'+who37(i)+'</strong><small>'+status+'</small></div><button class="more49" aria-label="Opções da conversa" onclick="options49('+i+')">⋮</button></div><div id="history38">'+history+(business48(i)?proposal44(firmIndex44(i)):'')+'</div><div class="choices38">'+decisions+'</div><form class="write38" onsubmit="event.preventDefault();send38('+i+')"><input id="msg38" aria-label="Mensagem" maxlength="320" placeholder="Mensagem" autocomplete="off" required><button aria-label="Enviar mensagem">➤</button></form>','waChat')
  const el=$('#history38');el.scrollTop=el.scrollHeight
+ el.classList.add('chat49')
+ if(muted49(i))$('#msg38').disabled=true
  if(private48(i))el.classList.add('private48')
 }
 function send38(i){
  const text=$('#msg38').value.trim()
- if(!text)return
+ if(!text||muted49(i))return
  if(private48(i))return reply48(i,null,text)
  const t=normalize(text)
  let reply=brief37(i)
@@ -91,6 +94,9 @@ function send38(i){
  else if(i===-3)reply=mayaReply44('emprego')
  if(/^(oi|ola|bom dia|boa tarde|boa noite)\b/.test(t))reply='Olá, presidente! '+reply
  if(/^(obrigad|valeu)/.test(t))reply='À disposição, presidente.'
- if(/sigilo|confidencial|reservad|segredo/.test(t))strategy46().secret={m:s.m,text:'Mensagem reservada para '+who37(i)+' — '+text.slice(0,130)}
- note37(i,text,true);note37(i,reply);chat37(i);typing46(i)
+ if(i===-41||/sigilo|confidencial|reservad|segredo/.test(t))strategy46().secret={m:s.m,text:'Mensagem reservada para '+who37(i)+' — '+text.slice(0,130)}
+ const lines=conversation49(i,t,reply)
+ note37(i,text,true)
+ lines.forEach(line=>note37(i,line))
+ chat37(i);animate49(lines.length)
 }

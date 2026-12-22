@@ -43,7 +43,7 @@ dialog('Falar com Lívia');dialog('Histórico')
 p.clock.fast_forward(1200)
 assert 'Antigo' in p.inner_text('#history38')
 ev('showPrivate48()')
-assert p.locator('.contact38').count()==5
+assert p.locator('.contact38').count()==6 and 'Número desconhecido' in p.inner_text('#rows38')
 dialog('Daniel Prado');dialog('Fazer proposta');dialog('Cancelar')
 assert ev('backstage().last===-1&&backstage().wealth===7')
 ev('modal.close();s.m=4;backstageMonth();persist();go(28)')

@@ -96,3 +96,11 @@ article.focus46{background:linear-gradient(115deg,#0b403e,#132c41);color:#fff;bo
 .waChat:has(.private48) .choices38 button{color:#076951}
 .waChat:has(.private48) .choices38 button[onclick*="report"]{color:#a23434}
 .waChat:has(.private48) .choices38 button[onclick*="accept"]{background:#076951;color:#fff}
+.office49{overflow:hidden;position:relative;border-radius:16px;isolation:isolate;border:1px solid #b79863}
+.office49 svg{width:100%;display:block}.office49 button{position:absolute;transform:translate(-50%,-50%);background:#07232bea;border:1px solid #dbbc79;color:#fff1c9;font:600 12px system-ui;padding:6px 8px;border-radius:13px;min-height:32px}
+.office49 button:hover{background:#775426}.sky49{opacity:var(--night49,0)}
+@media(prefers-reduced-motion:no-preference){.rain49{animation:wet49 .46s linear infinite}@keyframes wet49{to{transform:translate(-4px,13px)}}}
+.call49{text-align:center;padding:42px 22px;color:white;overflow:auto}.call49 .face38{margin:40px auto;width:94px;height:94px;font-size:32px;display:grid;place-items:center}
+.waBar .more49{font-size:24px;color:white}.fleet49{cursor:pointer}
+.chat49 .bubble38[hidden]{display:none}
+#live49,#speech49{min-height:100px;width:100%;padding:12px}

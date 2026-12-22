@@ -30,13 +30,13 @@ const plans=[
  ['Missão lunar brasileira',32,6,'Apoio externo +15 e ciência +12',0]
 ]
 const finished=id=>s.dev.build.some(b=>b.id===id&&b.left===0)
-const energy=()=>Math.min(100,40+s.dev.build.reduce((n,b)=>n+(b.left?0:b.id===3?12:b.id===8?30:0),0))
+const energy=()=>Math.min(100,40+Object.values(s.live49?.cities||{}).filter(p=>p.done&&p.j===2).length*4+s.dev.build.reduce((n,b)=>n+(b.left?0:b.id===3?12:b.id===8?30:0),0))
 function devNet(){
  if(!s.dev)return 0
  const d=s.dev
  const revenue=d.build.reduce((n,b)=>n+(b.left?0:plans[b.id][4]),0)
  const g=s.strategy46
- return revenue+(g?g.union.filter(i=>!blocked(i)).length-(g.sanctions||0):0)+(s.expansion?.works[20]?.done?3:0)-securityCost()-d.funds[0]-d.funds[1]-(d.atomic?1:0)-(patrolActive()?1:0)
+ return revenue-(s.live49?.alert||0)+(s.live49?.tech[4]?.done?3:0)+(g?g.union.filter(i=>!blocked(i)).length-(g.sanctions||0):0)+(s.expansion?.works[20]?.done?3:0)-securityCost()-d.funds[0]-d.funds[1]-(d.atomic?1:0)-(patrolActive()?1:0)
 }
 function finishBuild(b){
  const id=b.id
@@ -145,7 +145,7 @@ function foundEnergy(){
  log('ANEC fundada','Sede em '+hubs[s.dev.sites[7]][0]+'. A pesquisa civil está disponível.')
  save('Agência criada')
 }
-function space(){return btn('Exploração espacial','hub37(3)','worldLink')+networkPanel()+(done(5)?planList([9,10,11]):'<p>Conclua a implantação da AEB para iniciar a campanha lunar.</p>'+btn('Abrir agências','agencyTab(2)'))}
+function space(){return btn("Corrida tecnológica","hub49(4)","worldLink")+btn('Exploração espacial','hub37(3)','worldLink')+networkPanel()+(done(5)?planList([9,10,11]):'<p>Conclua a implantação da AEB para iniciar a campanha lunar.</p>'+btn('Abrir agências','agencyTab(2)'))}
 const firstNames=['Ana','Ivo','Rita','Caio','Dora','Breno','Inês','Pedro','Joana','André','Marta','Léo','Iara','Raul','Sara','Davi']
 const families=['Miranda','Menezes','Pontes','Vidal','Vargas','Barros','Sá','Rocha','Farias','Salas','Oliveira']
 function candidate(i,j){
@@ -225,7 +225,7 @@ function patrolActive(){
  return order?!/retirar|suspender|encerrar|cancelar/.test(normalize(order.body)):s.dev.patrol
 }
 function forces(){
- return btn('Patentes e comando do Exército','panel46(1)','worldLink')+btn('Produção militar · +100','agencyTab(1)','worldLink')+btn('Compras nacionais','go(21)','link')+btn('Ver bases e patrulhas no mapa','openBases()','link')+'<article><h3>Fronteiras</h3><p>Patrulha '+(patrolActive()?'ativa':'inativa')+' · Custo adicional de R$ 1 bi/mês quando ativa. Melhora a segurança.</p>'+btn(patrolActive()?'Recolher patrulhas':'Patrulhar fronteiras','togglePatrol()','gold')+'</article>'+branches.map((n,i)=>'<article><span class="eyebrow">Base · '+bases[i][0]+'</span><h3>'+n+'</h3>'+meter('Prontidão',s.dev.readiness[i])+'<p>'+[s.budget[0],...s.dev.funds][i]+' bi/mês · '+['Apoia a segurança das fronteiras','Favorece relações exteriores','Favorece o avanço científico'][i]+'</p>'+btn('Definir verba','forceBudget('+i+')')+'</article>').join('')
+ return btn('Patrulhas navais e aéreas','hub49(1)','worldLink')+btn('Patentes e comando do Exército','panel46(1)','worldLink')+btn('Produção militar · +100','agencyTab(1)','worldLink')+btn('Compras nacionais','go(21)','link')+btn('Ver bases e patrulhas no mapa','openBases()','link')+'<article><h3>Fronteiras</h3><p>Patrulha '+(patrolActive()?'ativa':'inativa')+' · Custo adicional de R$ 1 bi/mês quando ativa. Melhora a segurança.</p>'+btn(patrolActive()?'Recolher patrulhas':'Patrulhar fronteiras','togglePatrol()','gold')+'</article>'+branches.map((n,i)=>'<article><span class="eyebrow">Base · '+bases[i][0]+'</span><h3>'+n+'</h3>'+meter('Prontidão',s.dev.readiness[i])+'<p>'+[s.budget[0],...s.dev.funds][i]+' bi/mês · '+['Apoia a segurança das fronteiras','Favorece relações exteriores','Favorece o avanço científico'][i]+'</p>'+btn('Definir verba','forceBudget('+i+')')+'</article>').join('')
 }
 function togglePatrol(){
  s.dev.override=!patrolActive()

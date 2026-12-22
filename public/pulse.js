@@ -170,7 +170,7 @@ function pulse(count){
  const list=mine?reposts():profile?pulseHistory().filter(p=>p.author===12&&!isRepost(p)):s.posts
  const banner='<article class="govBanner"><b>🇧🇷 República Federativa do Brasil</b><br><small>@Brasil · Presidente '+escapeText(s.name)+'</small><p>Comunicados, pronunciamentos e respostas oficiais</p></article>'
 
- return '<div class="row"><h2>Pulso</h2>'+btn('Ritmo · '+rates44[pace44()][0],'preferences44()','link')+btn('Pronunciar-se','speech()','link')+'</div><small>Vozes e jornais fictícios · '+s.posts.length+' publicações</small>'+(profile?'':pulseTop())+'<div class="tabs pulseTabs">'+tabs.map((n,i)=>btn(n,n==='Governo'?'openGovernment()':'filter='+i+';render()',filter===i?'active':'')).join('')+'</div>'+(profile?banner:'')+
+ return btn('Estúdio · Pesquisas e transmissões','hub49(5)','worldLink')+'<div class="row"><h2>Pulso</h2>'+btn('Ritmo · '+rates44[pace44()][0],'preferences44()','link')+btn('Pronunciar-se','speech()','link')+'</div><small>Vozes e jornais fictícios · '+s.posts.length+' publicações</small>'+(profile?'':pulseTop())+'<div class="tabs pulseTabs">'+tabs.map((n,i)=>btn(n,n==='Governo'?'openGovernment()':'filter='+i+';render()',filter===i?'active':'')).join('')+'</div>'+(profile?banner:'')+
  (list.map(({author,topic,text,when,issue},i)=>{
   const [name,info,group]=authors[author]
   if(!mine&&filter&&tabs[filter]!==group)return ''

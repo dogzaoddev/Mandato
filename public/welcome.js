@@ -16,7 +16,7 @@ function opening(content){
  $('output').textContent=''
  modal.close()
  document.body.className='opening'
- welcome.innerHTML='<div class="cover"><div class="crest"><img src="192.png" width="48" height="48" alt="">MANDATO <small style="margin-left:auto;letter-spacing:0">v48</small></div>'+content+'</div>'
+ welcome.innerHTML='<div class="cover"><div class="crest"><img src="192.png" width="48" height="48" alt="">MANDATO <small style="margin-left:auto;letter-spacing:0">v49</small></div>'+content+'</div>'
  window.scrollTo(0,0)
 }
 function home(){
@@ -76,7 +76,7 @@ function enter(t,i){
  setupDev()
  if(old){newInvite();persist()}
  world()
- council44()
+ council44();state49()
  const g=strategy46()
  commands[0]='Gen. '+roster46()[g.command??15].name
  seats[9]=expansion().works[3]?.done?[475,347]:[516,413]
