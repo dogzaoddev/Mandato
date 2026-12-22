@@ -34,7 +34,7 @@ function agencyPage(){
  const directory=selected==null
  const panel=selected===0?'<article class="hq"><small>ADE · DEFESA</small>'+industryPage()+btn('Identidade militar','hub37(4)','worldLink')+btn('Alto comando','desk(2)','link')+'</article>':selected===5?btn('Exploração espacial','hub37(3)','worldLink')+networkPanel():selected===6?observerPanel():''
  const tabs=agencySections.map(([name],i)=>btn(name,'agencyTab('+i+')',filter===i?'active':'')).join('')
- return '<div class="row"><h2>Agências federais</h2><small>v49</small></div><div class="agencyTabs">'+tabs+'</div>'+panel+
+ return '<div class="row"><h2>Agências federais</h2><small>v50</small></div><div class="agencyTabs">'+tabs+'</div>'+panel+
  (directory?'<p>'+total+' de 7 implantadas · Tesouro de R$ '+treasury()+' bi</p>'+btn('Bases e sedes','openBases()','link')+btn('Energia civil','go(14)','link'):'')+
  (directory?[6,5,0,3,4,1,2]:[selected]).map(i=>{
   const [name,title,path]=agencies[i], [project,desc,need,min]=projects[i]

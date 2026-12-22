@@ -22,7 +22,7 @@ p.set_default_timeout(5000)
 def dialog(t):p.locator('dialog button').filter(has_text=t).first.click()
 ev=p.evaluate
 click('Mapa')
-ev('document.querySelector(".film40")?.remove()')
+ev('stopClock();document.querySelector(".film40")?.remove()')
 def settime(mode,t):
  p.locator('.time43').click()
  p.select_option('#mode43',str(mode))

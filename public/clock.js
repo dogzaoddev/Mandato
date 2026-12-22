@@ -64,16 +64,16 @@ function lightMinutes43(){
 }
 const timeText43=n=>[Math.floor(n/60),n%60].map(x=>String(x).padStart(2,'0')).join(':')
 function lighting43(){
- const lights=seats.map(([x,y],i)=>Array.from({length:1+quality40()*4},(_,j)=>'<circle cx="'+(x+Math.sin(j*31+i)*j*2)+'" cy="'+(y+Math.cos(j*59)*j*2)+'" r="'+(j?1.6:3)+'"/>').join('')).join('')
+ const q=quality40(),lights=seats.map(([x,y],i)=>Array.from({length:1+q*4},(_,j)=>'<circle cx="'+(x+Math.sin(j*31+i)*j*2)+'" cy="'+(y+Math.cos(j*59)*j*2)+'" r="'+(j?1.6:3)+'"/>').join('')).join('')
  return '<g pointer-events="none"><rect class="shade43" x="-50000" y="-50000" width="100000" height="100000" fill="#061739"/><rect class="dusk43" x="-50000" y="-50000" width="100000" height="100000" fill="#ff993d"/><g class="lights43" fill="#ffda80">'+lights+'</g></g>'
 }
 function updateLight43(){
  const atlas=$('#atlas'),btn=atlas.querySelector('.time43')
- if(!btn)return
  const m=lightMinutes43(),mode=light43().mode,h=m/60
  const night=mode?mode===2:h<6||h>=18
  const shade=mode?Number(night):Math.max(0,Math.min(1,(Math.abs(h-12)-5)/2))
  document.body.style.setProperty('--night49',shade)
+ if(!btn||!visible50())return
  atlas.style.setProperty('--shade',shade)
  atlas.style.setProperty('--dusk',4*shade*(1-shade))
  atlas.classList.toggle('afterDark43',night)

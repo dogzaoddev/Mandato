@@ -50,7 +50,7 @@ function flushPulse(){
   if(tab===8){
    s.unread=0
    const aside=$('aside'),top=aside.scrollTop,before=aside.scrollHeight
-   aside.innerHTML=pulse(fresh)
+   pulse(fresh,true)
    if(top>20)aside.scrollTop=top+aside.scrollHeight-before
   }else if(!modal.open&&!s.quiet44){
    toast('Pulso')
@@ -163,19 +163,49 @@ function openGovernment(){
  render()
  $('aside').scrollTop=0
 }
-function pulse(count){
+// Reuse unchanged cards when a new post arrives while the player is reading.
+let cards50=new Map()
+function pulse(count,refresh=false){
+ const comments=new Map(),cards=new Map()
+ for(const p of pulseHistory())if(p.thread&&p.author!==12)comments.set(p.thread,(comments.get(p.thread)||0)+1)
  const tabs=['Tudo','Povo','Política','Imprensa','Exterior','Repostados','Governo']
  const mine=tabs[filter]==='Repostados'
  const profile=tabs[filter]==='Governo'
  const list=mine?reposts():profile?pulseHistory().filter(p=>p.author===12&&!isRepost(p)):s.posts
  const banner='<article class="govBanner"><b>🇧🇷 República Federativa do Brasil</b><br><small>@Brasil · Presidente '+escapeText(s.name)+'</small><p>Comunicados, pronunciamentos e respostas oficiais</p></article>'
 
- return btn('Estúdio · Pesquisas e transmissões','hub49(5)','worldLink')+'<div class="row"><h2>Pulso</h2>'+btn('Ritmo · '+rates44[pace44()][0],'preferences44()','link')+btn('Pronunciar-se','speech()','link')+'</div><small>Vozes e jornais fictícios · '+s.posts.length+' publicações</small>'+(profile?'':pulseTop())+'<div class="tabs pulseTabs">'+tabs.map((n,i)=>btn(n,n==='Governo'?'openGovernment()':'filter='+i+';render()',filter===i?'active':'')).join('')+'</div>'+(profile?banner:'')+
- (list.map(({author,topic,text,when,issue},i)=>{
+ const header=btn('Estúdio · Pesquisas e transmissões','hub49(5)','worldLink')+'<div class="row"><h2>Pulso</h2>'+btn('Ritmo · '+rates44[pace44()][0],'preferences44()','link')+btn('Pronunciar-se','speech()','link')+'</div><small>Vozes e jornais fictícios · '+s.posts.length+' publicações</small>'+(profile?'':pulseTop())+'<div class="tabs pulseTabs">'+tabs.map((n,i)=>btn(n,n==='Governo'?'openGovernment()':'filter='+i+';render()',filter===i?'active':'')).join('')+'</div>'+(profile?banner:'')
+ list.forEach(({author,topic,text,when,issue},i)=>{
   const [name,info,group]=authors[author]
-  if(!mine&&filter&&tabs[filter]!==group)return ''
+  if(!mine&&filter&&tabs[filter]!==group)return
   const idx=issue?s.inbox.findIndex(e=>e[7]===issue):-1
   const initials=author===12?'🇧🇷':name.replace(/^(Dep.|Sen.) /,'').split(' ').map(w=>w[0]).slice(0,2).join('')
-  return `<article class="publication"><div class="byline"><span class="avatar a${tabs.indexOf(group)}">${initials}</span><div>${author===12?btn(name,'openGovernment()','link govName'):btn(escapeText(name),'publicProfile('+author+')','link person29')}<br><small>${info}</small></div><small>${!mine&&!profile&&i<count?'● ':''}${when}</small></div><h3>${list[i].viral?'🔥 #'+subject(topic+' '+text)[1].replaceAll(' ','')+' · ':''}${escapeText(topic)}</h3><p>${escapeText(text)}</p>${!mine||s.posts.includes(list[i])?toolsFor(list[i]):btn('Desfazer repost','reviewRepost('+list[i].uid+',true)','link')}${idx>=0?btn('Analisar pedido →','eventView('+idx+')','link'):issue?'<small>Pedido respondido</small>':''}</article>`
- }).join('')||(mine?'<p>Você ainda não repostou nada nesta partida.</p>':'<p>Ainda não há publicações nesta categoria.</p>'))
+  const id=stamp(list[i]).uid
+  cards.set(String(id),`<article class="publication" data-post="${Number(id)}"><div class="byline"><span class="avatar a${tabs.indexOf(group)}">${initials}</span><div>${author===12?btn(name,'openGovernment()','link govName'):btn(escapeText(name),'publicProfile('+author+')','link person29')}<br><small>${info}</small></div><small>${when}</small></div><h3>${list[i].viral?'🔥 #'+subject(topic+' '+text)[1].replaceAll(' ','')+' · ':''}${escapeText(topic)}</h3><p>${escapeText(text)}</p>${!mine||s.posts.includes(list[i])?toolsFor(list[i],comments):btn('Desfazer repost','reviewRepost('+list[i].uid+',true)','link')}${idx>=0?btn('Analisar pedido →','eventView('+idx+')','link'):issue?'<small>Pedido respondido</small>':''}</article>`)
+ })
+ if(!cards.size)cards.set('empty','<p data-post="empty">'+(mine?'Você ainda não repostou nada nesta partida.':'Ainda não há publicações nesta categoria.')+'</p>')
+ const fresh=!mine&&!profile?new Set(list.slice(0,count).map(p=>String(p.uid))):new Set()
+ const previous=cards50
+ cards50=cards
+ const feed=$('#feed50')
+ if(!refresh||!feed){
+  const html='<div id="pulseHead50">'+header+'</div><div id="feed50">'+Array.from(cards,([key,html])=>fresh.has(key)?html.replace('class="publication"','class="publication fresh50"'):html).join('')+'</div>'
+  if(refresh)$('aside').innerHTML=html
+  return html
+ }
+ const tabBar=feed.previousElementSibling.querySelector('.pulseTabs')
+ const scroll=tabBar.scrollLeft
+ feed.previousElementSibling.innerHTML=header
+ feed.previousElementSibling.querySelector('.pulseTabs').scrollLeft=scroll
+ for(const node of Array.from(feed.children)){
+  const key=node.dataset.post
+  if(!cards.has(key)||cards.get(key)!==previous.get(key))node.remove()
+ }
+ let cursor=feed.firstElementChild
+ for(const [key,html] of cards){
+  if(cursor?.dataset.post===key)cursor=cursor.nextElementSibling
+  else if(cursor)cursor.insertAdjacentHTML('beforebegin',html)
+  else feed.insertAdjacentHTML('beforeend',html)
+ }
+ for(const node of feed.children)node.classList.toggle('fresh50',fresh.has(node.dataset.post))
 }

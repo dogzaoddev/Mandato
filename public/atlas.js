@@ -90,10 +90,10 @@ function landscape(add){
  const level=Math.min(4,Math.max(0,Math.ceil(s.gdp)))
  for(const [a,b] of [[534,537],[589,514],[720,289],[320,211],[664,366],[459,640],[515,413]]){
   if(!level)break
-  out+='<g class="lights" transform="translate('+a+' '+b+')" pointer-events="none"><circle r="'+(8+level*4)+'" fill="#ffe38c" opacity=".38"/>'
+  out+='<g class="lights" style="animation-delay:-'+(a%5)*.49+'s" transform="translate('+a+' '+b+')" pointer-events="none"><circle r="'+(8+level*4)+'" fill="#ffe38c" opacity=".38"/>'
   for(let i=0;i<level*3;i++){
    const r=9+i*1.35
-   out+='<circle cx="'+r*Math.cos(i*2.4)+'" cy="'+r*Math.sin(i*2.4)+'" r="2.6" fill="#fffad0" stroke="#d49426" style="animation-delay:-'+(i%5)*.49+'s"/>'
+   out+='<circle cx="'+r*Math.cos(i*2.4)+'" cy="'+r*Math.sin(i*2.4)+'" r="2.6" fill="#fffad0" stroke="#d49426"/>'
   }
   out+='</g>'
  }

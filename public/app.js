@@ -16,57 +16,132 @@ function save(msg,t=tab){
 function render(){
  setupDev()
  initPulse()
+ if(tab!==8)cards50.clear()
  const fresh=tab===8?s.unread:0
  if(fresh){s.unread=0;persist()}
  document.body.className=tab===0?'home':''
  $('header').innerHTML=`<h1><span>${charter().name?charter().flag:"★"}</span> ${charter().name||"MANDATO"}</h1>${pulseButton()}<div class="stats">${[['Aprovação',approval()+'%',5],['PIB',signed(s.gdp)+'%',5],['Tesouro',unlimited()?'∞ Livre':'R$ '+s.cash+' bi',6]].map(([t,n,j])=>btn('<small>'+t+'</small><strong>'+n+'</strong>','go('+j+')','plain')).join('')}</div><button class="timeControl" aria-label="Tempo do jogo" onclick="clockSettings()">${date(s.m)}<span id="countdown">${clockLabel()}</span></button>${btn('Avançar mês　›','advance()','gold desktop')}`
- $('nav').innerHTML=['Mapa','Leis','Gabinete','Relações','Mais'].map((n,i)=>btn(icon(i)+n+(i===2&&s.inbox.length?'<em>'+s.inbox.length+'</em>':''),'go('+i+')',tab===i?'active':'')).join('')
- $('nav').innerHTML+=btn('<span>◈</span>Bastidores','go(28)','desktop extra40'+(tab===28?' active':''))+btn('<span>▣</span>Celular','phoneHome()','desktop extra40')
+ const navigation=['Mapa','Leis','Gabinete','Relações','Mais'].map((n,i)=>btn(icon(i)+n+(i===2&&s.inbox.length?'<em>'+s.inbox.length+'</em>':''),'go('+i+')',tab===i?'active':'')).join('')
+ paint50('navigation50',navigation+btn('<span>◈</span>Bastidores','go(28)','desktop extra40'+(tab===28?' active':''))+btn('<span>▣</span>Celular','phoneHome()','desktop extra40'))
  map()
  const pages=[cabinet,laws,cabinet,relations,more,support,budget,diary,()=>pulse(fresh),advisor,agencyPage,...divisions.map(()=>devPage),safetyPage,foreignDesk,shop,worldPage,republicPage,industryPage,spacePage,servicePage,expansionPage,null,business44,strategyPage46,page49]
+ if(tab===0&&compact50.matches){updateBriefs();$('aside').replaceChildren();return}
  $('aside').innerHTML=(tab===9?btn('‹ Gabinete','go(2)','link'):tab>4&&tab!==8?btn('‹ Mais','go(4)','link'):'')+pages[tab]()
  if(tab===27&&filter===8)$('#rank37').onchange=()=>$('#scores37').innerHTML=scores37(value37('rank'))
 }
+// Keep the SVG and its paths alive across tab changes, zoom and state updates.
+const compact50=matchMedia('(max-width:850px)')
+let zoomTimer50,panFrame50,dirty50=false
+function visible50(){
+ return !document.body.classList.contains('opening')&&(!compact50.matches||tab===0)
+}
+function motion50(){
+ const svg=$('#world')
+ if(!svg)return
+ const pause=document.hidden||modal.open||!visible50()||!moving()
+ if(svg.animationsPaused()!==pause)pause?svg.pauseAnimations():svg.unpauseAnimations()
+ $('#atlas').classList.toggle('still50',pause)
+}
+new MutationObserver(motion50).observe(modal,{attributes:true,attributeFilter:['open']})
+document.addEventListener('visibilitychange',motion50)
+compact50.addEventListener('change',()=>{
+ if(tab===0&&visible50()&&!compact50.matches)render()
+ else if(visible50()&&dirty50)map()
+ else motion50()
+})
+function paint50(id,html){
+ const node=document.getElementById(id)
+ if(node.html50!==html){node.innerHTML=html;node.html50=html}
+}
+function initMap50(){
+ $('#atlas').innerHTML=`<svg id="world" viewBox="0 0 840 850" aria-label="Mapa mundial"><defs><pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" stroke="#fff" stroke-opacity=".26" fill="none"/></pattern></defs><g id="terrain"><rect x="-3500" y="-3000" width="9000" height="6000" fill="url(#grid)"/><g id="land50"></g><g id="borders50"></g><g id="states50" class="states40" stroke="#73ad92" stroke-width="1" fill="#b2ddbc" pointer-events="none"></g><g id="light50"></g><g id="air50"></g><g id="names50"></g><g id="signals50"></g><g id="effects50"></g></g></svg><div id="tools50"></div>`
+ const base=$('#land50')
+ Object.entries(land).forEach(([id,d])=>{
+  const i=neighbors.findIndex(n=>n[0]===id)
+  const path=document.createElementNS('http://www.w3.org/2000/svg','path')
+  path.setAttribute('d',d)
+  path.setAttribute('stroke','#98aba4')
+  path.setAttribute('stroke-width','1.3')
+  if(i>=0){path.setAttribute('class','country');path.setAttribute('onclick','partner('+i+')')}
+  path.country50=i;path.code50=id
+  base.append(path)
+ })
+ bindMap50($('#world'))
+}
 function map(){
-
- const paths=Object.entries(land).map(([id,d])=>{
-  let i=neighbors.findIndex(n=>n[0]===id),fill=id==='BRA'?'#aed9b6':'#eeeada'
+ clearTimeout(zoomTimer50)
+ dirty50=!visible50()
+ if(dirty50){motion50();return}
+ if(!$('#world'))initMap50()
+ const fronts=layer===0?liveFronts():[]
+ for(const path of $('#land50').children){
+  const i=path.country50
+  let fill=path.code50==='BRA'?'#aed9b6':'#eeeada'
   if(i>=0&&layer===0){
    if(area===9||area>=5&&regionOf(i)===area)fill='#c2dcbf'
-   const c=liveFronts().find(f=>f.a===i||f.b===i)
+   const c=fronts.find(f=>f.a===i||f.b===i)
    if(c)fill=frontColor[c.stage]
   }
   if(i>=0&&layer>=6&&layer<13)fill=worldColor(i)
   if(i>=0&&layer&&layer<3)fill=shade44(i)
-  return `<path d="${d}" fill="${fill}" stroke="#98aba4" stroke-width="1.3" ${i<0?'':'class="country" onclick="partner('+i+')"'} />`
- }).join('')
+  if(path.getAttribute('fill')!==fill)path.setAttribute('fill',fill)
+ }
  const labels=neighbors.slice(0,southCount).map(([,name,,,a,b],i)=>`<g transform="translate(${a} ${b})" class="country" onclick="partner(${i})"><text font-size="19" text-anchor="middle">${name}</text><rect x="-39" y="7" width="78" height="30" rx="9" fill="#fff" opacity=".93"/><text y="28" font-size="17" font-weight="700" text-anchor="middle" style="fill:#176856">${metric44(i)}</text></g>`).join('')
  const cities=[['Manaus',320,211],['Belém',504,182],['Recife',720,289],['Salvador',664,366],[expansion().works[3]?.done?'Nova capital':'Brasília',...seats[9]],['São Paulo',534,537],['Rio de Janeiro',589,514],['Porto Alegre',459,640]]
  $('#atlas').classList.toggle('animated40',moving())
  const title=s.inbox[0]?.[1]||'Ver balanço mensal'
- $('#atlas').innerHTML=`<svg id="world" viewBox="0 0 840 850" aria-label="Mapa mundial"><defs><pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" stroke="#fff" stroke-opacity=".26" fill="none"/></pattern></defs><g id="terrain"><rect x="-3500" y="-3000" width="9000" height="6000" fill="url(#grid)"/>${paths}${zonesArt()}${occupationArt()}<g class="states40" stroke="#73ad92" stroke-width="1" fill="#b2ddbc" pointer-events="none">${statePaths()}</g>${lighting43()}${air40()}${globalLabels()}${labels}<g visibility="${layer>=13?'hidden':'visible'}"><text x="430" y="334" style="font:bold 30px Georgia;letter-spacing:7px;fill:#286551">${country37().toUpperCase()}</text>${cities.map(([n,a,b])=>`<g transform="translate(${a} ${b})"><circle r="${(n==='Brasília'||n==='Nova capital')?12:5}" fill="${(n==='Brasília'||n==='Nova capital')?'#e4ae32':'#326559'}" stroke="white" stroke-width="2"/><text x="21" y="6" font-size="18">${n}</text></g>`).join('')}<text x="700" y="635" style="fill:#55879e;font:italic 20px Georgia">Atlântico Sul</text></g>${layer>=13?'':signals()}<g class="${moving()?'liveMap':''}">${[0,3,4,13].includes(layer)?domesticArt()+militaryArt():''}${troopsArt()}${layer===14?militaryArt():''}${[0,4,6,7,14].includes(layer)?battlefieldArt():''}${[0,4].includes(layer)?orbitalArt():''}${serviceArt()}${expansionArt()}${cityArt49()}${routes49()}</g></g></svg>
+ paint50('borders50',zonesArt()+occupationArt())
+ paint50('states50',statePaths())
+ const lights=$('#light50')
+ if(lights.quality50!==quality40()||lights.capital50!==seats[9][0]){
+  lights.quality50=quality40();lights.capital50=seats[9][0]
+  paint50('light50',lighting43())
+ }
+ paint50('air50',air40())
+ paint50('names50',globalLabels()+labels+`<g visibility="${layer>=13?'hidden':'visible'}"><text x="430" y="334" style="font:bold 30px Georgia;letter-spacing:7px;fill:#286551">${country37().toUpperCase()}</text>${cities.map(([n,a,b])=>`<g transform="translate(${a} ${b})"><circle r="${(n==='Brasília'||n==='Nova capital')?12:5}" fill="${(n==='Brasília'||n==='Nova capital')?'#e4ae32':'#326559'}" stroke="white" stroke-width="2"/><text x="21" y="6" font-size="18">${n}</text></g>`).join('')}<text x="700" y="635" style="fill:#55879e;font:italic 20px Georgia">Atlântico Sul</text></g>`)
+ paint50('signals50',layer>=13?'':signals())
+ $('#effects50').classList.toggle('liveMap',moving())
+ paint50('effects50',`${[0,3,4,13].includes(layer)?domesticArt()+militaryArt():''}${troopsArt()}${layer===14?militaryArt():''}${[0,4,6,7,14].includes(layer)?battlefieldArt():''}${[0,4].includes(layer)?orbitalArt():''}${serviceArt()}${expansionArt()}${cityArt49()}${routes49()}`)
+ paint50('tools50',`
  <div class="float row top"><select aria-label="Camada do mapa" style="width:auto" onchange="layer=+this.value;if(layer===14)return troopMap();if(layer===13||layer>=3&&layer<=5)resetView();map()">${['Mapa político','PIB regional','Apoio externo','Obras públicas','Bases e agências','Segurança',...worldLayers,'Estados · apoio','Tropas'].map((n,i)=>'<option value="'+i+'" '+(layer===i?'selected':'')+'>'+n+'</option>').join('')}</select>${previousView?btn('‹ Voltar','leaveFocus()','pauseMap'):reduced.matches?"":btn(motion?"Pausar":"Animar","toggleMotion()","pauseMap")}${btn('<svg width="20" height="25" viewBox="0 0 20 25" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="1" width="14" height="23" rx="3"/><path d="M8 20h4"/></svg>'+(expansion().unread?'<em>'+expansion().unread+'</em>':''),'phoneHome()','cell40')}<div class="zoom">${btn('＋','scaleMap(1.3)')+btn('−','scaleMap(.77)')+btn('⌖','flyTo(area)')}</div></div>
  <button class="time43" aria-label="Horário e iluminação do mapa" onclick="clockMap43()"></button>
  ${account40()?btn('☁ '+syncLabel40(),'cloud40()','sync40 sky40'):''}
- <div class="float bottom">${legend44()}<div class="mapNav">${regionMenu()}${layer===14?btn('Estoque e produção','go(24)','patrolQuick'):area?btn('Negociar ›','tradeDirectory()','patrolQuick'):btn('🚓 Polícia · '+(joint()?'Ação conjunta':'Rondas')+'　›','go(19)','patrolQuick')}</div>${layer===14?troopSummary():newsBar()}<div id="worldNews">${mapTicker()}</div>${actions(btn('＋ Criar lei','createLaw()','gold'),btn('Avançar mês ›','advance()','mobile'),btn('Orçamento','go(6)','desktop'),btn('Apoio','go(5)','desktop'))}</div>`
+ <div class="float bottom">${legend44()}<div class="mapNav">${regionMenu()}${layer===14?btn('Estoque e produção','go(24)','patrolQuick'):area?btn('Negociar ›','tradeDirectory()','patrolQuick'):btn('🚓 Polícia · '+(joint()?'Ação conjunta':'Rondas')+'　›','go(19)','patrolQuick')}</div>${layer===14?troopSummary():newsBar()}<div id="worldNews">${mapTicker()}</div>${actions(btn('＋ Criar lei','createLaw()','gold'),btn('Avançar mês ›','advance()','mobile'),btn('Orçamento','go(6)','desktop'),btn('Apoio','go(5)','desktop'))}</div>`)
  updateLight43()
  transform()
- let last,origin,dragged
- const el=$('#world')
- el.onpointerdown=e=>{dragged=false;origin=last=[e.clientX,e.clientY]}
- el.onpointermove=e=>{if(!last||!e.buttons)return;if(!dragged&&Math.hypot(e.clientX-origin[0],e.clientY-origin[1])<6)return;dragged=true;const k=Math.min(el.clientWidth/840,el.clientHeight/850);x+=(e.clientX-last[0])/k;y+=(e.clientY-last[1])/k;last=[e.clientX,e.clientY];transform()}
+ motion50()
+}
+function bindMap50(el){
+ let last,origin,dragged,k,pointer
+ el.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return
+  pointer=e.pointerId;dragged=false;origin=last=[e.clientX,e.clientY]
+  k=Math.min(el.clientWidth/840,el.clientHeight/850)
+ }
+ el.onpointermove=e=>{
+  if(!last||e.pointerId!==pointer||!e.buttons||!k)return
+  if(!dragged){
+   if(Math.hypot(e.clientX-origin[0],e.clientY-origin[1])<6)return
+   dragged=true;el.setPointerCapture(pointer)
+  }
+  x+=(e.clientX-last[0])/k;y+=(e.clientY-last[1])/k;last=[e.clientX,e.clientY]
+  if(!panFrame50)panFrame50=requestAnimationFrame(()=>{panFrame50=0;transform()})
+ }
  el.addEventListener('click',e=>{if(dragged&&e.detail)e.stopPropagation()},true)
- el.onpointerup=el.onpointerleave=()=>last=null
+ el.onpointerup=el.onpointercancel=el.onlostpointercapture=e=>{if(e.pointerId===pointer)last=null}
 }
 function transform(){$('#terrain').setAttribute('transform',`translate(${x+420} ${y+420}) scale(${zoom}) translate(${-centers[area][0]} ${-centers[area][1]})`)}
 function scaleMap(f){
  const old=zoom
  zoom=Math.max(.12,Math.min(7,zoom*f))
- x*=zoom/old;y*=zoom/old;map()
+ if(zoom===old)return
+ x*=zoom/old;y*=zoom/old;transform()
+ // Recalculate zoom-dependent labels once at the end of a burst.
+ clearTimeout(zoomTimer50);zoomTimer50=setTimeout(map,135)
 }
 function cabinet(){
  const tabs=['Todas','Agenda','Mensagens']
- return '<div class="row"><h2>Gabinete</h2>'+btn('Diário ›','go(7)','link')+'</div>'+btn('Gabinete presidencial · Abrir escritório','hub49()','gold wide')+btn('WhatsApp presidencial · '+expansion().unread,'hub37(1)','worldLink')+btn('Jornal da República','hub37(0)','link')+btn('◈ Bastidores','go(28)','worldLink')+advisorLink()+btn('Mundo Vivo · '+world().wars.filter(c=>c.stage).length+' crises','go(22)','worldLink')+'<div class="tabs">'+tabs.map((v,i)=>btn(v+(i?'':' ('+s.inbox.length+')'),'filter='+i+';render()',filter===i?'active':'')).join('')+'</div>'+
+ return '<div class="row"><h2>Gabinete</h2>'+btn('Diário ›','go(7)','link')+'</div><div class="quick50">'+btn('Gabinete presidencial · Abrir escritório','hub49()','gold wide')+btn('WhatsApp presidencial · '+expansion().unread,'hub37(1)','worldLink')+btn('Jornal da República','hub37(0)','link')+btn('◈ Bastidores','go(28)','worldLink')+advisorLink()+btn('Mundo Vivo · '+world().wars.filter(c=>c.stage).length+' crises','go(22)','worldLink')+'</div><div class="tabs">'+tabs.map((v,i)=>btn(v+(i?'':' ('+s.inbox.length+')'),'filter='+i+';render()',filter===i?'active':'')).join('')+'</div>'+
  (s.safety.history.length?btn('Boletim · '+s.safety.history[0].admit+' prisões · '+s.safety.held+' em custódia','go(19)','card'):'')+
  (s.dev.scandal?btn('Denúncia · Controladoria','go(17)','card'):'')+
  (s.dev.invite?btn('Convite · '+neighbors[s.dev.invite.i][1],'go(18)','card'):'')+
@@ -198,7 +273,7 @@ function setBudget(){
  log('Orçamento alterado',s.budgetChange+'. Saldo previsto '+signed(balance())+' bi/mês',null,{});save('Orçamento salvo')}
 function start(i){if(budgetPreview().some((n,j)=>n!==s.budget[j]))return toast('Salve o orçamento antes de iniciar.');s.running.push(i);setupDev();log(projects[i][0]+' • Projeto iniciado','A presidência destinou R$ '+s.budget[i]+' bi por mês à área de '+sectors[i]+'.');persist();render();toast(s.budget[i]<projects[i][3]?'Projeto iniciado. Aumente a verba da área.':'Projeto iniciado')}
 function diary(){return '<h2>Diário oficial</h2>'+(s.log.map(([d,t,b])=>'<article><small>'+d+'</small><h3>'+escapeText(t)+'</h3><p>'+escapeText(b)+'</p></article>').join('')||'<p>As decisões aparecerão aqui.</p>')}
-function more(){return updateButton42()+btn('Presidência Viva · v49','hub49()','gold wide')+btn('Sala de guerra · Patrulhas','hub49(1)','worldLink')+btn('Organização Mundial','hub49(2)','worldLink')+btn('Poder e crises · Conselho','panel46()','gold wide')+btn('Exército · Patentes','panel46(1)','worldLink')+btn('Programa nuclear mundial','panel46(2)','worldLink')+btn('Maya · Orientação presidencial','chat37(-5)','worldLink')+btn('Empresas e empregos','go(29)','worldLink')+btn('Instituições · '+s.a[6]+'% · Como melhorar','trust44()','worldLink')+btn('Bastidores · WhatsApp','go(28)','gold wide')+btn('☁ '+syncLabel40(),'cloud40()','sync40 worldLink')+btn('Gráficos e animações','graphics40()','worldLink')+ '<h2>Presidência</h2><p>Presidente '+escapeText(s.name)+'</p>'+btn('Mundo e presidência · v49','go(27)','gold wide')+btn('Agências federais','go(10)','gold wide')+btn('Agenda militar','go(26)','worldLink')+btn('Mapa de tropas','troopMap()','worldLink')+btn('Defesa · produção em lote','agencyTab(1)','worldLink')+btn('AEB · Rede Cruzeiro','agencyTab(2)','worldLink')+btn('ABIN · Sentinela','agencyTab(3)','worldLink')+btn(unlimited()?'MODs · ∞ Dinheiro ilimitado':'MODs','modSettings()','card')+btn('Minhas partidas','home()','card')+btn('Produção militar · +100','go(24)','worldLink')+btn('Satélites · AEB e ABIN','go(25)','worldLink')+btn('Central da República','desk()','gold wide')+btn('Mundo Vivo','go(22)','worldLink')+devMenu()+['Governo e apoio','Orçamento e projetos','Diário oficial'].map((n,i)=>btn(n+'　›','go('+(5+i)+')','card')).join('')+btn('Pronunciamento','speech()','card')+btn('Instalar aplicativo','installApp()','card')+'<p>Partida salva neste navegador. Simulação fictícia com regras simplificadas. Cartografia Natural Earth.</p>'+btn('Nova partida','newGame()','gold')}
+function more(){return updateButton42()+btn('Presidência Viva · v50','hub49()','gold wide')+btn('Sala de guerra · Patrulhas','hub49(1)','worldLink')+btn('Organização Mundial','hub49(2)','worldLink')+btn('Poder e crises · Conselho','panel46()','gold wide')+btn('Exército · Patentes','panel46(1)','worldLink')+btn('Programa nuclear mundial','panel46(2)','worldLink')+btn('Maya · Orientação presidencial','chat37(-5)','worldLink')+btn('Empresas e empregos','go(29)','worldLink')+btn('Instituições · '+s.a[6]+'% · Como melhorar','trust44()','worldLink')+btn('Bastidores · WhatsApp','go(28)','gold wide')+btn('☁ '+syncLabel40(),'cloud40()','sync40 worldLink')+btn('Gráficos e animações','graphics40()','worldLink')+ '<h2>Presidência</h2><p>Presidente '+escapeText(s.name)+'</p>'+btn('Mundo e presidência · v50','go(27)','gold wide')+btn('Agências federais','go(10)','gold wide')+btn('Agenda militar','go(26)','worldLink')+btn('Mapa de tropas','troopMap()','worldLink')+btn('Defesa · produção em lote','agencyTab(1)','worldLink')+btn('AEB · Rede Cruzeiro','agencyTab(2)','worldLink')+btn('ABIN · Sentinela','agencyTab(3)','worldLink')+btn(unlimited()?'MODs · ∞ Dinheiro ilimitado':'MODs','modSettings()','card')+btn('Minhas partidas','home()','card')+btn('Produção militar · +100','go(24)','worldLink')+btn('Satélites · AEB e ABIN','go(25)','worldLink')+btn('Central da República','desk()','gold wide')+btn('Mundo Vivo','go(22)','worldLink')+devMenu()+['Governo e apoio','Orçamento e projetos','Diário oficial'].map((n,i)=>btn(n+'　›','go('+(5+i)+')','card')).join('')+btn('Pronunciamento','speech()','card')+btn('Instalar aplicativo','installApp()','card')+'<p>Partida salva neste navegador. Simulação fictícia com regras simplificadas. Cartografia Natural Earth.</p>'+btn('Nova partida','newGame()','gold')}
 function advance(auto=false){
  if(s.inbox.some(e=>e[0]==='STF')){go(2);return toast('Responda ao STF antes de avançar.')}
  s.remaining=monthSeconds()

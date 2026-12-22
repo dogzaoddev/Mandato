@@ -45,7 +45,7 @@ body:not(.opening) #welcome,.opening header,.opening nav,.opening main{display:n
 .liveMap .frontier path+path{animation:guard 2s linear infinite}
 .liveMap .siren{animation:beacon 1.6s ease-in-out infinite alternate}
 .liveMap .flame{animation:burn .8s ease-in-out infinite alternate}
-.liveMap .lights circle:not(:first-child){animation:shine 2.6s ease-in-out infinite alternate}
+.liveMap .lights{animation:shine 2.6s ease-in-out infinite alternate}
 @keyframes guard{to{stroke-dashoffset:-36}}
 @keyframes beacon{to{fill:#1260ec}}
 @keyframes burn{to{transform:scale(.88,1.18) skewX(6deg)}}

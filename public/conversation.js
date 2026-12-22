@@ -33,11 +33,11 @@ function stamp(p){
  return p
 }
 function byId(uid){return s.posts.find(p=>p.uid===uid)||s.officialArchive?.find(p=>p.uid===uid)}
-function toolsFor(p){
+function toolsFor(p,comments){
  stamp(p)
  const uid=p.uid
  if(p.author===12&&!isRepost(p)){
-  const n=pulseHistory().filter(x=>x.thread===uid&&x.author!==12).length
+  const n=comments.get(uid)||0
   return '<div class="socialBar">'+btn(p.thread?'Ver conversa':'Comentários ('+n+')','discussion('+uid+')','link')+'</div>'
  }
  return '<div class="socialBar">'+btn((p.liked?'♥ ':'♡ ')+p.likes,'engage('+uid+',0)','link')+(isRepost(p)||p.shared?btn('Desfazer repost','reviewRepost('+uid+',true)','link'):btn('Repostar '+p.shares,'reviewRepost('+uid+',false)','link'))+

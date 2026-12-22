@@ -138,3 +138,9 @@ Em Gabinete → Abrir escritório, use os objetos da sala ou acesse as áreas de
 Em Mais → Sala de guerra · Patrulhas, escolha uma das 12 regiões, o equipamento e a quantidade. Produzir e enviar são decisões separadas. Cada envio custa 2 bi e retira as unidades do estoque. A missão dura até três meses, com retorno de um mês e manutenção por um ou dois meses. O comando avisa quando as unidades voltam a ficar disponíveis. Recolher antecipa o retorno.
 
 Execute python test-presidency.py com o servidor local na porta 3000 para testar conversas, patrulhas simultâneas, recuperação, votação, projetos e retomada offline.
+
+## Desempenho e telas · v50
+
+O mapa mantém a geometria dos países e reaproveita camadas que não mudaram. O zoom aplica a escala imediatamente e recalcula rótulos depois de 135 ms sem novos cliques. A movimentação usa o ritmo de atualização do navegador. O mapa pausa animações quando fica oculto, inclusive em diálogos. O Pulso reaproveita as publicações inalteradas ao receber mensagens.
+
+Com o servidor local em execução, rode `python test-performance.py` para verificar arraste, zoom, pausa de animações, adaptação dos controles a diferentes telas e atualização de uma lista com 150 publicações.
