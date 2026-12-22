@@ -50,7 +50,7 @@ function confirmarFim(){show('Encerrar o mandato?','<p>A história deste governo
 // Chamado na virada de cada mês.
 function conferirObjetivo(){
  const o=objetivo()
- if(!o||o.id==='livre'||o.acabou||!o.metas.length)return
+ if(!o||o.id==='livre'||o.acabou||!o.metas.length||s.fora)return
  const ok=metasOk(o),venceu=o.prazo&&s.m>=o.inicio+o.prazo
  o.ok=ok?(o.ok||0)+1:0
  if(ok&&(o.fim?venceu:o.seguidos?o.ok>=o.seguidos:true))return acabar61('vitoria')
@@ -61,7 +61,7 @@ function acabar61(r,motivo=''){
  const o=objetivo()
  if(!o||o.id==='livre'||o.acabou)return
  o.acabou=r;fato((r==='vitoria'?'Objetivo cumprido: ':'Objetivo perdido: ')+o.nome+'. '+motivo)
- fim61={r,motivo};persist();mostrarFim61()
+ fim61={r,motivo};persist();Som.tocar(r==='vitoria'?'vitoria':'queda');mostrarFim61()
 }
 // Espera a tela ficar livre para não atropelar outra decisão.
 function mostrarFim61(){
@@ -69,10 +69,7 @@ function mostrarFim61(){
  if(modal.open||device52)return setTimeout(mostrarFim61,1500)
  const f=fim61;fim61=null;telaLegado(f.r,f.motivo)
 }
-function perdeuCargo(motivo){
- fato('Você perdeu o cargo: '+motivo)
- acabar61('derrota',motivo+'. Você foi tirado do cargo.')
-}
+const perdeuCargo=(motivo,novo)=>cair62(motivo,novo)
 function legadoLocal(r){
  const a=approval(),rec=republic(),leis=s.laws.filter(l=>l.status==='Em vigor').length
  return {titulo:r==='vitoria'?'Missão cumprida':a>=60?'O governo que deixou saudade':a>=40?'Um governo que dividiu o país':'Os anos difíceis',
@@ -134,7 +131,7 @@ const MESES61={'Defesa Civil':2,Ruas:2,Agenda:2,Congresso:3,Itamaraty:3,Exterior
 const chavePrazo=e=>agendaKey(e[1])
 function prazo61(e){
  if(e[0]==='STF'||SEM_PRAZO61.includes(e[1]))return null
- const p=vida().prazos??={};return p[chavePrazo(e)]??=s.m+(MESES61[e[0]]||3)
+ const p=vida().prazos??={};const m=modo62().prazo;return m==null?null:p[chavePrazo(e)]??=s.m+Math.max(1,(MESES61[e[0]]||3)+m)
 }
 const urgente61=e=>{const p=prazo61(e);return p!=null&&p-s.m<=1}
 const textoPrazo=e=>{const p=prazo61(e);return e[0]==='STF'?'Urgente':p==null?'Sem prazo':p<=s.m?'Último mês para responder':'Responder até '+date(p)}
@@ -149,6 +146,7 @@ function vencerPrazos(){
   for(const [i,n] of perdas)x[i]=-Math.min(4,Math.ceil(n/2))
   if(perdas.length===0)x[5]=-1
   apply(x,'Sem resposta · '+titulo)
+  semear('Você ignorou o pedido “'+titulo+'”',5,j!=null?cn(j):src)
   if(j!=null){s.countries[j][1]=clamp(s.countries[j][1]-5);s.safety.tension[j]=clamp(tension(j)+5);remember37(j,-1,'Brasília ignorou: '+titulo)}
   s.log.unshift([date(s.m),titulo+' • Sem resposta','O governo deixou o prazo passar. '+summary(x)])
   Diretor.notar('O presidente ignorou e deixou vencer o prazo de “'+titulo+'”'+(j!=null?', pedido por '+cn(j):'')+'. Quem esperava resposta está irritado.',true)
@@ -158,7 +156,7 @@ function vencerPrazos(){
 }
 function fimDoMes(){
  if(!s.vida)return
- vencerPrazos();conferirObjetivo()
+ vencerPrazos();conferirObjetivo();brotar();foraMes()
 }
 // ---------- tempo com o celular aberto ----------
 let meio61=0

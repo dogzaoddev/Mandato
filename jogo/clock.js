@@ -17,7 +17,7 @@ function startClock(){
 }
 function clockStatus(){
  if(!monthSeconds())return 'Manual'
- if(s.inbox.some(e=>e[0]==='STF'))return 'Pausa · STF'
+ if(!s.fora?.tipo&&s.inbox.some(e=>e[0]==='STF'))return 'Pausa · STF'
  if(tab===6&&Array.from(document.querySelectorAll('aside input[type=range]')).some((el,i)=>+el.value!==s.budget[i]))return 'Em edição'
  return ''
 }
@@ -35,7 +35,6 @@ function tick(){
  check48()
  outreach44()
  if(!clockStatus()){
-  campaignTick()
   worldTick()
   updateLight43()
   s.remaining--

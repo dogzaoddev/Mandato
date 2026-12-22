@@ -25,7 +25,7 @@ function tratar(texto){
    return (art?(rainha?caixa62(art,FEM62[art.toLowerCase()]):art)+esp:'')+caixa62(p,t)
   })
 }
-const tratoIA=()=>monarquia()?'\nREGRA QUE VALE ACIMA DAS OUTRAS SOBRE O TRATAMENTO: o governo é uma MONARQUIA e o jogador é '+tituloDe(s)+' '+s.name+'. Nunca o chame de presidente nem fale em Presidência ou República. Use '+(s.titulo==='Rainha'?'a rainha, Majestade, Vossa Majestade, minha rainha':'o rei, Majestade, Vossa Majestade, meu rei')+', conforme a intimidade e a opinião de quem fala. Existem coroa, trono, corte, súditos e gente que é contra a monarquia. Chefes de outros países mantêm os cargos deles.':''
+const tratoIA=()=>monarquia()&&!s.fora?.tipo?'\nREGRA QUE VALE ACIMA DAS OUTRAS SOBRE O TRATAMENTO: o governo é uma MONARQUIA e o jogador é '+tituloDe(s)+' '+s.name+'. Nunca o chame de presidente nem fale em Presidência ou República. Use '+(s.titulo==='Rainha'?'a rainha, Majestade, Vossa Majestade, minha rainha':'o rei, Majestade, Vossa Majestade, meu rei')+', conforme a intimidade e a opinião de quem fala. Existem coroa, trono, corte, súditos e gente que é contra a monarquia. Chefes de outros países mantêm os cargos deles.':''
 // Percorre só o que entrou na tela. O que o jogador escreveu fica como está.
 function tratarTela(raiz){
  if(!monarquia()||document.body.classList.contains('opening')&&!$('.outlook')&&!$('.espera61'))return

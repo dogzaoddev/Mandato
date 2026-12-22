@@ -189,18 +189,8 @@ function declareWar(i){
  headline('Declaração de guerra • '+cn(i),'O Brasil declarou guerra. O comércio bilateral está suspenso.','Quais serão os custos dessa decisão?')
  remember37(i,-5,"Declaração de guerra");post(leaderID(i),'Guerra com o Brasil','Condenamos a declaração e pedimos uma reunião de emergência.')
  reportArmy('Guerra declarada contra '+cn(i));setTimeout(()=>scene40(2,cn(i)),60)
- persist();render();warRoom()
-}
-function warRoom(){
- const w=defense().war
- if(!w)return
- const i=w.i
- show('Brasil × '+cn(i),meter('Controle brasileiro',w.control)+'<p>'+men(strength(i))+' militares · '+men(w.loss)+' baixas · rodada '+w.round+'</p><p>'+w.last+'</p>'+
- (unlocked(1)?'<p>Resistência estimada · '+w.power+'</p>':'')+
- (w.helpers.length?'<small>Apoio de '+w.helpers.map(cn).join(', ')+'</small>':'')+
- (w.control<100?actions(btn(strength(i)?'Reforçar':'Invadir','chooseDivision('+i+')','gold'),btn('Pedir apoio','requestAid()')):'')+
- actions(btn('Ver batalha','forcesMap('+i+')'),btn('Negociar paz','peaceTalk()','gold'))+
- '<p>Com tropas em campo, a batalha avança a cada 12 segundos ativos ou na virada do mês. Feche a janela para o tempo correr.</p>'+formation(i).map(u=>btn(divisionName(u)+' · Repatriar','recall('+u.id+')','card')).join(''))
+ Som.tocar('guerra');Diretor.notar('O Brasil declarou guerra a '+cn(i)+'.',true);semear('O Brasil atacou '+cn(i)+' em '+date(s.m),10,cn(i))
+ persist();render();narrar62()
 }
 function requestAid(){
  const w=defense().war
@@ -215,45 +205,9 @@ function acceptAid(i){
  headline('Apoio militar • '+cn(i),'O aliado confirmou apoio ao Brasil na guerra com '+cn(w.i)+'.','Que compromisso assumimos em troca?')
  persist();render();warRoom()
 }
-function battleRound(){
- const d=defense(),w=d.war,r=republic()
- if(!w||w.control>=100||!strength(w.i))return
- w.seconds=0;w.round++
- w.helpers=w.helpers.filter(i=>allied(i)&&!blocked(i))
- const team=formation(w.i)
- const force=team.reduce((n,u)=>n+u.size/170+(u.gear==null?0:[10,12,8,7,16,11,9][u.gear]),0)
- const help=w.helpers.reduce((n,i)=>n+6+(strength(i)?6:0)+(unlocked(2)?4:0),0)
- const points=Math.min(12,expansion().teams.length*2)+force+help+s.dev.readiness[0]/4+[7,12,9][r.chief]+(unlocked(1)?10:0)+[0,15,4][d.stance]+Math.random()*32
- const victory=points>=w.power
- let lost=0
- for(const u of team){
-  const casualties=Math.min(u.size,Math.ceil((1-Math.min(3,Math.floor((u.xp||0)/10))*.05)*(victory?65:210)*(unlocked(0) ? .6 : 1)*[.75,1.35,1][d.stance]))
-  credit(u,3,victory?'Mérito de campanha':null)
-  u.size-=casualties;lost+=casualties
-  if(u.size<500)u.location=null
- }
- w.control=Math.max(w.start,clamp(w.control+(victory?20:-10)))
- w.loss+=lost;r.loss+=lost
- w.last=(victory?'Avanço':'Recuo')+' · '+lost+' baixas nesta rodada.'
- if(w.control===100)w.last=cn(w.i)+' oferece rendição. Defina os termos de paz.'
- else if(!strength(w.i))w.last+=' Divisões em recuperação. Mobilize reforços ou negocie a paz.'
- reportArmy(cn(w.i)+' · '+w.control+'% · '+w.last)
- if(w.control===100||w.round%3===1){
-  recordNews('Brasil × '+cn(w.i)+' · '+w.control+'%',w.last,'forces'+w.i,'Defesa')
-  post(militaryPaper,'Frente de '+cn(w.i),'Brasil controla '+w.control+'% dos setores. '+w.last)
- }
- if(w.round%3===0)s.a[0]=clamp(s.a[0]-1)
-}
-function campaignTick(){
- const w=defense().war
- if(!w||w.control>=100||!strength(w.i)||++w.seconds<12)return
- battleRound();persist()
- if(tab===23&&filter===2)render()
- else map()
-}
 function defenseMonth(){
  const d=defense()
- battleRound()
+ guerraMes62()
  d.units.filter(u=>u.location==null&&!u.duty).forEach(u=>u.size=Math.min(5000,u.size+(unlocked(0)?1500:750)))
  d.research.forEach((v,i)=>{
   if(v&&v<3&&++d.research[i]===3){
@@ -270,7 +224,7 @@ const peaceOptions=['Cessar-fogo','Acordo com cessão de setores','Aceitar rendi
 function peaceTalk(){
  const d=defense(),w=d.war
  if(!w)return
- const limit=d.stance===2?40:60
+ const limit=limitePaz62()
  show('Mesa de paz · '+cn(w.i),meter('Controle brasileiro',w.control)+
  '<p>O cessar-fogo devolve as áreas ocupadas nesta guerra. A rendição brasileira também reduz o apoio interno em 8 pontos. Todo acordo inclui três meses de trégua.</p>'+
  peaceOptions.map((t,k)=>k===1&&(w.control<limit||w.control<=w.start)?'<p>Cessão disponível com avanço e controle de '+limit+'%.</p>':k===2&&w.control<100?'<p>Rendição adversária disponível com 100%.</p>':btn(t,'reviewPeace('+k+')','card')).join('')+btn('Retomar negociação depois','warRoom()','link'))
@@ -284,7 +238,7 @@ function reviewPeace(k){
 }
 function endCampaign(k){
  const d=defense(),w=d.war
- if(!w||k===2&&w.control<100||k===1&&(w.control<=w.start||w.control<(d.stance===2?40:60)))return
+ if(!w||k===2&&w.control<100||k===1&&(w.control<=w.start||w.control<limitePaz62()))return
  const i=w.i
  d.land[i]=settlement(k,w);d.truce[i]=s.m+3
  if(annexed(i)){
@@ -297,7 +251,7 @@ function endCampaign(k){
  s.a[5]=clamp(s.a[5]+[6,-4,-12,0][k])
  s.safety.tension[i]=[40,65,80,50][k]
  s.countries[i][1]=[35,15,0,30][k]
- delete d.war
+ delete d.war;fato('Paz com '+cn(i)+': '+peaceOptions[k]);Diretor.notar('A guerra com '+cn(i)+' acabou: '+peaceOptions[k]+'.',true);Som.tocar(k===3?'queda':'vitoria')
  const result=peaceOptions[k]+' · '+d.land[i]+'% dos setores sob controle brasileiro. '+men(w.loss)+' baixas.'
  reportArmy(cn(i)+' · '+result)
  headline('Paz • '+cn(i),result,'Como o governo vai apoiar as famílias dos militares?')

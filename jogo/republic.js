@@ -228,7 +228,7 @@ function militaryMonth(){
  r.generals=r.generals.map((v,i)=>clamp(v+(s.a[3]<40?-6:s.a[3]>65?2:-1)+(i===r.chief&&r.shield>=s.m?4:0)))
  if(r.generals[r.chief]<30&&s.a[3]<45&&r.shield<s.m){
   recordNews('Tentativa de golpe',commands[r.chief]+' desafia o governo.',9,'Defesa')
-  if(r.generals[r.chief]<20&&approval()<45){succession('Golpe militar',pick(candidates));s.reg=2}
+  if(r.generals[r.chief]<20&&approval()<45&&!imune()){succession('Golpe militar',pick(candidates));s.reg=2}
   r.generals[r.chief]=50
  }
 }
@@ -371,8 +371,8 @@ function following29(){
  show('Seguindo',republic().following.map(i=>btn(escapeText(authors[i][0]),'publicProfile('+i+')','card')).join('')||'<p>Toque no nome de um autor no Pulso para acompanhar o perfil.</p>')
 }
 function succession(reason,name){
- if(name!==s.name&&typeof perdeuCargo==='function')perdeuCargo(reason)
- if(name!==s.name){backstage().wealth=3;scene40(0,name)}
+ if(name!==s.name&&typeof perdeuCargo==='function')perdeuCargo(reason,name)
+ if(name!==s.name){backstage().wealth=3;if(!s.fora)scene40(0,name)}
  const r=republic()
  r.press.unshift({name:s.name,start:r.term,end:s.m,score:approval(),gdp:round(s.gdp-r.baseGDP),laws:s.laws.length-r.baseLaws,wars:r.wars,works:r.projects,reason})
  r.term=s.m;r.baseGDP=s.gdp;r.baseLaws=s.laws.length;r.wars=0;r.projects=0;r.campaign=0

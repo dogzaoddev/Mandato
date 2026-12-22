@@ -90,15 +90,15 @@ function pulse(count,refresh=false){
 }
 // Leva para a tela uma publicação que acabou de entrar no histórico.
 function mostrarPost(p){
- stamp(p);vozNoMapa61(p)
+ stamp(p);vozNoMapa61(p);Som.tocar('post')
  if(tab===8){
   s.unread=0
-  if(p.author!==12&&!(p.thread&&byId(p.thread))){retidos60.add(p.uid);botaoNovas()}
+  if(p.author!==EU()&&p.author!==12&&!(p.thread&&byId(p.thread))){retidos60.add(p.uid);botaoNovas()}
   else{
    const a=$('aside'),y=a.scrollTop
    pulse(1,true);botaoNovas();a.scrollTop=y
   }
- }else if(!modal.open&&!s.quiet44&&!device52&&!$('#alert44')&&(!p.thread||byId(p.thread)?.author===12)){
+ }else if(!modal.open&&!s.quiet44&&!device52&&!$('#alert44')&&(!p.thread||[12,EU()].includes(byId(p.thread)?.author))){
   toast('Pulso')
   $('output').innerHTML=btn('◉ '+escapeText(authors[p.author][0])+' · '+escapeText(p.text.slice(0,82))+(p.text.length>82?'…':''),'go(8)','flash')
  }
@@ -112,7 +112,7 @@ function pintarConversa(raiz){
  const fim=el.scrollHeight-el.scrollTop-el.clientHeight<90
  el.innerHTML=falas60(raiz).map(c=>{
   stamp(c)
-  return '<div class="fala60 '+(c.author===12?'eu60':'')+'">'+rosto60(c.author)+'<div><div class="linha60">'+nome60(c.author)+'<small>'+escapeText(quando60(c))+'</small></div><p>'+texto60(c.text)+'</p><div class="mini60"><button data-gosto="'+c.uid+'" class="'+(c.liked?'amei60':'')+'" aria-label="Curtir" onclick="engage('+c.uid+',0)">'+svg60('gosto',c.liked)+'<span>'+conta60(c.likes)+'</span></button>'+(c.author!==12?'<button onclick="citar60('+c.uid+')">Responder</button>':'')+'</div></div></div>'
+  return '<div class="fala60 '+([12,EU()].includes(c.author)?'eu60':'')+'">'+rosto60(c.author)+'<div><div class="linha60">'+nome60(c.author)+'<small>'+escapeText(quando60(c))+'</small></div><p>'+texto60(c.text)+'</p><div class="mini60"><button data-gosto="'+c.uid+'" class="'+(c.liked?'amei60':'')+'" aria-label="Curtir" onclick="engage('+c.uid+',0)">'+svg60('gosto',c.liked)+'<span>'+conta60(c.likes)+'</span></button>'+(c.author!==12?'<button onclick="citar60('+c.uid+')">Responder</button>':'')+'</div></div></div>'
  }).join('')||'<p class="vazio60">Ninguém comentou ainda.</p>'
  if(reagindo60.has(raiz))el.insertAdjacentHTML('beforeend','<p class="vazio60 digita60">Pessoas estão respondendo<i></i><i></i><i></i></p>')
  if(fim)el.scrollTop=el.scrollHeight
@@ -160,7 +160,7 @@ function comentar60(raiz){
   s.log.unshift([date(s.m),'Resposta a '+n,kind+' · '+groups[i]+' '+signed(d)+' p.p.'])
  }
  publicMemory(texto)
- const item=stamp({author:12,topic:'Em resposta a '+authors[(alvo||byId(raiz)).author][0],text:(respondendo60?arroba60(authors[alvo.author][0])+' ':'')+texto+(chave==='none'?'':' • Meta até '+date(s.m+2)+': '+rotulo),when:date(s.m),thread:raiz})
+ const item=stamp({author:EU(),topic:'Em resposta a '+authors[(alvo||byId(raiz)).author][0],text:(respondendo60?arroba60(authors[alvo.author][0])+' ':'')+texto+(chave==='none'?'':' • Meta até '+date(s.m+2)+': '+rotulo),when:date(s.m),thread:raiz})
  deliver(item);campo.value='';campo.style.height='auto';$('#promessa60').hidden=true;$('#citando60').innerHTML='';respondendo60=null
  persist();mostrarPost(item);$('#falas60').scrollTop=1e6
  Diretor.notar('O presidente comentou em público, em resposta a “'+(alvo||byId(raiz)).text.slice(0,140)+'”: “'+texto+'”')
@@ -172,7 +172,7 @@ function publicar60(){
   e.preventDefault()
   const t=$('#post60').value.trim()
   if(!t)return $('#post60').focus()
-  const p=stamp({author:12,topic:'Presidente '+s.name,text:t,when:date(s.m)})
+  const p=stamp({author:EU(),topic:nomeJogador(),text:t,when:date(s.m)})
   deliver(p);publicMemory(t);persist();modal.close();if(tab!==8)go(8);else pulse(1,true)
   $('aside').scrollTop=0
   Diretor.notar('O presidente publicou no Pulso: “'+t+'”',true)
@@ -190,7 +190,7 @@ async function pessoasReagem(raiz,texto){
   const r=await IA.json(`Você escreve os comentários de uma rede social dentro de um jogo sobre a presidência. ${REGRAS}
 PUBLICAÇÃO ORIGINAL de ${authors[o.author][0]}: ${JSON.stringify(o.text)}
 CONVERSA ATÉ AQUI: ${JSON.stringify(falas60(raiz).slice(-10).map(c=>[authors[c.author][0],c.text]))}
-O PRESIDENTE ${JSON.stringify(s.name)} ACABOU DE ESCREVER: ${JSON.stringify(texto)}
+${quemSou()} ACABOU DE ESCREVER: ${JSON.stringify(texto)}
 CONTEXTO: ${JSON.stringify({aprovacao:approval(),tesouro_bi:treasury(),data:date(s.m),fatos:vida().fatos.slice(0,8)})}
 Se ele respondeu a alguém, essa pessoa responde primeiro, ao ponto exato do que ele disse. Depois entram outras, concordando, duvidando, zoando ou discutindo entre si.
 Responda só com JSON: {"comentarios":[{"nome":"","bio":"ocupação · cidade","grupo":"Povo|Política|Imprensa|Exterior","texto":"até 200 caracteres"}],"trabalhadores":0,"empresarios":0,"estudantes":0} com 4 a 6 comentários e efeitos de -1 a 1.`,30000)

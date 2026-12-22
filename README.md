@@ -1,6 +1,6 @@
 # Mandato
 
-Simulador de presidência com um mundo movido por inteligência artificial. Roda inteiro no navegador, sem servidor e sem conta.
+Simulador de presidência com um mundo movido por inteligência artificial. Roda no navegador e funciona sem conta. Quem cria um login guarda perfis e partidas no Supabase.
 
 ## Jogar pelo GitHub Pages
 
@@ -27,7 +27,13 @@ Para testar no computador: `python3 -m http.server 3000` e abra http://localhost
 - `vida/mapa.js` desenha o mapa: cores por relação, pontos agrupados, balões e gestos. `vida/globo.js` é o globo.
 - `vida/objetivos.js` tem os objetivos, a história do jogador, os prazos do Gabinete e o legado final.
 - `vida/reserva.js` mantém o jogo andando sem IA.
-- `vida/salvar.js` salva no navegador, em arquivo e, no link do Claude, em cópia privada na nuvem.
+- `vida/salvar.js` salva no navegador e em arquivo, e cuida do login, dos perfis e da cópia no Supabase. A chave que aparece nele é pública por natureza: quem protege os dados são as regras do banco (RLS), que só entregam a cada login o que é dele.
+- `vida/dificuldade.js` tem os quatro modos de jogo.
+- `vida/guerra.js` conduz a guerra por ordens. O jogo calcula, a IA narra e comanda o inimigo.
+- `vida/equipe.js` dá ambição, segredo e rivalidade aos ministros.
+- `vida/memoria.js` guarda a memória longa e o que volta para cobrar.
+- `vida/queda.js` tem a oposição, o exílio e a volta ao poder.
+- `vida/som.js` cria os sons e a música no próprio navegador.
 - `jogo/` tem as regras: economia, leis, mapa, defesa, diplomacia.
 - `estilo/vivo.css` tem o visual da conversa e da rede social.
 

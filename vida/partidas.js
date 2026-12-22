@@ -8,7 +8,7 @@ const MANDATOS=[
  {id:'parlamento',nome:'Parlamentarismo',reg:0,form:3,house:2,frase:'Sem maioria, nada anda.',regra:'Cada lei exige 65% de apoio no Congresso. É o modo mais difícil.',a:[0,0,2,0,2,5,8]}
 ]
 const nomeMandato=a=>a.mandato||regimes[a.reg]||'Democracia'
-const listaPartidas=()=>Object.keys(localStorage).filter(k=>k.startsWith(prefix)).map(k=>{try{return [k,JSON.parse(localStorage.getItem(k))]}catch{return null}}).filter(Boolean).sort((a,b)=>(b[1].saved||0)-(a[1].saved||0))
+const listaPartidas=()=>Object.keys(localStorage).filter(k=>k.startsWith(prefix)&&Conta.visivel(k)).map(k=>{try{return [k,JSON.parse(localStorage.getItem(k))]}catch{return null}}).filter(Boolean).sort((a,b)=>(b[1].saved||0)-(a[1].saved||0))
 const salvoHa=t=>!t?'':Date.now()-t<864e5?'salva há '+faz60(t).replace('agora','instantes'):'salva em '+new Date(t).toLocaleDateString('pt-BR')
 let mostradas61=[]
 function cartaoPartida(k,a,n,atual){
@@ -17,30 +17,45 @@ function cartaoPartida(k,a,n,atual){
 }
 function cartoes(){
  mostradas61=listaPartidas()
+ // Partidas que estão só na conta, ou mais novas lá, também aparecem.
+ for(const [k,r] of Conta.remotas()){
+  const n=mostradas61.findIndex(x=>x[0]===k)
+  if(n<0)mostradas61.push([k,{...r.resumo,saved:r.salvo},true])
+  else if(r.rev>(Conta.dono(k)?.rev||0)&&!Conta.dono(k)?.sujo)mostradas61[n]=[k,{...r.resumo,saved:r.salvo},true]
+ }
+ mostradas61=mostradas61.filter(([,a])=>Array.isArray(a.a)&&typeof a.name==='string').sort((a,b)=>(b[1].saved||0)-(a[1].saved||0))
  return mostradas61.map(([k,a],n)=>cartaoPartida(k,a,n,k===slot&&!document.body.classList.contains('opening'))).join('')
 }
-function abrirPartida(n){
+async function abrirPartida(n){
  const [k]=mostradas61[n]
  if(k===slot&&!document.body.classList.contains('opening'))return modal.close()
  if(!document.body.classList.contains('opening'))persist()
+ if(Conta.remotas().has(k)){
+  let r
+  toast('Conferindo a versão da conta…')
+  try{r=await Conta.conferir(k)}catch{r=localStorage.getItem(k)?'ok':'falhou'}
+  if(r==='conflito')return show('Qual versão?',conflitoHTML(k))
+  if(r==='falhou')return toast('Sem conexão. Essa partida está só na conta.')
+ }
  modal.open&&modal.close();exit52(false);loadSlot(k)
 }
 function atualizarPartidas(){document.body.classList.contains('opening')?home():telaPartidas()}
 function opcoesPartida(n){
- const [k,a]=mostradas61[n]
+ const [k,a,naConta]=mostradas61[n]
+ if(naConta)return show(escapeText(a.rotulo||a.name),'<p>Esta partida está na conta. Abra para baixar neste aparelho.</p>'+btn('Abrir','abrirPartida('+n+')','gold wide')+btn('Excluir','excluirPartida('+n+')','danger wide'))
  show(escapeText(a.rotulo||a.name),'<form id="nome61"><label for="rotulo61">Nome desta partida</label><input id="rotulo61" maxlength="32" value="'+escapeText(a.rotulo||a.name).replaceAll('"','')+'"><button class="gold wide">Salvar nome</button></form>'+btn('Fazer uma cópia','copiarPartida('+n+')','wide')+btn('Excluir','excluirPartida('+n+')','danger wide'))
  $('#nome61').onsubmit=e=>{
   e.preventDefault()
   const nome=$('#rotulo61').value.replace(/[<>]/g,'').trim()
   if(!nome)return
   if(k===slot&&s.name){s.rotulo=nome}
-  const o=JSON.parse(localStorage.getItem(k));o.rotulo=nome;localStorage.setItem(k,JSON.stringify(o));modal.close();atualizarPartidas()
+  const o=JSON.parse(localStorage.getItem(k));o.rotulo=nome;o.saved=Date.now();guardar(k,o);modal.close();atualizarPartidas()
  }
 }
 function gravarCopia(obj,rotulo){
  if(listaPartidas().length>=12){toast('Limite de 12 partidas. Exclua uma antes.');return false}
  const c=structuredClone(obj);c.rotulo=rotulo.slice(0,32);c.saved=Date.now()
- try{localStorage.setItem(prefix+Date.now()+Math.floor(Math.random()*1e4),JSON.stringify(c));return true}catch{toast('Sem espaço neste navegador. Exclua uma partida ou baixe uma cópia.');return false}
+ try{const k=prefix+Date.now()+Math.floor(Math.random()*1e4);localStorage.setItem(k,JSON.stringify(c));Conta.adotar(k);Conta.marcar(k);return true}catch{toast('Sem espaço neste navegador. Exclua uma partida ou baixe uma cópia.');return false}
 }
 function copiarPartida(n){
  const [,a]=mostradas61[n]
@@ -51,7 +66,7 @@ function copiarPartida(n){
 function excluirPartida(n){
  const [k,a]=mostradas61[n]
  if(k===slot&&!document.body.classList.contains('opening'))return toast('Esta partida está aberta. Volte à tela inicial para excluir.')
- show('Excluir partida?','<p>O mandato de <strong>'+escapeText(a.rotulo||a.name)+'</strong> ('+date(a.m)+') será apagado deste navegador e da cópia na nuvem. Não dá para desfazer.</p>'+actions(btn('Cancelar','modal.close()'),'<button class="danger" id="erase">Excluir partida</button>'))
+ show('Excluir partida?','<p>O mandato de <strong>'+escapeText(a.rotulo||a.name)+'</strong> ('+date(a.m)+') será apagado deste aparelho e da conta. Não dá para desfazer.</p>'+actions(btn('Cancelar','modal.close()'),'<button class="danger" id="erase">Excluir partida</button>'))
  $('#erase').onclick=()=>{if(k===legacy)localStorage.removeItem(key);localStorage.removeItem(k);apagarNuvem(k);modal.close();atualizarPartidas();toast('Partida excluída')}
 }
 function telaPartidas(){
@@ -66,8 +81,8 @@ function home(){
  exit52(false);document.body.classList.add('opening')
  const tem=listaPartidas().length
  opening('<div class="eyebrow">República Federativa do Brasil</div><h2>Bem-vindo, presidente.</h2><p>O Palácio do Planalto espera por você. Povo, imprensa e outros países vão reagir a cada decisão.</p>'+
- btn('Começar novo mandato','newGame()','gold wide')+(tem?'<h3>Partidas salvas</h3>'+cartoes():'')+
- '<div id="nuvem60"></div>'+btn('✦ Inteligência artificial · '+escapeText(IA.rotulo()),'telaIA()','wide')+(IA.noClaude?'':'<button id="botaoAt61" class="wide" onclick="atualizarJogo()">↻ Atualizar jogo · versão '+VERSAO+'</button>')+btn('Restaurar partida de um arquivo','restaurarArquivo()','link wide'))
+ barraConta()+btn('Começar novo mandato','newGame()','gold wide')+(tem||Conta.perfil?'<h3>Partidas salvas</h3><div id="lista62">'+cartoes()+'</div>':'')+
+ btn('✦ Inteligência artificial · '+escapeText(IA.rotulo()),'telaIA()','wide')+(IA.noClaude?'':'<button id="botaoAt61" class="wide" onclick="atualizarJogo()">↻ Atualizar jogo · versão '+VERSAO+'</button>')+btn('Restaurar partida de um arquivo','restaurarArquivo()','link wide'))
  mostrarNuvem();avisarVersao()
 }
 const scenarios=[
@@ -89,17 +104,17 @@ function tipoMandato(n){
 function escolherObjetivo(k){
  const m=MANDATOS[escolha61.n],o=OBJETIVOS[k];escolha61.k=k
  const campo=o.id==='historia'?'<label for="enredo61">Qual é a história?</label><textarea id="enredo61" rows="5" maxlength="700" minlength="15" required placeholder="Ex.: Dei um golpe com ajuda do meu irmão general. Quero mandar no continente, mas ele também quer a minha cadeira."></textarea>'+(IA.viva()?'':'<p>A IA está desligada agora. A partida começa com o teu enredo, e os capítulos são criados quando ela voltar.</p>'):''
- opening('<div class="eyebrow">Novo mandato · 3 de 3</div><h2>'+o.nome+'</h2><p>'+m.nome+'. '+o.frase+'</p><form onsubmit="begin(event)">'+campo+'<label for="president">'+(m.form===2?'Nome de quem vai reinar':'Seu nome')+'</label>'+(m.form===2?'<select id="titulo62" aria-label="Título"><option>Rei</option><option>Rainha</option></select>':'')+'<input id="president" maxlength="36" placeholder="Como o país vai te chamar" required pattern=".*[^ ].*" autocomplete="given-name"><label for="eco61">Modelo econômico</label><select id="eco61">'+economies.map((e,i)=>'<option value="'+i+'">'+e+'</option>').join('')+'</select><label for="cen61">Como está o país</label><select id="cen61"><option value="-1">Surpresa</option>'+scenarios.map((c,i)=>'<option value="'+i+'">'+c[0]+'</option>').join('')+'</select><button class="gold wide">'+(o.id==='historia'?'Criar minha história':'Receber relatório de posse')+'　→</button></form>'+btn('Trocar o objetivo','tipoMandato('+escolha61.n+')','link wide'))
+ opening('<div class="eyebrow">Novo mandato · 3 de 3</div><h2>'+o.nome+'</h2><p>'+m.nome+'. '+o.frase+'</p><form onsubmit="begin(event)">'+campo+'<label for="president">'+(m.form===2?'Nome de quem vai reinar':'Seu nome')+'</label>'+(m.form===2?'<select id="titulo62" aria-label="Título"><option>Rei</option><option>Rainha</option></select>':'')+'<input id="president" maxlength="36" placeholder="Como o país vai te chamar" required pattern=".*[^ ].*" autocomplete="given-name"><label for="eco61">Modelo econômico</label><select id="eco61">'+economies.map((e,i)=>'<option value="'+i+'">'+e+'</option>').join('')+'</select><label for="cen61">Como está o país</label><select id="cen61"><option value="-1">Surpresa</option>'+scenarios.map((c,i)=>'<option value="'+i+'">'+c[0]+'</option>').join('')+'</select>'+camposModo()+'<button class="gold wide">'+(o.id==='historia'?'Criar minha história':'Receber relatório de posse')+'　→</button></form>'+btn('Trocar o objetivo','tipoMandato('+escolha61.n+')','link wide'))
 }
 async function begin(e){
  e.preventDefault()
- const name=$('#president').value.replace(/[<>]/g,'').trim(),m=MANDATOS[escolha61.n??0],o=OBJETIVOS[escolha61.k??0],enredo=limpo($('#enredo61')?.value,700),titulo=$('#titulo62')?.value
+ const name=$('#president').value.replace(/[<>]/g,'').trim(),m=MANDATOS[escolha61.n??0],o=OBJETIVOS[escolha61.k??0],enredo=limpo($('#enredo61')?.value,700),titulo=$('#titulo62')?.value,dif=document.querySelector('[name=dif62]:checked')?.value||'normal'
  if(!name)return
  const c=+$('#cen61').value,eco=+$('#eco61').value,[scenario,report,gdp,cash,a,ids]=scenarios[c<0?Math.floor(Math.random()*scenarios.length):c]
- slot=prefix+(crypto.randomUUID?.()||Date.now())
+ slot=prefix+(crypto.randomUUID?.()||Date.now());Conta.adotar(slot)
  // Mesmo peso social que o jogo usa quando o modelo econômico muda no meio da partida.
  const j=[0,-1,1,2][eco],ajuste=[4*j,-4*j,2*j,0,0,0,0]
- s={...initial(),clockV2:true,monthSeconds:180,remaining:180,name,scenario,report,gdp,cash,mandato:m.nome,reg:m.reg,eco,changed:0,a:a.map((x,i)=>clamp(Math.max(12,x+m.a[i]+ajuste[i]))),brief:true,inbox:ids.map(i=>structuredClone(catalog[i]).slice(0,4).concat([catalog[i][4]??null,null,true]))}
+ s={...initial(),clockV2:true,monthSeconds:180,remaining:180,name,scenario,report,gdp,cash,mandato:m.nome,dif,mods:{...initial().mods,...(dif==='divertido'?{money:true}:{})},reg:m.reg,eco,changed:0,a:a.map((x,i)=>clamp(Math.max(12,x+m.a[i]+ajuste[i]))),brief:true,inbox:ids.map(i=>structuredClone(catalog[i]).slice(0,4).concat([catalog[i][4]??null,null,true]))}
  if(ids[0]===4)s.security=34
  if(ids[0]===2)s.countries[0][1]=36
  // Vizinhos e potências já recebem o governo de acordo com o regime.

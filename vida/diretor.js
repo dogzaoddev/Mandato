@@ -22,7 +22,7 @@ function pessoa(nome,bio,grupo){
  v.gente.push(item);return authors.push(item)-1
 }
 function fato(texto){
- const f=vida().fatos
+ const f=vida().fatos;arquivar(date(s.m)+' · '+limpo(texto,170))
  f.unshift(date(s.m)+' · '+limpo(texto,220));f.length=Math.min(80,f.length)
 }
 const paisDe=c=>{const t=normalize(String(c||''));return neighbors.findIndex(([k,n])=>k.toLowerCase()===t||normalize(n)===t)}
@@ -37,7 +37,7 @@ function retrato(){
   orcamento_bi:Object.fromEntries(sectors.map((n,i)=>[n,s.budget[i]])),
   leis_recentes:s.laws.slice(-5).map(l=>({titulo:l.title.slice(0,90),situacao:l.status,texto:(l.ementa||l.body||'').slice(0,180)})),
   pendencias:s.inbox.slice(0,5).map(e=>e[1]),
-  guerra_do_brasil:war?cn(war.i):null,guerras_no_mundo:w.wars.filter(c=>c.stage===2).slice(0,4).map(crisisName),
+  guerra_do_brasil:war?{pais:cn(war.i),controle_pct:war.control,baixas:war.loss}:null,dificuldade:modo62().nome,...(s.fora?.tipo?{jogador_fora_do_poder:{nome:s.fora.nome,situacao:s.fora.tipo,pais:s.fora.pais!=null?cn(s.fora.pais):'Brasil',forca:s.fora.forca}}:{}),guerras_no_mundo:w.wars.filter(c=>c.stage===2).slice(0,4).map(crisisName),
   paises_tensos:tensos.map(i=>({pais:neighbors[i][0],nome:cn(i),apoio:s.countries[i][1],tensao:tension(i),governo:profiles46[profile46(i)]})),
   aliados:neighbors.map((_,i)=>i).filter(allied).slice(0,8).map(cn),
   estado_mais_critico:(u=>({uf:u.uf,apoio:u.pop,saude:u.health,educacao:u.edu,emprego:u.jobs}))(r.regions.reduce((a,b)=>a.pop<b.pop?a:b)),
@@ -50,10 +50,10 @@ const Diretor=(()=>{
  let eventos=[],avisos=[],forte=0,ultima=0,ocupado=false,relogio,proximaFala=0,proximaDireta=0,mexeu=Date.now()
  for(const e of ['pointerdown','keydown'])addEventListener(e,()=>mexeu=Date.now(),true)
  const jogando=()=>!document.hidden&&!document.body.classList.contains('opening')&&!!s.vida
- function notar(texto,importante=false){
+ function notar(texto,importante=false,registro=texto){
   if(!s.vida)return
   eventos.push({t:limpo(texto,900),d:importante&&!/^(Balanço mensal|Efeito mensal)/.test(texto)});eventos=eventos.slice(-10)
-  if(importante){forte=Date.now();if(!/^(Balanço mensal|Efeito mensal)/.test(texto))fato(texto)}
+  if(importante){forte=Date.now();if(!/^(Balanço mensal|Efeito mensal)/.test(texto))fato(registro)}
  }
  function pedido(ev,av){
   const posts=s.posts.filter(p=>!p.thread).slice(0,8).map(p=>({id:stamp(p).uid,autor:authors[p.author][0],texto:p.text.slice(0,200)}))
@@ -70,6 +70,8 @@ ${ev.some(e=>e.d)?`HOUVE DECISÃO DO GOVERNO. É obrigatório que:
 ${av.length?'AVISOS QUE MINISTROS PRECISAM DAR AO PRESIDENTE (reescreva na voz do contato, em "mensagens"):\n'+JSON.stringify(av):''}
 ESTADO DO JOGO:
 ${JSON.stringify(retrato())}
+MINISTROS E DIRETORES (cada um com vontade própria): ${JSON.stringify(retratoEquipe())}
+LEMBRANÇAS ANTIGAS LIGADAS AO QUE ACONTECEU: ${JSON.stringify(lembrar62(ev.map(e=>e.t).join(' ')+' '+vida().rumo,6))}
 PUBLICAÇÕES RECENTES NA REDE SOCIAL "PULSO":
 ${JSON.stringify(posts)}
 PERSONAGENS QUE JÁ EXISTEM (reaproveite alguns, crie outros): ${authors.filter((a,i)=>i!==12&&(i<12||i>=BASE_AUTORES)).slice(-26).map(a=>a[0]+' ('+a[1]+')').join('; ')}
@@ -80,10 +82,12 @@ Responda só com JSON neste formato. Omita listas vazias.
 "comentarios":[{"id":0,"nome":"","bio":"","grupo":"","texto":"em uma publicação recente da lista"}],
 "paises":[{"pais":"código de 3 letras","apoio":-6,"tensao":6,"acao":"o que esse governo fez ou decidiu, em 1 frase","fala":"declaração pública do líder"}],
 "apoio_interno":{"Trabalhadores":0,"Empresários":0,"Estudantes":0,"Forças de segurança":0,"Congresso":0,"Instituições democráticas":0},
-"mensagens":[{"contato":"maya|casa_civil|comando|empresarios|abin|código do país","textos":["1 a 3 mensagens curtas de WhatsApp"],"proposta":{"titulo":"só se houver oferta concreta","custo_bi":0,"apoio":0,"tensao":0}}],
+"mensagens":[{"contato":"maya|casa_civil|comando|empresarios|abin|nome exato de um ministro|código do país","textos":["1 a 3 mensagens curtas de WhatsApp"],"proposta":{"titulo":"só se houver oferta concreta","custo_bi":0,"apoio":0,"tensao":0}}],
+"ministros":[{"nome":"nome exato da lista","acao":"vazou|demissao|conspirou|brigou|apoiou","com":"rival, se brigou","texto":"o que ele fez, 1 frase"}],
+"guardar":[{"texto":"promessa, dívida, humilhação ou segredo que deve voltar no futuro, 1 frase","quem":"","meses":6}],
 "manchete":{"titulo":"","texto":""},
 "decisao":{"origem":"Itamaraty|Congresso|Ruas|Exterior|Defesa Civil|Ministério","titulo":"","texto":"situação que exige aprovar ou recusar","pais":"código ou vazio","custo_bi":0,"trabalhadores":0,"empresarios":0,"estudantes":0,"seguranca":0,"congresso":0,"exterior":0,"instituicoes":0}}
-Quantidade: ${rates44[pace44()][5]===1?'1 post':rates44[pace44()][5]-1+' a '+rates44[pace44()][5]+' posts'}, cada um com 1 a 4 comentários em que as pessoas conversam entre si; 0 a 3 comentários soltos; 0 a 3 países, só os que teriam motivo real (apoio e tensao de -6 a 6); apoio interno de -2 a 2; 0 a 2 mensagens quando não houve decisão; "decisao" só quando a situação pedir, com efeitos de -6 a 6 para o caso de o presidente aprovar.`
+Quantidade: ${rates44[pace44()][5]===1?'1 post':rates44[pace44()][5]-1+' a '+rates44[pace44()][5]+' posts'}, cada um com 1 a 4 comentários em que as pessoas conversam entre si; 0 a 3 comentários soltos; 0 a 3 países, só os que teriam motivo real (apoio e tensao de -6 a 6); apoio interno de -2 a 2; 0 a 2 mensagens quando não houve decisão; "ministros" com 0 ou 1 item, só quando ambição, segredo ou rivalidade pedirem; "guardar" com 0 a 2, só para o que merece voltar em 3 a 18 meses; "decisao" só quando a situação pedir, com efeitos de -6 a 6 para o caso de o presidente aprovar.`
  }
  async function pensar(){
   if(ocupado||!IA.viva())return
@@ -126,19 +130,21 @@ Quantidade: ${rates44[pace44()][5]===1?'1 post':rates44[pace44()][5]-1+' a '+rat
   if(r.apoio_interno&&typeof r.apoio_interno==='object')groups.forEach((g,i)=>{const n=entre(r.apoio_interno[g],-2,2);if(n&&i!==5)s.a[i]=clamp(s.a[i]+n)})
   if(limpo(r.manchete?.titulo)){recordNews(limpo(r.manchete.titulo,90),limpo(r.manchete.texto,280));world().events.unshift({title:limpo(r.manchete.titulo,90),text:limpo(r.manchete.texto,280),when:date(s.m)});world().events.length=Math.min(30,world().events.length)}
   const d=r.decisao,titulo=limpo(d?.titulo,80)
-  if(titulo&&limpo(d.texto)&&s.inbox.length<7&&!pendingAgenda(titulo)&&!skipAgenda(titulo,s.m,limpo(d.texto,400))){
+  if(titulo&&!s.fora&&limpo(d.texto)&&s.inbox.length<7&&!pendingAgenda(titulo)&&!skipAgenda(titulo,s.m,limpo(d.texto,400))){
    const j=paisDe(d.pais),e=n=>entre(n,-6,6)
    const origem=['Itamaraty','Congresso','Ruas','Exterior','Defesa Civil','Ministério'].includes(d.origem)?d.origem:'Ministério'
    s.inbox.push([origem,titulo,limpo(d.texto,400),[-entre(Math.abs(+d.custo_bi||0),0,12),e(d.trabalhadores),e(d.empresarios),e(d.estudantes),e(d.seguranca),e(d.congresso),e(d.exterior),e(d.instituicoes),0],j>=0?j:null])
    if(!modal.open)toast('Gabinete · '+titulo)
   }
   lista(r.mensagens,4).forEach((m,n)=>{
-   const id=({maya:-5,casa_civil:-1,comando:-2,empresarios:-3,abin:-4})[m.contato]??paisDe(m.contato)
+   const id=({maya:-5,casa_civil:-1,comando:-2,empresarios:-3,abin:-4})[m.contato]??idPorNome(m.contato)??paisDe(m.contato)
    if(id===-1&&m.contato!=='casa_civil'||!Array.isArray(m.textos))return
    const jogo=s
-   if(id>=0||id>-5)guardarProposta(id,m.proposta)
+   if(id>-5&&!s.fora?.tipo)guardarProposta(id,m.proposta)
    m.textos.slice(0,3).map(t=>limpo(t,320)).filter(Boolean).forEach((t,k)=>setTimeout(()=>{if(s===jogo)receber(id,t,k===0)},2500+n*8000+k*2400))
   })
+  lista(r.ministros,2).forEach(agirMinistro)
+  lista(r.guardar,2).forEach(g=>semear(g.texto,entre(g.meses,2,24)||6,g.quem))
   const o=objetivo()
   if(r.capitulo_concluido===true&&o?.capitulos&&o.cap<o.capitulos.length-1&&s.m>(o.virou??-1)){o.cap++;o.virou=s.m;fato('Novo capítulo: '+o.capitulos[o.cap].titulo);toast('Novo capítulo · '+o.capitulos[o.cap].titulo)}
   persist();atualizarTopo()

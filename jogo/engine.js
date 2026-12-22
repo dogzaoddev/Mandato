@@ -37,13 +37,15 @@ function transfer(amount){if(!unlimited())s.cash+=amount}
 const income=()=>Math.round(29+s.gdp+[0,2,-1,-2][s.eco])
 const balance=()=>income()+(typeof devNet==="function"?devNet():0)-s.budget.reduce((a,b)=>a+b)
 function log(title,body,v,notice){if(typeof Diretor!=='undefined')Diretor.notar(title+' — '+body+(notice?.law?' TEXTO DA LEI: '+notice.law.body.slice(0,500):notice?.text?' '+notice.text.slice(0,300):''),!!(v||notice));if(typeof reportPulse==="function")reportPulse(title,body,v,notice);s.log.unshift([date(s.m),title,body]);s.log.length=Math.min(200,s.log.length)}
-function apply(v,reason='Decisão de governo'){
+function apply(v,reason='Decisão de governo',pesado=false){
+ if(!pesado)v=ajustarModo(v)
  const previous=s.a[6]
  transfer(v[0]);s.a=s.a.map((n,i)=>clamp(n+v[i+1]));s.gdp=round(Math.max(-8,Math.min(12,s.gdp+v[8])))
  if(typeof institution44==='function')institution44(reason,s.a[6]-previous)
 }
 function respond(title,v,notice){
- apply(v,title)
+ v=ajustarModo(v)
+ apply(v,title,true)
  log(title,summary(v)||'Sem mudança imediata nos indicadores.',v,notice)
 }
 const signed=x=>(x>0?'+':'')+String(x).replace('.',',')
@@ -121,7 +123,7 @@ function releaseCourtCases(){
 function decideLaw(l){
  if(typeof snapshot44==='function')l.before44=snapshot44()
  if(s.dev&&patrolText(l.body))s.dev.override=null
- l.status='Em vigor';l.start=s.m;if(l.ementa)l.signer=s.name;l.address='pending';if(typeof scene40==='function')setTimeout(()=>scene40(1,l.title),50)
+ l.status='Em vigor';l.start=s.m;if(l.ementa)l.signer=s.name;l.address='pending';if(typeof scene40==='function')setTimeout(()=>scene40(1,l.title),50);Som.tocar('lei')
  respond(l.title+' • Em vigor',l.v,{law:l})
  if(l.ia)efeitoExterior(l,1)
  else if(l.id===0)s.countries.forEach(c=>c[1]=clamp(c[1]+l.v[6]))

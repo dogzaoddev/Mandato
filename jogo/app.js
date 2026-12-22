@@ -61,6 +61,7 @@ function paint50(id,html){
  if(node.html50!==html){node.innerHTML=html;node.html50=html}
 }
 function cabinet(){
+ if(s.fora?.tipo)return paginaFora()
  const tabs=['Todas','Agenda','Mensagens']
  return '<div class="row"><h2>Gabinete</h2>'+btn('Diário ›','go(7)','link')+'</div>'+(linhaObjetivo()?'<div class="faixa61">'+linhaObjetivo()+'</div>':btn('Objetivo · Jogo livre','telaObjetivo()','link'))+'<div class="quick50">'+btn('Gabinete presidencial · Abrir escritório','hub49()','gold wide')+btn('WhatsApp presidencial · '+expansion().unread,'hub37(1)','worldLink')+btn('Jornal da República','hub37(0)','link')+btn('◈ Bastidores','go(28)','worldLink')+advisorLink()+btn('Mundo Vivo · '+world().wars.filter(c=>c.stage).length+' crises','go(22)','worldLink')+'</div><div class="tabs">'+tabs.map((v,i)=>btn(v+(i?'':' ('+s.inbox.length+')'),'filter='+i+';render()',filter===i?'active':'')).join('')+'</div>'+
  (s.safety.history.length?btn('Boletim · '+s.safety.history[0].admit+' prisões · '+s.safety.held+' em custódia','go(19)','card'):'')+
@@ -197,9 +198,9 @@ function setBudget(){
 function start(i){if(budgetPreview().some((n,j)=>n!==s.budget[j]))return toast('Salve o orçamento antes de iniciar.');s.running.push(i);setupDev();log(projects[i][0]+' • Projeto iniciado','A presidência destinou R$ '+s.budget[i]+' bi por mês à área de '+sectors[i]+'.');persist();render();toast(s.budget[i]<projects[i][3]?'Projeto iniciado. Aumente a verba da área.':'Projeto iniciado')}
 function diary(){return '<h2>Diário oficial</h2>'+(s.log.map(([d,t,b])=>'<article><small>'+d+'</small><h3>'+escapeText(t)+'</h3><p>'+escapeText(b)+'</p></article>').join('')||'<p>As decisões aparecerão aqui.</p>')}
 function advance(auto=false){
- if(s.inbox.some(e=>e[0]==='STF')){go(2);return toast('Responda ao STF antes de avançar.')}
+ if(!s.fora?.tipo&&s.inbox.some(e=>e[0]==='STF')){go(2);return toast('Responda ao STF antes de avançar.')}
  s.remaining=monthSeconds()
- month()
+ month();Som.tocar(approval()<33&&!s.fora?'multidao':'mes')
  if(auto){
   const scroll=$('aside').scrollTop
   persist()

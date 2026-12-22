@@ -199,7 +199,7 @@ function proposal44(i){
 }
 function alert44(id,preview){
  if(muted49(id))return
- $('#alert44')?.remove()
+ Som.tocar('msg');$('#alert44')?.remove()
  const box=document.createElement('div')
  box.id='alert44'
  box.setAttribute('role','status')

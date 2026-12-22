@@ -121,7 +121,7 @@ function settings52(){
   return btn('<span>'+name+'</span><b>'+value+' ›</b>',fn,'row52'+(n===1?' update42':''))
  }
  return btn('<i>✦</i><div><strong>Inteligência artificial</strong><small>'+escapeText(IA.rotulo())+'</small></div>›','telaIA()','profile52')+
- '<small>SEGURANÇA</small><section>'+item(0)+item(2)+'</section><small>PREFERÊNCIAS</small><section>'+item(3,unlimited()?'∞ Ativo':'Desativados')+item(4,qualities40[quality40()])+item(5,monthSeconds()?monthSeconds()+' s':'Manual')+item(6,modes43[light43().mode])+item(7,rates44[pace44()][0])+'</section><small>PARTIDAS</small><section>'+item(8)+item(9)+'</section>'+(IA.noClaude?'':'<small>APLICATIVO</small><section>'+item(10,'Versão '+VERSAO)+'</section>')
+ '<small>SEGURANÇA</small><section>'+(Conta.disponivel?item(13,Conta.usuario?escapeText(Conta.perfil?.nome||'@'+Conta.usuario):'Entrar'):'')+item(0)+item(2)+'</section><small>PREFERÊNCIAS</small><section>'+item(11,modo62().nome)+item(12)+item(3,unlimited()?'∞ Ativo':'Desativados')+item(4,qualities40[quality40()])+item(5,monthSeconds()?monthSeconds()+' s':'Manual')+item(6,modes43[light43().mode])+item(7,rates44[pace44()][0])+'</section><small>PARTIDAS</small><section>'+item(8)+item(9)+'</section>'+(IA.noClaude?'':'<small>APLICATIVO</small><section>'+item(10,'Versão '+VERSAO)+'</section>')
 }
 function agency52(i){
  const o=orbit(),q=s.safety

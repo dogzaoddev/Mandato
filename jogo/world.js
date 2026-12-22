@@ -326,12 +326,13 @@ function domesticMonth(){
  w.parties=[s.a[0],s.a[4],s.a[1]].map((n,i)=>clamp((n+w.parties[i])/2+Math.round(Math.random()*6-3)))
  w.opposition=clamp(80-(approval()+s.a[4])/2+dissent*8+(s.dev.scandal?15:0)+s.reg*6)
  if(w.opposition>=45)priorityEvent(4)
- if(w.opposition>=60&&!w.challenge){
+ if(w.opposition>=60&&!w.challenge&&!imune()&&!s.fora){
+  Som.tocar('alerta')
   if(s.reg>=2)scene40(5,country37())
   w.challenge=s.m+2;headline(s.reg<2?'Pedido de impeachment':'Dissidência no governo','A oposição tenta destituir a presidência em dois meses.')
  }
  if(w.challenge&&s.m>=w.challenge){
-  const lost=(s.reg>=2?s.a[3]:s.a[4])<40&&approval()<45
+  const lost=!imune()&&(s.reg>=2?s.a[3]:s.a[4])<40&&approval()<45
   if(lost){succession('Destituição',republic().rival);s.reg=0;s.a[4]=50;s.dev.staff={}}
   headline(lost?'Presidência destituída':'Tentativa de destituição rejeitada',lost?'Novo gabinete assume na simulação. A equipe foi dissolvida.':'O governo manteve apoio suficiente.')
   w.challenge=null

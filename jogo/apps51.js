@@ -4,7 +4,7 @@ const apps51=[
  ['Pulso','#2170aa','M2 12H7L10 4L14 20L17 12H22',()=>go(8)],
  ['Jornal','#b16940','M4 5H18V20H4ZM18 9H21V18Q21 20 18 20M7 9H15M7 13H10M7 16H10M13 13H15V16H13Z',()=>hub37(0)],
  ['Configurações','#52677d','M4 6H9M13 6H20M4 12H13M17 12H20M4 18H7M11 18H20M9 4H13V8H9ZM13 10H17V14H13ZM7 16H11V20H7Z',[
-  ['Cópia de segurança','telaSalvar()'],['Inteligência artificial','telaIA()'],['Restaurar partida','restaurarArquivo()'],['MODs','modSettings()'],['Gráficos e animações','graphics40()'],['Tempo do jogo','clockSettings()'],['Dia e noite','clockMap43()'],['Ritmo do Pulso','preferences44()'],['Partidas salvas','telaPartidas()'],['Nova partida','newGame()'],['Atualizar jogo','atualizarJogo()']
+  ['Cópia de segurança','telaSalvar()'],['Inteligência artificial','telaIA()'],['Restaurar partida','restaurarArquivo()'],['MODs','modSettings()'],['Gráficos e animações','graphics40()'],['Tempo do jogo','clockSettings()'],['Dia e noite','clockMap43()'],['Ritmo do Pulso','preferences44()'],['Partidas salvas','telaPartidas()'],['Nova partida','newGame()'],['Atualizar jogo','atualizarJogo()'],['Dificuldade','telaModo()'],['Sons','telaSom()'],['Conta e perfis','telaConta()']
  ]],
  ['Exército','#547345',agencies[0][2],[
   ['Sala de guerra · Patrulhas','hub49(1)'],['Patentes e oficiais','panel46(1)'],['Alto comando e operações','desk(2)'],['Divisões e equipamentos','barracks()'],['Bases e alianças','foreignList()'],['Mapa de tropas','troopMap()'],['Fronteiras, Marinha e Aeronáutica','go(16)'],['Agenda militar','go(26)'],['Produção militar · lotes','go(24)'],['Compras nacionais','go(21)'],['Projetos secretos','programs()'],['Identidade militar','hub37(4)'],['Defesa estratégica · ADE','agencyTab(1)'],['Programa nuclear mundial','panel46(2)'],['Relatórios militares','militaryReports()']
@@ -75,6 +75,7 @@ function remove51(role){
  const p=s.dev.staff[role]
  if(!p)return
  delete s.dev.staff[role]
+ Diretor.notar('O governo demitiu '+p.name+' do cargo '+roleName(role)+'. Era '+(p.loyalty<50?'pouco leal':'leal')+' e sabe muita coisa.',true);semear(p.name+' foi demitido por você do cargo '+roleName(role)+' e não perdoou',5,p.name)
  log('Demissão • '+p.name,roleName(role))
  save('Cargo vago',11);focusTeam51(+role[1])
 }

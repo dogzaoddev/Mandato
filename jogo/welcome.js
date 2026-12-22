@@ -35,6 +35,7 @@ function enter(t,i){
  migrateAmericas()
  const old=!s.dev
  setupDev()
+ if(old&&inauguration)montarEquipe()
  if(old){newInvite();persist()}
  world()
  council44();state49()

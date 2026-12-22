@@ -32,7 +32,7 @@ const IA=(()=>{
  }
  async function json(pedido,limite=30000){
   if(!viva())throw {code:'desligada'}
-  pedido=tratar(pedido)+tratoIA()
+  pedido=tratar(pedido)+tratoIA()+(s?.vida?tratoFora():'')
   const c=new AbortController()
   let relogio
   const tempo=new Promise((_,nao)=>relogio=setTimeout(()=>{nao({code:'demora'});c.abort()},limite))

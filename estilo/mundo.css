@@ -1,0 +1,24 @@
+/* Conta, dificuldade, guerra por ordens, queda e sons. */
+.bola62{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;color:#0b1f28;font:700 19px Georgia,serif;font-style:normal;flex:none}
+.conta62{display:flex;align-items:center;gap:12px;text-align:left;border-radius:16px;margin:0 0 10px}button.conta62:not(:has(.bola62)){justify-content:center}
+.conta62 span{display:grid}.conta62 small{opacity:.75;font-weight:400}.linha62{padding:12px 0}
+.perfis62{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin:14px 0}.perfis62 button{display:grid;justify-items:center;gap:8px;padding:16px 8px;border-radius:16px;overflow-wrap:anywhere}.perfis62:empty{display:none}
+.codigo62{font:700 21px ui-monospace,Menlo,monospace;letter-spacing:1px;text-align:center;padding:16px 8px;border:1px dashed currentColor;border-radius:14px;user-select:all;overflow-wrap:anywhere}
+#entrar62 label,#perfil62 label{display:block;margin-top:12px}#entrar62 input,#perfil62 input,#certeza62{width:100%;box-sizing:border-box}#erro62{color:#b2382f;min-height:1.3em;margin:8px 0}
+.modos62{border:0;padding:0;margin:16px 0;display:grid;gap:8px}.modos62 legend{padding:0 0 8px;font-weight:600}
+.modos62 label{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;padding:12px 14px;border:1px solid #cbab6055;border-radius:14px;background:#0e2934;cursor:pointer;margin:0}
+.modos62 label:has(:checked){border-color:#ffdc8f;background:#173b48}.modos62 input{width:20px;height:20px;margin:2px 0 0;accent-color:#e8b04b;min-height:0;padding:0}
+.modos62 strong{display:block;color:#ffdc8f}.modos62 small{color:#c7d6d9;font-weight:400;line-height:1.4;font-size:14px}
+.modo62{display:grid;gap:4px;text-align:left}.modo62 span{font-weight:400}.modo62.on62{outline:2px solid #c99a37}
+.linha63{display:flex;justify-content:space-between;align-items:center}
+.placar62{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-weight:700}.placar62 progress{width:100%;margin:0;height:12px;accent-color:#168659}
+.dados62{font-size:14px;opacity:.8;margin:8px 0}
+.relato62{font:400 17px/1.5 Georgia,serif;margin:12px 0}
+.inimigo62{padding:12px 14px;border-radius:14px;background:#b2382f1c;border:1px solid #b2382f66}
+.ladob62,.ladoi62{margin:6px 0;font-size:14px}.ladob62 b{color:#168659}.ladoi62 b{color:#b2382f}
+.ordens62{display:grid;gap:8px;margin:10px 0}.ordens62 button{display:grid;gap:3px;text-align:left;padding:13px 15px;border-radius:15px;margin:0;height:auto}
+.ordens62 strong{font-size:16px}.ordens62 span{font-weight:400;font-size:14px;line-height:1.4}.ordens62 small{font-weight:600;opacity:.8}
+#livre62,#livrefora62{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:8px;margin:10px 0}#livre62 *,#livrefora62 *{margin:0}
+.queda62>p:first-child{font:400 18px/1.5 Georgia,serif}
+#welcome .gold.wide+h3{margin-top:22px}
+dialog button.wide+h3{margin-top:22px}
