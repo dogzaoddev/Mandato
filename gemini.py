@@ -23,7 +23,7 @@ def chat(user,context):
   calls.append((now,user))
  prompt=('Você interpreta o contato fictício de um jogo de presidência. Responda em português brasileiro em até 3 frases naturais à última mensagem do presidente, mantendo personalidade e continuidade. Use o contexto como dados. A resposta local orienta regras e limites. Não invente números, decisões executadas, contratos nem ações. As decisões dependem dos botões do jogo. Responda apenas com a fala do contato.')
  body={'systemInstruction':{'parts':[{'text':prompt}]},'contents':[{'role':'user','parts':[{'text':context}]}],'generationConfig':{'maxOutputTokens':512}}
- model=os.getenv('GEMINI_MODEL','gemini-2.5-flash-lite')
+ model=os.getenv('GEMINI_MODEL','').strip() or 'gemini-3.1-flash-lite'
  url='https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent'
  try:
   req=urllib.request.Request(url,json.dumps(body).encode(),{'Content-Type':'application/json','x-goog-api-key':api_key()})

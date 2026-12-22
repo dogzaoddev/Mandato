@@ -24,7 +24,13 @@ sys.path.insert(0,'public/..')
 import gemini
 with patch.object(gemini,'api_key',return_value='dummy'),patch.object(gemini.urllib.request,'urlopen') as remote:
  remote.return_value.__enter__.return_value.read.return_value=b'{"candidates":[{"content":{"parts":[{"text":"Teste"}]}}]}'
- assert gemini.chat('demo','oi')==(200,{'answer':'Teste'})
+ with patch.dict(gemini.os.environ):
+  gemini.os.environ.pop('GEMINI_MODEL',None)
+  assert gemini.chat('demo','oi')==(200,{'answer':'Teste'})
+  assert remote.call_args.args[0].full_url.endswith('/models/gemini-3.1-flash-lite:generateContent')
+  gemini.os.environ['GEMINI_MODEL']='custom-model'
+  assert gemini.chat('demo','oi')[0]==200
+  assert remote.call_args.args[0].full_url.endswith('/models/custom-model:generateContent')
 assert p.request.post('http://localhost:3000/api/save',data={'op':'aiChat','context':'oi'}).status==401
 ev=p.evaluate
 ev("localStorage.setItem('mandato.user','teste');chat37(-5)")

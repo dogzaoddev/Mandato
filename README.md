@@ -173,6 +173,6 @@ Os posts aguardam a fila do Pulso. A cada três meses, uma campanha pode alterar
 
 ## Gemini no WhatsApp · v54
 
-Defina GEMINI_API_KEY no processo do servidor. Para desenvolvimento privado, há suporte opcional ao arquivo .mandato.env no diretório pai do projeto, com a linha GEMINI_API_KEY= seguida do valor. Mantenha esse arquivo fora do Git, com acesso restrito ao proprietário. GEMINI_MODEL permite trocar o modelo padrão gemini-2.5-flash-lite.
+Defina GEMINI_API_KEY no processo do servidor. Para desenvolvimento privado, há suporte opcional ao arquivo .mandato.env no diretório pai do projeto, com a linha GEMINI_API_KEY= seguida do valor. Mantenha esse arquivo fora do Git, com acesso restrito ao proprietário. GEMINI_MODEL permite trocar o modelo padrão gemini-3.1-flash-lite.
 
 Em Celular → Configurações → Gemini no WhatsApp, entre na conta e ative por aparelho. A integração envia ao Google até oito mensagens, contato, indicadores e resposta local sugerida. O modelo só fornece texto. Grupos, bastidores, canais especiais e influenciadores usam o sistema local. Falhas de rede e de cota também usam respostas locais. A chave é compartilhada por todas as contas autenticadas que ativarem o recurso. O servidor limita a cinco pedidos por minuto por conta, dez por minuto e cem por dia no total por processo, com reinício dos limites ao reiniciar o servidor. Restrinja o acesso ao servidor e configure cotas no Google antes de disponibilizar para outras pessoas.
