@@ -282,6 +282,7 @@ function month(){
  if(approval()<45&&!skipAgenda('Protestos nas capitais')&&!s.inbox.some(x=>x[1]==='Protestos nas capitais'))s.inbox.push(['Ruas','Protestos nas capitais','Manifestantes pedem redução da tarifa de ônibus.',[-9,8,-2,4,0,2,1,1,0]])
  if(typeof advanceDev==='function')advanceDev()
  if(typeof worldMonth==='function')worldMonth()
+ if(typeof month53==='function')month53()
  if(s.safety?.history[0])s.safety.history[0].end=s.security
  log('Balanço mensal','Aprovação '+approval()+'% ('+signed(approval()-before)+' p.p.) · Saldo mensal '+signed(net)+' bi. '+(!canPay(0)?'Dívida pública pressiona a economia. ':'')+(s.republic?.result||''))
 }

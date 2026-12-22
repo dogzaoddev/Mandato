@@ -305,7 +305,7 @@ function shield29(){
 function activeNews(){
  const r=republic()
  const i=r.regions.reduce((a,u,j)=>u.pop<r.regions[a].pop?j:a,0)
- const p=s.posts.find(p=>p.author!==12&&!p.viral)
+ const p=s.posts.find(p=>p.author!==12&&!p.viral&&!p.clip53)
  if(p){
   stamp(p);p.viral=true;p.likes+=250+Math.floor(Math.random()*1000);p.shares+=45
   r.fans[p.author]=(r.fans[p.author]||0)+Math.floor(p.likes/5)
@@ -356,7 +356,7 @@ function rememberLaw(l){
 }
 function publicProfile(i){
  const r=republic(),posts=pulseHistory().filter(p=>p.author===i)
- show(escapeText(authors[i][0]),'<small>'+escapeText(authors[i][1])+'</small><p>'+((i+1)*1321+(r.fans[i]||0)+Number(r.following.includes(i))).toLocaleString('pt-BR')+' seguidores · confiança '+signed(socialState().trust[i]||0)+'</p>'+btn(r.following.includes(i)?'Deixar de seguir':'Seguir','follow29('+i+')','gold')+posts.slice(0,16).map(p=>'<article><b>'+escapeText(p.topic)+'</b><p>'+escapeText(p.text)+'</p>'+btn('Ver conversa','discussion('+stamp(p).uid+')','link')+'</article>').join(''))
+ show(escapeText(authors[i][0]),'<small>'+escapeText(bio53(i))+'</small><p>'+fans53(i).toLocaleString('pt-BR')+' seguidores · confiança '+signed(socialState().trust[i]||0)+'</p>'+btn(r.following.includes(i)?'Deixar de seguir':'Seguir','follow29('+i+')','gold')+posts.slice(0,16).map(p=>'<article><b>'+escapeText(p.topic)+'</b><p>'+escapeText(p.text)+'</p>'+btn('Ver conversa','discussion('+stamp(p).uid+')','link')+'</article>').join(''))
 }
 function follow29(i){
  const r=republic()
@@ -395,7 +395,7 @@ function syncExecutives(){
  presidents.forEach((name,i)=>authors[leaderID(i)][0]=world().leaders[i]||name)
 }
 function directory29(){
- show('Perfis do Pulso',authors.map(([name,info],i)=>i===12?'':btn(escapeText(name)+'<br><small>'+escapeText(info)+'</small>','publicProfile('+i+')','card')).join(''))
+ show('Perfis do Pulso',authors.map(([name,info],i)=>i===12?'':btn(escapeText(name)+'<br><small>'+escapeText(bio53(i))+'</small>','publicProfile('+i+')','card')).join(''))
 }
 function publicMemory(text){
  const topic=subject(text)[1],t=normalize(text)

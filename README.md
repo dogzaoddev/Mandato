@@ -162,3 +162,11 @@ A seta volta à tela anterior, a barra inferior abre os 16 apps e o X retorna ao
 Em Exército, abra Arsenal para produzir equipamento ou comprar lotes. Os contadores usam a partida e o radar é ilustrativo. Em AEB e ABIN, a aba Agência permite criar e financiar a instituição. Os mapas aceitam toque ou seleção de UF. Em Empregos a UF selecionada sobe para o topo da lista de formação. Em Mundo, selecionar o parceiro atualiza os indicadores e o destinatário da negociação.
 
 Execute `python test-device.py` com o servidor local para conferir os aplicativos, a navegação e os painéis no Chromium.
+
+## Pulso e influenciadores na v53
+
+Abra **Celular → Pulso → Influenciadores** ou busque “influenciadores” na tela do celular. Mari Reis, Ivo Maia e Cris Nobre acompanham leis e indicadores estaduais. A aba mostra a posição, a popularidade, os seguidores e o alcance da última publicação de cada perfil. Os cortes são simulações em texto com controles de reprodução.
+
+O primeiro convite chega no mês seguinte. Outras edições são propostas a cada quatro meses se houver contato disponível e nenhuma entrevista pendente. Em **WhatsApp → Influenciadores**, também é possível sugerir uma pauta. Aceitar inicia a gravação. A próxima mensagem será publicada no Pulso, salvo se a participação for cancelada antes do envio.
+
+Os posts aguardam a fila do Pulso. A cada três meses, uma campanha pode alterar a aprovação na entrega da publicação, em até dois pontos percentuais. A posição muda com leis, respostas, entrevistas e aprovação. Todos esses dados pertencem à partida. Execute `python test-creators.py` com o servidor local para testar as interações e o retorno offline.

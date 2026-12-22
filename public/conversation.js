@@ -162,6 +162,7 @@ function sendReply(){
   delta=denied?-1:2
  }
  if(st.trust[p.author]<0&&delta>0){response='Já ouvi respostas parecidas. Desta vez quero ver o resultado.';delta=0}
+ if(voices53.includes(p.author))shift53(voices53.indexOf(p.author),delta*6)
  if(p.press){st.press=s.m;st.pressSeq=(st.pressSeq||0)+1;deliver(p)}
  publicMemory(text)
  p.answered=true

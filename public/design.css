@@ -352,3 +352,47 @@ header .stats{background:none}
 #device52 .pulseTabs button{padding:6px;font-size:13px}
 #device52 .pulseTabs .active{background:var(--accent);color:var(--surface)}
 #device52 .case52 .geo52 path:hover{stroke:var(--brand);stroke-width:6}
+/* Pulso · estúdio e audiência */
+#pulseHead50 .pulseTabs{display:flex;flex-wrap:wrap;gap:5px}
+#pulseHead50 .pulseTabs button:last-child{order:-1;flex:1 0 100%;background:linear-gradient(106deg,#653999,#263c85);color:#fff;border:1px solid #b498ff88;letter-spacing:.3px}
+#pulseHead50 .pulseTabs button:last-child:before{content:"▶　";color:#ffbada}
+#pulseHead50 .pulseTabs button.active:last-child{border-color:white}
+.talent53{padding:14px;background:linear-gradient(145deg,#342251,#131933);border-radius:18px;color:white}
+.talent53>div{display:flex;align-items:center;gap:3px;border-bottom:1px solid #ffffff26}
+.talent53>div:last-child{border:none}
+#pulseHead50 .talent53 button{flex:1;text-align:left;background:none;padding:10px 0;border:0;color:white;font-size:13px;line-height:1.55}
+#pulseHead50 .talent53 .link{flex:0 0 74px;color:#73efbc;text-align:right}
+#pulseHead50 .talent53 .invite53{width:100%;background:#0e735b;border-radius:8px;padding:9px;margin-top:8px}
+#pulseHead50 .talent53 small{color:#e3d5ff;font-size:11px}
+.talent53 progress{height:5px;display:block;accent-color:#e194fe;margin:6px 0;width:100%}
+.c53-0{--paint:#8e2450}.c53-1{--paint:#343db2}.c53-2{--paint:#006459}
+#feed50 .clip53,.player53{padding:18px;width:100%;color:white;text-align:left;border:0;border-radius:16px;margin:12px 0;background:repeating-radial-gradient(circle at 105% 20%,#ffffff18 0 2px,transparent 3px 11px),linear-gradient(117deg,#12152b,var(--paint))}
+#feed50 .clip53 strong{display:block;color:white;font-size:21px;margin:12px 0}
+#feed50 .clip53 small,.player53 :is(small,p,h3){color:white}
+.wave53{height:44px;display:flex;gap:3px;align-items:center}
+.wave53 i{flex:1;border-radius:5px;height:70%;background:#f7c9ff}
+@media(prefers-reduced-motion:no-preference){.wave53 i{animation:beat53 .65s alternate infinite}@keyframes beat53{from{transform:scaleY(.1)}to{transform:scaleY(1)}}}
+/* Atalhos próprios de cada área */
+#device52[data-app="11"] .row52{border-left:3px solid #f5ab3d;margin:5px 0;border-radius:0 9px 9px 0}
+#device52[data-app="11"] .row52 b{font:700 16px monospace;color:#ffbf61}
+#device52[data-app="12"] .row52{font:600 16px Georgia;background:transparent;border-bottom:1px solid #ffdb9440}
+#device52[data-app="12"] .row52 b{color:#ffdb94}
+#device52[data-app="13"] .treaties53{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#device52 .treaties53 .row52{display:grid;border:1px solid #9bb9ff40;border-radius:14px;background:linear-gradient(120deg,#203b64,#182843);padding:12px;font-size:13px}
+#device52 .treaties53 b{grid-row:1;color:#b1d1ff;font-size:20px}
+#device52 .treaties53 .row52:last-child{grid-column:1/-1;display:flex}
+#device52[data-app="14"] .card{border-radius:3px 20px 20px 20px;margin-top:14px;background:linear-gradient(115deg,#533151,#3f2440)}
+#device52[data-app="15"] .geo52{display:block;background-size:16px 16px}
+#device52[data-app="15"] .geo52 svg{height:215px}
+#device52[data-app="15"] .geo52>div{grid-template-columns:1fr 1.6fr;align-items:center}
+#device52[data-app="15"] .geo52 footer{margin-top:8px}
+#device52[data-app="15"] .grid52 button{border-radius:24px;border:1px solid #96efd460}
+#device52[data-app="10"] .stats52 button{background:linear-gradient(130deg,#124960,#0b354d);border-bottom:3px solid #64dafa}
+#device52[data-app="10"] .links51{border-left:2px solid #64dafa;padding-left:8px}
+#device52[data-app="10"] .links51 .worldLink{border-radius:0 15px 15px 0}
+#device52[data-app="5"] .agGrid51 .agCard51{border-top:3px solid #739dce66}
+.player53 h3{font:600 20px/1.45 system-ui;min-height:155px;overflow-wrap:anywhere;padding:12px 0}
+.player53.paused53 .wave53 i{animation-play-state:paused}
+.handset.waChat .creatorChat53+.choices38{padding:9px;background:#f2f7f4}
+.handset.waChat .creatorChat53+.choices38 button{transition:none;margin:4px;padding:11px;border-radius:20px;background:#087455;color:white;font:600 13px system-ui;min-height:40px}
+.handset.waChat .creatorChat53+.choices38 button[onclick*="false"]{background:#fbe0df;color:#852c27}

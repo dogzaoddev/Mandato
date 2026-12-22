@@ -81,7 +81,8 @@ function stats52(pairs){
 function menu52(id,items){
  return items.map(k=>{
   const [label,fn]=apps51[id][3][k]
-  return btn('<span>'+label+'</span><b>›</b>',fn,'row52')
+  const mark=id===13?['◎','⚑','✦','◷','♜','⚙','↗'][k]:id===11?'0'+(k+1):id===12?'❖':'›'
+  return btn('<span>'+label+'</span><b aria-hidden="true">'+mark+'</b>',fn,'row52')
  }).join('')
 }
 function geo52(type){
@@ -120,7 +121,7 @@ function settings52(){
   return btn('<span>'+name+'</span><b>'+value+' ›</b>',fn,'row52'+(n===1?' update42':''))
  }
  return btn('<i>☁</i><div><strong>'+escapeText(account40()||'Conta Mandato')+'</strong><small class="sync40">'+syncLabel40()+'</small></div>›','cloud40()','profile52')+
- '<small>APLICATIVO · V52</small><section>'+item(1)+item(2)+'</section><small>PREFERÊNCIAS</small><section>'+item(3,unlimited()?'∞ Ativo':'Desativados')+item(4,qualities40[quality40()])+item(5,monthSeconds()?monthSeconds()+' s':'Manual')+item(6,modes43[light43().mode])+item(7,rates44[pace44()][0])+'</section><small>PARTIDAS</small><section>'+item(8)+item(9)+'</section>'
+ '<small>APLICATIVO · V53</small><section>'+item(1)+item(2)+'</section><small>PREFERÊNCIAS</small><section>'+item(3,unlimited()?'∞ Ativo':'Desativados')+item(4,qualities40[quality40()])+item(5,monthSeconds()?monthSeconds()+' s':'Manual')+item(6,modes43[light43().mode])+item(7,rates44[pace44()][0])+'</section><small>PARTIDAS</small><section>'+item(8)+item(9)+'</section>'
 }
 function agency52(i){
  const o=orbit(),q=s.safety
@@ -140,7 +141,7 @@ function agency52(i){
 }
 function globe52(){
  const w=world(),list=neighbors.map((_,i)=>i).sort((a,b)=>s.countries[b][1]-s.countries[a][1]),j=device52.country??list[0]
- return '<section class="globe52"><small>'+date(s.m)+' · RELAÇÕES</small><h2>'+s.a[5]+'% de apoio externo</h2><p>'+list.filter(allied).length+' aliados · '+w.wars.filter(x=>x.stage===2).length+' conflitos ativos</p></section><article><select aria-label="Parceiro" onchange="choose52(\'country\',+this.value)">'+list.map(i=>'<option value="'+i+'" '+(j===i?'selected':'')+'>'+cn(i)+'</option>').join('')+'</select>'+meter('Apoio',s.countries[j][1])+meter('Tensão',tension(j))+actions(btn('Negociar','partner('+j+')'),btn('Mensagem','chat37('+j+')'))+'</article>'+menu52(13,[0,1,2,3,4,5,6])
+ return '<section class="globe52"><small>'+date(s.m)+' · RELAÇÕES</small><h2>'+s.a[5]+'% de apoio externo</h2><p>'+list.filter(allied).length+' aliados · '+w.wars.filter(x=>x.stage===2).length+' conflitos ativos</p></section><article><select aria-label="Parceiro" onchange="choose52(\'country\',+this.value)">'+list.map(i=>'<option value="'+i+'" '+(j===i?'selected':'')+'>'+cn(i)+'</option>').join('')+'</select>'+meter('Apoio',s.countries[j][1])+meter('Tensão',tension(j))+actions(btn('Negociar','partner('+j+')'),btn('Mensagem','chat37('+j+')'))+'</article>'+ '<div class="treaties53">'+menu52(13,[0,1,2,3,4,5,6])+'</div>'
 }
 function section52(){
  const m=device52?.mode||0

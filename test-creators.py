@@ -1,0 +1,72 @@
+from playwright.sync_api import sync_playwright
+w=sync_playwright().start()
+b=w.chromium.launch_persistent_context('',executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+p=b.new_page();p.set_viewport_size({'width':390,'height':844})
+p.on('pageerror',lambda e:print('error',e))
+p.set_default_timeout(3000)
+c=p.context.new_cdp_session(p)
+c.send('Page.enable')
+p.goto('http://localhost:3000')
+p.wait_for_timeout(600)
+print(c.send('Page.getInstallabilityErrors'),c.send('Page.getAppManifest')['errors'],p.evaluate('!!navigator.serviceWorker.controller'))
+def click(t):p.locator('button:visible').filter(has_text=t).first.click()
+def create(name):
+ p.fill('#president',name);click("Receber")
+ assert p.locator('.priority').count()==3
+p.clock.install()
+create('Joana')
+click('Assumir')
+errors=[]
+p.on('pageerror',lambda e:errors.append(str(e)))
+ev=p.evaluate
+p.set_default_timeout(5500)
+ev('stopClock();document.querySelector(".film40")?.remove();phoneHome()')
+p.fill('.launcher51 input','influenciadores')
+p.locator('.result51').first.click()
+assert p.locator('.talent53>div').count()==3
+ev('month();render()')
+assert ev('media53().invite.k===0&&phoneState().badges[-60]===1')
+p.locator('.invite53').click()
+p.locator('.choices38').get_by_text('Aceitar podcast').click()
+assert ev('media53().invite.accepted')
+p.fill('#msg38','Vamos investir na saúde e reforçar os atendimentos em 30 dias.')
+p.press('#msg38','Enter')
+assert ev('!media53().invite&&media53().people[0].score>30')
+assert ev('s.pendingPosts.some(q=>q.item.clip53?.format==="Podcast")&&!s.posts.some(p=>p.clip53)')
+ev('modal.close();render()')
+def flush():
+ ev('for(let j=0;j<40&&s.pendingPosts.length;j++){s.next44=0;s.pendingPosts.forEach(q=>q.due=0);flushPulse()}')
+flush()
+assert ev('s.posts.some(p=>p.clip53?.format==="Podcast"&&p.clip53.reach>0)')
+p.screenshot(path='/tmp/pulso53.png')
+p.locator('.clip53').first.click()
+assert p.locator('.player53').count()==1
+p.locator('.next53').click()
+assert p.locator('.player53 progress').evaluate('(e)=>e.value')==2
+p.screenshot(path='/tmp/video53.png')
+ev('modal.close();month();month();render()')
+before=ev('approval()')
+flush()
+assert ev('s.posts.some(p=>p.clip53?.format==="Campanha"&&p.clip53.effect!==0)')
+assert ev('approval()')!=before
+assert ev("s.posts.some(p=>p.topic.startsWith('Polêmica ·')&&byId(p.thread)?.clip53?.format==='Campanha')")
+ev("""s.reg=0;let l={...draft('Construir escolas no interior'),title:'Escola',v:themes[1][2]};s.laws.push(l);decideLaw(l);render()""")
+assert ev("s.pendingPosts.some(q=>q.item.clip53&&q.item.thread===s.laws[0].pulseId)")
+flush()
+ev('month();month();persist();phoneHome()')
+p.locator('.app51').first.click()
+p.locator('.filters38').get_by_text('Influenciadores').click()
+assert p.locator('.contact38').count()==3
+p.locator('.contact38').filter(has_text='Ivo Maia').click()
+p.wait_for_timeout(400)
+assert p.locator('.choices38 button').first.bounding_box()['height']>=39
+p.screenshot(path='/tmp/convite53.png')
+p.locator('.choices38').get_by_text('Recusar').click()
+assert ev('!media53().invite')
+p.locator('.choices38').get_by_text('Sugerir uma pauta').click()
+assert ev('media53().invite.k===1')
+p.context.set_offline(True);p.reload();click('Joana')
+assert ev('media53().invite.k===1&&media53().people[0].reach>0')
+assert not errors,errors
+print('Influenciadores OK')
+b.close()

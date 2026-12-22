@@ -69,7 +69,7 @@ function memory37(){
  return '<h3>Bancadas</h3>'+partiesNames.map((n,i)=>'<p>'+n+' · '+(e.sides[i]||'Independente')+' · '+world().parties[i]+'%</p>').join('')+'<h3>Governos anteriores</h3>'+(r.press.map(h=>'<p>'+escapeText(h.name)+' · '+h.score+'% de aprovação · '+h.laws+' leis</p>').join('')||'<p>Primeiro mandato</p>')+'<h3>Relações pessoais</h3><p>Acordos, ajuda e rupturas pesam nas negociações privadas e no apoio anual.</p>'+Object.keys(e.mem).map(i=>'<article>'+cn(i)+' · '+(world().leaders[i]||presidents[i])+contactButton(+i)+e.mem[i].events.join('<br>')+'</article>').join('')
 }
 const aides37=['Casa Civil','Alto Comando','Conselho empresarial','ABIN']
-const who37=i=>special49(i)?role49(i)[0]:private48(i)?people48[index48(i)][0]:group46(i)?groupNames46[-i-6]:i===-5?'Maya · Assessora':i<=-10?firms44[firmIndex44(i)][0]:i<0?aides37[-i-1]:(world().leaders[i]||presidents[i])+' · '+cn(i)
+const who37=i=>creator53(i)?voiceName53(-60-i):special49(i)?role49(i)[0]:private48(i)?people48[index48(i)][0]:group46(i)?groupNames46[-i-6]:i===-5?'Maya · Assessora':i<=-10?firms44[firmIndex44(i)][0]:i<0?aides37[-i-1]:(world().leaders[i]||presidents[i])+' · '+cn(i)
 function note37(i,t,mine=false){
  const e=expansion(),q=e.threads[i]??=[]
  e.phoneSeq=(e.phoneSeq||0)+1
@@ -77,6 +77,7 @@ function note37(i,t,mine=false){
  if(q.length>24)q.shift()
 }
 function brief37(i){
+ if(creator53(i))return shows53[-60-i]+' · Vamos conversar sobre uma entrevista?'
  if(special49(i))return [intelBrief49(),'Sala protegida · acesso restrito aos informes da Presidência.',advice46()][-40-i]
  if(private48(i))return i===-34?people48[4][2]:i===contact48(backstage().offer)&&backstage().offer!=null?people48[index48(i)][2]:people48[index48(i)][1]+" · Toque para conversar"
  if(group46(i))return groupBrief46(i)

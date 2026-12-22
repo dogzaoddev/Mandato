@@ -69,6 +69,7 @@ function flushPulse(){
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)flushPulse()})
 function pulseHistory(){return s.posts.concat(s.officialArchive||[])}
 function deliver(item){
+ if(item.clip53)audience53(item)
  s.posts.unshift(item)
  if(s.posts.length>150){
   const old=s.posts.pop()
@@ -125,6 +126,7 @@ function reportPulse(title,body,v,notice){
  if(law){
   const [id,text]=angle44(law)
   post(id,title,text,date(s.m),null,{thread:root.uid,priority44:true,tracked44:s.laws.indexOf(law)})
+  reaction53(law)
   return
  }
  if(!speech&&!notice?.question&&!body.includes('votação')){
@@ -168,20 +170,21 @@ let cards50=new Map()
 function pulse(count,refresh=false){
  const comments=new Map(),cards=new Map()
  for(const p of pulseHistory())if(p.thread&&p.author!==12)comments.set(p.thread,(comments.get(p.thread)||0)+1)
- const tabs=['Tudo','Povo','Política','Imprensa','Exterior','Repostados','Governo']
+ const tabs=['Tudo','Povo','Política','Imprensa','Exterior','Repostados','Governo','Influenciadores']
  const mine=tabs[filter]==='Repostados'
  const profile=tabs[filter]==='Governo'
  const list=mine?reposts():profile?pulseHistory().filter(p=>p.author===12&&!isRepost(p)):s.posts
  const banner='<article class="govBanner"><b>🇧🇷 República Federativa do Brasil</b><br><small>@Brasil · Presidente '+escapeText(s.name)+'</small><p>Comunicados, pronunciamentos e respostas oficiais</p></article>'
 
- const header=btn('Estúdio · Pesquisas e transmissões','hub49(5)','worldLink')+'<div class="row"><h2>Pulso</h2>'+btn('Ritmo · '+rates44[pace44()][0],'preferences44()','link')+btn('Pronunciar-se','speech()','link')+'</div><small>Vozes e jornais fictícios · '+s.posts.length+' publicações</small>'+(profile?'':pulseTop())+'<div class="tabs pulseTabs">'+tabs.map((n,i)=>btn(n,n==='Governo'?'openGovernment()':'filter='+i+';render()',filter===i?'active':'')).join('')+'</div>'+(profile?banner:'')
+ const creators=filter===7
+ const header=btn('Estúdio · Pesquisas e transmissões','hub49(5)','worldLink')+'<div class="row"><h2>Pulso</h2>'+btn('Ritmo · '+rates44[pace44()][0],'preferences44()','link')+btn('Pronunciar-se','speech()','link')+'</div><small>Vozes e jornais fictícios · '+s.posts.length+' publicações</small>'+(profile||creators?'':pulseTop())+'<div class="tabs pulseTabs">'+tabs.map((n,i)=>btn(n,n==='Governo'?'openGovernment()':'filter='+i+';render()',filter===i?'active':'')).join('')+'</div>'+(profile?banner:creators?panel53():'')
  list.forEach(({author,topic,text,when,issue},i)=>{
   const [name,info,group]=authors[author]
-  if(!mine&&filter&&tabs[filter]!==group)return
+  if(creators?!voices53.includes(author):!mine&&filter&&tabs[filter]!==group)return
   const idx=issue?s.inbox.findIndex(e=>e[7]===issue):-1
   const initials=author===12?'🇧🇷':name.replace(/^(Dep.|Sen.) /,'').split(' ').map(w=>w[0]).slice(0,2).join('')
   const id=stamp(list[i]).uid
-  cards.set(String(id),`<article class="publication" data-post="${Number(id)}"><div class="byline"><span class="avatar a${tabs.indexOf(group)}">${initials}</span><div>${author===12?btn(name,'openGovernment()','link govName'):btn(escapeText(name),'publicProfile('+author+')','link person29')}<br><small>${info}</small></div><small>${when}</small></div><h3>${list[i].viral?'🔥 #'+subject(topic+' '+text)[1].replaceAll(' ','')+' · ':''}${escapeText(topic)}</h3><p>${escapeText(text)}</p>${!mine||s.posts.includes(list[i])?toolsFor(list[i],comments):btn('Desfazer repost','reviewRepost('+list[i].uid+',true)','link')}${idx>=0?btn('Analisar pedido →','eventView('+idx+')','link'):issue?'<small>Pedido respondido</small>':''}</article>`)
+  cards.set(String(id),`<article class="publication" data-post="${Number(id)}"><div class="byline"><span class="avatar a${tabs.indexOf(group)}">${initials}</span><div>${author===12?btn(name,'openGovernment()','link govName'):btn(escapeText(name),'publicProfile('+author+')','link person29')}<br><small>${bio53(author)}</small></div><small>${when}</small></div>${card53(list[i])}<h3>${list[i].viral?'🔥 #'+subject(topic+' '+text)[1].replaceAll(' ','')+' · ':''}${escapeText(topic)}</h3><p>${escapeText(text)}</p>${!mine||s.posts.includes(list[i])?toolsFor(list[i],comments):btn('Desfazer repost','reviewRepost('+list[i].uid+',true)','link')}${idx>=0?btn('Analisar pedido →','eventView('+idx+')','link'):issue?'<small>Pedido respondido</small>':''}</article>`)
  })
  if(!cards.size)cards.set('empty','<p data-post="empty">'+(mine?'Você ainda não repostou nada nesta partida.':'Ainda não há publicações nesta categoria.')+'</p>')
  const fresh=!mine&&!profile?new Set(list.slice(0,count).map(p=>String(p.uid))):new Set()

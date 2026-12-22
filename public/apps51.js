@@ -41,6 +41,7 @@ function find51(input){
  const box=input.closest('.launcher51'),q=normalize(input.value.trim())
  box.classList.toggle('searching51',!!q)
  const items=apps51.flatMap(([n,,,items,title],j)=>[[title||n,'launch51('+j+')',j],...(Array.isArray(items)?items.map(([label,fn])=>[label,fn,j]):[])]).concat(extras51.map(([label,fn],i)=>[label,fn,i<8?5:[0,7,8,10,9,6,12,9,8,7,8,12][i-8]]))
+ items.push(['Influenciadores · Pulso','launch51(1);filter=7;render()',1])
  box.querySelector('.results51').innerHTML=q?items.filter(([name],j)=>normalize(name).includes(q)&&items.findIndex(a=>a[0]===name)===j).map(([name,fn,j])=>btn(name,fn.startsWith('launch51')?fn:'launch51('+j+');'+fn,'result51')).join('')||'<p>Nenhuma função encontrada.</p>':''
 }
 function launch51(j){
