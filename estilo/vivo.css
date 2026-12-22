@@ -1,0 +1,54 @@
+/* Mundo Vivo: rede social, conversa e celular em tela cheia. */
+.selo60{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:4px 12px;border-radius:20px;font-size:13px;font-weight:600}
+.selo60 i{width:8px;height:8px;border-radius:50%;background:#d9a441}.selo60.on60 i{background:#3ddc97}
+.handset .selo60{margin:0 15px 6px!important;padding:6px 12px!important;background:#eff2f4!important;color:#33484b!important;align-self:flex-start;font-size:13px!important}
+.pub60{display:grid;grid-template-columns:42px minmax(0,1fr);gap:11px;padding:15px 0;margin:0;background:none!important;border:0!important;border-bottom:1px solid #ffffff1f!important;border-radius:0!important}
+.pub60 .avatar,.fala60 .avatar,#falasTopo60 .avatar,.escrever60 .avatar{width:42px;height:42px;font-size:15px;color:#10242f}
+.linha60{display:flex;flex-wrap:wrap;align-items:center;gap:0 7px;line-height:1.3}.linha60 small,.bio60,.assunto60{color:#a3b8bd!important;font-size:13px}
+.nome60{all:unset;cursor:pointer;font-weight:700;color:#fff}.nome60:focus-visible{outline:2px solid #79dafa}.nome60 i{display:inline-grid;place-items:center;width:15px;height:15px;margin-left:4px;border-radius:50%;background:#3b9cf0;color:#fff;font:700 10px system-ui;vertical-align:1px}
+.pub60 p{margin:5px 0 4px;font-size:16px;line-height:1.45;color:#eef5f5;white-space:pre-line;overflow-wrap:anywhere}.tag60{color:#74c5ff}
+.em60{padding:0!important;min-height:0!important;font-size:13px!important}
+.barra60{display:flex;justify-content:space-between;max-width:300px;margin:4px 0 0 -9px}
+.barra60 button,.mini60 button{display:inline-flex;align-items:center;gap:6px;background:none!important;border:0!important;padding:0 9px!important;min-height:40px!important;color:#a3b8bd!important;font-size:13px!important;font-weight:500}
+.barra60 .amei60,.mini60 .amei60{color:#ff6b81!important}.barra60 .fez60{color:#3ddc97!important}.amei60 svg{animation:amei60 .3s}
+.previa60{display:grid;gap:7px;margin-top:4px;padding:10px 12px;border-radius:14px;background:#ffffff0d;font-size:14px;line-height:1.4;color:#d5e2e3}.previa60 b{color:#fff}.previa60 .link{justify-self:start;min-height:32px;padding:0;font-size:13px}
+.escrever60{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 14px;margin:8px 0 12px;border-radius:26px;color:#b7c9cc;font-weight:500}
+.alta60{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-bottom:12px;color:#74c5ff;font-size:14px}.alta60 small{color:#a3b8bd}
+.atalhos60{display:flex;flex-wrap:wrap;gap:0 16px;border-bottom:1px solid #ffffff1f}.atalhos60 button{padding:0!important;font-size:13px}
+#pulseHead50 .pulseTabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#pulseHead50 .pulseTabs button{flex:none!important;white-space:nowrap}
+#pulseHead50 .pulseTabs button:last-child{order:0;background:none;border:1px solid #ffffff29}#pulseHead50 .pulseTabs button:last-child:before{content:none}
+#feed50>.pub60:nth-child(n+11){content-visibility:auto;contain-intrinsic-block-size:auto 200px}
+/* Publicação aberta */
+dialog:has(.conversa60){height:min(760px,94dvh);display:flex;flex-direction:column;overflow:hidden}dialog:not([open]){display:none!important}
+.conversa60{flex:1;min-height:0;display:flex;flex-direction:column}
+#falasTopo60,.fala60{display:grid;grid-template-columns:42px minmax(0,1fr);gap:10px}#falasTopo60{padding-bottom:12px;border-bottom:1px solid #ffffff2b;max-height:34%;overflow:auto}#falasTopo60 p{margin:4px 0;font-size:17px;white-space:pre-line}
+#falas60{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px 0}.fala60{margin-bottom:8px}.fala60 .avatar{width:34px;height:34px;font-size:12px}.fala60{grid-template-columns:34px minmax(0,1fr)}
+.fala60 p{margin:2px 0;font-size:15px;line-height:1.4;overflow-wrap:anywhere}.eu60>div{padding:8px 12px;border-radius:14px;background:#0b6b4566}.mini60{margin-left:-9px}.mini60 button{min-height:32px!important}.vazio60{color:#a3b8bd;font-size:14px}
+#resp60{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:8px;align-items:end}#citando60{grid-column:1/-1;display:flex;align-items:center;gap:10px}#citando60:empty{display:none}#reply{width:100%;font-size:16px;border-radius:22px;padding:11px 15px;resize:none;margin:0}#resp60 .gold{border-radius:50%;width:48px;height:48px;padding:0}
+#promessa60{padding:8px 0}#promessa60 label{margin:4px 0}
+/* Conversa */
+.bubble38{font-size:16px;line-height:1.38;white-space:pre-line}.bubble38.segue60{border-radius:13px;margin-top:-4px}.bubble38 small{font-size:11px}.voz60{display:block;font-size:13px;color:#0b7a5c;margin-bottom:2px}
+.waChat .choices38{max-height:34%;padding:0;text-align:left;flex:none}
+.fichas60{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:6px 10px;align-items:center;white-space:nowrap}.fichas60:empty{display:none}
+.waChat .fichas60 button{flex:none;margin:0!important;padding:9px 14px!important;border-radius:20px;background:#fff!important;color:#056650!important;font:600 13px system-ui!important;min-height:38px!important;box-shadow:0 1px 2px #0002}
+.waChat .fichas60 button[onclick*="decline"],.waChat .fichas60 button[onclick*="false"]{color:#a23434!important}
+.acordo60{margin:6px 10px;padding:12px 14px;border-radius:14px;background:#fff7df;color:#3a3110;font-size:14px;box-shadow:0 1px 3px #0003}.acordo60 b{display:block;font-size:15px}.acordo60 span{display:block;margin:2px 0 8px}.acordo60 div{display:flex;gap:8px}
+.waChat .acordo60 button{flex:1;margin:0;padding:10px!important;border-radius:12px;background:#076951!important;color:#fff!important}.waChat .acordo60 button+button{background:#fff!important;color:#a23434!important}
+.digita60 i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:#7b8f92;animation:digita60 1.1s infinite}.digita60 i:nth-child(2){animation-delay:.15s}.digita60 i:nth-child(3){animation-delay:.3s}
+.filters38{overflow-x:auto;scrollbar-width:none;flex:none}.filters38 button{flex:none;padding:8px 12px!important;font-size:13px!important}
+#chave60,#modelo60,#post60{width:100%;font-size:16px}
+@media(max-width:600px){
+ dialog:has(.handset),#device52{width:100vw!important;max-width:100vw!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;inset:0}
+ .handset{height:100dvh;border:0;border-radius:0;box-shadow:none;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+ .status38{display:none}.waBar{padding-top:4px}dialog .exit38{top:calc(10px + env(safe-area-inset-top))}
+}
+@media(prefers-reduced-motion:no-preference){.novo60{animation:novo60 .5s ease-out}.bubble38:last-of-type{animation:novo60 .22s ease-out}}
+@keyframes novo60{from{opacity:0;transform:translateY(-12px)}}@keyframes amei60{50%{transform:scale(1.35)}}@keyframes digita60{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+@media(prefers-reduced-motion:reduce){.digita60 i,.amei60 svg{animation:none}}
+/* A regra geral do aparelho zera margens dos botões. Aqui voltam as da lista e da conversa. */
+.handset .contact38{padding:11px 15px!important;gap:12px!important}
+.handset .filters38{flex-wrap:nowrap!important;padding:4px 15px 10px}
+.handset .filters38 button{padding:9px 14px!important;border-radius:20px;background:#eff2f4!important;color:#3b4f52!important}.handset .filters38 .sel38{background:#d0f6dc!important;color:#006140!important}
+.handset .write38 button{background:#00896d!important;color:#fff!important;border-radius:50%!important;width:46px!important;height:46px!important;flex:none}
+.acordo60 b{color:#3a3110!important}.acordo60 small{color:#6d5f2b!important}.waChat .acordo60 button{border-radius:12px!important}
+.mini60{display:flex;align-items:center}

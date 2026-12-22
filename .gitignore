@@ -1,9 +1,3 @@
-*.sqlite*
-*.db*
-*.log
-*.zip
 .env*
-*.pem
 *.key
-__pycache__/
-.venv/
+*.zip
