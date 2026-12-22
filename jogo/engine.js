@@ -286,5 +286,6 @@ function month(){
  if(typeof worldMonth==='function')worldMonth()
  if(typeof month53==='function')month53()
  if(s.safety?.history[0])s.safety.history[0].end=s.security
+ if(typeof fimDoMes==='function')fimDoMes()
  log('Balanço mensal','Aprovação '+approval()+'% ('+signed(approval()-before)+' p.p.) · Saldo mensal '+signed(net)+' bi. '+(!canPay(0)?'Dívida pública pressiona a economia. ':'')+(s.republic?.result||''))
 }

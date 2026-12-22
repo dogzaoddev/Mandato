@@ -371,6 +371,7 @@ function following29(){
  show('Seguindo',republic().following.map(i=>btn(escapeText(authors[i][0]),'publicProfile('+i+')','card')).join('')||'<p>Toque no nome de um autor no Pulso para acompanhar o perfil.</p>')
 }
 function succession(reason,name){
+ if(name!==s.name&&typeof perdeuCargo==='function')perdeuCargo(reason)
  if(name!==s.name){backstage().wealth=3;scene40(0,name)}
  const r=republic()
  r.press.unshift({name:s.name,start:r.term,end:s.m,score:approval(),gdp:round(s.gdp-r.baseGDP),laws:s.laws.length-r.baseLaws,wars:r.wars,works:r.projects,reason})

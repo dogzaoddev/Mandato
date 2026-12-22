@@ -54,11 +54,13 @@ function regionMenu(){
 }
 function flyTo(i){
  clearFocus()
+ if(i===9){area=0;return Globo61.abrir(560,120)}
+ Globo61.fechar()
  area=i;x=y=0;zoom=centers[i][2]
  if(i&&(layer===13||layer>=3&&layer<=5))layer=0
  map()
 }
-function resetView(){clearFocus();area=0;x=y=0;zoom=1}
+function resetView(){clearFocus();Globo61.fechar();area=0;x=y=0;zoom=1}
 function globalLabels(){
  if(area===9&&zoom<.36)return neighbors.map(([code,name,,,a,b],i)=>'<g class="country" onclick="partner('+i+')"><title>'+name+'</title><circle cx="'+a+'" cy="'+b+'" r="'+(4/zoom)+'" fill="'+(enemy(i)?'#bb3424':allied(i)?'#268844':'#12536c')+'" stroke="white" stroke-width="'+1.4/zoom+'"/></g>').join('')
  const offsets=[[-429,-751],[-374,-471],[-375,-202]]

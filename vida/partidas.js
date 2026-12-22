@@ -13,7 +13,7 @@ const salvoHa=t=>!t?'':Date.now()-t<864e5?'salva há '+faz60(t).replace('agora',
 let mostradas61=[]
 function cartaoPartida(k,a,n,atual){
  const ap=clamp(a.a.slice(0,4).reduce((x,y)=>x+y)/4)
- return '<div class="save61 '+(atual?'atual61':'')+'"><button onclick="abrirPartida('+n+')"><small>'+escapeText(nomeMandato(a))+(atual?' · em jogo':'')+'</small><strong>'+escapeText(a.rotulo||a.name)+'</strong>'+(a.rotulo?'<span>Presidente '+escapeText(a.name)+'</span>':'')+'<span>'+date(a.m)+' · aprovação '+ap+'% · '+salvoHa(a.saved)+'</span></button><button aria-label="Opções desta partida" onclick="opcoesPartida('+n+')">⋮</button></div>'
+ return '<div class="save61 '+(atual?'atual61':'')+'"><button onclick="abrirPartida('+n+')"><small>'+escapeText(nomeMandato(a))+(atual?' · em jogo':'')+'</small><strong>'+escapeText(a.rotulo||a.name)+'</strong>'+(a.obj&&a.obj.id!=='livre'?'<span>'+escapeText(a.obj.nome)+(a.obj.acabou?' · encerrado':'')+'</span>':'')+(a.rotulo?'<span>Presidente '+escapeText(a.name)+'</span>':'')+'<span>'+date(a.m)+' · aprovação '+ap+'% · '+salvoHa(a.saved)+'</span></button><button aria-label="Opções desta partida" onclick="opcoesPartida('+n+')">⋮</button></div>'
 }
 function cartoes(){
  mostradas61=listaPartidas()
@@ -80,15 +80,20 @@ let escolha61={}
 function newGame(){
  if(listaPartidas().length>=12)return show('Espaços cheios','<p>Você já tem 12 partidas. Exclua uma para começar outra.</p>'+btn('Entendi','modal.close()','gold'))
  escolha61={}
- opening('<div class="eyebrow">Novo mandato · 1 de 2</div><h2>Que tipo de governo será o seu?</h2><p>Isso define as regras da partida e como o mundo vê você desde o primeiro dia.</p><div class="tipos61">'+MANDATOS.map((m,n)=>'<button onclick="tipoMandato('+n+')"><strong>'+m.nome+'</strong><em>'+m.frase+'</em><span>'+m.regra+'</span></button>').join('')+'</div>'+btn('Voltar','home()','link wide'))
+ opening('<div class="eyebrow">Novo mandato · 1 de 3</div><h2>Que tipo de governo será o seu?</h2><p>Isso define as regras da partida e como o mundo vê você desde o primeiro dia.</p><div class="tipos61">'+MANDATOS.map((m,n)=>'<button onclick="tipoMandato('+n+')"><strong>'+m.nome+'</strong><em>'+m.frase+'</em><span>'+m.regra+'</span></button>').join('')+'</div>'+btn('Voltar','home()','link wide'))
 }
 function tipoMandato(n){
  const m=MANDATOS[n];escolha61={n}
- opening('<div class="eyebrow">Novo mandato · 2 de 2</div><h2>'+m.nome+'</h2><p>'+m.frase+'</p><form onsubmit="begin(event)"><label for="president">'+(m.form===2?'Nome de quem vai reinar':'Seu nome')+'</label><input id="president" maxlength="36" placeholder="Como o país vai te chamar" required pattern=".*[^ ].*" autocomplete="given-name"><label for="eco61">Modelo econômico</label><select id="eco61">'+economies.map((e,i)=>'<option value="'+i+'">'+e+'</option>').join('')+'</select><label for="cen61">Como está o país</label><select id="cen61"><option value="-1">Surpresa</option>'+scenarios.map((c,i)=>'<option value="'+i+'">'+c[0]+'</option>').join('')+'</select><button class="gold wide">Receber relatório de posse　→</button></form>'+btn('Trocar o tipo de governo','newGame()','link wide'))
+ opening('<div class="eyebrow">Novo mandato · 2 de 3</div><h2>O que você quer viver?</h2><p>'+m.nome+'. Dá para trocar para o jogo livre a qualquer momento.</p><div class="tipos61">'+OBJETIVOS.map((o,k)=>o.para&&!o.para(m.reg)?'':'<button class="'+(k<2?'destaque61':'')+'" onclick="escolherObjetivo('+k+')"><strong>'+o.nome+'</strong><em>'+o.frase+'</em>'+(o.metas.length?'<span>'+o.metas.map(metaTexto).join(' · ')+(o.seguidos?' por '+o.seguidos+' meses seguidos':'')+' · '+o.prazo+' meses</span>':'')+'</button>').join('')+'</div>'+btn('Trocar o tipo de governo','newGame()','link wide'))
 }
-function begin(e){
+function escolherObjetivo(k){
+ const m=MANDATOS[escolha61.n],o=OBJETIVOS[k];escolha61.k=k
+ const campo=o.id==='historia'?'<label for="enredo61">Qual é a história?</label><textarea id="enredo61" rows="5" maxlength="700" minlength="15" required placeholder="Ex.: Dei um golpe com ajuda do meu irmão general. Quero mandar no continente, mas ele também quer a minha cadeira."></textarea>'+(IA.viva()?'':'<p>A IA está desligada agora. A partida começa com o teu enredo, e os capítulos são criados quando ela voltar.</p>'):''
+ opening('<div class="eyebrow">Novo mandato · 3 de 3</div><h2>'+o.nome+'</h2><p>'+m.nome+'. '+o.frase+'</p><form onsubmit="begin(event)">'+campo+'<label for="president">'+(m.form===2?'Nome de quem vai reinar':'Seu nome')+'</label><input id="president" maxlength="36" placeholder="Como o país vai te chamar" required pattern=".*[^ ].*" autocomplete="given-name"><label for="eco61">Modelo econômico</label><select id="eco61">'+economies.map((e,i)=>'<option value="'+i+'">'+e+'</option>').join('')+'</select><label for="cen61">Como está o país</label><select id="cen61"><option value="-1">Surpresa</option>'+scenarios.map((c,i)=>'<option value="'+i+'">'+c[0]+'</option>').join('')+'</select><button class="gold wide">'+(o.id==='historia'?'Criar minha história':'Receber relatório de posse')+'　→</button></form>'+btn('Trocar o objetivo','tipoMandato('+escolha61.n+')','link wide'))
+}
+async function begin(e){
  e.preventDefault()
- const name=$('#president').value.replace(/[<>]/g,'').trim(),m=MANDATOS[escolha61.n??0]
+ const name=$('#president').value.replace(/[<>]/g,'').trim(),m=MANDATOS[escolha61.n??0],o=OBJETIVOS[escolha61.k??0],enredo=limpo($('#enredo61')?.value,700)
  if(!name)return
  const c=+$('#cen61').value,eco=+$('#eco61').value,[scenario,report,gdp,cash,a,ids]=scenarios[c<0?Math.floor(Math.random()*scenarios.length):c]
  slot=prefix+(crypto.randomUUID?.()||Date.now())
@@ -101,8 +106,17 @@ function begin(e){
  const externo=[2,-3,-9,-15][m.reg]
  s.countries.forEach(c=>c[1]=clamp(c[1]+externo))
  Object.assign(charter(),{form:m.form,house:m.house||0})
+ s.obj={id:o.id,nome:o.nome,frase:o.frase,abertura:o.abertura,metas:o.metas,prazo:o.prazo,seguidos:o.seguidos,fim:o.fim,inicio:0,...(enredo?{enredo,abertura:enredo}:{})}
+ for(const [i,n] of Object.entries(o.inicio?.a||{}))s.a[i]=clamp(Math.max(12,s.a[i]+n))
  prepararVida()
  log('Posse de '+name,report+' Tipo de mandato: '+m.nome+'. Economia '+economies[eco].toLowerCase()+'. '+m.regra)
  fato('Posse de '+name+' em um governo do tipo '+m.nome+', economia '+economies[eco].toLowerCase()+'. Cenário: '+scenario)
- persist();briefing()
+ persist()
+ if(o.id==='historia'&&IA.viva()){
+  const jogo=s
+  opening('<div class="eyebrow">Minha história</div><h2>Escrevendo o primeiro capítulo</h2><div class="espera61"><i></i><p>A IA está montando o começo, os capítulos e as metas a partir do que você escreveu…</p></div>')
+  await criarEnredo()
+  if(s!==jogo)return
+ }
+ briefing()
 }

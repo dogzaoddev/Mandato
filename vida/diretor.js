@@ -23,7 +23,7 @@ function pessoa(nome,bio,grupo){
 }
 function fato(texto){
  const f=vida().fatos
- f.unshift(date(s.m)+' · '+limpo(texto,220));f.length=Math.min(40,f.length)
+ f.unshift(date(s.m)+' · '+limpo(texto,220));f.length=Math.min(80,f.length)
 }
 const paisDe=c=>{const t=normalize(String(c||''));return neighbors.findIndex(([k,n])=>k.toLowerCase()===t||normalize(n)===t)}
 // Retrato da partida enviado em cada consulta.
@@ -41,6 +41,7 @@ function retrato(){
   paises_tensos:tensos.map(i=>({pais:neighbors[i][0],nome:cn(i),apoio:s.countries[i][1],tensao:tension(i),governo:profiles46[profile46(i)]})),
   aliados:neighbors.map((_,i)=>i).filter(allied).slice(0,8).map(cn),
   estado_mais_critico:(u=>({uf:u.uf,apoio:u.pop,saude:u.health,educacao:u.edu,emprego:u.jobs}))(r.regions.reduce((a,b)=>a.pop<b.pop?a:b)),
+  objetivo_do_jogador:objetivo()&&objetivo().id!=='livre'?{nome:objetivo().nome,enredo:objetivo().enredo,capitulo_atual:objetivo().capitulos?.[objetivo().cap||0],metas:objetivo().metas.map(metaTexto),avanco_pct:avancoGeral(objetivo())}:'jogo livre',
   promessas:socialState().promises.filter(p=>!p.result).slice(0,3).map(p=>p.label),
   historia_recente:vida().fatos.slice(0,14),rumo:vida().rumo}
 }
@@ -61,6 +62,7 @@ ${REGRAS}
 
 ACONTECEU AGORA (do mais antigo ao mais novo):
 ${JSON.stringify(ev.length?ev.map(e=>e.t):['Nada novo do governo. O mundo segue: continue uma história em aberto ou comece uma nova.'])}
+${objetivo()?.capitulos?.length&&!objetivo().acabou?'O JOGADOR VIVE UMA HISTÓRIA PRÓPRIA (objetivo_do_jogador). Puxe os acontecimentos para o capítulo atual, com personagens que voltam. Quando o conflito do capítulo se resolver de fato, devolva "capitulo_concluido":true.':''}
 ${ev.some(e=>e.d)?`HOUVE DECISÃO DO GOVERNO. É obrigatório que:
 - 4 a 6 posts discutam essa decisão pelo que ela diz, com quem ganha e quem perde falando do próprio bolso ou da própria vida;
 - 2 a 4 países reajam, escolhidos por interesse real (vizinhança, comércio, ideologia, rivalidade, aliança);
@@ -116,6 +118,7 @@ Quantidade: 3 a 5 posts, cada um com 1 a 4 comentários em que as pessoas conver
    const a=entre(p.apoio,-6,6),t=entre(p.tensao,-6,6)
    s.countries[i][1]=clamp(s.countries[i][1]+a);s.safety.tension[i]=clamp(tension(i)+t)
    remember37(i,Math.sign(a-t),acao);recordNews(cn(i),acao,'country'+i,'Mundo Vivo');fato(cn(i)+': '+acao)
+   reagir61(i,limpo(p.fala)||acao,a,t)
    if(limpo(p.fala))agendar(stamp({author:leaderID(i),topic:cn(i)+(a?' · apoio '+signed(a):'')+(t?' · tensão '+signed(t):''),text:limpo(p.fala,260),when:date(s.m),ia:1}),4000)
   }
   if(r.apoio_interno&&typeof r.apoio_interno==='object')groups.forEach((g,i)=>{const n=entre(r.apoio_interno[g],-2,2);if(n&&i!==5)s.a[i]=clamp(s.a[i]+n)})
@@ -135,6 +138,8 @@ Quantidade: 3 a 5 posts, cada um com 1 a 4 comentários em que as pessoas conver
    m.textos.slice(0,3).map(t=>limpo(t,320)).filter(Boolean).forEach((t,k)=>setTimeout(()=>{if(s===jogo)receber(id,t,k===0)},2500+n*8000+k*2400))
   })
   v.fila=v.fila.slice(-60)
+  const o=objetivo()
+  if(r.capitulo_concluido===true&&o?.capitulos&&o.cap<o.capitulos.length-1&&s.m>(o.virou??-1)){o.cap++;o.virou=s.m;fato('Novo capítulo: '+o.capitulos[o.cap].titulo);toast('Novo capítulo · '+o.capitulos[o.cap].titulo)}
   persist();atualizarTopo()
  }
  function passo(){

@@ -60,108 +60,23 @@ function paint50(id,html){
  const node=document.getElementById(id)
  if(node.html50!==html){node.innerHTML=html;node.html50=html}
 }
-function initMap50(){
- $('#atlas').innerHTML=`<svg id="world" viewBox="0 0 840 850" aria-label="Mapa mundial"><defs><pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" stroke="#fff" stroke-opacity=".26" fill="none"/></pattern></defs><g id="terrain"><rect x="-3500" y="-3000" width="9000" height="6000" fill="url(#grid)"/><g id="land50"></g><g id="borders50"></g><g id="states50" class="states40" stroke="#73ad92" stroke-width="1" fill="#b2ddbc" pointer-events="none"></g><g id="light50"></g><g id="air50"></g><g id="names50"></g><g id="signals50"></g><g id="effects50"></g></g></svg><div id="tools50"></div>`
- const base=$('#land50')
- Object.entries(land).forEach(([id,d])=>{
-  const i=neighbors.findIndex(n=>n[0]===id)
-  const path=document.createElementNS('http://www.w3.org/2000/svg','path')
-  path.setAttribute('d',d)
-  path.setAttribute('stroke','#98aba4')
-  path.setAttribute('stroke-width','1.3')
-  if(i>=0){path.setAttribute('class','country');path.setAttribute('onclick','partner('+i+')')}
-  path.country50=i;path.code50=id
-  base.append(path)
- })
- bindMap50($('#world'))
-}
-function map(){
- clearTimeout(zoomTimer50)
- dirty50=!visible50()
- if(dirty50){motion50();return}
- if(!$('#world'))initMap50()
- const fronts=layer===0?liveFronts():[]
- for(const path of $('#land50').children){
-  const i=path.country50
-  let fill=path.code50==='BRA'?'#aed9b6':'#eeeada'
-  if(i>=0&&layer===0){
-   if(area===9||area>=5&&regionOf(i)===area)fill='#c2dcbf'
-   const c=fronts.find(f=>f.a===i||f.b===i)
-   if(c)fill=frontColor[c.stage]
-  }
-  if(i>=0&&layer>=6&&layer<13)fill=worldColor(i)
-  if(i>=0&&layer&&layer<3)fill=shade44(i)
-  if(path.getAttribute('fill')!==fill)path.setAttribute('fill',fill)
- }
- const labels=neighbors.slice(0,southCount).map(([,name,,,a,b],i)=>`<g transform="translate(${a} ${b})" class="country" onclick="partner(${i})"><text font-size="19" text-anchor="middle">${name}</text><rect x="-39" y="7" width="78" height="30" rx="9" fill="#fff" opacity=".93"/><text y="28" font-size="17" font-weight="700" text-anchor="middle" style="fill:#176856">${metric44(i)}</text></g>`).join('')
- const cities=[['Manaus',320,211],['Belém',504,182],['Recife',720,289],['Salvador',664,366],[expansion().works[3]?.done?'Nova capital':'Brasília',...seats[9]],['São Paulo',534,537],['Rio de Janeiro',589,514],['Porto Alegre',459,640]]
- $('#atlas').classList.toggle('animated40',moving())
- const title=s.inbox[0]?.[1]||'Ver balanço mensal'
- paint50('borders50',zonesArt()+occupationArt())
- paint50('states50',statePaths())
- const lights=$('#light50')
- if(lights.quality50!==quality40()||lights.capital50!==seats[9][0]){
-  lights.quality50=quality40();lights.capital50=seats[9][0]
-  paint50('light50',lighting43())
- }
- paint50('air50',air40())
- paint50('names50',globalLabels()+labels+`<g visibility="${layer>=13?'hidden':'visible'}"><text x="430" y="334" style="font:bold 30px Georgia;letter-spacing:7px;fill:#286551">${country37().toUpperCase()}</text>${cities.map(([n,a,b])=>`<g transform="translate(${a} ${b})"><circle r="${(n==='Brasília'||n==='Nova capital')?12:5}" fill="${(n==='Brasília'||n==='Nova capital')?'#e4ae32':'#326559'}" stroke="white" stroke-width="2"/><text x="21" y="6" font-size="18">${n}</text></g>`).join('')}<text x="700" y="635" style="fill:#55879e;font:italic 20px Georgia">Atlântico Sul</text></g>`)
- paint50('signals50',layer>=13?'':signals())
- $('#effects50').classList.toggle('liveMap',moving())
- paint50('effects50',`${[0,3,4,13].includes(layer)?domesticArt()+militaryArt():''}${troopsArt()}${layer===14?militaryArt():''}${[0,4,6,7,14].includes(layer)?battlefieldArt():''}${[0,4].includes(layer)?orbitalArt():''}${serviceArt()}${expansionArt()}${cityArt49()}${routes49()}`)
- paint50('tools50',`
- <div class="float row top"><select aria-label="Camada do mapa" style="width:auto" onchange="layer=+this.value;if(layer===14)return troopMap();if(layer===13||layer>=3&&layer<=5)resetView();map()">${['Mapa político','PIB regional','Apoio externo','Obras públicas','Bases e agências','Segurança',...worldLayers,'Estados · apoio','Tropas'].map((n,i)=>'<option value="'+i+'" '+(layer===i?'selected':'')+'>'+n+'</option>').join('')}</select>${previousView?btn('‹ Voltar','leaveFocus()','pauseMap'):reduced.matches?"":btn(motion?"Pausar":"Animar","toggleMotion()","pauseMap")}${btn('<svg width="20" height="25" viewBox="0 0 20 25" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="1" width="14" height="23" rx="3"/><path d="M8 20h4"/></svg>'+(expansion().unread?'<em>'+expansion().unread+'</em>':''),'phoneHome()','cell40')}<div class="zoom">${btn('＋','scaleMap(1.3)')+btn('−','scaleMap(.77)')+btn('⌖','flyTo(area)')}</div></div>
- <button class="time43" aria-label="Horário e iluminação do mapa" onclick="clockMap43()"></button>
- <div class="float bottom">${legend44()}<div class="mapNav">${regionMenu()}${layer===14?btn('Estoque e produção','go(24)','patrolQuick'):area?btn('Negociar ›','tradeDirectory()','patrolQuick'):btn('🚓 Polícia · '+(joint()?'Ação conjunta':'Rondas')+'　›','go(19)','patrolQuick')}</div>${layer===14?troopSummary():newsBar()}<div id="worldNews">${mapTicker()}</div>${actions(btn('＋ Criar lei','createLaw()','gold'),btn('Avançar mês ›','advance()','mobile'),btn('Orçamento','go(6)','desktop'),btn('Apoio','go(5)','desktop'))}</div>`)
- updateLight43()
- transform()
- motion50()
-}
-function bindMap50(el){
- let last,origin,dragged,k,pointer
- el.onpointerdown=e=>{
-  if(!e.isPrimary||e.button!==0)return
-  pointer=e.pointerId;dragged=false;origin=last=[e.clientX,e.clientY]
-  k=Math.min(el.clientWidth/840,el.clientHeight/850)
- }
- el.onpointermove=e=>{
-  if(!last||e.pointerId!==pointer||!e.buttons||!k)return
-  if(!dragged){
-   if(Math.hypot(e.clientX-origin[0],e.clientY-origin[1])<6)return
-   dragged=true;el.setPointerCapture(pointer)
-  }
-  x+=(e.clientX-last[0])/k;y+=(e.clientY-last[1])/k;last=[e.clientX,e.clientY]
-  if(!panFrame50)panFrame50=requestAnimationFrame(()=>{panFrame50=0;transform()})
- }
- el.addEventListener('click',e=>{if(dragged&&e.detail)e.stopPropagation()},true)
- el.onpointerup=el.onpointercancel=el.onlostpointercapture=e=>{if(e.pointerId===pointer)last=null}
-}
-function transform(){$('#terrain').setAttribute('transform',`translate(${x+420} ${y+420}) scale(${zoom}) translate(${-centers[area][0]} ${-centers[area][1]})`)}
-function scaleMap(f){
- const old=zoom
- zoom=Math.max(.12,Math.min(7,zoom*f))
- if(zoom===old)return
- x*=zoom/old;y*=zoom/old;transform()
- // Recalculate zoom-dependent labels once at the end of a burst.
- clearTimeout(zoomTimer50);zoomTimer50=setTimeout(map,135)
-}
 function cabinet(){
  const tabs=['Todas','Agenda','Mensagens']
- return '<div class="row"><h2>Gabinete</h2>'+btn('Diário ›','go(7)','link')+'</div><div class="quick50">'+btn('Gabinete presidencial · Abrir escritório','hub49()','gold wide')+btn('WhatsApp presidencial · '+expansion().unread,'hub37(1)','worldLink')+btn('Jornal da República','hub37(0)','link')+btn('◈ Bastidores','go(28)','worldLink')+advisorLink()+btn('Mundo Vivo · '+world().wars.filter(c=>c.stage).length+' crises','go(22)','worldLink')+'</div><div class="tabs">'+tabs.map((v,i)=>btn(v+(i?'':' ('+s.inbox.length+')'),'filter='+i+';render()',filter===i?'active':'')).join('')+'</div>'+
+ return '<div class="row"><h2>Gabinete</h2>'+btn('Diário ›','go(7)','link')+'</div>'+(linhaObjetivo()?'<div class="faixa61">'+linhaObjetivo()+'</div>':btn('Objetivo · Jogo livre','telaObjetivo()','link'))+'<div class="quick50">'+btn('Gabinete presidencial · Abrir escritório','hub49()','gold wide')+btn('WhatsApp presidencial · '+expansion().unread,'hub37(1)','worldLink')+btn('Jornal da República','hub37(0)','link')+btn('◈ Bastidores','go(28)','worldLink')+advisorLink()+btn('Mundo Vivo · '+world().wars.filter(c=>c.stage).length+' crises','go(22)','worldLink')+'</div><div class="tabs">'+tabs.map((v,i)=>btn(v+(i?'':' ('+s.inbox.length+')'),'filter='+i+';render()',filter===i?'active':'')).join('')+'</div>'+
  (s.safety.history.length?btn('Boletim · '+s.safety.history[0].admit+' prisões · '+s.safety.held+' em custódia','go(19)','card'):'')+
  (s.dev.scandal?btn('Denúncia · Controladoria','go(17)','card'):'')+
  (s.dev.invite?btn('Convite · '+neighbors[s.dev.invite.i][1],'go(18)','card'):'')+
  (done(6)?'<p>Inteligência • Próxima pauta • '+nextEvent(s.m+1)[1]+'.</p>':'')+
  (s.inbox.map(([source,title,body],i)=>{
   if(filter&&filter!==(source==='Agenda'?1:2))return ''
-  return `<article><div class="row"><span class="eyebrow">${source==='Itamaraty'?'🌎':'●'}　${source}</span><small>${source==='STF'||(s.inbox[i][6]&&!s.m)?'Urgente':'Pendente'}</small></div><h3>${escapeText(title)}</h3><p>${escapeText(body)}</p>${btn(({Congresso:'Analisar proposta',Agenda:'Ver compromisso',STF:'Responder ao STF'})[source]||'Ler mensagem','eventView('+i+')','link')}　→</article>`
+  return `<article><div class="row"><span class="eyebrow">${source==='Itamaraty'?'🌎':'●'}　${source}</span><small class="${urgente61(s.inbox[i])||source==='STF'?'urge61':''}">${textoPrazo(s.inbox[i])}</small></div><h3>${escapeText(title)}</h3><p>${escapeText(body)}</p>${btn(({Congresso:'Analisar proposta',Agenda:'Ver compromisso',STF:'Responder ao STF'})[source]||'Ler mensagem','eventView('+i+')','link')}　→</article>`
  }).join('')||'<p>Nenhuma pendência nesta aba.</p>')+recent()
 }
 function recent(){return s.log.length?'<article><span class="eyebrow">Última repercussão</span><h3>'+escapeText(s.log[0][1])+'</h3><p>'+escapeText(s.log[0][2])+'</p>'+btn('Abrir diário','go(7)','link')+'</article>':''}
 function eventView(i){
  const [src,title,body,v,,idx]=s.inbox[i]
  if(src==='STF')return show('Contestação do STF','<p>'+escapeText(s.laws[idx].body)+'</p><p>Acatar suspende a medida. Insistir reduz o apoio das instituições em 20 pontos, do Congresso em 12 e do exterior em 10.</p>'+actions(btn('Acatar','court('+i+',false)','gold'),s.reg>=2?btn('Desafiar STF','court('+i+',true)','danger'):btn('Ver regime','modal.close();go(5)'))+(s.reg<2?'<p>Desafiar o STF exige um regime ditatorial nesta simulação.</p>':''))
- show(escapeText(title),'<p>'+escapeText(body)+'</p><small>Se aceitar</small><p>'+summary(v)+'</p><small>Se recusar</small><p>'+summary(reject(v))+'</p>'+actions(btn(src==='Agenda'?'Confirmar':'Aprovar','resolveEvent('+i+',1)','gold'),btn(src==='Agenda'?'Reagendar':'Alterar','amend('+i+')'),btn(src==='Congresso'?'Vetar':'Recusar','resolveEvent('+i+',0)','danger')))
+ show(escapeText(title),'<p>'+escapeText(body)+'</p><small>Se aceitar</small><p>'+summary(v)+'</p><small>'+textoPrazo(s.inbox[i])+'. Sem resposta, o desgaste é seu.</small><br><small>Se recusar</small><p>'+summary(reject(v))+'</p>'+actions(btn(src==='Agenda'?'Confirmar':'Aprovar','resolveEvent('+i+',1)','gold'),btn(src==='Agenda'?'Reagendar':'Alterar','amend('+i+')'),btn(src==='Congresso'?'Vetar':'Recusar','resolveEvent('+i+',0)','danger')))
 }
 function reject(v){return v.map((n,i)=>i===0||i===8?0:-Math.sign(n)*Math.ceil(Math.abs(n)/2))}
 function amend(i){

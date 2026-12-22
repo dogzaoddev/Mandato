@@ -41,7 +41,7 @@ function focusFront(i){
  const c=world().wars[i]
  if(!c)return
  if(!previousView)previousView={x,y,zoom,area,layer}
- watching=keyOf(c)
+ watching=keyOf(c);Globo61.fechar()
  const [a,b]=capitals[c.a],[u,v]=capitals[c.b]
  area=regionOf(c.a);layer=0
  zoom=Math.max(.42,Math.min(2.05,330/Math.max(1,Math.abs(a-u),Math.abs(b-v))))

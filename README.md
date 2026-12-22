@@ -24,6 +24,8 @@ Para testar no computador: `python3 -m http.server 3000` e abra http://localhost
 - `vida/ligacao.js` faz as ligações por voz.
 - `vida/partidas.js` tem a tela inicial, os tipos de mandato e as partidas salvas.
 - `vida/aparelho.js` abre os aplicativos dentro do celular.
+- `vida/mapa.js` desenha o mapa: cores por relação, pontos agrupados, balões e gestos. `vida/globo.js` é o globo.
+- `vida/objetivos.js` tem os objetivos, a história do jogador, os prazos do Gabinete e o legado final.
 - `vida/reserva.js` mantém o jogo andando sem IA.
 - `vida/salvar.js` salva no navegador, em arquivo e, no link do Claude, em cópia privada na nuvem.
 - `jogo/` tem as regras: economia, leis, mapa, defesa, diplomacia.

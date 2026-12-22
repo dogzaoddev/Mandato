@@ -26,7 +26,7 @@ function metric44(i){
 }
 function legend44(){
  const chips=charts44[layer].map(([color,label])=>'<span><i style="background:'+color+'"></i>'+label+'</span>').join('')
- return '<button class="key44" onclick="keyDetails44()" aria-label="Legenda do mapa"><b>Legenda ›</b>'+([1,2,8,10,11,13].includes(layer)?chips:'')+'</button>'
+ return '<button class="key44" onclick="keyDetails44()" aria-label="Legenda do mapa"><b>Legenda ›</b>'+([0,1,2,8,10,11,13].includes(layer)?chips:'')+'</button>'
 }
 function keyDetails44(){
  const names=['Mapa político','Crescimento do PIB','Apoio bilateral ao Brasil','Obras e empresas','Bases e agências','Segurança',...worldLayers,'Apoio nos estados','Tropas']

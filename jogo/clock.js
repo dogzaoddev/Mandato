@@ -26,7 +26,9 @@ function clockLabel(){
  return clockStatus()||'▶ '+Math.floor(n/60)+':'+String(n%60).padStart(2,'0')
 }
 function tick(){
- if(document.hidden||device52||modal.open||document.body.classList.contains('opening'))return
+ if(document.hidden||document.body.classList.contains('opening'))return
+ Globo61.passo()
+ if(device52||modal.open)return tempoNoCelular()
  const label=$('#countdown')
  if(!label)return
  ring49()

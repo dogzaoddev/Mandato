@@ -81,7 +81,7 @@ function pulse(count,refresh=false){
 }
 // Leva para a tela uma publicação que acabou de entrar no histórico.
 function mostrarPost(p){
- stamp(p)
+ stamp(p);vozNoMapa61(p)
  if(tab===8){
   s.unread=0
   const a=$('aside'),y=a.scrollTop,h=a.scrollHeight
