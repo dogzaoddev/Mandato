@@ -139,7 +139,7 @@ body:not(.opening) #welcome,.opening header,.opening nav,.opening main{display:n
 .gazette37 p,.gazette37 small,.thread37 small{color:#344b59}.gazette37 .link{color:#075b52;text-decoration:underline}.gazette37 h2{letter-spacing:-.6px}.gazette37{overflow-wrap:anywhere}.thread37 div{line-height:1.4}
 dialog:has(.handset){padding:0;background:transparent;border:none;width:min(398px,98vw);max-height:99dvh;overflow:visible}
 .handset{height:min(790px,97dvh);display:flex;flex-direction:column;overflow:hidden;border:7px solid #0b1019;box-shadow:0 0 0 2px #64717a,0 22px 60px #0007;border-radius:39px;background:white;color:#15292c;font:15px/1.4 system-ui}
-.handset button,.handset input,.exit38{margin:0;min-width:0;min-height:0;border:none;background:none;color:inherit;padding:0;font:inherit;box-shadow:none}
+.handset:not(.case52) button,.handset:not(.case52) input,.exit38{margin:0;min-width:0;min-height:0;border:none;background:none;color:inherit;padding:0;font:inherit;box-shadow:none}
 .handset button:hover{filter:brightness(.9);opacity:.85}
 .status38,.dock38{flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:33px;font-size:12px;font-weight:700}
 .status38 i{position:absolute;left:50%;transform:translateX(-50%);width:76px;height:19px;border-radius:30px;background:#090e15}
@@ -156,7 +156,7 @@ dialog .exit38{position:absolute;right:14px;top:44px;width:35px;height:35px;bord
 .apps38 em{position:absolute;top:-7px;right:-7px;border-radius:16px;background:#df3f38;padding:2px 6px;font:600 12px system-ui}.apps38 button:nth-child(2) div{background:#14354d;color:#83ffd7}.apps38 button:nth-child(3) div{background:#fff3cf;color:#17334e;font:bold 21px Georgia}.apps38 button:last-child div{background:#1782dc;font-size:38px}
 .waBar{display:flex;gap:10px;align-items:center;min-height:56px;padding:0 47px 0 10px;color:#09865a;font-size:24px;font-weight:700}
 .waBar button{font:34px/1 Arial;width:30px;flex:none;height:44px}
-.handset input{background:#eff2f4;border-radius:25px;padding:10px 15px;font-size:16px;width:auto}
+.handset:not(.case52) input{background:#eff2f4;border-radius:25px;padding:10px 15px;font-size:16px;width:auto}
 #find38{margin:8px 15px}.filters38{display:flex;gap:5px;padding:5px 12px 9px}.filters38 button{background:#eff2f4;color:#46585a;border-radius:20px;padding:7px 9px;font-size:12px}.filters38 .sel38{color:#006140;background:#d0f6dc}
 #rows38,#history38{flex:1;overflow:auto;overscroll-behavior:contain;min-height:0;scrollbar-width:thin}
 .handset .contact38{display:flex;align-items:center;width:100%;padding:12px 14px;gap:11px;text-align:left;border-radius:0}.contact38:hover{background:#f2f6f5}

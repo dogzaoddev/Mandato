@@ -22,7 +22,9 @@ p.set_default_timeout(5000)
 def dialog(t):p.locator('dialog button').filter(has_text=t).first.click()
 ev=p.evaluate
 ev('stopClock();s.cash=500;document.querySelector(".film40")?.remove()')
-def phone():p.locator('nav').get_by_text('Celular',exact=True).click()
+def phone():
+ if ev('!!device52'):p.locator('#device52 .dock38 button').click()
+ elif not ev('modal.open'):p.locator('nav').get_by_text('Celular',exact=True).click()
 def app(name):p.locator('.app51:visible').filter(has_text=name).first.click()
 phone()
 assert p.locator('.app51').count()==16

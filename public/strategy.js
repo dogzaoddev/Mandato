@@ -12,7 +12,7 @@ function record46(title,text){
  const list=strategy46().ledger
  list.unshift({m:s.m,title,text})
 }
-function panel46(i=0){modal.close();go(30);filter=i;render();$('aside').scrollTop=0}
+function panel46(i=0){modal.close();tab=30;filter=i;render();$('aside').scrollTop=0}
 const menu46=['Conselho','Exército','Nuclear','Diplomacia','Memória']
 function strategyPage46(){
  return '<h2>Poder e crises</h2><div class="nav46">'+menu46.map((n,i)=>btn(n,'panel46('+i+')',filter===i?'gold':'')).join('')+'</div>'+[advisory46,ranks46,nuclear46,diplomacy46,history46][filter]()

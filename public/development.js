@@ -150,6 +150,12 @@ function candidate(i,j){
 const roleName=k=>(k[0]==='d'?'Diretoria · '+agencyName(+k[1]):'Ministério · '+departments[+k[1]])
 function team(){
  const staff=s.dev.staff,people=Object.values(staff)
+ const mode=device52?.mode||0
+ const ids=departments.map((_,i)=>i).filter(i=>{
+  const roles=[staff['m'+i]]
+  if(founded(i))roles.push(staff['d'+i])
+  return !mode||roles.some(p=>mode===1?!p:p?.loyalty<50)
+ })
  const payroll=people.reduce((sum,p)=>sum+p.salary,0)
  function node(kind,i){
   const role=kind+i,p=staff[role],title=roleName(role)
@@ -162,7 +168,9 @@ function team(){
  }
  return '<div class="root51"><small>PRESIDÊNCIA</small><h3>'+escapeText(s.name)+'</h3>'+people.length+' titulares · R$ '+payroll+' mil/mês</div>'+
  '<p>Ministros respondem à Presidência. Cada diretoria abre com a implantação da agência. Competência a partir de 80 melhora ciência ou segurança com verba suficiente. Lealdade abaixo de 50 aumenta o risco de denúncias.</p>'+
- '<div class="tree51">'+departments.map((_,i)=>'<article id="team51-'+i+'">'+node('m',i)+node('d',i)+'</article>').join('')+'</div>'
+ (device52?tabs52(['Equipe','Vagas','Em risco']):'')+
+ (ids.length?'':'<p>Nenhuma área neste filtro.</p>')+
+ '<div class="tree51">'+ids.map(i=>'<article id="team51-'+i+'">'+node('m',i)+node('d',i)+'</article>').join('')+'</div>'
 }
 function hire(role){
  const i=+role[1]+(role[0]==='d'?8:0)

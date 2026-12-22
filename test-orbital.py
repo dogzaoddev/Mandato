@@ -24,10 +24,10 @@ p.evaluate("""delete s.decisions;s.log.push(['jan 2027','Internet nas escolas �
 p.reload();click('Joana')
 p.evaluate('for(let i=0;i<10;i++){street();priorityEvent(2)}')
 assert p.evaluate("!s.inbox.some(e=>['Seguro agrícola','Internet nas escolas'].includes(e[1]))")
-p.locator('nav').get_by_text('Celular',exact=True).click();click('Exército');click('Produção militar')
+p.locator('nav').get_by_text('Celular',exact=True).click();click('Exército');click('Arsenal');click('Produção militar')
 assert p.locator('.productionRow').count()==7
 p.screenshot(path='/tmp/industry32.png')
-p.locator('nav').get_by_text('Celular',exact=True).click();click('AEB');click('Satélites · AEB')
+p.locator('#device52 .dock38 button').click();click('AEB');click('Missões');click('Satélites · AEB')
 p.evaluate("s.cash=200;s.progress[5]=6;s.progress[6]=4;s.budget[5]=4;s.budget[6]=3;render()")
 click('Lançar 36')
 click('Lançar satélite')

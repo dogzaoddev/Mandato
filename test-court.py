@@ -28,6 +28,7 @@ assert p.evaluate("s.inbox.some(e=>e[0]==='STF')")
 p.locator('nav').get_by_text('Celular',exact=True).click();click('Governo');click('Governo e apoio');click('Mudar governo')
 p.select_option('#reg',index=3);click('Confirmar mudança')
 assert p.evaluate("s.laws[0].status==='Em vigor'&&!s.inbox.some(e=>e[0]==='STF')")
+p.locator(".close52").click()
 impose('Impor lei')
 assert p.locator('dialog h2').inner_text()=='Medida já registrada'
 assert p.evaluate('s.laws.length===1')

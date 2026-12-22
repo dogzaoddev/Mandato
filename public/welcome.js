@@ -10,13 +10,14 @@ function persist(){
  localStorage.setItem(slot,JSON.stringify(s));queue40(slot)
 }
 function opening(content){
+ exit52(false)
  $("#alert44")?.remove()
  stopClock()
  clearTimeout(pulseTimer)
  $('output').textContent=''
  modal.close()
  document.body.className='opening';motion50()
- welcome.innerHTML='<div class="cover"><div class="crest"><img src="192.png" width="48" height="48" alt="">MANDATO <small style="margin-left:auto;letter-spacing:0">v51</small></div>'+content+'</div>'
+ welcome.innerHTML='<div class="cover"><div class="crest"><img src="192.png" width="48" height="48" alt="">MANDATO <small style="margin-left:auto;letter-spacing:0">v52</small></div>'+content+'</div>'
  window.scrollTo(0,0)
 }
 function home(){

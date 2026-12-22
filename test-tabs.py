@@ -21,8 +21,9 @@ p.on('pageerror',lambda e:errors.append(str(e)))
 p.set_default_timeout(5000)
 def dialog(t):p.locator('dialog button').filter(has_text=t).first.click()
 def agency(name):
- p.locator('.agencyTabs').get_by_role('button',name=name,exact=True).click()
- assert p.locator('.agencyTabs .active').inner_text()==name
+ p.locator('#device52 .dock38 button').click()
+ p.locator('.app51').filter(has_text=name).click()
+ if name=='ABIN':p.locator('.seg52').get_by_text('Sentinela').click()
 p.locator('nav').get_by_text('Celular',exact=True).click();click('Agências')
 p.evaluate('s.mods={money:true};render()')
 p.get_by_role('button',name='Abrir ADE').click()

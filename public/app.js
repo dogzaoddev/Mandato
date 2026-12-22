@@ -5,15 +5,21 @@ const btn=(t,f,c='')=>`<button class="${c}" onclick="${f}">${t}</button>`
 const actions=(...buttons)=>'<div class="actions">'+buttons.join('')+'</div>'
 const icon=i=>`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="${icons[i]}"/></svg>`
 const meter=(title,n)=>`<div class="metric">${title}<b>${n}%</b></div><progress value="${n}" max="100"></progress>`
-function toast(msg){clearTimeout(timer);$('output').textContent=msg;timer=setTimeout(()=>$('output').textContent='',4000)}
+function toast(msg){
+ if(device52&&!modal.open){
+  const el=device52.host.querySelector('.flash52')
+  el.textContent=msg;clearTimeout(el.timer);el.timer=setTimeout(()=>el.textContent='',3000);return
+ }
+ clearTimeout(timer);$('output').textContent=msg;timer=setTimeout(()=>$('output').textContent='',4000)}
 function show(title,body){delete modal.dataset.conversation;modal.innerHTML='<div class="row"><h2>'+title+'</h2>'+btn('✕','modal.close()','plain')+'</div>'+body;modal.showModal();modal.scrollTop=0}
-function go(t){if(t===28)return backstage48();$('output').textContent='';tab=t;filter=0;render();$('aside').scrollTop=0}
+function go(t){if(t===4)return phoneHome();if(t===0&&modal.querySelector('.launcher51'))modal.close();if(t===28)return backstage48();$('output').textContent='';tab=t;filter=0;render();$('aside').scrollTop=0}
 function save(msg,t=tab){
- modal.close();setupDev();persist();if(t===32)launch51(filter);else if(t===23)desk(filter);else if(t===10&&tab===10)agencyTab(filter);else go(t)
+ modal.close();setupDev();persist();if(t===32)render();else if(t===23)desk(filter);else if(t===10&&tab===10)agencyTab(filter);else go(t)
  toast(msg)
 
 }
 function render(){
+ sync52()
  setupDev()
  initPulse()
  if(tab!==8)cards50.clear()
@@ -24,16 +30,16 @@ function render(){
  const navigation=['Mapa','Leis','Gabinete','Relações','Celular'].map((n,i)=>btn((i===4?'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 18H14"/></svg>':icon(i))+n+(i===2&&s.inbox.length?'<em>'+s.inbox.length+'</em>':''),'go('+i+')',tab===i||i===4&&[32,33,10,11].includes(tab)?'active':'')).join('')
  paint50('navigation50',navigation)
  map()
- const pages=[cabinet,laws,cabinet,relations,launcher51,support,budget,diary,()=>pulse(fresh),advisor,agencyPage,...divisions.map(()=>devPage),safetyPage,foreignDesk,shop,worldPage,republicPage,industryPage,spacePage,servicePage,expansionPage,null,business44,strategyPage46,page49,section51,jobs51]
+ const pages=[cabinet,laws,cabinet,relations,launcher51,support,budget,diary,()=>pulse(fresh),advisor,agencyPage,...divisions.map(()=>devPage),safetyPage,foreignDesk,shop,worldPage,republicPage,industryPage,spacePage,servicePage,expansionPage,null,business44,strategyPage46,page49,section52,jobs51]
  if(tab===0&&compact50.matches){updateBriefs();$('aside').replaceChildren();return}
- $('aside').innerHTML=(tab===9?btn('‹ Gabinete','go(2)','link'):tab>4&&tab!==8?btn('‹ Celular','go(4)','link'):'')+pages[tab]()
+ $('aside').innerHTML=(device52?'':tab===9?btn('‹ Gabinete','go(2)','link'):tab>4&&tab!==8?btn('‹ Celular','go(4)','link'):'')+pages[tab]()
  if(tab===27&&filter===8)$('#rank37').onchange=()=>$('#scores37').innerHTML=scores37(value37('rank'))
 }
 // Keep the SVG and its paths alive across tab changes, zoom and state updates.
 const compact50=matchMedia('(max-width:850px)')
 let zoomTimer50,panFrame50,dirty50=false
 function visible50(){
- return !document.body.classList.contains('opening')&&(!compact50.matches||tab===0)
+ return !device52&&!document.body.classList.contains('opening')&&(!compact50.matches||tab===0)
 }
 function motion50(){
  const svg=$('#world')

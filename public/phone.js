@@ -24,11 +24,12 @@ const phoneTime=()=>new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute
 const waLogo='<svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><path d="M8 33a18 18 0 1 1 7 7L5 43Z" stroke="white" stroke-width="3.5" fill="none"/><path fill="white" d="M16 13q-6 5 1 14t15 8q5-2 4-6l-7-3-3 3q-5-2-8-8l3-3-3-6Z"/></svg>'
 function phoneFrame(content,mode){
  delete modal.dataset.conversation
- modal.innerHTML='<div class="handset '+mode+'"><div class="status38">'+phoneTime()+'<i></i><span>▴ 5G ▰</span></div>'+content+'<div class="dock38"><button aria-label="Tela inicial do celular" onclick="phoneHome()"><i></i></button></div></div><button class="exit38" aria-label="Fechar celular" onclick="modal.close()">×</button>'
+ modal.innerHTML='<div class="handset '+mode+'"><div class="status38">'+phoneTime()+'<i></i><span>▴ 5G ▰</span></div>'+content+'<div class="dock38"><button aria-label="Tela inicial do celular" onclick="phoneHome()"><i></i></button></div></div><button class="exit38" aria-label="Fechar celular" onclick="modal.close();exit52()">×</button>'
  if(!modal.open)modal.showModal()
  modal.scrollTop=0
 }
 function phoneHome(){
+ if(device52)exit52()
  phoneGroup=0;phoneQuery=''
  phoneFrame(launcher51(),'wall38');modal.querySelector('.exit38').focus({preventScroll:true})
 }

@@ -31,18 +31,22 @@ function agencyTab(index){
 function agencyPage(){
  const selected=agencySections[filter][1]
  if(selected==null)return directory51()
+ if(device52&&[1,5,6].includes(selected))return agency52(selected)
  const panel=selected===0?'<article class="hq"><small>ADE · DEFESA</small>'+industryPage()+btn('Identidade militar','hub37(4)','worldLink')+btn('Alto comando','desk(2)','link')+'</article>':selected===5?btn('Exploração espacial','hub37(3)','worldLink')+networkPanel():selected===6?observerPanel():''
+ if(device52)return agency52(selected)+panel
  const tabs=agencySections.map(([name],i)=>btn(name,'agencyTab('+i+')',filter===i?'active':'')).join('')
- return '<div class="row"><h2>Agências federais</h2><small>v51</small></div><div class="agencyTabs">'+tabs+'</div>'+agencyLinks51(selected)+agencyCard51(selected)+panel
+ return '<div class="row"><h2>Agências federais</h2><small>v52</small></div><div class="agencyTabs">'+tabs+'</div>'+agencyLinks51(selected)+agencyCard51(selected)+panel
 }
 function directory51(){
  const total=agencies.filter((_,i)=>done(i)).length+Number(!!s.dev.atomic)
  const colors=['#507146','#26848c','#8456a4','#2265ac','#aa495c','#4658aa','#305477','#a07124']
- return '<h2>Agências federais</h2><p>'+total+' de 8 implantadas · Tesouro de R$ '+treasury()+' bi</p><div class="agGrid51">'+[6,5,0,1,2,3,4,7].map(i=>{
+ const mode=device52?.mode||0
+ const ids=[6,5,0,1,2,3,4,7].filter(i=>!mode||founded(i)===(mode===1))
+ return '<h2>Agências federais</h2><p>'+total+' de 8 implantadas · Tesouro de R$ '+treasury()+' bi</p>'+(device52?tabs52(['Todas','Criadas','Disponíveis']):'')+(ids.length?'':'<p>Nenhuma agência neste filtro.</p>')+'<div class="agGrid51">'+ids.map(i=>{
   const name=agencyName(i),ready=i===7?s.dev.atomic:done(i)
   const state=ready?'Implantada':founded(i)?'Em implantação':'Disponível'
   const path=i===7?'M14 2L4 14H11L10 22L20 10H13Z':agencies[i][2]
-  return '<button class="agCard51" aria-label="Abrir '+name+'" onclick="'+(i===7?'go(14)':'agencyTab('+agencySections.findIndex(a=>a[1]===i)+')')+'">'+appIcon51([name,colors[i],path])+'<strong>'+name+'</strong>'+departments[i]+'<small>'+state+'</small></button>'
+  return '<button class="agCard51" aria-label="Abrir '+name+'" onclick="'+(i===7?'go(14)':'agencyTab('+agencySections.findIndex(a=>a[1]===i)+')')+'">'+appIcon51([name,colors[i],path])+'<strong>'+name+'</strong>'+departments[i]+'<small>'+state+(founded(i)&&hubs[s.dev.sites[i]]?' · '+hubs[s.dev.sites[i]][0]:'')+'</small></button>'
  }).join('')+'</div>'+btn('Bases e sedes','openBases()','worldLink')+btn('Organograma e diretores','go(11)','worldLink')
 }
 function agencyCard51(i){

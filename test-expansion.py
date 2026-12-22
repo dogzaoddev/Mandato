@@ -21,7 +21,7 @@ p.on('pageerror',lambda e:errors.append(str(e)))
 p.set_default_timeout(5000)
 def dialog(t):p.locator('dialog button').filter(has_text=t).first.click()
 ev=p.evaluate
-p.locator('nav').get_by_text('Celular',exact=True).click();click('Mundo')
+p.locator('nav').get_by_text('Celular',exact=True).click();p.locator('.app51').filter(has_text='Mundo').click()
 click("Potências mundiais")
 print(ev('[neighbors.length,s.countries.length,world().stability.length]'))
 for j in range(9):

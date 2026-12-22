@@ -40,25 +40,17 @@ const extras51=[...departments.map((n,i)=>[agencyName(i)+' · '+n,i===7?'go(14)'
 function find51(input){
  const box=input.closest('.launcher51'),q=normalize(input.value.trim())
  box.classList.toggle('searching51',!!q)
- const items=apps51.flatMap(([n,,,items,title],j)=>[[title||n,'launch51('+j+')'],...(Array.isArray(items)?items:[])]).concat(extras51)
- box.querySelector('.results51').innerHTML=q?items.filter(([name],j)=>normalize(name).includes(q)&&items.findIndex(a=>a[0]===name)===j).map(([name,fn])=>btn(name,'modal.close();'+fn,'result51')).join('')||'<p>Nenhuma função encontrada.</p>':''
+ const items=apps51.flatMap(([n,,,items,title],j)=>[[title||n,'launch51('+j+')',j],...(Array.isArray(items)?items.map(([label,fn])=>[label,fn,j]):[])]).concat(extras51.map(([label,fn],i)=>[label,fn,i<8?5:[0,7,8,10,9,6,12,9,8,7,8,12][i-8]]))
+ box.querySelector('.results51').innerHTML=q?items.filter(([name],j)=>normalize(name).includes(q)&&items.findIndex(a=>a[0]===name)===j).map(([name,fn,j])=>btn(name,fn.startsWith('launch51')?fn:'launch51('+j+');'+fn,'result51')).join('')||'<p>Nenhuma função encontrada.</p>':''
 }
 function launch51(j){
- modal.close()
+ modal.close();modal.replaceChildren()
  phoneGroup=0;phoneQuery=''
  const action=apps51[j][3]
- if(Array.isArray(action)){tab=32;filter=j;render();$('aside').scrollTop=0;return}
+ if(j===0)return phoneList()
+ start52(j)
+ if(Array.isArray(action)||j===14||j===15){tab=32;filter=j;render();$('aside').scrollTop=0;return}
  action()
-}
-function section51(){
- const app=apps51[filter]
- const info=filter===3?'Mandato v51 · '+(account40()?escapeText(account40()):'Partida local'):filter===4?men(defense().units.reduce((a,u)=>a+u.size,0))+' militares em divisões · '+state49().patrols.length+' patrulhas':filter===12?'Presidente '+escapeText(s.name):filter===13?escapeText(country37())+' · '+tier37():date(s.m)
- return '<div class="head51">'+appIcon51(app)+'<div><small>'+info+'</small><h2>'+(app[4]||app[0])+'</h2></div></div>'+app[3].map(([name,fn],k)=>{
-  if(filter===3&&k===1)return updateButton42()
-  if(filter===3&&k===0)return '<article><small>Conta e sincronização</small>'+btn('☁ '+syncLabel40(),fn,'sync40 worldLink')+'</article>'
-  if(filter===3&&k===3)name+=' · '+(unlimited()?'Dinheiro ilimitado':'Desativados')
-  return btn(name,fn,'worldLink')
- }).join('')
 }
 function agencyLinks51(i){
  const links=[
@@ -89,8 +81,8 @@ function jobs51(){
  const r=republic().regions,c=council44(),pending=c.sites.filter(f=>f.stage==='building')
  const expected=pending.reduce((sum,f)=>sum+f.deal.jobs,0)
  return '<h2>Agência de empregos</h2><article class="focus46"><small>CONTRATOS EMPRESARIAIS</small><h2>'+men(jobCount44())+' vagas criadas</h2><p>'+men(expected)+' previstas em '+pending.length+' obras.</p>'+btn('Empresas e empregos · Negociar','go(29)','gold wide')+btn('WhatsApp · Empresas','phoneGroup=4;phoneQuery=\'\';phoneList()','worldLink')+'</article>'+
- '<h3>Formação profissional</h3><p>Estados por desemprego. Cada turma custa 1 bi e melhora o índice de emprego em até 4 pontos após dois meses.</p>'+
- r.map((u,i)=>({u,i})).sort((a,b)=>a.u.jobs-b.u.jobs).map(({u,i})=>'<article><div class="row"><h3>'+u.uf+'</h3><b>'+(100-u.jobs)+'% de desemprego</b></div><p>'+men(c.sites.filter(f=>f.r===i).reduce((v,f)=>v+f.jobs,0))+' vagas criadas por contratos</p>'+(u.training51!=null?'<small>Turma em curso até '+date(u.training51)+'</small>':u.jobs>=100?'Emprego pleno':btn('Abrir turma · 1 bi','train51('+i+')','wide'))+btn('Ver estado','regional('+i+')','link')+'</article>').join('')
+ (device52?geo52('work'):'')+'<h3>Formação profissional</h3><p>Estados por desemprego. Cada turma custa 1 bi e melhora o índice de emprego em até 4 pontos após dois meses.</p>'+
+ r.map((u,i)=>({u,i})).sort((a,b)=>Number(b.i===device52?.state)-Number(a.i===device52?.state)||a.u.jobs-b.u.jobs).map(({u,i})=>'<article><div class="row"><h3>'+u.uf+'</h3><b>'+(100-u.jobs)+'% de desemprego</b></div><p>'+men(c.sites.filter(f=>f.r===i).reduce((v,f)=>v+f.jobs,0))+' vagas criadas por contratos</p>'+(u.training51!=null?'<small>Turma em curso até '+date(u.training51)+'</small>':u.jobs>=100?'Emprego pleno':btn('Abrir turma · 1 bi','train51('+i+')','wide'))+btn('Ver estado','regional('+i+')','link')+'</article>').join('')
 }
 function train51(i){
  const u=republic().regions[i]

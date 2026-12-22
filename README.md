@@ -154,3 +154,11 @@ Agências mostra as oito instituições e o estágio de implantação. Cada dire
 Empregos separa as contratações efetivadas das vagas previstas por empresas em obras. Uma turma de formação por estado pode estar ativa de cada vez. O investimento de 1 bi melhora o índice local de emprego em até quatro pontos depois de dois meses. O índice continua sujeito às demais variações mensais da simulação.
 
 O teste `python test-apps.py` cobre o celular, buscas, nomeações, demissões, trocas, formação profissional e retomada offline.
+
+## Aplicativos do celular na v52
+
+A seta volta à tela anterior, a barra inferior abre os 16 apps e o X retorna ao jogo. O relógio automático pausa enquanto o aparelho está aberto. O mapa em tela cheia fecha o aparelho.
+
+Em Exército, abra Arsenal para produzir equipamento ou comprar lotes. Os contadores usam a partida e o radar é ilustrativo. Em AEB e ABIN, a aba Agência permite criar e financiar a instituição. Os mapas aceitam toque ou seleção de UF. Em Empregos a UF selecionada sobe para o topo da lista de formação. Em Mundo, selecionar o parceiro atualiza os indicadores e o destinatário da negociação.
+
+Execute `python test-device.py` com o servidor local para conferir os aplicativos, a navegação e os painéis no Chromium.
