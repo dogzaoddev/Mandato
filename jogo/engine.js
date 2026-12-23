@@ -241,7 +241,7 @@ function nextEvent(m=s.m){
 }
 const done=i=>s.progress[i]>=projects[i][2]
 function month(){
- const before=approval(),net=balance()
+ const before=approval(),net=balance(),obras=vivas85()
  s.m++;transfer(net)
  if(typeof securityMonth==="function"){deliveries();securityMonth();foreignMonth()}
  const [army,police,edu,tech,health,space,intel]=s.budget
@@ -289,5 +289,6 @@ function month(){
  if(typeof month53==='function')month53()
  if(s.safety?.history[0])s.safety.history[0].end=s.security
  if(typeof fimDoMes==='function')fimDoMes()
+ conferir85(obras)
  log('Balanço mensal','Aprovação '+approval()+'% ('+signed(approval()-before)+' p.p.)'+(unlimited()?'. ':' · Saldo mensal '+signed(net)+' bi. ')+(!canPay(0)?'Dívida pública pressiona a economia. ':'')+(s.republic?.result||''))
 }
