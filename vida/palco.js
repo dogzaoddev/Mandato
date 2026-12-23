@@ -66,13 +66,26 @@ async function turnoPalco72(texto,tom=''){
 }
 function opcoesPalco72(l){
  const p=palco72,el=$('#palco72 .acoes72');p.opcoes=l
- el.innerHTML='<div class="escolhas72">'+l.map((o,k)=>'<button onclick="escolher72('+k+')"><span>'+escapeText(o.texto)+'</span>'+(o.tom?'<small>'+escapeText(o.tom)+'</small>':'')+'</button>').join('')+'</div><form onsubmit="event.preventDefault();dizer72()">'+(Ouvir61?'<button type="button" id="mic72" aria-label="Falar" onclick="ouvir72()">🎤</button>':'')+'<input id="livre72" maxlength="400" autocomplete="off" enterkeyhint="send" placeholder="'+(p.livre||'Ou diga do seu jeito')+'" aria-label="Sua resposta"><button aria-label="Enviar">➤</button></form>'
+ el.innerHTML='<div class="escolhas72">'+l.map((o,k)=>'<button onclick="escolher72('+k+')"><span>'+escapeText(o.texto)+'</span>'+(o.tom?'<small>'+escapeText(o.tom)+'</small>':'')+'</button>').join('')+'</div><form onsubmit="event.preventDefault();dizer72()">'+(Ouvir61?'<button type="button" id="mic72" aria-label="Falar" onclick="ouvir72()">🎤</button>':'')+'<textarea id="livre72" rows="1" maxlength="'+MAXFALA93+'" oninput="escreveu93()" onkeydown="teclou93(event)" placeholder="'+(p.livre||'Ou diga do seu jeito')+'" aria-label="Sua resposta"></textarea><button aria-label="Enviar">➤</button></form><p id="conta93" role="status" hidden></p>'
  $('#palco72 .falas72').scrollTop=1e6
  if(p.tempo)contarTempo72(p.tempo)
 }
 function escolher72(k){const o=palco72?.opcoes[k];if(o)turnoPalco72(o.texto,o.tom||'')}
-function dizer72(){const c=$('#livre72'),t=limpo(c.value,400);if(t){c.value='';turnoPalco72(t,'livre')}}
+// Resposta longa cabe inteira: o campo cresce, as opções saem da frente e nada é cortado.
+const MAXFALA93=3000
+function escreveu93(){
+ const c=$('#livre72');if(!c)return
+ const n=c.value.length,el=$('#conta93')
+ $('#palco72 .acoes72').classList.toggle('longa93',n>50)
+ c.style.height='auto';c.style.height=Math.min(innerHeight*.34,Math.max(46,c.scrollHeight+2))+'px'
+ el.hidden=n<200;el.textContent=n>=MAXFALA93?'Chegou ao limite de 3.000 caracteres.':n.toLocaleString('pt-BR')+' de 3.000 caracteres'
+}
+// No computador, Enter envia. No celular, Enter pula linha para não mandar pela metade.
+function teclou93(e){if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&!matchMedia('(pointer:coarse)').matches){e.preventDefault();dizer72()}}
+function dizer72(){pararMic93();const c=$('#livre72'),t=limpo(c.value,MAXFALA93);if(t){c.value='';$('#palco72 .acoes72').classList.remove('longa93');turnoPalco72(t,'livre')}}
 let relogio72=null
+let mic93=null
+function pararMic93(){const r=mic93;mic93=null;$('#mic72')?.classList.remove('ouvindo61');try{r?.stop()}catch{}}
 function pararTempo72(){clearInterval(relogio72);relogio72=null;const t=$('#palco72 .tempo72');if(t)t.hidden=true}
 function contarTempo72(seg){
  pararTempo72()
@@ -91,22 +104,29 @@ function falarPalco72(t){
  const v=window.speechSynthesis;if(!t||!v||!palco72?.voz)return
  v.cancel();const u=new SpeechSynthesisUtterance(tratar(t)),l=v.getVoices().filter(x=>/^pt/i.test(x.lang));u.lang='pt-BR';if(l.length)u.voice=l[palco72.turno%l.length];v.speak(u)
 }
+// O microfone escuta até você tocar de novo. O que foi falado fica no campo para conferir antes de enviar.
 function ouvir72(){
- const r=new Ouvir61(),b=$('#mic72');window.speechSynthesis?.cancel();r.lang='pt-BR';b.classList.add('ouvindo61')
- r.onresult=e=>{const t=limpo(e.results[0][0].transcript,400);if(t&&palco72)turnoPalco72(t,'livre')}
- r.onerror=e=>toast(e.error==='not-allowed'?'Libere o microfone para este site.':'Não ouvi direito. Tente de novo ou digite.');r.onend=()=>b.classList.remove('ouvindo61')
- try{r.start()}catch{b.classList.remove('ouvindo61')}
+ if(mic93)return pararMic93()
+ const r=new Ouvir61(),b=$('#mic72');window.speechSynthesis?.cancel();r.lang='pt-BR';mic93=r;b.classList.add('ouvindo61')
+ r.onresult=e=>{
+  const c=$('#livre72'),t=[...e.results].slice(e.resultIndex).filter(x=>x.isFinal!==false).map(x=>x[0].transcript).join(' ').trim()
+  if(c&&t){c.value=(c.value.trim()+' '+t).trim().slice(0,MAXFALA93);escreveu93();c.scrollTop=c.scrollHeight}
+ }
+ r.onerror=e=>{if(e.error==='no-speech'||e.error==='aborted')return;if(mic93===r)pararMic93();toast(e.error==='not-allowed'?'Libere o microfone para este site.':'Não ouvi direito. Tente de novo ou digite.')}
+ // O navegador encerra sozinho a cada pausa. Enquanto o botão estiver aceso, volta a ouvir.
+ r.onend=()=>{if(mic93===r&&$('#livre72'))setTimeout(()=>{if(mic93===r)try{r.start()}catch{pararMic93()}},150);else $('#mic72')?.classList.remove('ouvindo61')}
+ try{r.start()}catch{pararMic93()}
 }
 function finalPalco72(html){pararTempo72();const el=$('#palco72 .acoes72');el.innerHTML='<div class="final72">'+html+'</div>';$('#palco72 .falas72').scrollTop=1e6}
-function fecharPalco72(){pararTempo72();window.speechSynthesis?.cancel();$('#palco72')?.remove();palco72=null;persist();if(!modal.open)render()}
+function fecharPalco72(){pararMic93();pararTempo72();window.speechSynthesis?.cancel();$('#palco72')?.remove();palco72=null;persist();if(!modal.open)render()}
 function sairPalco72(){
  const p=palco72;if(!p)return fecharPalco72()
- if(p.pronto||!p.turno&&!p.falas.some(f=>f[0]==='jogador')){p.cancelar?.(p);return fecharPalco72()}
+ if(p.pronto||!p.turno&&!p.falas.some(f=>f[0]==='jogador')&&!$('#livre72')?.value.trim()){p.cancelar?.(p);return fecharPalco72()}
  if(p.saindo)return
  p.saindo=true;pararTempo72()
- const el=$('#palco72 .acoes72'),antes=el.innerHTML
+ const el=$('#palco72 .acoes72'),antes=el.innerHTML,escrito=$('#livre72')?.value;pararMic93()
  el.innerHTML='<div class="final72"><p>'+(p.aviso||'Encerrar agora?')+'</p>'+actions('<button id="fica72">Continuar</button>','<button id="sai72" class="danger">Encerrar</button>')+'</div>'
- $('#fica72').onclick=()=>{p.saindo=false;el.innerHTML=antes;if(p.tempo&&!p.pensando)contarTempo72(p.tempo)}
+ $('#fica72').onclick=()=>{p.saindo=false;el.innerHTML=antes;if(escrito){$('#livre72').value=escrito;escreveu93()};if(p.tempo&&!p.pensando)contarTempo72(p.tempo)}
  $('#sai72').onclick=()=>{p.vez++;p.pensando=false;p.cedo=true;p.acabar(p,p.ultimo||{})}
 }
 

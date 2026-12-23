@@ -90,7 +90,7 @@ function telaVazou92(){
  $('#vaza92')?.remove()
  const x=vida().vazou;if(!x)return
  if(!x.aberto)return toast('Esse assunto já passou.')
- show('Vazou!',card92({print92:{i:x.tipo==='publi'?contact53(x.k):x.i,t:x.frase,h:x.h||'',n:x.com}})+'<p>O print está em todo lugar. O que você faz? Se ficar calado até o mês que vem, vão entender como confissão.</p><div class="saidas92">'+SAIDAS92.map(([k,n,t])=>btn('<strong>'+n+'</strong><small>“'+t+'”</small>',"responderVaz92('"+k+"')")).join('')+'</div><form class="livre92" onsubmit="event.preventDefault();responderVaz92(\'livre\')"><textarea id="nota92" rows="2" maxlength="500" placeholder="Ou escreva a sua resposta ao país" aria-label="Sua resposta"></textarea><button aria-label="Publicar resposta">➤</button></form>'+(x.achado?'<p><b>ABIN:</b> '+escapeText(x.achado)+'</p>'+(x.nomeado!=null?btn('Cobrar no WhatsApp','chat37('+x.nomeado+')','wide'):''):btn('🔎 Descobrir quem vazou','acharVaz92()','wide')))
+ show('Vazou!',card92({print92:{i:x.tipo==='publi'?contact53(x.k):x.i,t:x.frase,h:x.h||'',n:x.com}})+'<p>O print está em todo lugar. O que você faz? Se ficar calado até o mês que vem, vão entender como confissão.</p><div class="saidas92">'+SAIDAS92.map(([k,n,t])=>btn('<strong>'+n+'</strong><small>“'+t+'”</small>',"responderVaz92('"+k+"')")).join('')+'</div><form class="livre92" onsubmit="event.preventDefault();responderVaz92(\'livre\')"><textarea id="nota92" rows="3" maxlength="1500" placeholder="Ou escreva a sua resposta ao país" aria-label="Sua resposta"></textarea><button aria-label="Publicar resposta">➤</button></form>'+(x.achado?'<p><b>ABIN:</b> '+escapeText(x.achado)+'</p>'+(x.nomeado!=null?btn('Cobrar no WhatsApp','chat37('+x.nomeado+')','wide'):''):btn('🔎 Descobrir quem vazou','acharVaz92()','wide')))
 }
 function acharVaz92(){
  const x=vida().vazou;if(!x?.aberto)return
@@ -102,7 +102,7 @@ function acharVaz92(){
 }
 async function responderVaz92(tom){
  const x=vida().vazou,jogo=s;if(!x?.aberto)return
- const texto=tom==='livre'?limpo($('#nota92')?.value,500):SAIDAS92.find(a=>a[0]===tom)[2]
+ const texto=tom==='livre'?limpo($('#nota92')?.value,1500):SAIDAS92.find(a=>a[0]===tom)[2]
  if(!texto)return toast('Escreva a resposta antes de publicar.')
  x.aberto=false;x.fim=tom
  // Negar é uma aposta: às vezes aparece um segundo print.

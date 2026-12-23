@@ -236,3 +236,5 @@ body:has(>#alert44) #aviso85,#device52:has(>#alert44) #aviso85,dialog:has(>#aler
 #pulseHead50 .faixaVaz92{display:block;width:100%;margin:10px 0;padding:12px 16px;border:0;border-radius:16px;background:#7c1427;color:#fff;text-align:left}.faixaVaz92 small,.faixaVaz92 strong{display:block;color:#fff}
 .livre92{display:flex;gap:8px;align-items:flex-end;margin:10px 0}.livre92 textarea{flex:1;min-width:0;margin:0}.livre92 button{flex:none;width:50px;height:50px;margin:0;padding:0}
 .apagada92{font-style:italic;opacity:.7}.bubble38{cursor:pointer}
+/* Resposta longa no palco */
+#palco72 .acoes72 textarea{flex:1;min-width:0;height:46px;margin:0;padding:11px 16px;border-radius:22px;border:1px solid #35596a;background:#0c1c25;color:#fff;font:400 16px/1.4 system-ui;resize:none;box-sizing:border-box}.acoes72 form{align-items:flex-end}.acoes72.longa93 .escolhas72{display:none}#conta93{margin:6px 4px 0;font-size:13px;color:#b9cdd4;text-align:right}

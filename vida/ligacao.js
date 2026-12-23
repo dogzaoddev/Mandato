@@ -11,7 +11,7 @@ function call49(i,ring=false){
  const recebida=g.ringing===i
  delete g.ringing
  chamada61={i,falas:[],inicio:Date.now(),recebida,jogo:s,vez:0,som:chamada61?.som??true}
- phoneFrame('<div class="call49 fala61"><small>WHATSAPP · LIGAÇÃO</small>'+avatar38(i)+'<h2>'+escapeText(who37(i))+'</h2><p id="tempo61">Conectando…</p><div id="legenda61" aria-live="polite"></div><form id="falar61">'+(Ouvir61?'<button type="button" id="mic61" aria-label="Falar">🎤</button>':'')+'<input id="texto61" maxlength="400" placeholder="'+(Ouvir61?'Fale ou digite':'Digite o que você diz')+'" autocomplete="off" enterkeyhint="send"><button aria-label="Dizer">➤</button></form><div class="rodape61">'+btn(chamada61.som?'Voz ligada':'Voz desligada','alternarVoz()')+btn('Encerrar','desligar61()','danger')+'</div></div>','wall38')
+ phoneFrame('<div class="call49 fala61"><small>WHATSAPP · LIGAÇÃO</small>'+avatar38(i)+'<h2>'+escapeText(who37(i))+'</h2><p id="tempo61">Conectando…</p><div id="legenda61" aria-live="polite"></div><form id="falar61">'+(Ouvir61?'<button type="button" id="mic61" aria-label="Falar">🎤</button>':'')+'<input id="texto61" maxlength="1500" placeholder="'+(Ouvir61?'Fale ou digite':'Digite o que você diz')+'" autocomplete="off" enterkeyhint="send"><button aria-label="Dizer">➤</button></form><div class="rodape61">'+btn(chamada61.som?'Voz ligada':'Voz desligada','alternarVoz()')+btn('Encerrar','desligar61()','danger')+'</div></div>','wall38')
  modal.querySelector('.exit38').onclick=()=>{desligar61()}
  $('#falar61').onsubmit=e=>{e.preventDefault();const t=$('#texto61').value.trim();if(t){$('#texto61').value='';dizer61(t)}}
  if(Ouvir61)$('#mic61').onclick=ouvir61
@@ -45,7 +45,7 @@ function ouvir61(){
 }
 async function dizer61(t){
  const c=chamada61,n=++c.vez
- if(t){c.falas.push(['Presidente',limpo(t,400)]);legenda61(true,t)}
+ if(t){c.falas.push(['Presidente',limpo(t,1500)]);legenda61(true,t)}
  $('#tempo61').textContent=t?'Ouvindo…':'Conectando…'
  let fala=''
  if(IA.viva())try{

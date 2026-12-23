@@ -151,7 +151,7 @@ function submitLaw(decree){
 }
 function speech(){
  if(s.speech===s.m)return toast('Você já falou à nação neste mês.')
- show('Pronunciamento','<p>Escolha o público prioritário. O grupo ganha 3 pontos de apoio e os demais perdem 1.</p><select>'+groups.slice(0,4).map(g=>'<option>'+g+'</option>').join('')+'</select><p><textarea rows="4" maxlength="360" placeholder="Brasileiros e brasileiras…"></textarea></p>'+btn('Publicar no diário','publish()','gold'))
+ show('Pronunciamento','<p>Escolha o público prioritário. O grupo ganha 3 pontos de apoio e os demais perdem 1.</p><select>'+groups.slice(0,4).map(g=>'<option>'+g+'</option>').join('')+'</select><p><textarea rows="5" maxlength="1500" placeholder="Brasileiros e brasileiras…"></textarea></p>'+btn('Publicar no diário','publish()','gold'))
 }
 function publish(){
  const t=$('dialog textarea').value.trim();if(!t)return toast('Escreva o que você vai dizer ao país.')
