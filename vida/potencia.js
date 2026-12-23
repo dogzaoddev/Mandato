@@ -78,6 +78,7 @@ const reservaImpor=i=>{const x=impos67()[i];if(!x?.novo)return null;x.novo=false
 function mesPotencia(){if(potencia()&&!s.fora&&s.gdp<3)s.gdp=round(s.gdp+.3)}
 
 // ---- Ritmo do WhatsApp ----
+const TOM67='TOM DO WHATSAPP: conversa de bastidor da política como nos prints que vazam. Gente falando aberto, sem filtro e sem texto de assessoria: gíria, abreviação (vc, tb, pq, blz), risada, ironia, fofoca, apelido, desabafo, "ó", "rapaz", "te falar uma coisa". Cada pessoa tem o seu jeito: militar é mais seco, a Maya é amiga, deputado enrola e puxa saco, líder estrangeiro mistura diplomacia com intimidade. UM ASSUNTO POR VEZ: quebre a mesma ideia em 3 ou 4 mensagens curtas seguidas, como quem digita no celular: puxa o assunto, conta o que houve, explica o que pega, e fecha dizendo o que quer ou pensa. Depois para e espera a resposta. Nunca misture temas, nunca cobre resposta com "cadê você", "me responde" ou "oi?".'
 // Só vale para quem puxa assunto. Resposta ao jogador e ultimato passam sempre.
 const RITMO67=[['Poucas',420,3,900],['Normal',210,5,480],['Muitas',60,12,120]]
 const ritmoZap=()=>RITMO67[IA.cfg.zap??0]||RITMO67[0]
@@ -86,7 +87,7 @@ const esperando67=i=>{const m=expansion().threads[i]?.at(-1);return !!m&&!m.mine
 function podeChamar(i=null){
  const z=vida().zap??={g:0,c:{}},[,geral,cheio,contato]=ritmoZap(),agora=Date.now()
  // Mensagens acumuladas de antes não contam: só as novas sem ler seguram o ritmo.
- const lidas=expansion().unread||0
+ const lidas=Object.values(phoneState().badges).filter(n=>n>0).length
  z.base=Math.min(z.base??lidas,lidas)
  if(agora-z.g<geral*1000||lidas-z.base>=cheio)return false
  if(i==null)return true
@@ -106,5 +107,16 @@ function filtrarAviso(i,t){
  return false
 }
 const contatosQuietos=()=>Object.keys(expansion().threads).map(Number).filter(i=>i>-10||ministro62(i)).filter(esperando67).slice(0,12).map(who37).join('; ')
-const maxFalas=i=>group46(i)||i===-42?3:2
+const maxFalas=()=>4
 function lerTudo67(){const e=expansion();e.unread=0;e.badges={};$('#alert44')?.remove();persist();phoneList();toast('Tudo marcado como lido.')}
+// Uma pessoa, um assunto, algumas mensagens seguidas com tempo de digitar. Se o jogador responder no meio, ela para.
+async function puxarAssunto(i,falas,proposta){
+ const jogo=s
+ if(!receber(i,falas[0]))return
+ if(i>-5&&!s.fora?.tipo){guardarProposta(i,proposta);persist()}
+ for(const t of falas.slice(1)){
+  await new Promise(ok=>setTimeout(ok,Math.min(5000,1300+t.length*32)))
+  if(s!==jogo||muted49(i)||digitando60.has(chave60(i))||expansion().threads[i]?.at(-1)?.mine)return
+  receber(i,t,false,'resposta')
+ }
+}

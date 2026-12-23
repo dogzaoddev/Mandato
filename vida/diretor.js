@@ -67,8 +67,8 @@ ${objetivo()?.capitulos?.length&&!objetivo().acabou?'O JOGADOR VIVE UMA HISTÓRI
 ${ev.some(e=>e.d)?`HOUVE DECISÃO DO GOVERNO. É obrigatório que:
 - os posts discutam essa decisão pelo que ela diz, com quem ganha e quem perde falando do próprio bolso ou da própria vida;
 - 2 a 4 países reajam, escolhidos por interesse real (vizinhança, comércio, ideologia, rivalidade, aliança);
-${chama?'- no máximo 1 contato chame o presidente no WhatsApp, o que tem mais a ganhar ou perder, com 1 mensagem só, direta, sem ansiedade.':''}`:''}
-${chama?(quietos?'NÃO MANDE MENSAGEM DE '+quietos+': já falaram e esperam resposta.':''):'NINGUÉM MANDA WHATSAPP NESTA RODADA. Não devolva "mensagens".'}
+${chama?'- no máximo 1 contato chame o presidente no WhatsApp, o que tem mais a ganhar ou perder, em 3 ou 4 mensagens curtas sobre essa decisão e nada mais.':''}`:''}
+${chama?TOM67+'\n'+(quietos?'NÃO MANDE MENSAGEM DE '+quietos+': já falaram e esperam resposta.':''):'NINGUÉM MANDA WHATSAPP NESTA RODADA. Não devolva "mensagens".'}
 ${av.length&&chama?'AVISOS QUE MINISTROS PRECISAM DAR AO PRESIDENTE (reescreva na voz do contato, em "mensagens"):\n'+JSON.stringify(av):''}
 ESTADO DO JOGO:
 ${JSON.stringify(retrato())}
@@ -85,12 +85,12 @@ Responda só com JSON neste formato. Omita listas vazias.
 "comentarios":[{"id":0,"nome":"","bio":"","grupo":"","texto":"em uma publicação recente da lista"}],
 "paises":[{"pais":"código de 3 letras","apoio":-6,"tensao":6,"acao":"o que esse governo fez ou decidiu, em 1 frase","fala":"declaração pública do líder"}],
 "apoio_interno":{"Trabalhadores":0,"Empresários":0,"Estudantes":0,"Forças de segurança":0,"Congresso":0,"Instituições democráticas":0},
-"mensagens":[{"contato":"maya|casa_civil|comando|empresarios|abin|nome exato de um ministro|código do país","textos":["1 mensagem curta de WhatsApp"],"proposta":{"titulo":"só se houver oferta concreta","custo_bi":0,"apoio":0,"tensao":0}}],
+"mensagens":[{"contato":"maya|casa_civil|comando|empresarios|abin|nome exato de um ministro|código do país","textos":["3 ou 4 mensagens curtas em sequência, todas do mesmo assunto"],"proposta":{"titulo":"só se houver oferta concreta","custo_bi":0,"apoio":0,"tensao":0}}],
 "ministros":[{"nome":"nome exato da lista","acao":"vazou|demissao|conspirou|brigou|apoiou","com":"rival, se brigou","texto":"o que ele fez, 1 frase"}],
 "guardar":[{"texto":"promessa, dívida, humilhação ou segredo que deve voltar no futuro, 1 frase","quem":"","meses":6}],
 "manchete":{"titulo":"","texto":""},
 "decisao":{"origem":"Itamaraty|Congresso|Ruas|Exterior|Defesa Civil|Ministério","titulo":"","texto":"situação que exige aprovar ou recusar","pais":"código ou vazio","custo_bi":0,"trabalhadores":0,"empresarios":0,"estudantes":0,"seguranca":0,"congresso":0,"exterior":0,"instituicoes":0}}
-Quantidade: ${rates44[pace44()][5]===1?'1 post':rates44[pace44()][5]-1+' a '+rates44[pace44()][5]+' posts'}, cada um com 1 a 4 comentários em que as pessoas conversam entre si; 0 a 3 comentários soltos; 0 a 3 países, só os que teriam motivo real (apoio e tensao de -6 a 6); apoio interno de -2 a 2; no máximo 1 mensagem, e na maioria das rodadas nenhuma; "ministros" com 0 ou 1 item, só quando ambição, segredo ou rivalidade pedirem; "guardar" com 0 a 2, só para o que merece voltar em 3 a 18 meses; "decisao" só quando a situação pedir, com efeitos de -6 a 6 para o caso de o presidente aprovar.`
+Quantidade: ${rates44[pace44()][5]===1?'1 post':rates44[pace44()][5]-1+' a '+rates44[pace44()][5]+' posts'}, cada um com 1 a 4 comentários em que as pessoas conversam entre si; 0 a 3 comentários soltos; 0 a 3 países, só os que teriam motivo real (apoio e tensao de -6 a 6); apoio interno de -2 a 2; no máximo 1 contato em "mensagens", e em muitas rodadas nenhum; "ministros" com 0 ou 1 item, só quando ambição, segredo ou rivalidade pedirem; "guardar" com 0 a 2, só para o que merece voltar em 3 a 18 meses; "decisao" só quando a situação pedir, com efeitos de -6 a 6 para o caso de o presidente aprovar.`
  }
  async function pensar(){
   if(ocupado||!IA.viva())return
@@ -143,9 +143,8 @@ Quantidade: ${rates44[pace44()][5]===1?'1 post':rates44[pace44()][5]-1+' a '+rat
    const id=({maya:-5,casa_civil:-1,comando:-2,empresarios:-3,abin:-4})[m.contato]??idPorNome(m.contato)??paisDe(m.contato)
    if(id===-1&&m.contato!=='casa_civil'||!Array.isArray(m.textos))return
    const jogo=s
-   const t=m.textos.slice(0,2).map(t=>limpo(t,300)).filter(Boolean).join(' ')
-   if(!t||falaDeRombo(t))return
-   setTimeout(()=>{if(s!==jogo||!receber(id,t))return;if(id>-5&&!s.fora?.tipo){guardarProposta(id,m.proposta);persist()}},2500+n*70000)
+   const falas=m.textos.map(t=>limpo(t,300)).filter(t=>t&&!falaDeRombo(t)).slice(0,4)
+   if(falas.length)setTimeout(()=>{if(s===jogo)puxarAssunto(id,falas,m.proposta)},2500+n*70000)
   })
   lista(r.ministros,2).forEach(agirMinistro)
   lista(r.guardar,2).forEach(g=>semear(g.texto,entre(g.meses,2,24)||6,g.quem))
