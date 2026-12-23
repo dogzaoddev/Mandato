@@ -6,7 +6,7 @@ function papel60(i){
  if(ministro62(i))return papelMinistro(i)
  if(i>=0){
   const c=s.countries[i]
-  return {quem:who37(i),papel:'Chefe de governo de '+cn(i)+'. Perfil '+profiles46[profile46(i)]+'. Defende os interesses do próprio país, pode discordar, negociar duro, ironizar, desconfiar ou mudar de assunto. Escreve em português, às vezes solta uma palavra do próprio idioma.'+planoDe64(i),dados:{apoio_ao_brasil:c[1],tensao:tension(i),como_ve_o_presidente:opiniao70(i),aliado:allied(i),embargo:blocked(i),em_guerra_com_o_brasil:enemy(i),pib_pct:c[0],lembrancas:expansion().mem[i]?.events.slice(0,6)}}
+  return {quem:who37(i),papel:'Chefe de governo de '+cn(i)+'. Perfil '+profiles46[profile46(i)]+'. Defende os interesses do próprio país, pode discordar, negociar duro, ironizar, desconfiar ou mudar de assunto. Escreve sempre em português do Brasil, sem palavras de outra língua.'+planoDe64(i),dados:{apoio_ao_brasil:c[1],tensao:tension(i),como_ve_o_presidente:opiniao70(i),aliado:allied(i),embargo:blocked(i),em_guerra_com_o_brasil:enemy(i),pib_pct:c[0],lembrancas:expansion().mem[i]?.events.slice(0,6)}}
  }
  if(creator53(i)){const k=-60-i;return {quem:who37(i),papel:bio53(voices53[k])+'. Influenciador que vive de audiência, quer furo e entrevista, e pode publicar trechos da conversa.'}}
  if(private48(i)){const p=people48[index48(i)],b=backstage();return {quem:p[0],papel:p[1]+(i===-34?'. Advogada do presidente, direta e prudente. Nunca ajuda a esconder crime.':'. Lobista de bastidor, simpático e escorregadio. Tenta obter vantagem para si. Nunca ensina como cometer crime. Só o botão do jogo fecha acordo.'),dados:i===-34?wallet48():contact48(b.offer)===i?{oferta_em_aberto:p[4]}:null}}

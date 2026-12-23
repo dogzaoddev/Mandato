@@ -65,16 +65,17 @@ const IA=(()=>{
  }
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)reanimar()})
  addEventListener('online',()=>{if(falhas||pausada()){pausaAte=0;falhas=0}reanimar();mudou()})
- async function json(pedido,limite=30000,aoVivo,saida){
+ async function json(pedido,limite=30000,aoVivo,saida,traducao){
   if(!viva())throw {code:'desligada'}
-  pedido=tratar(pedido)+tratoIA()+(s?.vida?tratoFora()+tratoPotencia()+tratoPosse():'')
+  pedido=tratar(pedido)+tratoIA()+(s?.vida?tratoFora()+tratoPotencia()+tratoPosse():'')+LINGUA83
   const c=new AbortController()
   let relogio
   const tempo=new Promise((_,nao)=>relogio=setTimeout(()=>{nao({code:'demora'});c.abort()},limite))
   try{
-   const texto=await Promise.race([noClaude?claude(pedido,c.signal):insistir(pedido,c.signal,aoVivo&&(t=>{if(!c.signal.aborted)aoVivo(t)}),saida),tempo])
+   const texto=await Promise.race([noClaude?claude(pedido,c.signal):insistir(pedido,c.signal,aoVivo&&(t=>{if(!c.signal.aborted&&!(t.match(/"(?:[^"\\]|\\.)*"?/g)||[]).some(estrangeiro83))aoVivo(t)}),saida),tempo])
    const r=extrair(texto)
    falhas=0;hoje++
+   if(!traducao){const l=textos83(r);if(l.length)await traduzir83(l).catch(()=>{})}
    return r
   }catch(e){
    const code=e?.code||'servico'
