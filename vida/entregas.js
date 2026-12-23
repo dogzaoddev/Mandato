@@ -4,7 +4,7 @@ const ICONE85={base:'🪖',local:'🏥',bairro:'🏙',turma:'🎓',cidade:'🏗'
 function vivas85(){
  const l=[],e=expansion(),r=republic(),g=state49(),o=orbit(),add=(tipo,j,t,lugar,fim,pronto,parada)=>l.push({tipo,j,t,lugar,fim,pronto,parada})
  r.regions.forEach((u,i)=>{
-  if(u.work!=null){const j=u.work;add('local',j,localWorks[j],provinces[i],s.m+1,()=>u.work==null)}
+  for(const j of em84(u))add('local',j,localWorks[j],provinces[i],s.m+1,()=>!em84(u).includes(j))
   if(u.training51!=null)add('turma',null,'Turma de formação',provinces[i],u.training51,()=>u.training51==null)})
  for(const b of service().works)add('base',null,'Base militar',provinces[b.i],b.end,()=>r.bases.includes(b.i))
  for(const p of Object.values(g.cities))if(!p.done&&!p.abandoned)add('bairro',p.j,districts49[p.j],provinces[p.i],p.end,()=>p.done,()=>p.abandoned)

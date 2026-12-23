@@ -59,7 +59,7 @@ function focusRegion(i){
 }
 function regionPage(){
  const r=republic()
- return btn('🏗 Todas as obras','abrirObras88()','gold wide')+btn('Mapa de aprovação ↗','resetView();layer=13;go(0)','worldLink')+'<p>Escolha onde investir. As obras terminam no mês seguinte.</p>'+r.regions.map((u,i)=>btn('<b>'+u.uf+'　'+u.pop+'%</b> · '+u.gov+'<br><small>'+(u.ally?'Base':'Oposição')+' · '+(u.work!=null?localWorks[u.work]+' em obra':u.protest?'Manifestação':'Desemprego '+(100-u.jobs)+'%')+'</small>','regional('+i+')','card')).join('')
+ return btn('🏗 Todas as obras','abrirObras88()','gold wide')+btn('Mapa de aprovação ↗','resetView();layer=13;go(0)','worldLink')+'<p>Escolha onde investir. As obras terminam no mês seguinte.</p>'+r.regions.map((u,i)=>btn('<b>'+u.uf+'　'+u.pop+'%</b> · '+u.gov+'<br><small>'+(u.ally?'Base':'Oposição')+' · '+(em84(u).length?em84(u).map(j=>localWorks[j]).join(', ')+' em obra':u.protest?'Manifestação':'Desemprego '+(100-u.jobs)+'%')+'</small>','regional('+i+')','card')).join('')
 }
 function regional(i){
  const u=republic().regions[i]
@@ -67,7 +67,7 @@ function regional(i){
  meter('Aprovação',u.pop)+meter('Criminalidade',u.crime)+meter('Saúde',u.health)+meter('Educação',u.edu)+meter('Desemprego',100-u.jobs)+
  '<p>Economia local · '+(u.jobs>=60?'aquecida':u.jobs>=40?'estável':'fraca')+' · '+u.growth+' obras entregues</p>'+resumo84(i)+btn('🌾 Produção e governador','telaEstado87('+i+')','gold wide')+actions(btn('Localizar ↗','focusRegion('+i+')'),btn(service().works.some(b=>b.i===i)?bLabel(i):'Construir base','buildBase('+i+')'))+
  (u.protest?btn('Ouvir manifestantes','listenRegion('+i+')','gold wide'):'')+
- (u.work!=null?'<p>Em obra · '+localWorks[u.work]+'</p>':'<h3>Investir · 3 bi por obra</h3>'+localWorks.map((n,j)=>btn(n+(feitas84(i,'local'+j)?' <small>✓ já tem'+(feitas84(i,'local'+j)>1?' '+feitas84(i,'local'+j):'')+' · ampliar</small>':''),'perguntar84(\'local\','+j+','+i+')','card')).join('')))
+ (em84(u).length?'<p>🏗 Em obra · '+em84(u).map(j=>localWorks[j]).join(', ')+' · '+(em84(u).length>1?'prontas':'pronta')+' em '+date(s.m+1)+'</p>':'')+(em84(u).length<localWorks.length?'<h3>Investir · 3 bi por obra</h3>':'')+localWorks.map((n,j)=>em84(u).includes(j)?'':btn(n+(feitas84(i,'local'+j)?' <small>✓ já tem'+(feitas84(i,'local'+j)>1?' '+feitas84(i,'local'+j):'')+' · ampliar</small>':''),'perguntar84(\'local\','+j+','+i+')','card')).join(''))
 }
 function paySimple(n){
  if(!canPay(n)){show('Saldo insuficiente','<p>São necessários R$ '+n+' bi.</p>');return false}
@@ -75,8 +75,8 @@ function paySimple(n){
 }
 function investRegion(i,j){
  const u=republic().regions[i]
- if(u.work!=null||!paySimple(3))return
- u.work=j
+ if(em84(u).includes(j)||!paySimple(3))return
+ em84(u).push(j)
  recordNews(u.uf+' · '+localWorks[j]+' em construção','Entrega prevista para '+date(s.m+1),i)
  persist();focusRegion(i)
 }
@@ -97,15 +97,14 @@ function protest(i){
 function regionalMonth(){
  const r=republic()
  r.regions.forEach((u,i)=>{
-  if(u.work!=null){
-   const j=u.work
+  for(const j of em84(u).splice(0)){
    if(j===0)u.health=clamp(u.health+14)
    if(j===1)u.edu=clamp(u.edu+14)
    if(j===2)u.crime=clamp(u.crime-15)
    u.jobs=clamp(u.jobs+(j===3?16:3));u.pop=clamp(u.pop+(j===4?15:8))
    u.growth++;r.projects++;u.protest=false
    recordNews(u.uf+' · '+localWorks[j]+' entregue','Moradores celebram a inauguração.',i)
-   s.a[j%4]=clamp(s.a[j%4]+1);marcar84(i,'local'+j);delete u.work
+   s.a[j%4]=clamp(s.a[j%4]+1);marcar84(i,'local'+j)
   }
   u.crime=clamp(u.crime+Math.sign(100-s.security-u.crime)+pick([-1,0,1]))
   u.jobs=clamp(u.jobs+pick([-2,0,1,2]))
@@ -129,7 +128,7 @@ function statePaths(){
 function domesticArt(){
  const r=republic()
  return r.regions.map((u,i)=>{
-  const [a,b]=seats[i],event=u.work!=null||u.protest||r.bases.includes(i)||u.growth
+  const [a,b]=seats[i],event=em84(u).length||u.protest||r.bases.includes(i)||u.growth
   if(layer!==13&&!event)return ''
   return '<g class="country" onclick="regional('+i+')" transform="translate('+a+' '+b+')">'+(layer===13?'<text text-anchor="middle" style="font:bold 17px Arial">'+u.uf+(zoom>2.6?' '+u.pop+'%':'')+'</text>':'')+(event?localSymbol(u,i):'')+'</g>'
  }).join('')
@@ -404,7 +403,7 @@ function addressUltimatum(c){
 }
 function localSymbol(u,i){
  let art=''
- if(u.work!=null){
+ if(em84(u).length){
   art='<path d="M-8 12V-12H12M-12 -9H12M-8 -12L-1 -18L8 -12" stroke="#ffd36e" stroke-width="3" fill="none"/><g class="hoist29"><path d="M8 -10V4" stroke="white"/><rect x="3" y="4" width="10" height="6" fill="#ffb23b" rx="1"/></g>'
  }else if(u.protest){
   art=[-9,0,9].map((x,j)=>'<g transform="translate('+x+' 4)"><g class="march29" style="animation-delay:-'+j*.25+'s"><circle r="3.4" fill="#ffdda2"/><rect x="-4" y="4" width="8" height="8" rx="3" fill="'+(j===1?'#ff7b5d':'#82dcbd')+'"/></g></g>').join('')+'<path stroke="white" stroke-width="2" d="M0 -6V0"/><rect x="-10" y="-14" width="20" height="9" rx="2" fill="#ff936c"/>'

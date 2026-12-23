@@ -11,9 +11,9 @@ function desviar88(){
 const megas88=()=>builds37.map((_,i)=>i).filter(i=>i!==4&&(i<8||i>=14))
 const cartao88=(emoji,nome,preco,frase,estado,botao,cls='',extra='')=>'<article class="obra88 '+cls+'"'+extra+'><i>'+emoji+'</i><div><h3>'+nome+'</h3><small>'+preco+'</small><p>'+frase+'</p>'+(estado?'<b>'+estado+'</b>':'')+'</div>'+botao+'</article>'
 function lote88(tipo,j,emoji){
- const o=obra84(tipo,j),q=o.todos.filter(o.tem).length,e=o.obra?o.todos.filter(o.obra).length:0,n=livres84(o).length,tudo=q===o.todos.length
- const est=tipo==='exterior'?(q?'✓ '+q+(q>1?' bases':' base')+' · ':'')+(n?n+(n>1?' países aceitam hoje':' país aceita hoje'):'Nenhum país aceita hoje'):(tudo?'✓ Já tem em todos':q?'✓ '+q+' de '+o.todos.length+' já têm':'Ainda não tem em nenhum')+(e?' · 🏗 '+e+' em obra':'')
- return cartao88(emoji,o.t,o.c+' bi por obra · '+o.prazo,o.frase.replace(' Muitos contratos ao mesmo tempo aumentam o risco de corrupção.',''),est,btn(tudo?o.repete?'Ampliar':'Ver':'Construir',"escolher84('"+tipo+"',"+(j??'null')+')',tudo?'':'gold'),tudo?'feita88':e?'indo88':'')
+ const o=obra84(tipo,j),q=o.todos.filter(o.tem).length,e=o.obra?o.todos.filter(o.obra).length:0,n=livres84(o).length,tudo=q===o.todos.length,T=o.todos.length,pa=o.parada?o.todos.filter(o.parada).length:0,amplia=o.repete&&o.todos.some(i=>o.livre(i)),pr=tipo==='turma'?o.todos.filter(i=>!o.tem(i)&&!o.obra(i)&&o.ocupado(i)).length:0
+ const est=tipo==='exterior'?(q?'✓ '+q+(q>1?' bases':' base')+' · ':'')+(n?n+(n>1?' países aceitam hoje':' país aceita hoje'):'Nenhum país aceita hoje'):[tudo?'✓ Já tem em todos':q?'✓ '+q+' de '+T+' já têm':e?'':'Ainda não tem em nenhum',e?'🏗 Em obra em '+(e===T?'todos':e):'',pa?'⚠️ '+pa+(pa>1?' paradas':' parada'):'',pr?pr+' com emprego pleno':'',!tudo&&n-pa>0&&(q||e||pa)?(n-pa>1?'Faltam ':'Falta ')+(n-pa):''].filter(Boolean).join(' · ')
+ return cartao88(emoji,o.t,o.c+' bi por obra · '+o.prazo,o.frase.replace(' Muitos contratos ao mesmo tempo aumentam o risco de corrupção.',''),est,btn(tipo==='exterior'?'Construir':n?n===pa?'Retomar':'Construir':amplia?'Ampliar':'Ver',"escolher84('"+tipo+"',"+(j??'null')+')',n?'gold':''),tudo?'feita88':e?'indo88':'')
 }
 function nacional88(id){
  const [n,c,t,ef]=plans[id],b=s.dev.build.find(b=>b.id===id),req={8:7}[id],anec=id>=7&&!s.dev.atomic
