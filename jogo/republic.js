@@ -65,9 +65,9 @@ function regional(i){
  const u=republic().regions[i]
  show(u.uf+' · '+u.gov,'<small>Governo de '+(u.ally?'base':'oposição')+' · Prefeitura da capital '+(i===9?'integrada ao DF':u.mayor?'aliada':'opositora')+'</small>'+
  meter('Aprovação',u.pop)+meter('Criminalidade',u.crime)+meter('Saúde',u.health)+meter('Educação',u.edu)+meter('Desemprego',100-u.jobs)+
- '<p>Economia local · '+(u.jobs>=60?'aquecida':u.jobs>=40?'estável':'fraca')+' · '+u.growth+' obras entregues</p>'+actions(btn('Localizar ↗','focusRegion('+i+')'),btn(service().works.some(b=>b.i===i)?bLabel(i):'Construir base','buildBase('+i+')'))+
+ '<p>Economia local · '+(u.jobs>=60?'aquecida':u.jobs>=40?'estável':'fraca')+' · '+u.growth+' obras entregues</p>'+resumo84(i)+actions(btn('Localizar ↗','focusRegion('+i+')'),btn(service().works.some(b=>b.i===i)?bLabel(i):'Construir base','buildBase('+i+')'))+
  (u.protest?btn('Ouvir manifestantes','listenRegion('+i+')','gold wide'):'')+
- (u.work!=null?'<p>Em obra · '+localWorks[u.work]+'</p>':'<h3>Investir · 3 bi por obra</h3>'+localWorks.map((n,j)=>btn(n,'perguntar84(\'local\','+j+','+i+')','card')).join('')))
+ (u.work!=null?'<p>Em obra · '+localWorks[u.work]+'</p>':'<h3>Investir · 3 bi por obra</h3>'+localWorks.map((n,j)=>btn(n+(feitas84(i,'local'+j)?' <small>✓ já tem'+(feitas84(i,'local'+j)>1?' '+feitas84(i,'local'+j):'')+' · ampliar</small>':''),'perguntar84(\'local\','+j+','+i+')','card')).join('')))
 }
 function paySimple(n){
  if(!canPay(n)){show('Saldo insuficiente','<p>São necessários R$ '+n+' bi.</p>');return false}
@@ -105,13 +105,13 @@ function regionalMonth(){
    u.jobs=clamp(u.jobs+(j===3?16:3));u.pop=clamp(u.pop+(j===4?15:8))
    u.growth++;r.projects++;u.protest=false
    recordNews(u.uf+' · '+localWorks[j]+' entregue','Moradores celebram a inauguração.',i)
-   s.a[j%4]=clamp(s.a[j%4]+1);delete u.work
+   s.a[j%4]=clamp(s.a[j%4]+1);marcar84(i,'local'+j);delete u.work
   }
   u.crime=clamp(u.crime+Math.sign(100-s.security-u.crime)+pick([-1,0,1]))
   u.jobs=clamp(u.jobs+pick([-2,0,1,2]))
   if(u.training51!=null&&s.m>=u.training51){
    const gain=Math.min(4,100-u.jobs)
-   u.jobs+=gain;delete u.training51
+   u.jobs+=gain;marcar84(i,'turma');delete u.training51
    recordNews('Formação concluída · '+u.uf,'Índice de emprego +'+gain+' pontos.',i)
    incoming38(-3,'A turma de '+u.uf+' concluiu a formação. O desemprego local está em '+(100-u.jobs)+'%.')
   }
