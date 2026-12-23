@@ -41,11 +41,11 @@ function cities49(){
  const g=state49()
  return '<h2>Cidades em transformação</h2><p>4 bi por obra · entrega em dois meses. As obras aparecem na camada Estados. Risco de corrupção acima de 70% pode paralisar a obra.</p>'+
  '<label>Estado<select id="uf49">'+provinces.map((u,i)=>'<option value="'+i+'">'+u+'</option>').join('')+'</select></label>'+
- districts49.map((d,j)=>btn(d+' · '+['Ciência +4','Empregos +8','Energia +4','Prontidão aérea +5','Empregos +10','Educação +12'][j],'district49('+j+')','card')).join('')+
+ districts49.map((d,j)=>btn(d+' · '+['Ciência +4','Empregos +8','Energia +4','Prontidão aérea +5','Empregos +10','Educação +12'][j],'perguntar84(\'bairro\','+j+',+$(\'#uf49\').value)','card')).join('')+
  Object.entries(g.cities).map(([k,p])=>'<article><b>'+provinces[p.i]+' · '+districts49[p.j]+'</b><p>'+(p.abandoned?'Obra abandonada':p.done?'Em operação':'Entrega em '+date(p.end))+'</p>'+btn('Localizar','focusRegion('+p.i+')','link')+(p.abandoned?btn('Retomar · 1 bi','restart49('+k+')','wide'):'')+'</article>').join('')
 }
-function district49(j){
- const i=+$('#uf49').value,k=i*10+j,g=state49()
+function district49(j,i=+$('#uf49').value){
+ const k=i*10+j,g=state49()
  if(g.cities[k])return toast('Projeto já registrado neste estado.')
  if(!paySimple(4))return
  g.cities[k]={i,j,end:s.m+2};persist();focusRegion(i)

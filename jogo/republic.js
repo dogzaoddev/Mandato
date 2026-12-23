@@ -65,7 +65,7 @@ function focusRegion(i){
 }
 function regionPage(){
  const r=republic()
- return btn('Projetos urbanos','hub49(6)','worldLink')+btn('Mapa de aprovação ↗','resetView();layer=13;go(0)','gold wide')+'<p>Escolha onde investir. As obras terminam no mês seguinte.</p>'+r.regions.map((u,i)=>btn('<b>'+u.uf+'　'+u.pop+'%</b> · '+u.gov+'<br><small>'+(u.ally?'Base':'Oposição')+' · '+(u.work!=null?localWorks[u.work]+' em obra':u.protest?'Manifestação':'Desemprego '+(100-u.jobs)+'%')+'</small>','regional('+i+')','card')).join('')
+ return btn('🏗 Construir em vários estados','menu84()','gold wide')+btn('Projetos urbanos','hub49(6)','worldLink')+btn('Mapa de aprovação ↗','resetView();layer=13;go(0)','worldLink')+'<p>Escolha onde investir. As obras terminam no mês seguinte.</p>'+r.regions.map((u,i)=>btn('<b>'+u.uf+'　'+u.pop+'%</b> · '+u.gov+'<br><small>'+(u.ally?'Base':'Oposição')+' · '+(u.work!=null?localWorks[u.work]+' em obra':u.protest?'Manifestação':'Desemprego '+(100-u.jobs)+'%')+'</small>','regional('+i+')','card')).join('')
 }
 function regional(i){
  const u=republic().regions[i]
@@ -73,7 +73,7 @@ function regional(i){
  meter('Aprovação',u.pop)+meter('Criminalidade',u.crime)+meter('Saúde',u.health)+meter('Educação',u.edu)+meter('Desemprego',100-u.jobs)+
  '<p>Economia local · '+(u.jobs>=60?'aquecida':u.jobs>=40?'estável':'fraca')+' · '+u.growth+' obras entregues</p>'+actions(btn('Localizar ↗','focusRegion('+i+')'),btn(service().works.some(b=>b.i===i)?bLabel(i):'Construir base','buildBase('+i+')'))+
  (u.protest?btn('Ouvir manifestantes','listenRegion('+i+')','gold wide'):'')+
- (u.work!=null?'<p>Em obra · '+localWorks[u.work]+'</p>':'<h3>Investir · 3 bi por obra</h3>'+localWorks.map((n,j)=>btn(n,'investRegion('+i+','+j+')','card')).join('')))
+ (u.work!=null?'<p>Em obra · '+localWorks[u.work]+'</p>':'<h3>Investir · 3 bi por obra</h3>'+localWorks.map((n,j)=>btn(n,'perguntar84(\'local\','+j+','+i+')','card')).join('')))
 }
 function paySimple(n){
  if(!canPay(n)){show('Saldo insuficiente','<p>São necessários R$ '+n+' bi.</p>');return false}
@@ -144,7 +144,7 @@ function buildBase(i){
  const r=republic()
  if(service().works.some(b=>b.i===i))return show(bLabel(i),'<p>Construção em andamento.</p>'+btn('Ver obra','focusRegion('+i+')'))
  if(r.bases.includes(i))return show('Base existente','<p>Já há uma base neste estado.</p>')
- show('Base militar · '+provinces[i],'<p>Permite enviar forças a partir deste estado. Custo de 5 bi. Entrega em dois meses.</p>'+btn('Confirmar construção','confirmBase('+i+')','gold'))
+ perguntar84('base',null,i)
 }
 function confirmBase(i){
  const r=republic()

@@ -117,6 +117,7 @@ function planList(ids,city=0){
 }
 function buildPlan(id,city){
  const [name,cost,time]=plans[id]
+ if(id<4)return perguntar84('cidade',id,city)
  if(!canPay(cost))return show(name,'<p>Recursos insuficientes no Tesouro.</p>')
  show(name,'<p>'+plans[id][3]+'. Prazo de '+time+' meses. Pagamento único de R$ '+cost+' bi. Novos contratos aumentam o risco de corrupção.</p>'+btn('Confirmar investimento','construct('+id+','+city+')','gold'))
 }

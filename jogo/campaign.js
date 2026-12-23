@@ -115,7 +115,7 @@ function recall(id){
 function foreignList(){
  const w=world(),d=defense()
  show('Bases e alianças','<p>Negocie uma instalação ou um pacto de defesa bilateral. Aliados podem apoiar campanhas e solicitar proteção.</p>'+
- btn('♛ Império e blocos do Brasil','telaImperio()','gold wide')+
+ btn('♛ Império e blocos do Brasil','telaImperio()','gold wide')+btn('🏗 Abrir bases em vários países','escolher84(\'exterior\',null)','wide')+
  neighbors.map((n,i)=>btn('<b>'+cn(i)+'</b> · '+s.countries[i][1]+'%'+(allied(i)?' · aliado':'')+(foreignSite(i)?'<br>Base BR · '+men(strength(i))+' militares':''),'foreignCommand('+i+')','card')).join(''))
 }
 function foreignCommand(i){

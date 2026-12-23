@@ -16,7 +16,7 @@ const apps51=[
  ['AEB','#4658aa',agencies[5][2],()=>agencyTab(2)],
  ['Segurança','#247b8a',agencies[1][2],()=>agencyTab(4)],
  ['Obras','#ab6634','M3 21H21M5 21V4H14V21M14 9H19V21M8 8H11M8 12H11M8 16H11',[
-  ['Obras públicas','go(12)'],['Cidades e infraestrutura','hub49(6)'],['Estados e governadores','desk(1)'],['Indústria nacional','go(13)'],['Clima e alertas','hub37(6)']
+  ['Construir em vários lugares','menu84()'],['Obras públicas','go(12)'],['Cidades e infraestrutura','hub49(6)'],['Estados e governadores','desk(1)'],['Indústria nacional','go(13)'],['Clima e alertas','hub37(6)']
  ]],
  ['Governo','#297568',icons[2],[
   ['Escritório presidencial','hub49()'],['Governo e apoio','go(5)'],['Instituições · Como melhorar','trust44()'],['Poder e crises · Conselho','panel46()'],['Orçamento e projetos','go(6)'],['Controladoria','go(17)'],['Central da República','desk()'],['Diário oficial','go(7)'],['Memória política','hub37(8)']
@@ -88,7 +88,7 @@ function jobs51(){
  const r=republic().regions,c=council44(),pending=c.sites.filter(f=>f.stage==='building')
  const expected=pending.reduce((sum,f)=>sum+f.deal.jobs,0)
  return '<h2>Agência de empregos</h2><article class="focus46"><small>CONTRATOS EMPRESARIAIS</small><h2>'+men(jobCount44())+' vagas criadas</h2><p>'+men(expected)+' previstas em '+pending.length+' obras.</p>'+btn('Empresas e empregos · Negociar','go(29)','gold wide')+btn('WhatsApp · Empresas','phoneGroup=4;phoneQuery=\'\';phoneList()','worldLink')+'</article>'+
- (device52?geo52('work'):'')+'<h3>Formação profissional</h3><p>Estados por desemprego. Cada turma custa 1 bi e melhora o índice de emprego em até 4 pontos após dois meses.</p>'+
+ (device52?geo52('work'):'')+'<h3>Formação profissional</h3>'+btn('Abrir turmas em vários estados','escolher84(\'turma\',null)','gold wide')+'<p>Estados por desemprego. Cada turma custa 1 bi e melhora o índice de emprego em até 4 pontos após dois meses.</p>'+
  r.map((u,i)=>({u,i})).sort((a,b)=>Number(b.i===device52?.state)-Number(a.i===device52?.state)||a.u.jobs-b.u.jobs).map(({u,i})=>'<article><div class="row"><h3>'+u.uf+'</h3><b>'+(100-u.jobs)+'% de desemprego</b></div><p>'+men(c.sites.filter(f=>f.r===i).reduce((v,f)=>v+f.jobs,0))+' vagas criadas por contratos</p>'+(u.training51!=null?'<small>Turma em curso até '+date(u.training51)+'</small>':u.jobs>=100?'Emprego pleno':btn('Abrir turma · 1 bi','train51('+i+')','wide'))+btn('Ver estado','regional('+i+')','link')+'</article>').join('')
 }
 function train51(i){

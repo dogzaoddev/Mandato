@@ -142,7 +142,7 @@ function section52(){
  if(filter===13)return globe52()
  if(filter===11){
   const list=s.dev.build,live=list.filter(b=>b.left)
-  return '<div class="blueprint52"><small>CARTEIRA NACIONAL</small><h2>'+live.length+' obras em andamento</h2><p>'+list.length+' projetos contratados</p></div>'+tabs52(['Estados','Cronograma'])+(m?live.map(b=>'<article>'+plans[b.id][0]+meter('Faltam '+b.left+' meses',clamp(100-100*b.left/plans[b.id][2]))+'</article>').join('')||'<p>Nenhuma obra nacional em andamento.</p>':geo52('build'))+menu52(11,[0,1,2,3,4])
+  return '<div class="blueprint52"><small>CARTEIRA NACIONAL</small><h2>'+live.length+' obras em andamento</h2><p>'+list.length+' projetos contratados</p></div>'+tabs52(['Estados','Cronograma'])+(m?live.map(b=>'<article>'+plans[b.id][0]+meter('Faltam '+b.left+' meses',clamp(100-100*b.left/plans[b.id][2]))+'</article>').join('')||'<p>Nenhuma obra nacional em andamento.</p>':geo52('build'))+menu52(11,[0,1,2,3,4,5])
  }
  if(filter===12)return '<section class="seal52"><small>★　'+escapeText(country37())+'　★</small><h2>'+escapeText(s.name)+'</h2>'+date(s.m)+'</section>'+stats52([['Aprovação',approval()+'%','go(5)'],['Congresso',s.a[4]+'%','panel46()'],['Instituições',s.a[6]+'%','trust44()']])+tabs52(['Gabinete','Contas','Registros'])+menu52(12,[[0,1,2,3],[4,5],[6,7,8]][m])
  if(filter===14)return '<div class="maya52"><i>✦</i><h2>Bom trabalho, presidente.</h2><p>'+date(s.m)+' · Pautas prioritárias</p></div>'+btn('Conversar com Maya','chat37(-5)','gold wide')+risks49().slice(0,4).map((r,i)=>btn('<small>0'+(i+1)+'</small><h3>'+escapeText(r.title)+'</h3><p>'+escapeText(r.action)+'</p>Ver orientação ›','advise52('+i+')','card')).join('')

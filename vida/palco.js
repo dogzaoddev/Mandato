@@ -113,19 +113,19 @@ function sairPalco72(){
 let escolha72=null
 function escolherPaises72(o){
  escolha72={min:1,max:20,zona:-1,busca:'',marcados:new Set(o.marcados||[]),...o,marcados:new Set(o.marcados||[])}
- const zonas=areas.map((n,z)=>[n,z]).filter(([,z])=>z!==4&&z!==9&&o.lista.some(i=>regionOf(i)===z))
- show(o.titulo,'<p>'+o.texto+'</p><input id="busca72" type="search" placeholder="Buscar país" aria-label="Buscar país" oninput="escolha72.busca=this.value;listar72()"><div class="zonas72"><button data-z="-1" onclick="zona72(-1)">Todos</button>'+zonas.map(([n,z])=>'<button data-z="'+z+'" onclick="zona72('+z+')">'+n+'</button>').join('')+'</div><div class="par61">'+(o.chance?btn('Marcar prováveis','provaveis72()'):btn('Marcar todos daqui','todos72()'))+btn('Limpar','escolha72.marcados.clear();listar72()')+'</div><div id="lista72"></div><div class="rodape72"><button class="gold wide" id="segue72"></button></div>')
+ const zonas=o.zonas||areas.map((n,z)=>[n,z]).filter(([,z])=>z!==4&&z!==9&&o.lista.some(i=>regionOf(i)===z))
+ show(o.titulo,'<p>'+o.texto+'</p><input id="busca72" type="search" placeholder="Buscar '+(o.oque||'país')+'" aria-label="Buscar '+(o.oque||'país')+'" oninput="escolha72.busca=this.value;listar72()"><div class="zonas72"><button data-z="-1" onclick="zona72(-1)">Todos</button>'+zonas.map(([n,z])=>'<button data-z="'+z+'" onclick="zona72('+z+')">'+n+'</button>').join('')+'</div><div class="par61">'+(o.chance?btn('Marcar prováveis','provaveis72()'):btn('Marcar todos daqui','todos72()'))+btn('Limpar','escolha72.marcados.clear();listar72()')+'</div><div id="lista72"></div><div class="rodape72"><button class="gold wide" id="segue72"></button></div>')
  $('#segue72').onclick=()=>{const l=[...escolha72.marcados];if(l.length>=escolha72.min)escolha72.ok(l)}
  listar72()
 }
-const visiveis72=()=>escolha72.lista.filter(i=>(escolha72.zona<0||regionOf(i)===escolha72.zona)&&normalize(cn(i)).includes(normalize(escolha72.busca)))
+const visiveis72=()=>escolha72.lista.filter(i=>(escolha72.zona<0||(escolha72.zonaDe||regionOf)(i)===escolha72.zona)&&normalize((escolha72.nome||cn)(i)).includes(normalize(escolha72.busca)))
 function listar72(){
  const o=escolha72,el=$('#lista72');if(!el)return
- el.innerHTML=visiveis72().map(i=>{const m=o.marcados.has(i),c=o.chance?.(i);return '<button class="pais72" role="checkbox" aria-checked="'+m+'" onclick="marcar72('+i+')"><span class="caixa72">'+(m?'✓':'')+'</span>'+selo68(i,'mini68')+'<span><strong>'+escapeText(cn(i))+'</strong><small>'+escapeText(o.detalhe?o.detalhe(i):opiniao70(i)+' · apoio '+s.countries[i][1]+'%')+'</small></span>'+(c==null?'':'<em class="'+(c>=60?'bom68':c>=35?'':'mau68')+'">'+c+'%</em>')+'</button>'}).join('')||'<p>Nenhum país aqui.</p>'
+ el.innerHTML=visiveis72().map(i=>{const m=o.marcados.has(i),c=o.chance?.(i);return '<button class="pais72" role="checkbox" aria-checked="'+m+'" onclick="marcar72('+i+')"><span class="caixa72">'+(m?'✓':'')+'</span>'+(o.selo?o.selo(i):selo68(i,'mini68'))+'<span><strong>'+escapeText((o.nome||cn)(i))+'</strong><small>'+escapeText(o.detalhe?o.detalhe(i):opiniao70(i)+' · apoio '+s.countries[i][1]+'%')+'</small></span>'+(c==null?'':'<em class="'+(c>=60?'bom68':c>=35?'':'mau68')+'">'+c+'%</em>')+'</button>'}).join('')||'<p>Nada encontrado aqui.</p>'
  modal.querySelectorAll('.zonas72 button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.z===o.zona))
- const n=o.marcados.size;$('#segue72').textContent=n?o.botao(n):'Escolha '+(o.min>1?'pelo menos '+o.min+' países':'os países');$('#segue72').disabled=n<o.min
+ const n=o.marcados.size;$('#segue72').textContent=n?o.botao(n):'Escolha '+(o.min>1?'pelo menos '+o.min+' países':o.oque==='cidade'?'as cidades':o.oque==='estado'?'os estados':'os países');$('#segue72').disabled=n<o.min
 }
-function marcar72(i){const m=escolha72.marcados;if(m.has(i))m.delete(i);else if(m.size>=escolha72.max)return toast('No máximo '+escolha72.max+' países por vez.');else m.add(i);listar72()}
+function marcar72(i){const m=escolha72.marcados;if(m.has(i))m.delete(i);else if(m.size>=escolha72.max)return toast(escolha72.cheio||'No máximo '+escolha72.max+' países por vez.');else m.add(i);listar72()}
 function zona72(z){escolha72.zona=z;listar72()}
-function todos72(){for(const i of visiveis72())if(escolha72.marcados.size<escolha72.max)escolha72.marcados.add(i);listar72()}
+function todos72(){for(const i of visiveis72())if(escolha72.marcados.size<escolha72.max)escolha72.marcados.add(i);if(escolha72.cheio&&escolha72.marcados.size>=escolha72.max&&visiveis72().some(i=>!escolha72.marcados.has(i)))toast(escolha72.cheio);listar72()}
 function provaveis72(){for(const i of visiveis72())if(escolha72.chance(i)>=60&&escolha72.marcados.size<escolha72.max)escolha72.marcados.add(i);if(!escolha72.marcados.size)toast('Nenhum país com 60% de chance aqui.');listar72()}
