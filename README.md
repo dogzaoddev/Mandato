@@ -28,6 +28,7 @@ Para testar no computador: `python3 -m http.server 3000` e abra http://localhost
 - `vida/objetivos.js` tem os objetivos, a história do jogador, os prazos do Gabinete e o legado final.
 - `vida/reserva.js` mantém o jogo andando sem IA.
 - `vida/salvar.js` salva no navegador e em arquivo, e cuida do login, dos perfis e da cópia no Supabase. A chave que aparece nele é pública por natureza: quem protege os dados são as regras do banco (RLS), que só entregam a cada login o que é dele.
+- A chave do Gemini de cada jogador fica na tabela `chaves_ia`, que só o próprio login consegue ler. Nunca coloque uma chave nos arquivos do projeto.
 - `vida/dificuldade.js` tem os quatro modos de jogo.
 - `vida/guerra.js` conduz a guerra por ordens. O jogo calcula, a IA narra e comanda o inimigo.
 - `vida/planos.js` dá um plano secreto a cada governo estrangeiro: pactos, exigências, ultimatos e ataques.

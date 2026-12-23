@@ -63,9 +63,30 @@ const Conta=(()=>{
   dono:k=>donos[k],meu,visivel:k=>!donos[k]||meu(k),
   soltas:()=>Object.keys(localStorage).filter(k=>k.startsWith(prefix)&&!donos[k]),
   adotar(k){if(sessao?.perfil&&!donos[k]){donos[k]={perfil:sessao.perfil.id,rev:0,sujo:true};gravarDonos()}},
-  async entrar(usuario,senha){guardarSessao(await pedir('/auth/v1/token?grant_type=password',{metodo:'POST',corpo:{email:usuario+'@jogador.mandato.invalid',password:senha}}),usuario);await this.carregarPerfis()},
+  async entrar(usuario,senha){guardarSessao(await pedir('/auth/v1/token?grant_type=password',{metodo:'POST',corpo:{email:usuario+'@jogador.mandato.invalid',password:senha}}),usuario);await this.carregarPerfis();await this.sincronizarChave().catch(()=>{})},
   criar:(usuario,senha)=>pedir('/functions/v1/conta',{metodo:'POST',corpo:{acao:'criar',usuario,senha}}),
   recuperar:(usuario,codigo,senha)=>pedir('/functions/v1/conta',{metodo:'POST',corpo:{acao:'recuperar',usuario,codigo,senha}}),
+  // A chave do Gemini acompanha o login. A da conta vale mais, a não ser que uma nova tenha sido posta aqui.
+  async guardarChave(){
+   if(!sessao||!IA.cfg.chave||IA.noClaude)return false
+   const chave=IA.cfg.chave,id=sessao.id
+   await api('/rest/v1/chaves_ia?on_conflict=dono',{metodo:'POST',corpo:{chave,modelo:IA.cfg.modelo||null,atualizado:new Date().toISOString()},cab:{Prefer:'resolution=merge-duplicates,return=minimal'}})
+   if(IA.cfg.chave===chave&&sessao?.id===id){IA.cfg.dono=id;IA.gravar();IA.mudou()}
+   return true
+  },
+  apagarChave:()=>api('/rest/v1/chaves_ia?dono=eq.'+sessao.id,{metodo:'DELETE'}),
+  async sincronizarChave(entrando=true){
+   if(!sessao||IA.noClaude)return
+   const id=sessao.id
+   if(IA.cfg.dono&&IA.cfg.dono!==id)IA.esquecer()
+   // Trocada neste aparelho enquanto estava sem internet: a nova sobe.
+   if(!entrando&&IA.cfg.chave&&!IA.cfg.dono)return this.guardarChave()
+   const r=await api('/rest/v1/chaves_ia?select=chave,modelo')
+   if(sessao?.id!==id)return
+   if(r?.[0])IA.receber(r[0].chave,r[0].modelo,id)
+   else if(IA.cfg.dono===id)IA.esquecer()
+   else await this.guardarChave()
+  },
   async carregarPerfis(){perfis=await api('/rest/v1/perfis?select=id,nome,cor&order=criado')||[];if(sessao.perfil){sessao.perfil=perfis.find(p=>p.id===sessao.perfil.id)||null;gravar()}return perfis},
   async criarPerfil(nome,cor){const r=await api('/rest/v1/perfis',{metodo:'POST',corpo:{nome,cor},cab:{Prefer:'return=representation'}});perfis.push(r[0]);return r[0]},
   async apagarPerfil(id){
@@ -104,13 +125,14 @@ const Conta=(()=>{
   async sair(){
    for(const k of Object.keys(donos))if(meu(k)&&donos[k].sujo)await enviar(k)
    try{await api('/auth/v1/logout?scope=local',{metodo:'POST'})}catch{}
+   if(IA.cfg.dono)IA.esquecer()
    sessao=null;perfis=[];nuvem.clear();estado='';gravar()
   },
   async excluir(){
    await this.carregarPerfis()
    await api('/functions/v1/conta',{metodo:'POST',corpo:{acao:'excluir'}})
    for(const [k,d] of Object.entries(donos))if(perfis.some(p=>p.id===d.perfil))delete donos[k]
-   gravarDonos();sessao=null;perfis=[];nuvem.clear();gravar()
+   gravarDonos();delete IA.cfg.dono;IA.gravar();sessao=null;perfis=[];nuvem.clear();gravar()
   },
   pendente:()=>Object.keys(donos).filter(k=>meu(k)&&donos[k].sujo)}
 })()

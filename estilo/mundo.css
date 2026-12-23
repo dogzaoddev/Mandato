@@ -26,3 +26,6 @@ dialog button.wide+h3{margin-top:22px}
 .invasao64 progress{accent-color:#c8442f}.invasao64{font-size:14px;margin-top:8px}
 .vivo64::after{content:'';display:inline-block;width:7px;height:7px;margin-left:5px;border-radius:50%;background:currentColor;opacity:.45;animation:pisca64 1s infinite alternate}@keyframes pisca64{to{opacity:.1}}
 .invasao64 progress::-webkit-progress-value{background:#d2533c!important}.invasao64 progress::-moz-progress-bar{background:#d2533c}
+.chave66{padding:14px 16px;border-radius:16px;border:1px solid #5fc9a466;background:#0f3a3a;margin:14px 0}.chave66 b{color:#7fe3bf;font-size:17px}.chave66 p{margin:6px 0 0}.chave66 button{margin:12px 0 0}
+.trocar66{margin:12px 0}.trocar66 summary{padding:14px 4px;cursor:pointer;font-weight:600}
+#gem60 input::placeholder{color:#b9c8cf;opacity:1}
