@@ -9,7 +9,7 @@ function papel60(i){
   const c=s.countries[i]
   return {quem:who37(i),papel:'Chefe de governo de '+cn(i)+'. Perfil '+profiles46[profile46(i)]+'. Defende os interesses do próprio país, pode discordar, negociar duro, ironizar, desconfiar ou mudar de assunto. Escreve sempre em português do Brasil, sem palavras de outra língua.'+planoDe64(i),dados:{apoio_ao_brasil:c[1],tensao:tension(i),como_ve_o_presidente:opiniao70(i),aliado:allied(i),embargo:blocked(i),em_guerra_com_o_brasil:enemy(i),pib_pct:c[0],lembrancas:expansion().mem[i]?.events.slice(0,6)}}
  }
- if(creator53(i)){const k=-60-i;return {quem:who37(i),papel:bio53(voices53[k])+'. Influenciador que vive de audiência, quer furo e entrevista, e pode publicar trechos da conversa.'}}
+ if(creator53(i)){const k=-60-i,c=CRIADORES92[k];return {quem:who37(i),papel:'Influenciador do canal '+c.show+' ('+c.area+'). Jeito: '+c.jeito+'. Postura com o governo: '+postura92(k)+'. Vive de audiência, quer furo e gravação, tem ciúme dos concorrentes e pode publicar o que ler aqui. Gravação e campanha só fecham pelos botões do jogo.'}}
  if(private48(i)){const p=people48[index48(i)],b=backstage();return {quem:p[0],papel:p[1]+(i===-34?'. Advogada do presidente, direta e prudente. Nunca ajuda a esconder crime.':'. Lobista de bastidor, simpático e escorregadio. Tenta obter vantagem para si. Nunca ensina como cometer crime. Só o botão do jogo fecha acordo.'),dados:i===-34?wallet48():contact48(b.offer)===i?{oferta_em_aberto:p[4]}:null}}
  if(group46(i))return {quem:who37(i),grupo:true,papel:['Grupo dos ministros. Falam Helena Prates (Casa Civil), Gen. Rangel (Alto Comando), Íris Moura (ABIN) e outros ministros.','Grupo dos governadores. Cada um puxa para o seu estado.','Grupo de presidentes de outros países. Cada um puxa para o seu interesse.'][-i-6],dados:i===-7?republic().regions.slice().sort((a,b)=>a.pop-b.pop).slice(0,4).map(u=>({uf:u.uf,governador:u.gov,apoio:u.pop})):i===-8?neighbors.map((_,n)=>n).sort((a,b)=>s.countries[b][1]-s.countries[a][1]).slice(0,4).map(who37):Object.values(s.dev.staff||{}).slice(0,6).map(p=>p.name)}
  if(i===-42)return {quem:who37(i),grupo:true,papel:'Reunião de emergência com Maya, o comando militar e a Casa Civil.'}
@@ -39,6 +39,7 @@ function decisoes60(i){
  const e=expansion(),p=vida().propostas[i]
  if(muted49(i))return btn('Desbloquear','block49('+i+')')
  let h=(i>=0?cartaoExige64(i):gov87(i)?cartaoPed87(i):'')+(p?'<div class="acordo60"><small>'+(p.convite?'Convite':'Proposta na mesa')+'</small><b>'+escapeText(p.titulo)+'</b><span>'+escapeText(resumoAcordo(p))+'</span><div>'+btn(p.convite?'Aceitar convite':'Fechar acordo','fechar60('+i+')')+btn('Recusar','largar60('+i+')')+'</div></div>':'')
+ if(i===-5&&vida().vazou?.aberto)h+=btn('💣 Responder ao vazamento','telaVazou92()')
  let b=creator53(i)?tools53(-60-i):chatTools49(i)
  if(private48(i))b+=info48(i)+controls48(i)
  else if(group46(i))b+=groupButtons46(i)
@@ -57,7 +58,7 @@ function pintarChat(i){
  const el=$('#history38')
  if(!el||el.dataset.contact!==String(i))return
  const q=expansion().threads[i]||[],escreve=digitando60.has(chave60(i))
- el.innerHTML=(q.map((m,k)=>(m.date!==q[k-1]?.date?'<div class="day38">'+escapeText(m.date)+'</div>':'')+'<div class="bubble38 '+(m.mine?'mine38 ':'')+(q[k-1]?.mine===m.mine&&q[k-1]?.date===m.date?'segue60':'')+'">'+(m.voz?'<b class="voz60"><i class="face38">'+retrato89(m.voz,/^gen/i.test(m.voz)?FARDA89:{})+'</i>'+escapeText(m.voz)+'</b>':'')+escapeText(m.t)+'<small>'+(m.time||'')+(m.mine?tique89(i,q,k):'')+'</small></div>').join('')||cartao89(i))+(escreve?'<div id="vivo64">'+vivoHTML64(chave60(i))+'</div>':'')+(escreve&&!aoVivo64.get(chave60(i))?.length?'<div class="bubble38 digita60" aria-label="Digitando"><i></i><i></i><i></i></div>':'')+(business48(i)?proposal44(firmIndex44(i)):'')
+ el.innerHTML=(q.map((m,k)=>(m.date!==q[k-1]?.date?'<div class="day38">'+escapeText(m.date)+'</div>':'')+'<div class="bubble38 '+(m.mine?'mine38 ':'')+(q[k-1]?.mine===m.mine&&q[k-1]?.date===m.date?'segue60':'')+(m.apagada?' apagada92':'')+'" onclick="bolha92('+i+','+(m.seq||0)+')">'+(m.voz?'<b class="voz60"><i class="face38">'+retrato89(m.voz,/^gen/i.test(m.voz)?FARDA89:{})+'</i>'+escapeText(m.voz)+'</b>':'')+escapeText(m.t)+'<small>'+(m.time||'')+(m.mine?tique89(i,q,k):'')+'</small></div>').join('')||cartao89(i))+(escreve?'<div id="vivo64">'+vivoHTML64(chave60(i))+'</div>':'')+(escreve&&!aoVivo64.get(chave60(i))?.length?'<div class="bubble38 digita60" aria-label="Digitando"><i></i><i></i><i></i></div>':'')+(business48(i)?proposal44(firmIndex44(i)):'')
  $('.choices38').innerHTML=decisoes60(i)
  $('#estado60').textContent=escreve?'digitando…':muted49(i)?'Contato bloqueado':gov87(i)?(uf84(ufGov87(i)).ally?'Base do governo':'Oposição')+' · apoio '+uf84(ufGov87(i)).pop+'%':creator53(i)?shows53[-60-i]:special49(i)?role49(i)[1]:private48(i)?people48[index48(i)][1]:ministro62(i)?(pessoa62(i)?'Lealdade '+pessoa62(i).loyalty+'%':'Cargo vago'):group46(i)?'Grupo presidencial':i>=0?cn(i)+' · '+opiniao70(i)+' · apoio '+s.countries[i][1]+'%':business48(i)?'Empresa':IA.viva()?'online':'modo reserva'
  el.scrollTop=el.scrollHeight
@@ -67,7 +68,6 @@ function send38(i){
  const campo=$('#msg38'),texto=campo.value.trim()
  if(!texto||muted49(i))return
  campo.value=''
- if(creator53(i)&&invite53(-60-i)?.accepted)return message53(-60-i,texto)
  if(private48(i)){
   // Compromissos de bastidor só valem com a palavra exata ou o botão.
   const t=normalize(texto).replace(/[.!]+$/,'').trim(),b=backstage()
@@ -85,7 +85,7 @@ async function responder60(i,texto){
  if(IA.viva())try{r=await IA.json(pedidoChat(i),40000,t=>{if(atual()){aoVivo64.set(k,falasAoVivo(t).slice(0,maxFalas(i)));pintarVivo64(i)}})}catch{}
  if(!atual()){if(digitando60.get(k)===n)digitando60.delete(k);return}
  const visto=aoVivo64.get(k)?.length>0&&!!r;aoVivo64.delete(k)
- if(r)falas=aplicarChat(i,r,texto)
+ if(r)falas=aplicarChat(i,r,texto);else printReserva92(i,texto)
  if(!falas?.length)falas=(reservaGov87(i,texto)||i>=0&&reservaImpor(i)||reservaChat(i,texto)).map(t=>({t}))
  for(const [j,f] of falas.entries()){
   if((!r||j)&&!visto)await new Promise(ok=>setTimeout(ok,Math.min(2600,450+f.t.length*16)))
@@ -109,8 +109,8 @@ ESTADO DO JOGO: ${JSON.stringify(retrato())}
 CONVERSA: ${JSON.stringify(q.map(m=>[m.mine?nomeJogador():m.voz||'Você',m.t]))}
 ${TOM67} Se ele só mandou um oi, uma piada ou um "blz", 1 ou 2 mensagens bastam. Responda ao que ele disse antes de qualquer outra coisa. Não repita ideias nem frases suas de antes. Não cite números sem necessidade. Você não executa decisões: o presidente decide nos botões do jogo. ${p.grupo?'É um grupo: 2 a 4 pessoas falam, uma mensagem cada, sobre o mesmo assunto, e podem discordar entre si. Preencha "voz".':''}
 Se a conversa chegou a um acordo concreto que depende só do presidente aceitar, preencha "proposta". Se ele pedir uma ideia que vira lei, preencha "lei" com a ideia completa, com todos os números, prazos e condições combinados.
-Responda só com JSON: {"mensagens":[{"voz":"","texto":""}],"humor":0,"lembrar":"algo novo e duradouro sobre ele ou o combinado, ou vazio","apoio":0,"tensao":0,"proposta":{"titulo":"","custo_bi":0,"apoio":0,"tensao":0,"congresso":0,"empresarios":0,"trabalhadores":0},"lei":"","abrir":"${Object.keys(ABRIR60).join('|')} ou vazio","promessa":"o que ele prometeu para depois, ou vazio","repercute":"o que o resto do mundo ficaria sabendo desta conversa, ou vazio"}
-humor é a mudança, de -3 a 3. apoio e tensao de -3 a 3, só para chefes de governo e só se a mensagem justificar. Omita o que não se aplica.`
+Responda só com JSON: {"mensagens":[{"voz":"","texto":""}],"humor":0,"lembrar":"algo novo e duradouro sobre ele ou o combinado, ou vazio","apoio":0,"tensao":0,"proposta":{"titulo":"","custo_bi":0,"apoio":0,"tensao":0,"congresso":0,"empresarios":0,"trabalhadores":0},"lei":"","abrir":"${Object.keys(ABRIR60).join('|')} ou vazio","promessa":"o que ele prometeu para depois, ou vazio","repercute":"o que o resto do mundo ficaria sabendo desta conversa, ou vazio","print":"se a ÚLTIMA mensagem dele pegaria mal caso vazasse (ofensa, deboche do povo ou de alguém, segredo, mentira, acordo escondido), copie o trecho EXATO; senão vazio","gravidade":1}
+gravidade de 1 a 3, só com print. humor é a mudança, de -3 a 3. apoio e tensao de -3 a 3, só para chefes de governo e só se a mensagem justificar. Omita o que não se aplica.`
 }
 function aplicarChat(i,r,texto){
  const v=vida(),falas=(Array.isArray(r.mensagens)?r.mensagens:[]).map(m=>typeof m==='string'?{t:limpo(m,480)}:{t:limpo(m?.texto,480),voz:group46(i)||i===-42?limpo(m?.voz,30):''}).filter((m,k,a)=>m.t&&!(k&&falaDeRombo(m.t))).slice(0,maxFalas(i))
@@ -121,6 +121,8 @@ function aplicarChat(i,r,texto){
   s.countries[i][1]=clamp(s.countries[i][1]+entre(r.apoio,-3,3));s.safety.tension[i]=clamp(tension(i)+entre(r.tensao,-3,3))
  }
  if(gov87(i))mexePovo87(ufGov87(i),entre(r.humor,-2,2))
+ if(creator53(i))shift53(-60-i,entre(r.humor,-3,3)*2)
+ guardarPrint92(i,r.print,r.gravidade)
  if(ministro62(i)&&pessoa62(i))pessoa62(i).loyalty=clamp(pessoa62(i).loyalty+entre(r.humor,-3,3))
  const pr=limpo(r.promessa,160);if(pr&&!/^(vazio|nada|nenhum)/i.test(pr))semear('Você prometeu a '+who37(i)+': '+pr,4,who37(i).split(' · ')[0])
  if(!private48(i)&&!business48(i)&&!s.fora?.tipo)guardarProposta(i,r.proposta)

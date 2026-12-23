@@ -36,7 +36,7 @@ function agirMinistro(o){
  if(!par)return
  const [r,p]=par,t=limpo(o.texto,220),nome=p.name
  const f={
-  vazou(){p.loyalty=clamp(p.loyalty-6);p.leaked=s.m;s.a[4]=clamp(s.a[4]+pesar(-3))},
+  vazou(){p.loyalty=clamp(p.loyalty-6);p.leaked=s.m;s.a[4]=clamp(s.a[4]+pesar(-3));const x=prints92().find(q=>q.i===idMinistro(r)||q.i===-6);if(x&&livreParaVazar92())vida().vazaEm??={t:Date.now()+20000,p:x}},
   demissao(){delete s.dev.staff[r];s.a[4]=clamp(s.a[4]+pesar(-2))},
   conspirou(){p.loyalty=clamp(p.loyalty-14);world().opposition=clamp(world().opposition+6)},
   brigou(){p.loyalty=clamp(p.loyalty-7);const q=Object.values(s.dev.staff).find(x=>normalize(x.name)===normalize(String(o.com||'')));if(q)q.loyalty=clamp(q.loyalty-7)},

@@ -11,7 +11,7 @@ const cor60=i=>['#e8b04b','#5fc9a4','#7eb2f0','#e78a7c','#b99bea','#e59ac3','#8f
 function rosto60(i){
  const [n]=authors[i]
  const [,bio,g]=authors[i],lider=leaderIDs.indexOf(i),pais=/^Delegação • /.test(n)?neighbors.findIndex(p=>'Delegação • '+p[1]===n):-1
- const dentro=i===12?bandeira89(-1):i===courtAuthor?glifo89('lei','#5b4a7a'):lider>=0?lider89(lider)+bandeira89(lider,'canto89'):pais>=0?bandeira89(pais):g==='Imprensa'||g==='Exterior'?glifo89('jornal',cor60(i)):n===nomeJogador()?eu89():retrato89(n,g==='Povo'?{roupa:'casual'}:{})
+ const dentro=i===12?bandeira89(-1):i===courtAuthor?glifo89('lei','#5b4a7a'):lider>=0?lider89(lider)+bandeira89(lider,'canto89'):pais>=0?bandeira89(pais):g==='Imprensa'||g==='Exterior'?glifo89('jornal',cor60(i)):n===nomeJogador()?eu89():voices53.includes(i)?rosto89(contact53(voices53.indexOf(i))):retrato89(n,g==='Povo'?{roupa:'casual'}:{})
  return '<span class="avatar">'+dentro+'</span>'
 }
 function nome60(i){
@@ -39,7 +39,7 @@ function cartao60(p){
  const {author,topic,text,issue}=stamp(p),falas=falas60(p.uid),idx=issue?s.inbox.findIndex(e=>e[7]===issue):-1
  const solto=p.thread&&p.thread!==p.uid&&!isRepost(p)?byId(p.thread):null
  return '<article class="pub60 '+(author===12?'gov60':'')+'" data-post="'+Number(p.uid)+'">'+rosto60(author)+'<div class="corpo60"><div class="linha60">'+nome60(author)+'<small>'+escapeText(arroba60(authors[author][0]))+' · <time>'+escapeText(quando60(p))+'</time></small></div><small class="bio60">'+escapeText(bio53(author))+'</small>'+
- (solto?'<button class="link em60" onclick="discussion('+solto.uid+')">Em resposta a '+escapeText(authors[solto.author][0])+'</button>':'')+card53(p)+'<p>'+texto60(text)+'</p><small class="assunto60">'+(p.viral?'🔥 ':'')+escapeText(topic)+'</small>'+barra60(p,falas.length)+
+ (solto?'<button class="link em60" onclick="discussion('+solto.uid+')">Em resposta a '+escapeText(authors[solto.author][0])+'</button>':'')+card53(p)+card92(p)+'<p>'+texto60(text)+'</p><small class="assunto60">'+(p.viral?'🔥 ':'')+escapeText(topic)+'</small>'+barra60(p,falas.length)+
  (falas.length?'<div class="previa60">'+falas.slice(-2).map(c=>'<div><b>'+escapeText(authors[c.author][0])+'</b> '+texto60(c.text)+'</div>').join('')+(falas.length>2?'<button class="link" onclick="discussion('+p.uid+')">Ver os '+falas.length+' comentários</button>':'')+'</div>':'')+
  (idx>=0?btn('Analisar pedido →','eventView('+idx+')','link'):'')+'</div></article>'
 }
@@ -69,7 +69,7 @@ function pulse(count,refresh=false){
  const lista=base.filter(p=>!retidos60.has(p.uid)&&(meus||oficial||((!p.thread||p.thread===p.uid||isRepost(p)||!byId(p.thread))&&(infl?voices53.includes(p.author):!filter||authors[p.author]?.[2]===aba)))).slice(0,60)
  const topo='<div class="row"><h2>Pulso</h2>'+seloIA()+'</div><button class="escrever60" onclick="publicar60()">'+rosto60(12)+'<span>O que está acontecendo, presidente?</span></button>'+(filter?'':assuntos60())+
  (republic().rumor!=null?btn('Checar e desmentir boato','refute()','gold wide'):'')+
- '<div class="tabs pulseTabs">'+abas.map((n,i)=>btn(n,n==='Governo'?'openGovernment()':'filter='+i+';render()',filter===i?'active':'')).join('')+'</div>'+(infl?panel53():'')+
+ '<div class="tabs pulseTabs">'+abas.map((n,i)=>btn(n,n==='Governo'?'openGovernment()':'filter='+i+';render()',filter===i?'active':'')).join('')+'</div>'+(vida().vazou?.aberto?btn('<small>💣 VAZAMENTO EM ABERTO</small><strong>Responder sobre o print com '+escapeText(vida().vazou.com)+'</strong>','telaVazou92()','faixaVaz92'):'')+(infl?panel53():'')+
  '<div class="atalhos60">'+btn('Coletiva','pressRoom()','link')+btn('Promessas ('+socialState().promises.filter(p=>!p.result).length+')','showPromises()','link')+btn('Seguindo','following29()','link')+btn('Perfis','directory29()','link')+btn('Estúdio','hub49(5)','link')+btn('Ritmo','preferences44()','link')+'</div>'
  const cards=new Map(lista.map(p=>[String(stamp(p).uid),cartao60(p)]))
  if(!cards.size)cards.set('vazio','<p data-post="vazio">'+(meus?'Você ainda não repostou nada nesta partida.':IA.viva()?'A rede está acordando. As primeiras publicações chegam em instantes.':'Ainda não há publicações aqui.')+'</p>')

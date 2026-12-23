@@ -1,19 +1,22 @@
 // Reutiliza os IDs de autor da versão 52 em todas as partidas.
 const voices53=[commentators+1,commentators+2,social+1]
-const shows53=['Perto de Casa','Ponto de Corte','Cris em Rede']
+const shows53=new Proxy([],{get:(_,k)=>CRIADORES92[k]?.show})
 const contact53=k=>-60-k
-const creator53=i=>i<=-60&&i>=-62
+const creator53=i=>i<=-60&&i>-60-voices53.length
 const voiceName53=k=>authors[voices53[k]][0]
 const stance53=n=>n>=12?'Favorável':n<=-12?'Crítica':'Independente'
 function media53(){
- return s.media53??={turn:0,nextInvite:s.m+1,invite:null,people:[28,-28,0].map(score=>({score,reach:0,pop:50}))}
+ const m=s.media53??={turn:0,nextInvite:s.m+1,invite:null,people:[28,-28,0].map(score=>({score,reach:0,pop:50}))}
+ for(let k=m.people.length;k<CRIADORES92.length;k++)m.people.push({score:CRIADORES92[k].score||0,reach:0,pop:50})
+ for(const a of m.people)a.lado??=stance53(a.score)==='Independente'?undefined:stance53(a.score)
+ return m
 }
 function fans53(i){
- return (i+1)*1321+(republic().fans[i]||0)+Number(republic().following.includes(i))
+ const k=voices53.indexOf(i);return (k<0?(i+1)*1321:CRIADORES92[k].fas)+(republic().fans[i]||0)+Number(republic().following.includes(i))
 }
 function shift53(k,delta){
  const a=media53().people[k]
- a.score=Math.max(-60,Math.min(60,a.score+delta))
+ a.score=Math.max(-60,Math.min(60,a.score+delta));lado92(k)
 }
 function issue53(k,law){
  const field=law?.provisions||law?.body
@@ -22,6 +25,7 @@ function issue53(k,law){
   return [law.title||tag,angle44(law)[1],law.pulseId]
  }
  const r=republic().regions
+ if(k>2){const c=CRIADORES92[k];return [c.pauta[0].toUpperCase()+c.pauta.slice(1),PERG92[c.area][s.m%2].replace('{f}',mil92(c.fas))]}
  const key=['health','jobs','edu'][k]
  const u=r.reduce((a,b)=>a[key]<b[key]?a:b)
  return [
@@ -37,7 +41,7 @@ function publish53(k,issue,format,quote='',delta=0){
  const lead=stance==='Favorável'?['Apoio a iniciativa.','O governo acertou nesta.','Vejo um avanço aqui.']:stance==='Crítica'?['Ainda não me convenceu.','Faltam respostas.','Vou cobrar explicações.']:['Vamos conferir os dados.','Quero ouvir os dois lados.','A pergunta que mais recebi foi esta.']
  const [title,question,thread]=issue
  const call=stance==='Favorável'?'Compartilhe se você quer que esse trabalho continue. #Apoio':stance==='Crítica'?'Vamos pressionar o governo por uma resposta pública. #QueremosRespostas':'Vamos pedir uma audiência com a comunidade. #VozLocal'
- const text=format==='Campanha'?question+' '+call:quote?'Perguntei à Presidência — '+question+' Resposta — “'+quote+'” '+lead[k]:lead[k]+' '+question
+ const text=format==='Campanha'?question+' '+call:quote?'Perguntei à Presidência — '+question+' Resposta — “'+quote+'” '+lead[k%3]:lead[k%3]+' '+question
  post(author,title,text,date(s.m),null,{thread,priority44:true,clip53:{k,format,stance,question,quote}})
 }
 // Repercussão somente na entrega, respeitando a fila e o ritmo do Pulso.
@@ -45,7 +49,7 @@ function audience53(p){
  const clip=p.clip53
  if(!clip||clip.reach)return
  const {k,format,stance}=clip,a=media53().people[k],i=p.author,r=republic()
- const viral=Math.random()<(format==='Campanha' ? .45 : .12)+a.pop/600
+ const viral=!!clip.forte||Math.random()<(format==='Campanha' ? .45 : format==='Podcast'?.25:.12)+a.pop/600
  const reach=Math.round(fans53(i)*(viral?1.8:.16)*(0.6+a.pop/100+Math.random()*.6))
  const gain=Math.round(reach*(viral?.018:.006))
  a.pop=clamp(a.pop+(viral?9:Math.floor(Math.random()*9)-4))
@@ -54,7 +58,7 @@ function audience53(p){
  Object.assign(clip,{reach,gain})
  p.likes=Math.round(reach*.055);p.shares=Math.round(reach*.009);p.viral=viral
  if(format==='Campanha'){
-  const before=approval(),change=(stance==='Favorável'?1:stance==='Crítica'?-1:0)*(viral?2:1)
+  const before=approval(),change=(stance==='Favorável'?1:stance==='Crítica'?-1:0)*(viral?2:1)*(clip.forca||1)
   for(let j=0;j<4;j++)s.a[j]=clamp(s.a[j]+change)
   clip.effect=approval()-before
   s.log.unshift([date(s.m),'Campanha de '+voiceName53(k),p.topic+' · Aprovação '+signed(clip.effect)+' p.p.'])
@@ -79,25 +83,27 @@ function month53(){
  if(first)m.nextInvite=s.m
  if(m.month===s.m)return
  m.month=s.m
- const k=m.turn%3
+ const k=m.turn%m.people.length
  const movement=Math.sign(approval()-50)*4
- if(s.m%3===0){
+ // Com a IA ligada, quem escreve o que eles publicam é o diretor do mundo.
+ if(IA.viva())m.turn++
+ else if(s.m%3===0){
   const j=m.people.reduce((best,a,n)=>Math.abs(a.score)>Math.abs(m.people[best].score)?n:best,k)
   publish53(j,issue53(j),'Campanha','',movement)
  }else{m.turn++;publish53(k,issue53(k),s.m%2?'Vídeo':'Debate','',movement)}
  if(m.invite&&s.m>=m.invite.until){
-  incoming38(contact53(m.invite.k),'Fechamos a edição sem a sua participação. Até a próxima!')
+  incoming38(contact53(m.invite.k),'Fechei o programa sem você. Até a próxima!')
   m.invite=null
  }
  if(!m.invite&&s.m>=m.nextInvite){
   const round=m.round||0
-  const host=[0,1,2].map(n=>(round+n)%3).find(n=>!muted49(contact53(n)))
+  const host=m.people.map((_,n)=>n).filter(n=>!muted49(contact53(n))&&s.m-(vida().gravou?.[n]??-9)>=3&&n!==m.ultimo).sort(()=>Math.random()-.5)[0]
   if(host==null)return
-  m.round=round+1;m.nextInvite=s.m+4
+  m.ultimo=host;m.round=round+1;m.nextInvite=s.m+3
   const format=round%2?'Entrevista':'Podcast'
   const topic=issue53(host)
   m.invite={k:host,format,topic,until:s.m+3}
-  incoming38(contact53(host),'Oi, presidente! É do '+shows53[host]+'. Vamos gravar? '+format+' sobre '+topic[0]+'. '+topic[1]+' Podemos contar com você até '+date(s.m+2)+'?')
+  incoming38(contact53(host),'Oi, presidente! É '+voiceName53(host)+', do '+shows53[host]+'. Topa gravar comigo? Quero falar de '+topic[0].toLowerCase()+'. O convite vale até '+date(s.m+2)+'.')
  }
 }
 function invite53(k){
@@ -106,52 +112,18 @@ function invite53(k){
 }
 function tools53(k){
  const v=invite53(k)
- if(!v)return btn('Sugerir uma pauta','pitch53('+k+')')
- if(v.accepted)return 'Digite a resposta para publicar no Pulso. '+btn('Cancelar participação','answer53('+k+',false)')
- return btn('Aceitar '+v.format.toLowerCase(),'answer53('+k+',true)')+btn('Recusar','answer53('+k+',false)')
+ return btn(v?'● Aceitar e gravar':'🎙 Gravar podcast','telaPodcast92('+k+')')+(v?btn('Recusar convite','answer53('+k+',false)'):'')+btn('📣 Contratar campanha','telaCampanha92('+k+')')
 }
-function pitch53(k){
- const i=contact53(k),m=media53()
- if(m.invite||m.pitch===s.m)note37(i,'Já temos uma pauta reservada. Vamos tentar em outra edição?')
- else{
-  m.pitch=s.m
-  const topic=issue53(k)
-  m.invite={k,format:'Entrevista',topic,until:s.m+3}
-  note37(i,'Podemos conversar sobre '+topic[0]+'?',true)
-  note37(i,'Sim! Vamos gravar uma entrevista? '+topic[1])
- }
- chat37(i)
-}
-function answer53(k,yes){
- const v=invite53(k),i=contact53(k)
- if(!v||muted49(i))return
- note37(i,yes?'Confirmo minha participação.':'Prefiro não participar desta vez.',true)
- if(yes){v.accepted=true;note37(i,'Gravando para o Pulso! '+v.topic[1]+' Sua próxima mensagem vai ao ar.')}
- else{media53().invite=null;note37(i,'Tudo bem, vou liberar o horário.')}
- chat37(i)
-}
-function message53(k,text){
- const v=invite53(k),i=contact53(k)
- note37(i,text,true)
- if(v?.accepted){
-  const {kind,relevant,precise}=meaning(text,{topic:v.topic[0],text:v.topic[1],author:voices53[k]})
-  const change=kind==='Hostilidade'?-25:kind==='Recusa'?-10:relevant&&precise?20:relevant?9:-4
-  publish53(k,v.topic,v.format,text,change)
-  media53().invite=null
-  note37(i,(change>0?'Obrigado por detalhar. ':'Ainda tenho dúvidas. ')+'O corte vai sair no Pulso.')
- }else note37(i,v?'A pauta é '+v.topic[0]+'. '+v.topic[1]+' Confirme abaixo para gravar.':'Aqui é do '+shows53[k]+'. Podemos combinar uma entrevista pelo botão de pauta.')
- chat37(i)
-}
-function panel53(){
- const m=media53(),v=m.invite
- return '<section class="talent53"><small>PULSO　/　INFLUENCIADORES</small>'+
- (v?btn(voiceName53(v.k)+' · '+v.format+' no WhatsApp','chat37('+contact53(v.k)+')','invite53'):'')+
- m.people.map((a,k)=>'<div><button onclick="publicProfile('+voices53[k]+')"><b>'+voiceName53(k)+'</b> · '+stance53(a.score)+'<br><small>'+fans53(voices53[k]).toLocaleString('pt-BR')+' seguidores · '+a.pop+'% popularidade</small><progress max="100" value="'+a.pop+'"></progress><small>Último alcance · '+a.reach.toLocaleString('pt-BR')+'</small></button>'+btn('WhatsApp','chat37('+contact53(k)+')','link')+'</div>').join('')+'</section>'
+function answer53(k){
+ const i=contact53(k)
+ if(!invite53(k)||muted49(i))return
+ media53().invite=null;shift53(k,-3);note37(i,'Desta vez não vou poder gravar.',true);persist()
+ if(IA.viva())responder60(i,'Desta vez não vou poder gravar.');else{note37(i,'Tudo bem. A cadeira fica guardada.');chat37(i)}
 }
 function card53(p){
  const c=p.clip53
  if(!c)return ''
- return btn('<small>'+shows53[c.k]+' · '+c.stance+'</small><strong>▶ '+c.format+(p.viral?' · Viral':'')+'</strong>'+c.reach.toLocaleString('pt-BR')+' alcançados · +'+c.gain+' seguidores'+(c.effect!=null?'<br>Aprovação '+signed(c.effect)+' p.p.':''),'play53('+p.uid+')','clip53 c53-'+c.k)
+ return btn('<small>'+shows53[c.k]+' · '+(c.publi?'Publicidade paga':c.stance)+(p.viral?' · 🔥 Viral':'')+'</small><strong>▶ '+escapeText(c.titulo||c.format)+'</strong>'+(c.titulo&&c.quote?'<q>'+escapeText(c.quote)+'</q>':'')+c.reach.toLocaleString('pt-BR')+' alcançados · +'+c.gain.toLocaleString('pt-BR')+' seguidores'+(c.effect!=null?'<br>Aprovação '+signed(c.effect)+' p.p.':''),'play53('+p.uid+')','clip53 c53-'+c.k)
 }
 function play53(id){
  const p=byId(id)

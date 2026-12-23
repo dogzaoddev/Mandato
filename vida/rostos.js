@@ -1,6 +1,6 @@
 // Retratos desenhados. O mesmo nome gera sempre o mesmo rosto, em qualquer tela.
 const ELAS89=new Set('helena maya iris ana rita dora ines celia sofia livia mari clara vera lucia paula nia maria camille avery valeria elena diana rosa celia irene asha nora kay ada alana marie robin alix nina irina ola thandi sora min ece jess aria andrea dani lia bia mara marina raquel eva joana marta iara sara cris beatriz julia laura carla luiza fernanda patricia renata'.split(' '))
-const ELES89=new Set('luca femi joshua mustafa ilya nikita elias'.split(' '))
+const ELES89=new Set('zeca luca femi joshua mustafa ilya nikita elias'.split(' '))
 const PELES89=['#f6d3b8','#eebf9b','#dba37a','#c48a5f','#a66d45','#804f31','#5d3823']
 const CABELOS89=['#1c1613','#2e2019','#4a3020','#70482a','#a87842','#cfa562','#8d3f22']
 const semente89=t=>{let h=2166136261;for(const c of t)h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>13;h=Math.imul(h,1540483477);return(h^h>>>15)>>>0}

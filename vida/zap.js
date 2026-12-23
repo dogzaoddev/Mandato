@@ -102,6 +102,8 @@ function perfil89(i){
  if(i>=0)linhas.push(['Apoio ao Brasil',s.countries[i][1]+'%'],['Tensão',tension(i)+'%'],['Posição',opiniao70(i)])
  else if(gov87(i)){const u=uf84(ufGov87(i));linhas.push(['Apoio no estado',u.pop+'%'],['Posição',u.ally?'Base do governo':'Oposição'],['O estado produz',setores87(ufGov87(i)).slice(0,3).map(x=>x.n).join(', ')])}
  else if(ministro62(i)&&pessoa62(i))linhas.push(['Lealdade',pessoa62(i).loyalty+'%'],['Perfil',pessoa62(i).style])
+ else if(creator53(i))linhas.push(['Seguidores',mil92(fans53(voices53[-60-i]))],['Assunto',CRIADORES92[-60-i].area],['Posição',postura92(-60-i)])
+ linhas.push(['Discrição',discricao92(i)])
  phoneFrame('<div class="waBar">'+btn('‹',"voltar89("+i+")")+'Dados do contato</div><div id="perfil89"><div class="ficha89">'+avatar38(i,'grande89')+'<h2>'+escapeText(nome89(i))+'</h2><p>'+escapeText(papel89(i))+'</p><div class="acoes89">'+acao('conversas','Mensagem','chat37('+i+')')+(liga89(i)?acao('tel','Ligar','call49('+i+')'):'')+(i>=0?acao('✈','Ver país','modal.close();partner('+i+')'):gov87(i)?acao('predio','Ver estado','telaEstado87('+ufGov87(i)+')'):'')+'</div></div>'+
  (i>=0?'<div class="bloco89 pais89">'+bandeira89(i)+'<div><strong>'+escapeText(cn(i))+'</strong><small>'+escapeText(profiles46[profile46(i)]||'')+'</small></div></div>':'')+
  (linhas.length?'<div class="bloco89">'+linhas.map(([a,b])=>'<p class="dado89"><span>'+a+'</span><b>'+escapeText(String(b))+'</b></p>').join('')+'</div>':'')+

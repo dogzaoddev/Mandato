@@ -6,6 +6,7 @@ function prepararVida(){
  // Personagens criados pela IA moram no save. Cada partida tem os seus.
  authors.length=BASE_AUTORES
  for(const [n,b,g] of v.gente)authors.push([n,b,g])
+ elenco92()
  Diretor.parar()
 }
 const GRUPOS=['Povo','Política','Imprensa','Exterior']
@@ -75,6 +76,7 @@ ESTADO DO JOGO:
 ${JSON.stringify(retrato())}
 MINISTROS E DIRETORES (cada um com vontade própria): ${JSON.stringify(retratoEquipe())}
 LEMBRANÇAS ANTIGAS LIGADAS AO QUE ACONTECEU: ${JSON.stringify(lembrar62(ev.map(e=>e.t).join(' ')+' '+vida().rumo,6))}
+INFLUENCIADORES (cada um com público e lado próprios; brigam entre si e mudam de opinião pelos fatos): ${JSON.stringify(retratoCriadores92())}
 PLANOS SECRETOS DE OUTROS GOVERNOS (as reações combinam com eles, sem revelar o plano): ${JSON.stringify(planosIA64())}
 PUBLICAÇÕES RECENTES NA REDE SOCIAL "PULSO":
 ${JSON.stringify(posts)}
@@ -89,9 +91,10 @@ Responda só com JSON neste formato. Omita listas vazias.
 "mensagens":[{"contato":"maya|casa_civil|comando|empresarios|abin|nome exato de um ministro ou governador citado|código do país","textos":["3 ou 4 mensagens curtas em sequência, todas do mesmo assunto"],"proposta":{"titulo":"só se houver oferta concreta","custo_bi":0,"apoio":0,"tensao":0}}],
 "ministros":[{"nome":"nome exato da lista","acao":"vazou|demissao|conspirou|brigou|apoiou","com":"rival, se brigou","texto":"o que ele fez, 1 frase"}],
 "guardar":[{"texto":"promessa, dívida, humilhação ou segredo que deve voltar no futuro, 1 frase","quem":"","meses":6}],
+"influenciadores":[{"nome":"nome exato da lista","titulo":"título do vídeo","texto":"legenda na voz dele, até 240 caracteres","tom":"apoio|critica|zoeira","mudanca":0,"contra":"outro influenciador que ele provoca, ou vazio","resposta":"o que esse outro responde"}],
 "manchete":{"titulo":"","texto":""},
 "decisao":{"origem":"Itamaraty|Congresso|Ruas|Exterior|Defesa Civil|Ministério","titulo":"","texto":"situação que exige aprovar ou recusar","pais":"código ou vazio","custo_bi":0,"trabalhadores":0,"empresarios":0,"estudantes":0,"seguranca":0,"congresso":0,"exterior":0,"instituicoes":0}}
-Quantidade: ${rates44[pace44()][5]===1?'1 post':rates44[pace44()][5]-1+' a '+rates44[pace44()][5]+' posts'}, cada um com 1 a 4 comentários em que as pessoas conversam entre si; 0 a 3 comentários soltos; 0 a 3 países, só os que teriam motivo real (apoio e tensao de -6 a 6); apoio interno de -2 a 2; no máximo 1 contato em "mensagens", e em muitas rodadas nenhum; "ministros" com 0 ou 1 item, só quando ambição, segredo ou rivalidade pedirem; "guardar" com 0 a 2, só para o que merece voltar em 3 a 18 meses; "decisao" só quando a situação pedir, com efeitos de -6 a 6 para o caso de o presidente aprovar.`
+Quantidade: ${rates44[pace44()][5]===1?'1 post':rates44[pace44()][5]-1+' a '+rates44[pace44()][5]+' posts'}, cada um com 1 a 4 comentários em que as pessoas conversam entre si; 0 a 3 comentários soltos; 0 a 3 países, só os que teriam motivo real (apoio e tensao de -6 a 6); apoio interno de -2 a 2; no máximo 1 contato em "mensagens", e em muitas rodadas nenhum; "ministros" com 0 ou 1 item, só quando ambição, segredo ou rivalidade pedirem; "guardar" com 0 a 2, só para o que merece voltar em 3 a 18 meses;  "influenciadores" com 0 ou 1 item, de quem teria mais a dizer sobre o assunto, sem repetir sempre o mesmo ("mudanca" de -8 a 8 na opinião dele sobre o presidente); "decisao" só quando a situação pedir, com efeitos de -6 a 6 para o caso de o presidente aprovar.`
  }
  async function pensar(){
   if(ocupado||!IA.viva())return
@@ -150,6 +153,7 @@ Quantidade: ${rates44[pace44()][5]===1?'1 post':rates44[pace44()][5]-1+' a '+rat
    if(falas.length)setTimeout(()=>{if(s===jogo)puxarAssunto(id,falas,m.proposta)},2500+n*70000)
   })
   lista(r.ministros,2).forEach(agirMinistro)
+  falamCriadores92(lista(r.influenciadores,2))
   lista(r.guardar,2).forEach(g=>semear(g.texto,entre(g.meses,2,24)||6,g.quem))
   const o=objetivo()
   if(r.capitulo_concluido===true&&o?.capitulos&&o.cap<o.capitulos.length-1&&s.m>(o.virou??-1)){o.cap++;o.virou=s.m;fato('Novo capítulo: '+o.capitulos[o.cap].titulo);toast('Novo capítulo · '+o.capitulos[o.cap].titulo)}
