@@ -116,21 +116,8 @@ function diplomacy46(){
  const g=strategy46(),i=counterpart,c=g.countries[i],u=g.ultimatum
  return (u?'<article><small>ULTIMATO · ATÉ '+date(u.due)+'</small><h3>'+cn(u.i)+'</h3><p>Exigem uma cúpula de paz. Se o prazo vencer, haverá tensão e perda de apoio.</p>'+actions(btn('Mediar · 2 bi','peace46(true)'),btn('Rejeitar','peace46(false)'))+'</article>':'')+
  chooseCountry()+'<article><h3>'+escapeText(who37(i))+'</h3><p>'+c.regime+' · '+profiles46[c.profile]+' · '+signed(stance46(i))+' pontos nas negociações de investimento</p>'+meter('Tensão',tension(i))+contactButton(i)+btn('Sanções, defesa e alianças','go(22);worldTab(2)','worldLink')+'</article>'+
- '<h3>Bloco econômico</h3>'+(g.name?'<p>'+escapeText(g.name)+' · Brasil, '+g.union.map(cn).join(', ')+'</p><p>Receita mensal de 1 bi por parceiro com comércio aberto. Convites exigem 55% de apoio.</p>'+btn(g.union.includes(i)?'Excluir parceiro':'Convidar '+cn(i),'union46('+i+')','wide'):'<input id="union46" maxlength="28" placeholder="Nome do bloco">'+btn('Fundar bloco econômico','union46()','gold wide'))+
+ btn('♛ Império e blocos do Brasil','telaImperio()','gold wide')+
  '<h3>Eleição e mudanças de regime no exterior</h3>'+g.ledger.filter(l=>l.foreign).slice(0,8).map(l=>'<p>'+date(l.m)+' · '+escapeText(l.title+' · '+l.text)+'</p>').join('')
-}
-function union46(i){
- const g=strategy46()
- if(i==null){const n=clean37($('#union46').value);if(!n)return;g.name=n}
- else{
-  const joined=g.union.includes(i)
-  if(!joined&&(blocked(i)||s.countries[i][1]<55))return toast('Confira embargos e apoio mínimo de 55%.')
-  if(joined)g.union=g.union.filter(j=>j!==i)
-  else g.union.push(i)
-  remember37(i,joined?-2:1,joined?'Saída do bloco':'Integração econômica')
- }
- headline('Bloco econômico · '+g.name,'Integrantes · Brasil '+g.union.map(cn).join(', '),'Como vão funcionar as trocas comerciais?')
- persist();render()
 }
 function peace46(ok,auto=false){
  const g=strategy46(),u=g.ultimatum

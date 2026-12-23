@@ -283,18 +283,7 @@ function alliances(){
  return btn('Diplomacia e blocos econômicos','panel46(3)','worldLink')+chooseCountry()+btn('Bases e defesa','foreignCommand('+i+')','link')+meter('Tensão',tension(i))+'<p>'+escapeText(w.leaders[i]||presidents[i])+' · Estabilidade '+w.stability[i]+'%</p>'+
  btn(blocked(i)?'Retirar embargo':'Impor embargo','embargo('+i+')','danger')+
  deals.map((name,j)=>'<article><h3>'+name+'</h3><p>'+['Reduz a margem na negociação.','Pedidos de apoio durante guerras.','+1 de prontidão do Exército por mês.','+1 de ciência por mês.','−3 de tensão por mês.','+1 bi por mês e melhora o PIB do parceiro.'][j]+' Apoio mínimo '+[50,70,60,55,40,80][j]+'%.</p>'+btn(pact(i,j)?'Romper tratado':'Propor acordo · 3 bi','treaty('+i+','+j+')')+'</article>').join('')+
- '<h3>Bloco internacional</h3>'+(w.bloc?'<p>'+escapeText(w.bloc)+' · Brasil, '+w.members.map(cn).join(', ')+'</p>'+btn('Convidar '+cn(i),'inviteBloc('+i+')'):'<p>Crie um bloco de defesa e convide parceiros com pelo menos 65% de apoio.</p>'+btn('Criar aliança','nameBloc()'))
-}
-function nameBloc(){show('Nova aliança','<input id="bloc" maxlength="36" placeholder="Nome do bloco">'+btn('Criar','createBloc()','gold wide'))}
-function createBloc(){
- const n=$('#bloc').value.trim()
- if(!n)return
- world().bloc=n;headline('Aliança de defesa','Criamos o bloco “'+n+'”.','Quais países poderão entrar na aliança?');modal.close();persist();render()
-}
-function inviteBloc(i){
- const w=world()
- if(blocked(i)||w.members.includes(i)||s.countries[i][1]<65)return toast('Convite indisponível. Verifique membros, apoio e embargos.')
- w.members.push(i);headline('Novo aliado • '+cn(i),'O parceiro ingressou no bloco de defesa brasileiro.','Que compromissos assumimos com o novo aliado?');persist();render()
+ btn('♛ Império e blocos do Brasil','telaImperio()','gold wide')
 }
 function embargo(i){
  if(s.strategy46?.countries[i]?.collective>s.m)return toast('Sanções coletivas até '+date(s.strategy46.countries[i].collective))

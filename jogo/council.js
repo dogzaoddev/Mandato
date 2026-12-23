@@ -159,24 +159,6 @@ function companyButtons44(i){
  const f=site44(i)
  return (f.stage==='open'?btn('Negociar incentivos','negotiate44('+i+')'):'')+(f.deal||f.existing?btn('Ver no mapa','locateFirm44('+i+')'):'')+btn('Empresas e empregos','modal.close();go(29)')
 }
-function firmReply44(i,t){
- const f=site44(i),d=f.deal
- if(f.stage==='paused')return briefFirm44(i)
- if(!d&&/contraproposta|menos|reduzir|parcial|menor/.test(t)){
-  f.counter=true
-  const a=terms44(i,1)
-  return 'Podemos reduzir o incentivo para R$ 1 bi. Nesse caso, garantimos '+men(a.jobs)+' vagas em '+a.months+' meses. Funciona para o governo?'
- }
- if(!d&&/sem (isenc|incentivo)|zero/.test(t)){
-  const a=terms44(i,0)
-  return a.ok?'Sem incentivo, podemos manter '+men(a.jobs)+' vagas em '+a.months+' meses. Podemos formalizar?':'Precisamos de pelo menos R$ 1 bi para viabilizar o projeto. Podemos fechar com isenção parcial?'
- }
- if(/quem|nome|represent/.test(t))return 'Sou '+directors44[i]+', da equipe de investimentos da '+firms44[i][0]+'.'
- if(/isen|imposto|custo|invest|contraproposta/.test(t))return d?d.label+' com custo único de R$ '+d.cost+' bi.':'Com isenção parcial pedimos 1 bi e oferecemos '+men(terms44(i,1).jobs)+' vagas. A total custa 3 bi e cria '+men(terms44(i,2).jobs)+' vagas. Também avaliamos propostas sem incentivo.'
- if(/vagas|emprego|prazo|quando|salario/.test(t))return d?briefFirm44(i):'Com incentivo total, até '+men(firms44[i][2])+' empregos em '+firms44[i][3]+' meses. Com incentivo menor o prazo aumenta.'
- if(/onde|cidade|estado|local/.test(t))return 'O projeto fica em '+provinces[f.r]+'. O endereço no mapa permanece o mesmo até a entrega.'
- return briefFirm44(i)
-}
 
 // Os contatos representam personagens fictícios. Apenas a tela de negociação pode fechar um contrato.
 const directors44=['Lia Prado','Renato Dias','Ana Vilar','Igor Cruz','Clara Min','Nelson Alves','Marina Lopes','Helena Sato','Paulo Lin','Raquel Maia','Caio Neves','Luís Costa','Eva Ramos','Carlos Luz']

@@ -42,6 +42,7 @@ function retrato(){
   aliados:neighbors.map((_,i)=>i).filter(allied).slice(0,8).map(cn),
   estado_mais_critico:(u=>({uf:u.uf,apoio:u.pop,saude:u.health,educacao:u.edu,emprego:u.jobs}))(r.regions.reduce((a,b)=>a.pop<b.pop?a:b)),
   objetivo_do_jogador:objetivo()&&objetivo().id!=='livre'?{nome:objetivo().nome,enredo:objetivo().enredo,capitulo_atual:objetivo().capitulos?.[objetivo().cap||0],metas:objetivo().metas.map(metaTexto),avanco_pct:avancoGeral(objetivo())}:'jogo livre',
+  imperio_do_brasil:retratoImperio74(),
   promessas:socialState().promises.filter(p=>!p.result).slice(0,3).map(p=>p.label),
   historia_recente:semRombo(vida().fatos.slice(0,18)).slice(0,14),rumo:falaDeRombo(vida().rumo)?'':vida().rumo}
 }
@@ -49,7 +50,7 @@ const REGRAS='Tudo é ficção dentro de um jogo. Use só pessoas inventadas, nu
 const Diretor=(()=>{
  let eventos=[],avisos=[],forte=0,ultima=0,ocupado=false,relogio,proximaFala=0,proximaDireta=0,mexeu=Date.now()
  for(const e of ['pointerdown','keydown'])addEventListener(e,()=>mexeu=Date.now(),true)
- const jogando=()=>!document.hidden&&!document.body.classList.contains('opening')&&!!s.vida
+ const jogando=()=>!document.hidden&&!palco72&&!document.body.classList.contains('opening')&&!!s.vida
  function notar(texto,importante=false,registro=texto){
   if(!s.vida)return
   eventos.push({t:limpo(texto,/TEXTO DA LEI:/.test(texto)?5000:900),d:importante&&!/^(Balanço mensal|Efeito mensal)/.test(texto)});eventos=eventos.slice(-10)

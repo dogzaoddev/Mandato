@@ -5,7 +5,7 @@ const caixa62=(modelo,t)=>modelo===modelo.toUpperCase()&&modelo.length>1?t.toUpp
 const FEM62={o:'a',ao:'à',do:'da',no:'na',pelo:'pela',um:'uma',seu:'sua',meu:'minha',nosso:'nossa',este:'esta',esse:'essa',deste:'desta',desse:'dessa',novo:'nova',teu:'tua',senhor:'senhora'}
 function tratar(texto){
  if(!monarquia()||!/presid|rep[úu]blica|relat[óo]rio de posse/i.test(texto))return texto
- const rainha=s.titulo==='Rainha',t=rainha?'rainha':'rei',nome=normalize(s.name).split(' ')[0]
+ const rainha=['Rainha','Imperatriz'].includes(s.titulo),t=(s.titulo||'Rei').toLowerCase(),reino=/^Imper/.test(s.titulo)?'Império':'Reino',nome=normalize(s.name).split(' ')[0]
  // Presidentes de outros países continuam presidentes.
  const outro=depois=>{
   if(/^\s+d[aoe]s?\s+/i.test(depois)&&!/^\s+d[aoe]s?\s+(brasil|rep[úu]blica|pa[íi]s|na[çc][ãa]o)/i.test(depois))return true
@@ -14,7 +14,7 @@ function tratar(texto){
  }
  return texto
   .replace(/Posse presidencial/g,'Coroação').replace(/Relatório de posse/g,'Relatório da coroação').replace(/RELATÓRIO DE POSSE/g,'RELATÓRIO DA COROAÇÃO')
-  .replace(/República Federativa do Brasil/g,'Reino do Brasil').replace(/\b([Dd])a República\b/g,'$1o Reino').replace(/DA REPÚBLICA\b/g,'DO REINO')
+  .replace(/República Federativa do Brasil/g,reino+' do Brasil').replace(/\b([Dd])a República\b/g,'$1o '+reino).replace(/DA REPÚBLICA\b/g,'DO '+reino.toUpperCase())
   .replace(/(?<![\p{L}])presidenciais(?![\p{L}])/giu,m=>caixa62(m,'reais')).replace(/(?<![\p{L}])presidencial(?![\p{L}])/giu,m=>caixa62(m,'real'))
   .replace(/(?<![\p{L}])presidência(?![\p{L}])/giu,(m,i,todo)=>/^ · \p{Lu}/u.test(todo.slice(i+m.length))?m:caixa62(m,'coroa'))
   .replace(/(?:(?<![\p{L}])(o|ao|do|no|pelo|um|seu|meu|nosso|este|esse|deste|desse|novo|teu|senhor)(\s+))?(?<![\p{L}-])(presidente)(?![\p{L}])/giu,(m,art,esp,p,i,todo)=>{
@@ -25,7 +25,7 @@ function tratar(texto){
    return (art?(rainha?caixa62(art,FEM62[art.toLowerCase()]):art)+esp:'')+caixa62(p,t)
   })
 }
-const tratoIA=()=>monarquia()&&!s.fora?.tipo?'\nREGRA QUE VALE ACIMA DAS OUTRAS SOBRE O TRATAMENTO: o governo é uma MONARQUIA e o jogador é '+tituloDe(s)+' '+s.name+'. Nunca o chame de presidente nem fale em Presidência ou República. Use '+(s.titulo==='Rainha'?'a rainha, Majestade, Vossa Majestade, minha rainha':'o rei, Majestade, Vossa Majestade, meu rei')+', conforme a intimidade e a opinião de quem fala. Existem coroa, trono, corte, súditos e gente que é contra a monarquia. Chefes de outros países mantêm os cargos deles.':''
+const tratoIA=()=>monarquia()&&!s.fora?.tipo?'\nREGRA QUE VALE ACIMA DAS OUTRAS SOBRE O TRATAMENTO: o governo é uma MONARQUIA e o jogador é '+tituloDe(s)+' '+s.name+'. Nunca o chame de presidente nem fale em Presidência ou República. Use '+({Rainha:'a rainha, Majestade, minha rainha',Imperatriz:'a imperatriz, Majestade Imperial',Imperador:'o imperador, Majestade Imperial'}[s.titulo]||'o rei, Majestade, Vossa Majestade, meu rei')+', conforme a intimidade e a opinião de quem fala. Existem coroa, trono, corte, súditos e gente que é contra a monarquia. Chefes de outros países mantêm os cargos deles.':''
 // Percorre só o que entrou na tela. O que o jogador escreveu fica como está.
 function tratarTela(raiz){
  if(!monarquia()||document.body.classList.contains('opening')&&!$('.outlook')&&!$('.espera61'))return

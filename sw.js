@@ -1,5 +1,5 @@
 // Abre o jogo sem internet. Rede primeiro, com limite de 3 segundos, para nunca prender a tela de abertura.
-const CACHE='mandato-vivo-16'
+const CACHE='mandato-vivo-17'
 self.oninstall=()=>self.skipWaiting()
 self.onactivate=e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('mandato-vivo-')&&n!==CACHE).map(n=>caches.delete(n)))).then(()=>clients.claim()))
 self.onfetch=e=>{

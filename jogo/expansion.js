@@ -43,7 +43,7 @@ function ratify37(){
  const c=charter()
  c.name=clean37($('#nation37').value)||'Brasil';c.flag=flags37[value37('flag')]
  for(const k of ['form','house','court'])c[k]=value37(k)
- s.titulo=['Rei','Rainha'][value37('titulo')]
+ s.titulo=(vida().imperio?.proclamado?['Imperador','Imperatriz']:['Rei','Rainha'])[value37('titulo')]
 
  delete s.mandato
  if(c.form===2)s.reg=3

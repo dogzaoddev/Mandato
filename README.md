@@ -34,6 +34,8 @@ Para testar no computador: `python3 -m http.server 3000` e abra http://localhost
 - `vida/planos.js` dá um plano secreto a cada governo estrangeiro: pactos, exigências, ultimatos e ataques.
 - `vida/potencia.js` trata o Brasil como potência no dinheiro ilimitado, com imposições a outros países, e controla o ritmo do WhatsApp.
 - `vida/cupula.js` é a Cúpula, rede social só de presidentes e países.
+- `vida/imperio.js` cuida dos blocos do Brasil: vários países de uma vez, nome fictício, coesão, moeda, bases, rebeliões e o Império.
+- `vida/palco.js` é o motor das cenas ao vivo (clima, etapas, opções, voz) e a lista de escolher vários países. `vida/viagem.js` e `vida/coletiva.js` usam esse motor.
 - `vida/posse.js` faz o mundo começar sem opinião: primeiros contatos, convites e julgamento só pelas decisões.
 - `vida/equipe.js` dá ambição, segredo e rivalidade aos ministros.
 - `vida/memoria.js` guarda a memória longa e o que volta para cobrar.

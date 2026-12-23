@@ -129,12 +129,6 @@ function abrirGrupo61(n){
  show(g.itens.length+' pontos aqui',g.itens.map(p=>'<button class="card item61" onclick="modal.close();'+p.acao+'"><i style="background:'+COR61[p.tipo]+'">'+caminho61(p.tipo,16)+'</i><span>'+escapeText(p.titulo)+'</span></button>').join(''))
 }
 // Tocar no balão continua a conversa a partir do que o país disse.
-function falar61pais(i){
- const v=vida(),b=v.baloes.find(b=>b.i===i),q=expansion().threads[i]??=[]
- v.baloes=v.baloes.filter(b=>b.i!==i)
- if(b&&!q.slice(-6).some(m=>m.t===b.t)){deIA=true;note37(i,b.t);deIA=false}
- persist();chat37(i);pintarPontos61()
-}
 function reagir61(i,t,a,n,acao=''){
  publicar68(i,limpo(t,600),a,n,limpo(acao,300))
  const v=vida()
@@ -259,7 +253,6 @@ function zoomEm61(f,px,py){
  limitar61();transform()
  clearTimeout(zoomTimer50);zoomTimer50=setTimeout(()=>{if(zoom<.17){const cx=centers[area][0]-x/zoom,cy=centers[area][1]-y/zoom;Globo61.abrir(cx,cy)}else map()},150)
 }
-function scaleMap(f){medir61();zoomEm61(f,larg61/2,alt61/2)}
 function gestos61(el){
  const dedos=new Map()
  let andou=false,dist=0,vx=0,vy=0,ult=0,inercia=0,toque=0

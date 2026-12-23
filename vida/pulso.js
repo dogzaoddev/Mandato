@@ -68,7 +68,7 @@ function pulse(count,refresh=false){
  const topo='<div class="row"><h2>Pulso</h2>'+seloIA()+'</div><button class="escrever60" onclick="publicar60()">'+rosto60(12)+'<span>O que está acontecendo, presidente?</span></button>'+(filter?'':assuntos60())+
  (republic().rumor!=null?btn('Checar e desmentir boato','refute()','gold wide'):'')+
  '<div class="tabs pulseTabs">'+abas.map((n,i)=>btn(n,n==='Governo'?'openGovernment()':'filter='+i+';render()',filter===i?'active':'')).join('')+'</div>'+(infl?panel53():'')+
- '<div class="atalhos60">'+btn('Coletiva','pressRoom()','link')+btn('Promessas ('+socialState().promises.filter(p=>!p.result).length+')','showPromises()','link')+btn('Seguindo','following29()','link')+btn('Estúdio','hub49(5)','link')+btn('Ritmo','preferences44()','link')+'</div>'
+ '<div class="atalhos60">'+btn('Coletiva','pressRoom()','link')+btn('Promessas ('+socialState().promises.filter(p=>!p.result).length+')','showPromises()','link')+btn('Seguindo','following29()','link')+btn('Perfis','directory29()','link')+btn('Estúdio','hub49(5)','link')+btn('Ritmo','preferences44()','link')+'</div>'
  const cards=new Map(lista.map(p=>[String(stamp(p).uid),cartao60(p)]))
  if(!cards.size)cards.set('vazio','<p data-post="vazio">'+(meus?'Você ainda não repostou nada nesta partida.':IA.viva()?'A rede está acordando. As primeiras publicações chegam em instantes.':'Ainda não há publicações aqui.')+'</p>')
  const antes=cards50,feed=$('#feed50')
@@ -136,7 +136,6 @@ function discussion(uid){
  }
  $('#resp60').onsubmit=e=>{e.preventDefault();comentar60(raiz)}
 }
-const compose=uid=>discussion(uid)
 const alvo60=raiz=>{const p=respondendo60?byId(respondendo60):byId(raiz);return p&&p.author!==12?p:null}
 function citar60(uid){
  respondendo60=uid

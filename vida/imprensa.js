@@ -17,25 +17,3 @@ Responda só com JSON: {"materias":[{"veiculo":"nome · linha editorial","titulo
  }catch{}
  redacao61=false;document.querySelectorAll('.jornal61').forEach(x=>x.remove())
 }
-async function pressRoom(article){
- const aberta=s.posts.find(q=>q.press&&!q.answered&&q.when===date(s.m))
- if(aberta)return discussion(aberta.uid)
- if(socialState().press===s.m)return toast('Coletiva já realizada neste mês.')
- const topic=article||s.laws.at(-1)?.title||s.scenario||'Orçamento',jogo=s
- let texto='Presidente, sobre '+topic+', qual resultado a população pode cobrar e em que prazo?',autor=social+3
- if(IA.viva()){
-  show('Coletiva de imprensa','<div class="espera61"><i></i><p>Os jornalistas estão entrando na sala…</p></div>')
-  const marca=modal.querySelector('.espera61')
-  try{
-   const r=await IA.json(`Você é um jornalista inventado em uma coletiva com o presidente, em um jogo. ${REGRAS}
-ASSUNTO: ${JSON.stringify(topic)}
-FATOS: ${JSON.stringify(vida().fatos.slice(0,10))}
-ESTADO DO JOGO: ${JSON.stringify(retrato())}
-Faça uma pergunta dura e específica, que aponte uma contradição ou cobre um número. Responda só com JSON: {"nome":"","bio":"veículo · cidade","pergunta":"até 240 caracteres"}`,30000)
-   if(limpo(r.pergunta)){texto=limpo(r.pergunta,300);autor=pessoa(r.nome,r.bio,'Imprensa')}
-  }catch{}
-  if(s!==jogo||!marca.isConnected||!modal.open)return
- }
- const p=stamp({author:autor,topic,text:texto,when:date(s.m),press:true})
- deliver(p);persist();discussion(p.uid)
-}

@@ -28,6 +28,7 @@ function clockLabel(){
 function tick(){
  if(document.hidden||document.body.classList.contains('opening'))return
  Globo61.passo()
+ if($('#palco72'))return
  if(device52||modal.open)return tempoNoCelular()
  const label=$('#countdown')
  if(!label)return

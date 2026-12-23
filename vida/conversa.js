@@ -48,9 +48,9 @@ function decisoes60(i){
  else if(ministro62(i))b+=acoesMinistro(i)
  else if(!creator53(i)&&!special49(i)){
   const op=i>=0?['Visita reservada','Pacto científico · 3 bi','Cobrar concessões']:[['Receber ministra'],['Autorizar exercício · 2 bi'],['Aprovar incentivo · 2 bi'],done(6)?['Solicitar mediação']:[]][-i-1]
-  if(e.last[i]!==s.m)b+=(i>=0&&!blocked(i)&&!(council44().pitches[i]>s.m)?btn('Investir','offerTrade44('+i+')'):'')+op.map((t,k)=>btn(t,'answer37('+i+','+k+')')).join('')
+  if(e.last[i]!==s.m)b+=(i>=0&&!blocked(i)&&!(council44().pitches[i]>s.m)?btn('Investir','offerTrade44('+i+')'):'')+op.map((t,k)=>i>=0&&!k?'':btn(t,'answer37('+i+','+k+')')).join('')
  }
- return h+'<div class="fichas60">'+(podeImpor(i)?btn('Impor condição','telaImpor('+i+')','impor67'):'')+b+'</div>'
+ return h+'<div class="fichas60">'+(i>=0&&!s.fora&&podeIr73(i)?btn(convidado73(i)?'✈ Viajar · convidado':'✈ Viajar','telaViagem('+i+')','impor67'):'')+(podeImpor(i)?btn('Impor condição','telaImpor('+i+')','impor67'):'')+b+'</div>'
 }
 // Redesenha só as mensagens. O campo de texto e o teclado ficam como estão.
 function pintarChat(i){
@@ -145,6 +145,7 @@ function fechar60(i){
  respond((p.convite?'Convite aceito · ':'Acordo · ')+p.titulo,[-p.custo,p.trabalhadores,p.empresarios,0,0,p.congresso,0,0,0],{text:(p.convite?'O presidente aceitou um convite de ':'O governo fechou um acordo com ')+who37(i)+': '+p.titulo+'.'})
  vida().memoria[i]=['Fechamos em '+date(s.m)+': '+p.titulo,...(vida().memoria[i]||[])].slice(0,12)
  semear('Você fechou com '+who37(i)+': '+p.titulo,5,i>=0?cn(i):who37(i).split(' · ')[0])
+ if(p.convite&&i>=0){(vida().convites??={})[i]=s.m;toast('Convite guardado. Toque em Viajar quando quiser.')}
  const ok=p.convite?'Convite aceito! '+p.titulo+'. Pode marcar.':'Fechado. '+p.titulo+'.'
  note37(i,ok,true);persist();responder60(i,ok)
 }

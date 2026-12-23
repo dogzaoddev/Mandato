@@ -213,7 +213,7 @@ const presidents=['Lucía Vidal','Mateo Pardo','Clara Ríos','Luis Prado','Inés
 presidents.push(...northern.map(n=>n[6]))
 function summit(){
  const d=s.dev,p=d.invite
- return (p?'<article><span class="eyebrow">Convite · '+neighbors[p.i][1]+'</span><h3>'+(world().leaders[p.i]||presidents[p.i])+'</h3><p>“Presidente, podemos ampliar nossa parceria. Qual acordo o Brasil propõe?”</p>'+meter('Apoio bilateral',s.countries[p.i][1])+'<p>Comércio exige 50% de apoio e dá +0,3 p.p. ao PIB. Pesquisa exige 35% e dá +6 em ciência. Uma visita prévia pode melhorar o apoio.</p>'+actions(btn('Comércio · 4 bi','negotiate(1)'),btn('Pesquisa · 3 bi','negotiate(2)'),btn('Recusar','negotiate(0)','danger'))+'</article>':'<p>Novos convites a cada trimestre.</p>')+btn('Relações exteriores','go(3)','link')+Object.values(d.pacts).map(p=>'<article>'+p+'</article>').join('')
+ return btn('✈ Fazer uma viagem de Estado','telaViagem()','gold wide')+(p?'<article><span class="eyebrow">Convite · '+neighbors[p.i][1]+'</span><h3>'+(world().leaders[p.i]||presidents[p.i])+'</h3><p>“Presidente, podemos ampliar nossa parceria. Qual acordo o Brasil propõe?”</p>'+meter('Apoio bilateral',s.countries[p.i][1])+'<p>Comércio exige 50% de apoio e dá +0,3 p.p. ao PIB. Pesquisa exige 35% e dá +6 em ciência. Uma visita prévia pode melhorar o apoio.</p>'+actions(btn('Comércio · 4 bi','negotiate(1)'),btn('Pesquisa · 3 bi','negotiate(2)'),btn('Recusar','negotiate(0)','danger'))+'</article>':'<p>Novos convites a cada trimestre.</p>')+btn('Relações exteriores','go(3)','link')+Object.values(d.pacts).map(p=>'<article>'+p+'</article>').join('')
 }
 function negotiate(k,partnerIndex){
  const d=s.dev,i=partnerIndex??d.invite.i,c=s.countries[i],name=neighbors[i][1]

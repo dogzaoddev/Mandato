@@ -47,7 +47,6 @@ function agirMinistro(o){
  if(o.acao==='conspirou')semear(nome+' conspirou contra você: '+t,5,nome)
  if(o.acao==='demissao'&&!modal.open)toast(nome+' pediu demissão')
 }
-function falarMinistro(role){modal.open&&modal.close();chat37(idMinistro(role))}
 function acoesMinistro(i){
  const r=cargo62(i)
  return pessoa62(i)?btn('Prometer verba','agradar62('+i+')')+btn('Cobrar lealdade','cobrar62('+i+')')+btn('Demitir',"dismiss51('"+r+"')"):btn('Nomear alguém',"hire('"+r+"')")

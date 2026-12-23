@@ -163,7 +163,7 @@ function ficha68(i){
  l('Governo',escapeText(profiles46[profile46(i)])+' · PIB '+signed(s.countries[i][0])+'%')+(e?l('Bloco',escapeText(e.nome)+(e.contra?' (contra o Brasil)':'')+': '+e.m.map(k=>escapeText(cn(k))).join(', ')):'')+
  (x?l('Plano',x.sabe?escapeText(x.obj)+(x.sabe>1?' Agora: '+escapeText(x.passos[Math.min(x.passo,x.passos.length-1)])+'.':''):'Desconhecido. A ABIN pode investigar.'):'')+(ex?l('Exige do Brasil',escapeText(ex.texto)+' Prazo: '+date(ex.ate)+'.'):'')+
  (h.length?'<details><summary>Histórico com o Brasil</summary>'+h.map(t=>'<p>'+escapeText(t)+'</p>').join('')+'</details>':'')+
- '<footer>'+btn('WhatsApp','chat37('+i+')')+btn('Mapa','mapa68('+i+')')+(s.fora?'':btn('Negociar','partner('+i+')')+(podeImpor(i)?btn('Impor','telaImpor('+i+')','forte68'):'')+(x&&x.sabe<2?btn('Investigar','telaPlanos()'):''))+'</footer></article>'
+ '<footer>'+btn('WhatsApp','chat37('+i+')')+btn('Mapa','mapa68('+i+')')+(s.fora?'':btn('Negociar','partner('+i+')')+(podeIr73(i)?btn('✈ Viajar','telaViagem('+i+')'):'')+(podeImpor(i)?btn('Impor','telaImpor('+i+')','forte68'):'')+(x&&x.sabe<2?btn('Investigar','telaPlanos()'):''))+'</footer></article>'
 }
 function filtrar68(k){filtro68=k;pais68=null;aberto68=null;pintarCupula(true);$('#lista68').scrollTop=0}
 function verPais68(i){pais68=i;aberto68=null;pintarCupula(true);$('#lista68').scrollTop=0;modal.querySelector('.filtros68').scrollLeft=0}

@@ -58,7 +58,3 @@ function enter(t,i){
 function briefing(){
  opening('<div class="eyebrow">Relatório de posse　•　Janeiro de 2027</div><h2>Presidente '+escapeText(s.name)+'</h2><h3>'+s.scenario+'</h3><p>'+s.report+'</p>'+resumoObjetivo()+'<div class="outlook">'+[['Aprovação',approval()+'%'],['PIB',signed(s.gdp)+'%'],['Tesouro','R$ '+s.cash+' bi']].map(([t,v])=>'<div><small>'+t+'</small><strong>'+v+'</strong></div>').join('')+'</div><h3>Três prioridades para janeiro</h3><p>Escolha uma pauta para comparar as consequências antes de decidir.</p>'+s.inbox.map(([src,title],i)=>btn('<span class="eyebrow">0'+(i+1)+'　'+src+'</span><strong>'+title+'　›</strong>','enter(2,'+i+')','card priority')).join('')+btn('Assumir o cargo e abrir o Gabinete','enter(2)','gold wide')+btn('Minhas partidas','home()','link wide'))
 }
-function origin46(a){
- const first=a.republic?.press?.at(-1)?.name
- return first&&first!==a.name?'<small>Partida de '+escapeText(first)+'</small>':''
-}

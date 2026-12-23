@@ -365,9 +365,6 @@ function follow29(i){
  else r.following.push(i)
  persist();publicProfile(i)
 }
-function trend29(){
- return btn('Perfis','directory29()','link')+(republic().rumor!=null?btn('Checar e desmentir boato','refute()','gold wide'):'')+btn('Seguindo · '+republic().following.length,'following29()','link')
-}
 function following29(){
  show('Seguindo',republic().following.map(i=>btn(escapeText(authors[i][0]),'publicProfile('+i+')','card')).join('')||'<p>Toque no nome de um autor no Pulso para acompanhar o perfil.</p>')
 }

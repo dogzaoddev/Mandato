@@ -115,7 +115,7 @@ function recall(id){
 function foreignList(){
  const w=world(),d=defense()
  show('Bases e alianças','<p>Negocie uma instalação ou um pacto de defesa bilateral. Aliados podem apoiar campanhas e solicitar proteção.</p>'+
- btn(w.bloc?'Gerir bloco · '+escapeText(w.bloc):'Criar aliança militar','modal.close();go(22);worldTab(2);'+(w.bloc?'':'nameBloc()'),'gold wide')+
+ btn('♛ Império e blocos do Brasil','telaImperio()','gold wide')+
  neighbors.map((n,i)=>btn('<b>'+cn(i)+'</b> · '+s.countries[i][1]+'%'+(allied(i)?' · aliado':'')+(foreignSite(i)?'<br>Base BR · '+men(strength(i))+' militares':''),'foreignCommand('+i+')','card')).join(''))
 }
 function foreignCommand(i){
@@ -128,16 +128,12 @@ function foreignCommand(i){
  (b?'<article><b>Base brasileira · '+formation(i).length+'/'+b.capacity+' divisões</b><p>'+men(strength(i))+' militares · renovação em '+date(b.end)+'</p>'+actions(btn('Guarnecer','chooseDivision('+i+')'),btn('Ver mapa','forcesMap('+i+')'))+btn('Encerrar acordo','closeSite('+i+')','link')+'</article>':
  forbidden?'<p>As negociações estão suspensas por embargo.</p>':'<p>O governo local exige '+need+'% de apoio para uma base por 12 meses. Uma contrapartida maior reduz o mínimo em 10 pontos.</p>'+btn('Propor base · 2 divisões · 4 bi','baseOffer('+i+',0)','card')+btn('Base ampliada · 4 divisões · 7 bi','baseOffer('+i+',1)','card'))+
  (pact(i,1)?'<p>Defesa mútua em vigor.</p>':!forbidden?btn('Propor defesa mútua · 70% · 3 bi','defenseTreaty('+i+')','card'):'')+
- (w.members.includes(i)?'<p>Membro de '+escapeText(w.bloc)+'</p>':w.bloc&&!forbidden?btn('Convidar para o bloco · 65%','blocInvite('+i+')','card'):'')+
+ blocos74().filter(b=>b.m.includes(i)).map(b=>'<p>Membro do '+escapeText(b.nome)+'</p>').join('')+btn('Império e blocos','telaImperio()','card')+
  btn('Relações diplomáticas','partner('+i+')','link')+btn('Declaração de guerra','declareReview('+i+')','danger wide'))
 }
 function defenseTreaty(i){
  if(blocked(i)||pact(i,1)||s.countries[i][1]<70||!canPay(3))return show('Proposta recusada','<p>Confira embargo, apoio de 70% e saldo de 3 bi.</p>')
  treaty(i,1);foreignCommand(i)
-}
-function blocInvite(i){
- if(s.countries[i][1]<65||blocked(i))return show('Convite recusado','<p>É necessário apoio de 65% e comércio aberto.</p>')
- inviteBloc(i);foreignCommand(i)
 }
 function baseOffer(i,large){
  if(foreignSite(i)||blocked(i))return

@@ -2,7 +2,6 @@
 let watching='', previousView=null
 const keyOf=c=>c.a+'-'+c.b
 const phaseColor=['#29877c','#c47a15','#c53936','#087766']
-const frontColor=['#c1e2d5','#f6d090','#ea9883','#8acdb3']
 function liveFronts(){
  const w=world()
  return w.wars.filter(c=>c.stage||w.seconds-(c.updated??-100)<60)
@@ -78,10 +77,6 @@ function frontArt(c,i){
  ${ring(a,b)+ring(u,v)+travel(route,1)}${hot?travel('M'+u+' '+v+' Q'+(cx+dy*.24)+' '+(cy-dx*.24)+' '+a+' '+b,3):''}</g>
  <g transform="translate(${cx} ${cy}) scale(${scale})" class="frontDecor" pointer-events="none"><title>${crisisName(c)}</title>${smoke}<circle class="ripple" stroke="${color}" stroke-width="3" r="24" fill="none"/></g><g transform="translate(${cx} ${cy}) scale(${scale})" role="button" class="country" tabindex="0" aria-label="${crisisName(c)}" onclick="frontDetail(${i})" onkeydown="if(event.key==='Enter')frontDetail(${i})"><title>${crisisName(c)} · ${stages[c.stage]}</title>
  <circle r="36" fill="transparent"/><circle r="21" fill="${color}" stroke="white" stroke-width="3"/><text text-anchor="middle" y="9" style="fill:white;stroke:none;font:bold 26px Arial">${['✓','!','×','↔'][c.stage]}</text></g></g>`
-}
-function frontTickerUpdate(){
- const el=$('#worldNews')
- if(el)el.innerHTML=mapTicker()
 }
 function newsDetail(){
  const w=world(),n=w.bulletin.i

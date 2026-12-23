@@ -61,19 +61,6 @@ function flyTo(i){
  map()
 }
 function resetView(){clearFocus();Globo61.fechar();area=0;x=y=0;zoom=1}
-function globalLabels(){
- if(area===9&&zoom<.36)return neighbors.map(([code,name,,,a,b],i)=>'<g class="country" onclick="partner('+i+')"><title>'+name+'</title><circle cx="'+a+'" cy="'+b+'" r="'+(4/zoom)+'" fill="'+(enemy(i)?'#bb3424':allied(i)?'#268844':'#12536c')+'" stroke="white" stroke-width="'+1.4/zoom+'"/></g>').join('')
- const offsets=[[-429,-751],[-374,-471],[-375,-202]]
- return neighbors.slice(southCount).map(([code,name,,,a,b],j)=>{
-  const i=j+southCount
-  const [u,v]=offsets[j]||[a,b]
-  const k=i>=oldCount?1/centers[regionOf(i)][2]*.85:area===1&&j<3?2:area===4&&j<3?2.6:area===2||area===3?.8:1
-  const value=metric44(i)
-  const show=j<3||regionOf(i)===area||area===9&&zoom>.7
-  const label=j<3||i>=oldCount&&zoom>1.3?name:code
-  return `<g class="country" onclick="partner(${i})" tabindex="0" role="button" aria-label="${name}" onkeydown="if(event.key==='Enter')partner(${i})"><title>${name}</title><circle cx="${a}" cy="${b}" r="${j<3?7:5}" stroke="#fff" stroke-width="1.8" fill="#295e61"/>${show?`<g transform="translate(${u} ${v}) scale(${k})"><text text-anchor="middle" y="-9" font-weight="600" font-size="20">${label}</text>${j<3||[1,2,8,10,11].includes(layer)?`<rect x="-39" y="1" width="78" height="31" rx="8" fill="white"/><text text-anchor="middle" font-size="18" y="23">${value}</text>`:''}</g>`:''}</g>`
- }).join('')
-}
 function tradeDirectory(){
  const rows=neighbors.map(([,name],i)=>({name,i})).filter(({i})=>inZone(i,area))
  show(areas[area],'<p>Escolha um parceiro para negociar. Indicadores simulados.</p>'+rows.map(({name,i})=>btn(name+' · '+s.countries[i][1]+'% de apoio','partner('+i+')','card')).join(''))
