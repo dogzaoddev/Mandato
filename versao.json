@@ -1,8 +1,7 @@
 {
- "v": 27,
+ "v": 28,
  "notas": [
-  "Cada estado pode ter várias obras diferentes ao mesmo tempo",
-  "Obra parada pode ser retomada na própria lista, por 1 bi",
-  "O cartão da obra mostra quantos já têm, quantos estão em obra e quantos faltam"
+  "Ao vivo: o texto não some mais enquanto você escreve, sem mínimo e com até 2.000 caracteres",
+  "Até 10 respostas por live, e o jogo avisa quando algo não pode ser enviado"
  ]
 }

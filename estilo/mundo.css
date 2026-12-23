@@ -214,3 +214,6 @@ body:has(>#alert44) #aviso85,#device52:has(>#alert44) #aviso85,dialog:has(>#aler
 .handset .waBar~.nova89{background:#0b8a5e!important;color:#fff!important}.handset .ficha89 .trocar89,.handset #rows38 .trocar89{background:#d7f4e2!important;color:#04573b!important;padding:11px 22px!important;margin:14px auto 0!important;width:auto}
 .waList>.abas89{padding-bottom:0}@media(max-width:350px){.waList .waBar{font-size:18px}.waList .waBar button.lerTudo67{padding:6px 8px!important;font-size:12px!important}.handset .abas89 button{font-size:11px}}
 #alert44 strong{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+/* Aviso na frente das janelas */
+#aviso91{position:fixed;inset:auto 0 92px;margin:0 auto;width:max-content;max-width:min(84vw,340px);box-sizing:border-box;padding:12px 18px;border:1px solid #ffffff2e;border-radius:16px;background:#0b1f28;color:#fff;font:600 15px/1.4 system-ui;text-align:center;box-shadow:0 8px 26px #0008;z-index:99}
+#contaLive91{margin:4px 0 10px;font-size:14px;opacity:.85}

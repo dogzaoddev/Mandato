@@ -34,6 +34,7 @@ Para testar no computador: `python3 -m http.server 3000` e abra http://localhost
 - `vida/planos.js` dá um plano secreto a cada governo estrangeiro: pactos, exigências, ultimatos e ataques.
 - `vida/potencia.js` trata o Brasil como potência no dinheiro ilimitado, com imposições a outros países, e controla o ritmo do WhatsApp.
 - `vida/cupula.js` é a Cúpula, rede social só de presidentes e países.
+- `vida/escrita.js` guarda o texto que está sendo digitado quando a tela é redesenhada e põe os avisos na frente das janelas.
 - `vida/zap.js` é o WhatsApp (Conversas, Contatos, Ligações e Você). `vida/rostos.js` desenha os retratos a partir do nome. `vida/bandeiras.js` tem as bandeiras, feitas a partir de country-flag-icons (licença MIT, © 2020 @catamphetamine).
 - `vida/producao.js` tem o que cada estado produz e `vida/governadores.js` cuida dos governadores no WhatsApp: pedidos de investimento, subsídio, exportação e socorro, e o app Estados.
 - `vida/obras.js` é a tela única de obras: por estado, grandes cidades, indústria e energia, megaobras e fora do Brasil, com andamento e entregas.

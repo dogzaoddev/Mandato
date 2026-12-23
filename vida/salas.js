@@ -61,20 +61,22 @@ function paginaLab82(){
 function paginaEst82(){
  const g=state49(),m=device52?.mode||0
  return tabs52(['Ao vivo','Falar ao país','Pesquisas'])+[()=>'<section class="tv82"><svg viewBox="0 0 320 170" aria-hidden="true"><rect width="320" height="170" fill="#22101a"/><path d="M0 0H320V110H0Z" fill="#3a1626"/><g fill="#ffd9a0" class="brilha72"><path d="M30 0H70L52 22ZM250 0H290L268 22Z"/></g><path d="M96 30H224V96H96Z" fill="#1c6b4c"/><path d="M160 40L204 63 160 86 116 63Z" fill="#f1cf55"/><circle cx="160" cy="63" r="13" fill="#27558f"/><path d="M70 120H250V170H70Z" fill="#8a3048"/><circle cx="160" cy="98" r="13" fill="#0f0a10"/><path d="M136 132Q140 112 160 112T184 132Z" fill="#0f0a10"/></svg><span>'+(g.live===s.m?'FORA DO AR':'● PRONTO')+'</span></section>'+
-  (g.live===s.m?'<p>Você já fez a live deste mês. A próxima fica para '+date(s.m+1)+'.</p>':'<label>Sobre o que é a live?<textarea id="live49" maxlength="420" placeholder="Boa noite, Brasil. Hoje eu quero falar de…"></textarea></label>'+btn('● Entrar ao vivo','aoVivo82()','gold wide'))+
+  (g.live===s.m?'<p>Você já fez a live deste mês. A próxima fica para '+date(s.m+1)+'.</p>':'<label>Sobre o que é a live?<textarea id="live49" rows="5" maxlength="'+MAX_LIVE91+'" oninput="contarLive91()" placeholder="Boa noite, Brasil. Hoje eu quero falar de…"></textarea></label><p id="contaLive91" role="status">Pode ser curto ou longo. Não tem mínimo.</p>'+btn('● Entrar ao vivo','aoVivo82()','gold wide'))+
   '<article><p>'+escapeText(socialBrief49())+'</p>'+meter('Apoio popular',approval())+'</article>',
  ()=>'<div class="palcos82">'+btn('<b>🎤</b><strong>Coletiva de imprensa</strong><small>'+(socialState().press===s.m?'Já feita neste mês':'Jornalistas perguntam ao vivo')+'</small>','pressRoom()')+btn('<b>📜</b><strong>Pronunciamento</strong><small>'+(s.speech===s.m?'Já feito neste mês':'Escolha um público e fale à nação')+'</small>','speech()')+'</div>',
  ()=>btn(g.poll===s.m?'Rever a pesquisa do mês':'Pesquisar o que o povo quer','poll49()','gold wide')+(g.reports.slice(0,10).map(r=>'<article>'+escapeText(r)+'</article>').join('')||'<p>Nenhuma pesquisa ainda.</p>')][m]()
 }
 let live82=null
+const MAX_LIVE91=2000,RESPOSTAS91=10
+function contarLive91(){const n=$('#live49').value.length,el=$('#contaLive91');if(el)el.textContent=n>=MAX_LIVE91?'Chegou ao limite de 2.000 caracteres. O que passar disso não entra.':n?n.toLocaleString('pt-BR')+' de 2.000 caracteres':'Pode ser curto ou longo. Não tem mínimo.'}
 const FALLIVE82=['Presente de Belém! 👏','E o preço do gás, presidente?','Primeira vez na live 🇧🇷','Promessa boa, quero ver no papel','Meu avô está assistindo e aplaudindo','Responde o pessoal do interior!','kkkk esse jeito de falar','Quando chega na minha cidade?','Fala do hospital','Isso aí! 🔥','Tô sem emprego há 8 meses, olha pra gente','Som está baixo','Muito bem explicado','Conversa fiada','Manda um salve pra Caruaru']
 function aoVivo82(){
- const t=limpo($('#live49')?.value,420),g=state49()
+ const t=limpo($('#live49')?.value,MAX_LIVE91),g=state49()
  if(!t)return toast('Escreva sobre o que você vai falar.')
- if(g.live===s.m)return
- g.live=s.m;g.tag='#BrasilAoVivo';post(12,'Ao vivo da Presidência',t);fato('O presidente fez uma live: '+t.slice(0,160))
+ if(g.live===s.m)return toast('Você já fez a live deste mês.')
+ esquecer91('live49');g.live=s.m;g.tag='#BrasilAoVivo';post(12,'Ao vivo da Presidência',t.length>400?t.slice(0,398)+'…':t);fato('O presidente fez uma live: '+t.slice(0,160))
  const v=live82={jogo:s,falas:[t],gente:Math.round((approval()+20)*13500),n:0,efeito:0,fila:[]}
- show('Ao vivo','<div class="live82"><div class="topo82"><span>● AO VIVO</span><b id="gente82"></b></div><div id="chat82" aria-live="polite"></div><div class="amor82" aria-hidden="true"></div><form onsubmit="event.preventDefault();responder82()"><input id="resp82" maxlength="240" autocomplete="off" placeholder="Responder ao vivo" aria-label="Responder ao vivo"><button aria-label="Enviar">➤</button></form>'+btn('Encerrar a live','modal.close();fimLive82()','wide')+'</div>')
+ show('Ao vivo','<div class="live82"><div class="topo82"><span>● AO VIVO</span><b id="gente82"></b></div><div id="chat82" aria-live="polite"></div><div class="amor82" aria-hidden="true"></div><form onsubmit="event.preventDefault();responder82()"><input id="resp82" maxlength="600" enterkeyhint="send" autocomplete="off" placeholder="Responder ao vivo" aria-label="Responder ao vivo"><button aria-label="Enviar">➤</button></form>'+btn('Encerrar a live','modal.close();fimLive82()','wide')+'</div>')
  persist();dizerLive82(t);rodada82()
  const r=setInterval(()=>{
   if(live82!==v){clearInterval(r);return}
@@ -102,9 +104,10 @@ Responda só com JSON: {"comentarios":[{"nome":"apelido curto","texto":"até 80 
  v.fila.push(...l)
 }
 function responder82(){
- const v=live82,c=$('#resp82'),t=limpo(c?.value,240);if(!v||!t)return
- if(v.n>=4)return toast('A produção avisa: hora de encerrar.')
+ const v=live82,c=$('#resp82'),t=limpo(c?.value,600);if(!v)return
+ if(!t)return toast('Escreva a resposta antes de enviar.')
  v.n++;c.value='';v.falas.push(t);v.fila=v.fila.slice(0,2);dizerLive82(t);rodada82()
+ if(v.n>=RESPOSTAS91){const f=c.closest('form');for(const x of f.elements)x.disabled=true;c.placeholder='Tempo esgotado. Encerre a live.'}
 }
 function fimLive82(){
  const v=live82;live82=null;if(!v||v.jogo!==s)return

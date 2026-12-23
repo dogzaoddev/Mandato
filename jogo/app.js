@@ -6,6 +6,7 @@ const actions=(...buttons)=>'<div class="actions">'+buttons.join('')+'</div>'
 const icon=i=>`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="${icons[i]}"/></svg>`
 const meter=(title,n)=>`<div class="metric">${title}<b>${n}%</b></div><progress value="${n}" max="100"></progress>`
 function toast(msg){
+ if(modal.open||document.getElementById('palco72'))avisoNaFrente91(msg)
  if(device52&&!modal.open){
   const el=device52.host.querySelector('.flash52')
   el.textContent=msg;clearTimeout(el.timer);el.timer=setTimeout(()=>el.textContent='',3000);return
@@ -19,6 +20,7 @@ function save(msg,t=tab){
 
 }
 function render(){
+ const escrita=escrevendo91()
  desviar80();desviar88()
  abrirNoCelular()
  sync52()
@@ -35,7 +37,7 @@ function render(){
  const pages=[cabinet,laws,cabinet,relations,launcher51,support,budget,diary,()=>pulse(fresh),advisor,agencyPage,...divisions.map(()=>devPage),safetyPage,null,shop,worldPage,republicPage,industryPage,null,servicePage,expansionPage,null,business44,strategyPage46,page49,section52,jobs51,pagina80]
  if(tab===0&&compact50.matches){updateBriefs();$('aside').replaceChildren();return}
  $('aside').innerHTML=(device52?'':tab===9?btn('‹ Gabinete','go(2)','link'):tab>4&&tab!==8?btn('‹ Celular','go(4)','link'):'')+pages[tab]()
- montar80()
+ montar80();devolver91(escrita)
  if(tab===27&&filter===8)$('#rank37').onchange=()=>$('#scores37').innerHTML=scores37(value37('rank'))
 }
 // Keep the SVG and its paths alive across tab changes, zoom and state updates.
@@ -152,7 +154,7 @@ function speech(){
  show('Pronunciamento','<p>Escolha o público prioritário. O grupo ganha 3 pontos de apoio e os demais perdem 1.</p><select>'+groups.slice(0,4).map(g=>'<option>'+g+'</option>').join('')+'</select><p><textarea rows="4" maxlength="360" placeholder="Brasileiros e brasileiras…"></textarea></p>'+btn('Publicar no diário','publish()','gold'))
 }
 function publish(){
- const t=$('dialog textarea').value.trim();if(!t)return
+ const t=$('dialog textarea').value.trim();if(!t)return toast('Escreva o que você vai dizer ao país.')
  s.speech=s.m;respond('Pronunciamento • '+t,[0,...[0,1,2,3].map(i=>i===$('dialog select').selectedIndex?3:-1),0,0,0,0]);save('Pronunciamento publicado',7)
 }
 function relations(){
