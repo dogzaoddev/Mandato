@@ -108,7 +108,7 @@ DADOS QUE VOCÊ CONHECE: ${JSON.stringify(p.dados??null)}
 ESTADO DO JOGO: ${JSON.stringify(retrato())}
 CONVERSA: ${JSON.stringify(q.map(m=>[m.mine?nomeJogador():m.voz||'Você',m.t]))}
 Escreva de 1 a 3 mensagens curtas, como no celular. Não repita ideias nem frases suas de antes. Não cite números sem necessidade. Você não executa decisões: o presidente decide nos botões do jogo. ${p.grupo?'É um grupo: de 2 a 4 pessoas falam, e podem discordar entre si. Preencha "voz".':''}
-Se a conversa chegou a um acordo concreto que depende só do presidente aceitar, preencha "proposta". Se ele pedir uma ideia que vira lei, preencha "lei" com o texto da ideia.
+Se a conversa chegou a um acordo concreto que depende só do presidente aceitar, preencha "proposta". Se ele pedir uma ideia que vira lei, preencha "lei" com a ideia completa, com todos os números, prazos e condições combinados.
 Responda só com JSON: {"mensagens":[{"voz":"","texto":""}],"humor":0,"lembrar":"algo novo e duradouro sobre ele ou o combinado, ou vazio","apoio":0,"tensao":0,"proposta":{"titulo":"","custo_bi":0,"apoio":0,"tensao":0,"congresso":0,"empresarios":0,"trabalhadores":0},"lei":"","abrir":"${Object.keys(ABRIR60).join('|')} ou vazio","promessa":"o que ele prometeu para depois, ou vazio","repercute":"o que o resto do mundo ficaria sabendo desta conversa, ou vazio"}
 humor é a mudança, de -3 a 3. apoio e tensao de -3 a 3, só para chefes de governo e só se a mensagem justificar. Omita o que não se aplica.`
 }
@@ -123,7 +123,7 @@ function aplicarChat(i,r,texto){
  if(ministro62(i)&&pessoa62(i))pessoa62(i).loyalty=clamp(pessoa62(i).loyalty+entre(r.humor,-3,3))
  const pr=limpo(r.promessa,160);if(pr&&!/^(vazio|nada|nenhum)/i.test(pr))semear('Você prometeu a '+who37(i)+': '+pr,4,who37(i).split(' · ')[0])
  if(!private48(i)&&!business48(i)&&!s.fora?.tipo)guardarProposta(i,r.proposta)
- const g=state49(),lei=limpo(r.lei,300)
+ const g=state49(),lei=limpo(r.lei,3000)
  if(lei&&!s.fora?.tipo&&!/^vazio$/i.test(lei))g.memory[i]={open:'lei',label:'Criar essa lei',ideia:lei}
  else if(Object.hasOwn(ABRIR60,r.abrir)){const [open,label]=ABRIR60[r.abrir];g.memory[i]={open,label}}
  const eco=limpo(r.repercute,200)

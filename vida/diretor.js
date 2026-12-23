@@ -35,7 +35,7 @@ function retrato(){
   aprovacao:approval(),apoio:Object.fromEntries(groups.map((g,i)=>[g,s.a[i]])),
   tesouro_bi:treasury(),saldo_mensal_bi:balance(),pib_pct:s.gdp,seguranca:s.security,ciencia:s.science,
   orcamento_bi:Object.fromEntries(sectors.map((n,i)=>[n,s.budget[i]])),
-  leis_recentes:s.laws.slice(-5).map(l=>({titulo:l.title.slice(0,90),situacao:l.status,texto:(l.ementa||l.body||'').slice(0,180)})),
+  leis_recentes:s.laws.slice(-5).map((l,n,a)=>({titulo:l.title.slice(0,90),situacao:l.status,ementa:(l.ementa||'').slice(0,300),texto:(l.provisions||l.body||'').slice(0,n===a.length-1?1500:350)})),
   pendencias:s.inbox.slice(0,5).map(e=>e[1]),
   guerra_do_brasil:war?{pais:cn(war.i),controle_pct:war.control,baixas:war.loss}:null,dificuldade:modo62().nome,...(s.fora?.tipo?{jogador_fora_do_poder:{nome:s.fora.nome,situacao:s.fora.tipo,pais:s.fora.pais!=null?cn(s.fora.pais):'Brasil',forca:s.fora.forca}}:{}),guerras_no_mundo:w.wars.filter(c=>c.stage===2).slice(0,4).map(crisisName),
   paises_tensos:tensos.map(i=>({pais:neighbors[i][0],nome:cn(i),apoio:s.countries[i][1],tensao:tension(i),governo:profiles46[profile46(i)]})),
@@ -52,7 +52,7 @@ const Diretor=(()=>{
  const jogando=()=>!document.hidden&&!document.body.classList.contains('opening')&&!!s.vida
  function notar(texto,importante=false,registro=texto){
   if(!s.vida)return
-  eventos.push({t:limpo(texto,900),d:importante&&!/^(Balanço mensal|Efeito mensal)/.test(texto)});eventos=eventos.slice(-10)
+  eventos.push({t:limpo(texto,/TEXTO DA LEI:/.test(texto)?5000:900),d:importante&&!/^(Balanço mensal|Efeito mensal)/.test(texto)});eventos=eventos.slice(-10)
   if(importante){forte=Date.now();if(!/^(Balanço mensal|Efeito mensal)/.test(texto))fato(registro)}
  }
  function pedido(ev,av){

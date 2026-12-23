@@ -36,7 +36,7 @@ const treasury=(cost=0)=>unlimited()?'∞':s.cash-cost
 function transfer(amount){if(!unlimited())s.cash+=amount}
 const income=()=>Math.round(29+s.gdp+[0,2,-1,-2][s.eco])
 const balance=()=>income()+(typeof devNet==="function"?devNet():0)-s.budget.reduce((a,b)=>a+b)
-function log(title,body,v,notice){if(typeof Diretor!=='undefined')Diretor.notar(title+' — '+body+(notice?.law?' TEXTO DA LEI: '+notice.law.body.slice(0,500):notice?.text?' '+notice.text.slice(0,300):''),!!(v||notice));if(typeof reportPulse==="function")reportPulse(title,body,v,notice);s.log.unshift([date(s.m),title,body]);s.log.length=Math.min(200,s.log.length)}
+function log(title,body,v,notice){if(typeof Diretor!=='undefined')Diretor.notar(title+' — '+body+(notice?.law?' TEXTO DA LEI: '+notice.law.body.slice(0,4500):notice?.text?' '+notice.text.slice(0,300):''),!!(v||notice));if(typeof reportPulse==="function")reportPulse(title,body,v,notice);s.log.unshift([date(s.m),title,body]);s.log.length=Math.min(200,s.log.length)}
 function apply(v,reason='Decisão de governo',pesado=false){
  if(!pesado)v=ajustarModo(v)
  const previous=s.a[6]

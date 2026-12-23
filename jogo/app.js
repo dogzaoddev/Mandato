@@ -123,14 +123,6 @@ function court(i,defy){
 }
 function laws(){return '<h2>Legislação</h2><p>Escreva uma ideia e revise a minuta antes de decidir.</p>'+actions(btn('＋ Criar lei','createLaw()','gold'),btn('Pronunciamento','speech()'))+btn('WhatsApp presidencial · '+expansion().unread,'hub37(1)','worldLink')+btn('Jornal da República','hub37(0)','link')+advisorLink()+s.laws.map((l,i)=>'<article><span class="eyebrow">'+l.status+'</span><h3>'+escapeText(l.title)+'</h3>'+(l.ementa?'<p>'+escapeText(l.ementa)+'</p><details class="read39"><summary>Texto integral</summary><div class="law39 pre">'+document39(l)+'</div></details>':'<p class="pre">'+escapeText(l.body)+'</p>')+(l.status==='Em vigor'?btn('Revogar','confirmRevoke('+i+')','danger'):'')+'</article>').reverse().join('')}
 function confirmRevoke(i){show('Revogar medida?','<p>Os efeitos diretos serão revertidos, exceto despesas e receitas anteriores.</p>'+btn('Revogar','repeal(s.laws['+i+'],\'Revogada\');save(\'Revogada\')','danger'))}
-function createLaw(){
- show('Criar lei','<label for="idea">Sua ideia</label><textarea id="idea" rows="4" maxlength="500" placeholder="Quero ampliar o ensino integral nas escolas públicas."></textarea><p>O assistente local prepara a ementa, os artigos e a cláusula de vigência. Revise os detalhes e escolha os efeitos na partida.</p>'+btn('✦ Gerar minuta','review()','gold'))
-}
-function review(){
- const text=$('#idea').value.trim()
- if(!text)return $('#idea').focus()
- escreverLei(text)
-}
 function estimate(){
  if(proposal.ia)return estimarIA()
  const id=+$('#theme').value,v=themes[id][2].map(x=>$('#reverse').selectedIndex?-x:x)
@@ -146,9 +138,9 @@ function submitLaw(decree){
  if(duplicate){
   return show('Medida já registrada','<p>'+escapeText(duplicate.title)+' · '+duplicate.status+'</p><p>O texto já está registrado. Nenhum custo adicional.</p>'+btn('Ver leis','modal.close();go(1)','gold'))
  }
- s.laws.push(l)
+ s.laws.push(l);largarRascunho()
  cleanAgenda()
- if(decree)decideLaw(l);else log(l.title,'Enviada para votação.',null,{text:'Enviamos a proposta à Câmara para votação. '+l.body})
+ if(decree)decideLaw(l);else log(l.title,'Enviada para votação.',null,{law:null,text:'Enviamos a proposta à Câmara para votação. '+(l.body.length>600?l.ementa+' Texto integral em Leis.':l.body)})
  if(decree&&advisory()){save('Lei em vigor imediatamente.',1);return offerAddress()}
  save(decree?'Decreto publicado. O STF pediu uma resposta.':'Votação no próximo mês',decree?2:1)
  if(decree)offerAddress()

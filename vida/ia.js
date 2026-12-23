@@ -22,10 +22,10 @@ const IA=(()=>{
   if(r.truncated)throw {code:'formato'}
   return r.text
  }
- async function gemini(pedido,signal,chave=cfg.chave,aoVivo){
+ async function gemini(pedido,signal,chave=cfg.chave,aoVivo,saida=8192){
   const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(cfg.modelo||PADRAO)+(aoVivo?':streamGenerateContent?alt=sse':':generateContent'),{
    method:'POST',signal,referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json','x-goog-api-key':chave},
-   body:JSON.stringify({contents:[{role:'user',parts:[{text:pedido}]}],generationConfig:{responseMimeType:'application/json',maxOutputTokens:8192,temperature:1}})})
+   body:JSON.stringify({contents:[{role:'user',parts:[{text:pedido}]}],generationConfig:{responseMimeType:'application/json',maxOutputTokens:saida,temperature:1}})})
   if(!r.ok){
    const t=await r.text().catch(()=>'')
    // Um pedido torto também devolve 400: só culpa a chave quando o Google diz que é ela.
@@ -48,13 +48,13 @@ const IA=(()=>{
   return texto
  }
  // Falha passageira do Google ou da rede: tenta de novo uma vez antes de desistir.
- async function insistir(pedido,signal,aoVivo){
-  try{return await gemini(pedido,signal,cfg.chave,aoVivo)}
+ async function insistir(pedido,signal,aoVivo,saida){
+  try{return await gemini(pedido,signal,cfg.chave,aoVivo,saida)}
   catch(e){
    if(signal.aborted||e?.code&&!e.passa)throw e
    await new Promise(r=>setTimeout(r,1500))
    if(signal.aborted)throw e
-   return gemini(pedido,signal,cfg.chave,aoVivo)
+   return gemini(pedido,signal,cfg.chave,aoVivo,saida)
   }
  }
  // Com chave salva, a IA nunca fica desligada por engano: ela volta a tentar sozinha.
@@ -65,14 +65,14 @@ const IA=(()=>{
  }
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)reanimar()})
  addEventListener('online',()=>{if(falhas||pausada()){pausaAte=0;falhas=0}reanimar();mudou()})
- async function json(pedido,limite=30000,aoVivo){
+ async function json(pedido,limite=30000,aoVivo,saida){
   if(!viva())throw {code:'desligada'}
   pedido=tratar(pedido)+tratoIA()+(s?.vida?tratoFora():'')
   const c=new AbortController()
   let relogio
   const tempo=new Promise((_,nao)=>relogio=setTimeout(()=>{nao({code:'demora'});c.abort()},limite))
   try{
-   const texto=await Promise.race([noClaude?claude(pedido,c.signal):insistir(pedido,c.signal,aoVivo&&(t=>{if(!c.signal.aborted)aoVivo(t)})),tempo])
+   const texto=await Promise.race([noClaude?claude(pedido,c.signal):insistir(pedido,c.signal,aoVivo&&(t=>{if(!c.signal.aborted)aoVivo(t)}),saida),tempo])
    const r=extrair(texto)
    falhas=0;hoje++
    return r

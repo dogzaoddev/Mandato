@@ -34,6 +34,7 @@ function wording39(data){
 function labels39(parts){
  let art=0,par=0,item=0
  return parts.map((p,i)=>{
+  if(p.kind==='cap')return ''
   if(p.kind==='art'){par=item=0;return 'Art. '+ordinal39(++art)}
   if(p.kind==='par'){
    item=0
@@ -44,7 +45,7 @@ function labels39(parts){
  })
 }
 function provision39(kind,value=''){
- return '<div class="part39" data-kind="'+kind+'"><div class="row"><b></b>'+ (document.querySelector('.part39')?btn('Remover','this.closest(\'.part39\').remove();refresh39()','link'):'')+'</div><textarea rows="2" maxlength="1200" required oninput="refresh39()">'+escapeText(value)+'</textarea></div>'
+ return '<div class="part39" data-kind="'+kind+'"><div class="row"><b></b>'+ (document.querySelector('.part39')?btn('Remover','this.closest(\'.part39\').remove();refresh39()','link'):'')+'</div><textarea rows="2" required oninput="refresh39()">'+escapeText(value)+'</textarea></div>'
 }
 function add39(kind){
  const el=$('#parts39')
@@ -57,11 +58,14 @@ function refresh39(){
  const labels=labels39(parts)
  const provisions=parts.map((p,i)=>{
   const field=rows[i].querySelector('textarea')
-  field.setAttribute('aria-label',labels[i]);field.setCustomValidity(p.text?'':'Preencha este dispositivo ou remova-o.')
-  rows[i].querySelector('b').textContent=labels[i]
+  field.setAttribute('aria-label',labels[i]||'Capítulo ou seção');field.setCustomValidity(p.text?'':'Preencha este dispositivo ou remova-o.')
+  rows[i].querySelector('b').textContent=labels[i]||'Capítulo ou seção'
+  ajustar67(field)
+  if(p.kind==='cap')return p.text
   const following=parts[i+1]?.kind==='item'
   return labels[i]+' '+p.text.replace(/[.;:]+$/,'')+(following?p.kind==='item'?';':':':'.')
  }).join('\n\n')
+ ajustar67($('#summary39'))
  const d=+$('#duration').value
  const term='Art. '+ordinal39(parts.filter(p=>p.kind==='art').length+1)+' Esta Lei entra em vigor na data de sua publicação'+(d>0?' e vigorará por '+d+(d===1?' mês':' meses'):'')+'.'
  $('#term39').textContent=term
@@ -77,25 +81,26 @@ function document39(l){
  const text=l.decree?l.body.replace('Esta Lei entra em vigor','Este Decreto entra em vigor'):l.body
  const country=l.nation==='Brasil'&&l.form===0?'República Federativa do Brasil':l.nation
  const details=new Date(2027,l.start??l.issued,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'})
- return '<div class="seal39">'+escapeText(country.toLocaleUpperCase('pt-BR'))+'<br>PRESIDÊNCIA</div><div class="heading39">'+heading+'</div><div class="ementa39">'+escapeText(l.ementa)+'</div>'+opening+'<div class="norm39">'+escapeText(text).replace(/^(Art[.] \d+[º.]|Parágrafo único[.]|§ \d+[º.]|[IVXLC]+ –)/gm,'<strong>$1</strong>')+'</div><div class="sign39">'+escapeText(l.seat)+', '+details+'<br><strong>'+escapeText(l.signer||l.author)+'</strong></div>' 
+ return '<div class="seal39">'+escapeText(country.toLocaleUpperCase('pt-BR'))+'<br>PRESIDÊNCIA</div><div class="heading39">'+heading+'</div><div class="ementa39">'+escapeText(l.ementa)+'</div>'+opening+'<div class="norm39">'+escapeText(text).replace(/^((?:CAP[IÍ]TULO|T[IÍ]TULO|SE[CÇ][AÃ]O)\s.*)$/gim,'<strong>$1</strong>').replace(/^(Art[.] \d+[º.]|Parágrafo único[.]|§ \d+[º.]|[IVXLC]+ –)/gm,'<strong>$1</strong>')+'</div><div class="sign39">'+escapeText(l.seat)+', '+details+'<br><strong>'+escapeText(l.signer||l.author)+'</strong></div>' 
 }
 function openReview(data){
  proposal=data
- const [summary,rule]=data.ia?[data.ia.ementa,data.ia.artigos[0]]:wording39(data)
+ const [summary,rule]=data.partes?[data.ementa]:wording39(data)
  const direct=charter().house===1
- show('Revisar minuta','<div class="law39"><small>PROCESSO LEGISLATIVO　 /　'+(2027+Math.floor(s.m/12))+'</small><h3>'+ (direct?'Decreto':'Projeto de lei')+' nº '+(s.laws.length+1)+'</h3><label for="summary39">Ementa</label><textarea id="summary39" rows="2" maxlength="650" required oninput="refresh39()">'+escapeText(summary)+'</textarea><section id="parts39"></section><div class="add39">'+['Artigo','Parágrafo','Inciso'].map((n,i)=>btn('+ '+n,"add39('"+['art','par','item'][i]+"')")).join('')+'</div><p id="term39"></p></div>'+
+ show('Revisar minuta','<div class="law39"><small>PROCESSO LEGISLATIVO　 /　'+(2027+Math.floor(s.m/12))+'</small><h3>'+ (direct?'Decreto':'Projeto de lei')+' nº '+(s.laws.length+1)+'</h3><label for="summary39">Ementa</label><textarea id="summary39" rows="2" maxlength="3000" required oninput="refresh39()">'+escapeText(summary)+'</textarea><section id="parts39"></section><div class="add39">'+['Artigo','Parágrafo','Inciso'].map((n,i)=>btn('+ '+n,"add39('"+['art','par','item'][i]+"')")).join('')+'</div><p id="term39"></p></div>'+
  '<label for="duration">Vigência em meses · 0 para permanente</label><input type="number" id="duration" min="0" max="1200" required oninput="refresh39()" value="'+data.duration+'">'+
  '<details class="read39"><summary>Conferir texto integral</summary>'+(direct?'':'<select aria-label="Prévia do instrumento" id="route39" onchange="refresh39()"><option value="0">Projeto de lei</option><option value="1">Decreto</option></select>')+'<div class="law39 pre" id="preview39"></div></details>'+
  '<div id="parecer61"></div><div class="'+(data.ia?'some61':'')+'"><label for="theme">Área de impacto</label><select onchange="estimate()" id="theme">'+themes.map(([n],i)=>'<option value="'+i+'" '+(data.id===i?'selected':'')+'>'+n+'</option>').join('')+'</select><label for="reverse">Sentido dos efeitos</label><select id="reverse" onchange="estimate()"><option>Aplicar</option><option '+(data.reverse?'selected':'')+'>Inverter</option></select></div><p id="impact"></p><small>'+(direct?'Congresso consultivo. ': 'A Câmara vota no mês seguinte. ')+(advisory()?'A imposição tem efeito imediato. O STF só emite parecer.':'O decreto tem efeito imediato e será analisado pelo STF.')+'</small>'+actions(direct?'':btn('Enviar à Câmara','submitLaw(false)'),btn(advisory()?'Impor lei':'Assinar decreto','submitLaw(true)','gold')))
- $('#parts39').innerHTML=provision39('art',rule)
- if(data.ia)for(const a of data.ia.artigos.slice(1))$('#parts39').insertAdjacentHTML('beforeend',provision39('art',a))
+ $('#parts39').innerHTML=''
+ for(const p of data.partes||[{kind:'art',text:rule}])$('#parts39').insertAdjacentHTML('beforeend',provision39(p.kind,p.text))
+ mostrarPedido67(data)
  proposal.original39=refresh39().provisions
  estimate()
 }
 function file39(decree){
  const info=refresh39()
  for(const el of modal.querySelectorAll('[required]'))if(!el.reportValidity())return
- const {original39, ...data}=proposal
+ const {original39, partes, pedido, ementa, ...data}=proposal
  if(decree)info.body=info.body.replace(/Esta Lei entra em vigor/,'Este Decreto entra em vigor')
- return {...data,...info,decree,comparison:info.provisions===original39?data.body:info.provisions,duration:+$('#duration').value,title:(data.ideaTitle||themes[data.id][0])+' nº '+info.number,status:'Na Câmara'}
+ return {...data,...info,decree,comparison:info.provisions.length>3000?undefined:info.provisions===original39?data.body:info.provisions,duration:+$('#duration').value,title:(data.ideaTitle||themes[data.id][0])+' nº '+info.number,status:'Na Câmara'}
 }

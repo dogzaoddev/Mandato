@@ -29,3 +29,6 @@ dialog button.wide+h3{margin-top:22px}
 .chave66{padding:14px 16px;border-radius:16px;border:1px solid #5fc9a466;background:#0f3a3a;margin:14px 0}.chave66 b{color:#7fe3bf;font-size:17px}.chave66 p{margin:6px 0 0}.chave66 button{margin:12px 0 0}
 .trocar66{margin:12px 0}.trocar66 summary{padding:14px 4px;cursor:pointer;font-weight:600}
 #gem60 input::placeholder{color:#b9c8cf;opacity:1}
+#idea,.law39 textarea{resize:vertical;overflow-y:auto}#conta67{font-size:14px;margin:6px 0 12px;opacity:.85}
+.pedido67{margin:10px 0;padding:10px 12px;border:1px solid #d0a95688;border-radius:10px;font:15px/1.5 system-ui}.pedido67 summary{cursor:pointer;font-weight:600}.pedido67 .pre,#vivo67{white-space:pre-wrap;overflow-wrap:anywhere}
+#vivo67{max-height:42vh;overflow:auto;display:flex;flex-direction:column-reverse}#vivo67[hidden]{display:none}

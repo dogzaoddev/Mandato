@@ -189,7 +189,7 @@ function follow49(i){
  const m=state49().memory[i],op=m?.open
  if(!op)return
  modal.close()
- if(op==='lei'){createLaw();$('#idea').value=m.ideia||'';return}
+ if(op==='lei'){createLaw(m.ideia||'');return}
  const key=op.match(/^(go|panel46|hub49|hub37|chat37|desk|regional|call49)\((-?\d+)\)$/)
  if(op==='hub49(1)'&&sea49[m.zone]&&craft49.includes(m.kind)){
   hub49(1);$('#sea49').value=m.zone;$('#craft49').value=m.kind

@@ -97,7 +97,7 @@ function reportPulse(title,body,v,notice){
  const law=notice?.law
  let root
  if(notice||speech){
-  const text=speech?title.slice('Pronunciamento • '.length):law?law.body+(law.duration&&!law.ementa?' Prazo de vigência em meses — '+law.duration+'.':''):notice.text||body
+  const text=speech?title.slice('Pronunciamento • '.length):law?(law.ementa&&law.body.length>600?law.ementa+' Texto integral em Leis.':law.body)+(law.duration&&!law.ementa?' Prazo de vigência em meses — '+law.duration+'.':''):notice.text||body
   root=stamp({author:12,topic:speech?'Presidente '+s.name:title,text,when:date(s.m)})
   deliver(root)
   if(speech)publicMemory(text)
