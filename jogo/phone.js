@@ -1,5 +1,5 @@
 // Telefone da partida. As mensagens ficam no save local.
-const phoneContacts=()=>[-1,-5,-2,-3,-4,...contatosMinistros(),-6,-7,-8,-40,-41,-42,...people48.map((_,j)=>contact48(j)),...firms44.map((_,i)=>firmID44(i)),...voices53.map((_,k)=>contact53(k)),...neighbors.map((_,i)=>i)]
+const phoneContacts=()=>[-1,-5,-2,-3,-4,...contatosMinistros(),-6,-7,-8,-40,-41,-42,...people48.map((_,j)=>contact48(j)),...firms44.map((_,i)=>firmID44(i)),...voices53.map((_,k)=>contact53(k)),...contatosGov87(),...neighbors.map((_,i)=>i)]
 let phoneGroup=0,phoneQuery=''
 function phoneState(){
  const e=expansion()
@@ -45,10 +45,10 @@ function phoneList(){
 }
 function phoneRows(){
  const e=phoneState()
- $('.filters38').innerHTML=['Todas','Não lidas','Governo','Exterior','Empresas','Grupos','Bastidores','Influenciadores'].map((n,j)=>btn(n,'phoneGroup='+j+';phoneRows()',j===phoneGroup?'sel38':'')).join('')
+ $('.filters38').innerHTML=['Todas','Não lidas','Governo','Exterior','Empresas','Grupos','Bastidores','Influenciadores','Governadores'].map((n,j)=>btn(n,'phoneGroup='+j+';phoneRows()',j===phoneGroup?'sel38':'')).join('')
  const last=i=>e.threads[i]?.at(-1)
  const order=i=>(e.badges[i]?1e9:0)+(last(i)?.seq||0)
- $('#rows38').innerHTML=phoneContacts().filter(i=>[true,e.badges[i],i<0&&i>=-5||ministro62(i),i>=0,business48(i),group46(i)||i===-41||i===-42,private48(i)||i===-40,creator53(i)][phoneGroup]&&normalize(who37(i)).includes(normalize(phoneQuery))).sort((a,b)=>order(b)-order(a)).map(i=>{
+ $('#rows38').innerHTML=phoneContacts().filter(i=>[true,e.badges[i],i<0&&i>=-5||ministro62(i),i>=0,business48(i),group46(i)||i===-41||i===-42,private48(i)||i===-40,creator53(i),gov87(i)][phoneGroup]&&normalize(who37(i)).includes(normalize(phoneQuery))).sort((a,b)=>order(b)-order(a)).map(i=>{
  const m=last(i)
  return btn(avatar38(i)+'<div><strong>'+who37(i)+'</strong><span>'+escapeText(m?.t||('Toque para conversar'))+'</span></div><small>'+(m?.time||'')+(e.badges[i]?'<b>'+e.badges[i]+'</b>':'')+'</small>','chat37('+i+')','contact38')
  }).join('')||'<div class="empty38">Nenhuma conversa encontrada.</div>'

@@ -18,7 +18,7 @@ function montarEquipe(){
  for(const r of Object.keys(s.dev.staff))perfil62(r)
 }
 const contatosMinistros=()=>CARGOS62.filter(r=>s.dev?.staff?.[r]).map(idMinistro)
-const idPorNome=n=>{const t=normalize(String(n||'')),x=t&&Object.entries(s.dev?.staff||{}).find(([,p])=>normalize(p.name)===t);return x?idMinistro(x[0]):undefined}
+const idPorNome=n=>{const t=normalize(String(n||'')),x=t&&Object.entries(s.dev?.staff||{}).find(([,p])=>normalize(p.name)===t);return x?idMinistro(x[0]):idGovPorNome87(n)}
 const nomeMinistro=i=>{const p=pessoa62(i);return (p?.name||'Cargo vago')+' · '+(cargo62(i)[0]==='d'?agencyName(+cargo62(i)[1]):departments[+cargo62(i)[1]])}
 // Quando outra pessoa assume o cargo, a conversa começa do zero.
 function conferirOcupante(i){

@@ -1,7 +1,8 @@
 {
- "v": 24,
+ "v": 25,
  "notas": [
-  "Todas as obras em uma tela só: estados, grandes cidades, indústria, megaobras e exterior",
-  "Cada obra mostra se já tem, se está em andamento ou se falta"
+  "App Estados: o que cada estado produz, com investimento, subsídio e exportação",
+  "Governadores chamam no WhatsApp pedindo apoio para a produção deles",
+  "Venda a produção de um estado para vários países de uma vez"
  ]
 }

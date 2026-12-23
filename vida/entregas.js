@@ -1,5 +1,5 @@
 // Avisa no celular quando qualquer obra ou projeto fica pronto e leva direto para começar outro.
-const ICONE85={base:'🪖',local:'🏥',bairro:'🏙',turma:'🎓',cidade:'🏗',nacional:'🏭',mega:'🌉',espaco:'🚀',tec:'🧪',rede:'🛰',empresa:'🏢',agencia:'🏛',compra:'📦'}
+const ICONE85={base:'🪖',local:'🏥',bairro:'🏙',turma:'🎓',cidade:'🏗',nacional:'🏭',mega:'🌉',espaco:'🚀',tec:'🧪',rede:'🛰',empresa:'🏢',agencia:'🏛',compra:'📦',producao:'🌾'}
 // Tudo o que está em andamento agora. pronto() diz se a obra terminou, parada() se foi abandonada.
 function vivas85(){
  const l=[],e=expansion(),r=republic(),g=state49(),o=orbit(),add=(tipo,j,t,lugar,fim,pronto,parada)=>l.push({tipo,j,t,lugar,fim,pronto,parada})
@@ -13,6 +13,7 @@ function vivas85(){
  for(const [j,p] of Object.entries(g.tech))if(!p.done)add('tec',+j,tech49[j][0],'',p.end,()=>p.done)
  for(const [i,f] of council44().sites.entries())if(f.stage==='building')add('empresa',i,'Fábrica · '+firms44[i][0],provinces[f.r],f.end,()=>f.stage==='built')
  for(const i of s.running)if(!done(i)){const v=Math.floor(s.budget[i]/projects[i][3]);add('agencia',i,agencies[i][0]+' implantada','',v?s.m+Math.ceil((projects[i][2]-s.progress[i])/v):null,()=>done(i))}
+ for(const z of eco87().obras){const x=setor87(z.i,z.j);add('producao',z.j+x.n,x.n,provinces[z.i],z.fim,()=>!eco87().obras.includes(z))}
  if(o.launch){const n=o.covered.length;add('rede',null,'Internet por satélite','9 estados',o.launch,()=>o.covered.length>n)}
  for(const p of s.safety.orders)add('compra',p.i,'Entrega · '+supplies[p.i][0],'',p.due,()=>!s.safety.orders.includes(p))
  return l
@@ -35,7 +36,7 @@ function avisar85(l){
  const box=document.createElement('div');box.id='aviso85';box.setAttribute('role','status')
  box.innerHTML=btn('<small>🏗 Obras · agora</small><strong>'+[n&&n+(n>1?' obras concluídas':' obra concluída'),q&&q+(q>1?' obras pararam':' obra parou')].filter(Boolean).join(' · ')+'</strong><span>'+escapeText(x.slice(0,3).map(o=>o.t.replace('Entrega · ','')+(o.l.length?' em '+lugares85(o.l,3):'')).join(' · ')+(x.length>3?' e mais '+(x.length-3):''))+'</span><em>Toque para ver e começar outra</em>','abrir85()')+'<button aria-label="Dispensar aviso">×</button>'
  box.lastElementChild.onclick=tirar85
- tirar85();caixa85=box;ate85=Date.now()+20000;Som.tocar('lei');setTimeout(manter85,250)
+ tirar85();caixa85=box;ate85=Date.now()+12000;Som.tocar('lei');setTimeout(manter85,250)
 }
 // O aviso acompanha a janela que estiver na frente, até alguém tocar ou o tempo acabar.
 let caixa85=null,ate85=0
@@ -44,7 +45,7 @@ function manter85(){
  if(!caixa85)return
  if(Date.now()>ate85||$('#palco72')||document.body.classList.contains('opening'))return tirar85()
  // Janela aberta para ler ou decidir não é coberta. O aviso espera ela fechar.
- if(modal.open&&!modal.querySelector('.handset')){caixa85.remove();ate85=Date.now()+20000;return}
+ if(modal.open&&!modal.querySelector('.handset')){caixa85.remove();ate85=Date.now()+12000;return}
  const h=modal.open?modal:device52?.host||document.body;if(caixa85.parentNode!==h)h.append(caixa85)
 }
 setInterval(()=>{if(espera85)avisar85();manter85()},700)
@@ -54,7 +55,7 @@ function outra85(o){
  const lote={local:1,turma:1,base:1,bairro:1,cidade:1}[o.tipo]
  if(o.parou)return btn('Retomar a obra','abrirObras88(\'tudo\',1)','wide')
  if(lote){const n=livres84(obra84(o.tipo,o.j)).length;return n?btn('Construir em outros lugares · '+n+' livres',"escolher84('"+o.tipo+"',"+(o.j??'null')+')','gold wide'):'<small>Já existe em todos os lugares.</small>'}
- const [t,f]={mega:['Ver outras megaobras','abrirObras88(\'mega\')'],espaco:['Próxima missão espacial','ir80(0,1)'],tec:['Próximo projeto','ir80(4)'],rede:['Lançar mais satélites','ir80(0,2)'],empresa:['Negociar outra empresa','go(29)'],agencia:['Abrir a agência','agencyTab('+agencySections.findIndex(a=>a[1]===o.j)+')'],compra:['Comprar mais','go(21)'],nacional:o.j>=7?['Ver energia','ir80(2,1)']:['Ver indústria','abrirObras88(\'nacional\')']}[o.tipo]
+ const [t,f]={mega:['Ver outras megaobras','abrirObras88(\'mega\')'],espaco:['Próxima missão espacial','ir80(0,1)'],tec:['Próximo projeto','ir80(4)'],rede:['Lançar mais satélites','ir80(0,2)'],empresa:['Negociar outra empresa','go(29)'],agencia:['Abrir a agência','agencyTab('+agencySections.findIndex(a=>a[1]===o.j)+')'],compra:['Comprar mais','go(21)'],producao:['Ver a produção dos estados','launch51(15)'],nacional:o.j>=7?['Ver energia','ir80(2,1)']:['Ver indústria','abrirObras88(\'nacional\')']}[o.tipo]
  return btn(t,f,'gold wide')
 }
 function prontas85(){

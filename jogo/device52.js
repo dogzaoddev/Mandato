@@ -145,7 +145,7 @@ function section52(){
  }
  if(filter===12)return '<section class="seal52"><small>★　'+escapeText(country37())+'　★</small><h2>'+escapeText(s.name)+'</h2>'+date(s.m)+'</section>'+stats52([['Aprovação',approval()+'%','go(5)'],['Congresso',s.a[4]+'%','panel46()'],['Instituições',s.a[6]+'%','trust44()']])+tabs52(['Gabinete','Contas','Registros'])+menu52(12,[[0,1,2,3],[4,5],[6,7,8]][m])
  if(filter===14)return '<div class="maya52"><i>✦</i><h2>Bom trabalho, presidente.</h2><p>'+date(s.m)+' · Pautas prioritárias</p></div>'+btn('Conversar com Maya','chat37(-5)','gold wide')+risks49().slice(0,4).map((r,i)=>btn('<small>0'+(i+1)+'</small><h3>'+escapeText(r.title)+'</h3><p>'+escapeText(r.action)+'</p>Ver orientação ›','advise52('+i+')','card')).join('')
- if(filter===15)return '<small>ATLAS DA REPÚBLICA</small><h2>Brasil por estado</h2>'+tabs52(['Apoio','Emprego','Segurança'])+geo52(['approval','work','crime'][m])+btn('Abrir mapa em tela cheia','go(0)','gold wide')+'<h3>Regiões</h3><div class="grid52">'+areas.map((a,i)=>btn(a,'go(0);flyTo('+i+')')).join('')+'</div>'
+ if(filter===15)return paginaEstados87(m)
 }
 function advise52(i){
  const r=risks49()[i]

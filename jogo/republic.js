@@ -65,7 +65,7 @@ function regional(i){
  const u=republic().regions[i]
  show(u.uf+' · '+u.gov,'<small>Governo de '+(u.ally?'base':'oposição')+' · Prefeitura da capital '+(i===9?'integrada ao DF':u.mayor?'aliada':'opositora')+'</small>'+
  meter('Aprovação',u.pop)+meter('Criminalidade',u.crime)+meter('Saúde',u.health)+meter('Educação',u.edu)+meter('Desemprego',100-u.jobs)+
- '<p>Economia local · '+(u.jobs>=60?'aquecida':u.jobs>=40?'estável':'fraca')+' · '+u.growth+' obras entregues</p>'+resumo84(i)+actions(btn('Localizar ↗','focusRegion('+i+')'),btn(service().works.some(b=>b.i===i)?bLabel(i):'Construir base','buildBase('+i+')'))+
+ '<p>Economia local · '+(u.jobs>=60?'aquecida':u.jobs>=40?'estável':'fraca')+' · '+u.growth+' obras entregues</p>'+resumo84(i)+btn('🌾 Produção e governador','telaEstado87('+i+')','gold wide')+actions(btn('Localizar ↗','focusRegion('+i+')'),btn(service().works.some(b=>b.i===i)?bLabel(i):'Construir base','buildBase('+i+')'))+
  (u.protest?btn('Ouvir manifestantes','listenRegion('+i+')','gold wide'):'')+
  (u.work!=null?'<p>Em obra · '+localWorks[u.work]+'</p>':'<h3>Investir · 3 bi por obra</h3>'+localWorks.map((n,j)=>btn(n+(feitas84(i,'local'+j)?' <small>✓ já tem'+(feitas84(i,'local'+j)>1?' '+feitas84(i,'local'+j):'')+' · ampliar</small>':''),'perguntar84(\'local\','+j+','+i+')','card')).join('')))
 }

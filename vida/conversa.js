@@ -3,6 +3,7 @@ const digitando60=new Map() // conversa -> número da vez
 let vez60=0
 const ABRIR60={orcamento:['go(6)','Orçamento'],leis:['go(1)','Leis'],relacoes:['go(3)','Relações'],guerra:['hub49(1)','Sala de guerra'],instituicoes:['trust44()','Instituições'],estados:['desk(1)','Estados'],conselho:['panel46()','Conselho']}
 function papel60(i){
+ if(gov87(i))return papelGov87(i)
  if(ministro62(i))return papelMinistro(i)
  if(i>=0){
   const c=s.countries[i]
@@ -39,12 +40,13 @@ function chat37(i){
 function decisoes60(i){
  const e=expansion(),p=vida().propostas[i]
  if(muted49(i))return btn('Desbloquear','block49('+i+')')
- let h=(i>=0?cartaoExige64(i):'')+(p?'<div class="acordo60"><small>'+(p.convite?'Convite':'Proposta na mesa')+'</small><b>'+escapeText(p.titulo)+'</b><span>'+escapeText(resumoAcordo(p))+'</span><div>'+btn(p.convite?'Aceitar convite':'Fechar acordo','fechar60('+i+')')+btn('Recusar','largar60('+i+')')+'</div></div>':'')
+ let h=(i>=0?cartaoExige64(i):gov87(i)?cartaoPed87(i):'')+(p?'<div class="acordo60"><small>'+(p.convite?'Convite':'Proposta na mesa')+'</small><b>'+escapeText(p.titulo)+'</b><span>'+escapeText(resumoAcordo(p))+'</span><div>'+btn(p.convite?'Aceitar convite':'Fechar acordo','fechar60('+i+')')+btn('Recusar','largar60('+i+')')+'</div></div>':'')
  let b=creator53(i)?tools53(-60-i):chatTools49(i)
  if(private48(i))b+=info48(i)+controls48(i)
  else if(group46(i))b+=groupButtons46(i)
  else if(i===-5)b+=meetingButtons46()+btn('Ideias de lei','modal.close();go(9)')+btn('Conselho','panel46()')
  else if(business48(i))b+=companyButtons44(firmIndex44(i))
+ else if(gov87(i))b+=s.fora?'':botoesGov87(i)
  else if(ministro62(i))b+=acoesMinistro(i)
  else if(!creator53(i)&&!special49(i)){
   const op=i>=0?['Visita reservada','Pacto científico · 3 bi','Cobrar concessões']:[['Receber ministra'],['Autorizar exercício · 2 bi'],['Aprovar incentivo · 2 bi'],done(6)?['Solicitar mediação']:[]][-i-1]
@@ -59,7 +61,7 @@ function pintarChat(i){
  const q=expansion().threads[i]||[],escreve=digitando60.has(chave60(i))
  el.innerHTML=(q.map((m,k)=>(m.date!==q[k-1]?.date?'<div class="day38">'+escapeText(m.date)+'</div>':'')+'<div class="bubble38 '+(m.mine?'mine38 ':'')+(q[k-1]?.mine===m.mine&&q[k-1]?.date===m.date?'segue60':'')+'">'+(m.voz?'<b class="voz60">'+escapeText(m.voz)+'</b>':'')+escapeText(m.t)+'<small>'+(m.time||'')+(m.mine?' ✓✓':'')+'</small></div>').join('')||'<div class="day38">Mande a primeira mensagem</div>')+(escreve?'<div id="vivo64">'+vivoHTML64(chave60(i))+'</div>':'')+(escreve&&!aoVivo64.get(chave60(i))?.length?'<div class="bubble38 digita60" aria-label="Digitando"><i></i><i></i><i></i></div>':'')+(business48(i)?proposal44(firmIndex44(i)):'')
  $('.choices38').innerHTML=decisoes60(i)
- $('#estado60').textContent=escreve?'digitando…':muted49(i)?'Contato bloqueado':creator53(i)?shows53[-60-i]:special49(i)?role49(i)[1]:private48(i)?people48[index48(i)][1]:ministro62(i)?(pessoa62(i)?'Lealdade '+pessoa62(i).loyalty+'%':'Cargo vago'):group46(i)?'Grupo presidencial':i>=0?opiniao70(i)+' · apoio '+s.countries[i][1]+'%':business48(i)?'Empresa':IA.viva()?'online':'modo reserva'
+ $('#estado60').textContent=escreve?'digitando…':muted49(i)?'Contato bloqueado':gov87(i)?(uf84(ufGov87(i)).ally?'Base do governo':'Oposição')+' · apoio '+uf84(ufGov87(i)).pop+'%':creator53(i)?shows53[-60-i]:special49(i)?role49(i)[1]:private48(i)?people48[index48(i)][1]:ministro62(i)?(pessoa62(i)?'Lealdade '+pessoa62(i).loyalty+'%':'Cargo vago'):group46(i)?'Grupo presidencial':i>=0?opiniao70(i)+' · apoio '+s.countries[i][1]+'%':business48(i)?'Empresa':IA.viva()?'online':'modo reserva'
  el.scrollTop=el.scrollHeight
 }
 const chave60=i=>slot+'#'+i
@@ -86,7 +88,7 @@ async function responder60(i,texto){
  if(!atual()){if(digitando60.get(k)===n)digitando60.delete(k);return}
  const visto=aoVivo64.get(k)?.length>0&&!!r;aoVivo64.delete(k)
  if(r)falas=aplicarChat(i,r,texto)
- if(!falas?.length)falas=(i>=0&&reservaImpor(i)||reservaChat(i,texto)).map(t=>({t}))
+ if(!falas?.length)falas=(reservaGov87(i,texto)||i>=0&&reservaImpor(i)||reservaChat(i,texto)).map(t=>({t}))
  for(const [j,f] of falas.entries()){
   if((!r||j)&&!visto)await new Promise(ok=>setTimeout(ok,Math.min(2600,450+f.t.length*16)))
   if(!atual()){if(digitando60.get(k)===n)digitando60.delete(k);return}
@@ -120,6 +122,7 @@ function aplicarChat(i,r,texto){
  if(i>=0){
   s.countries[i][1]=clamp(s.countries[i][1]+entre(r.apoio,-3,3));s.safety.tension[i]=clamp(tension(i)+entre(r.tensao,-3,3))
  }
+ if(gov87(i))mexePovo87(ufGov87(i),entre(r.humor,-2,2))
  if(ministro62(i)&&pessoa62(i))pessoa62(i).loyalty=clamp(pessoa62(i).loyalty+entre(r.humor,-3,3))
  const pr=limpo(r.promessa,160);if(pr&&!/^(vazio|nada|nenhum)/i.test(pr))semear('Você prometeu a '+who37(i)+': '+pr,4,who37(i).split(' · ')[0])
  if(!private48(i)&&!business48(i)&&!s.fora?.tipo)guardarProposta(i,r.proposta)
@@ -141,6 +144,7 @@ function fechar60(i){
  if(!p)return
  if(!canPay(p.custo))return toast('Faltam recursos no Tesouro.')
  delete vida().propostas[i]
+ if(gov87(i))mexePovo87(ufGov87(i),5,2)
  if(i>=0){vida().acertos=[...(vida().acertos||[]),(p.convite?'Aceitou convite de ':'Fechou com ')+cn(i)+': '+p.titulo].slice(-20);s.countries[i][1]=clamp(s.countries[i][1]+p.apoio);s.safety.tension[i]=clamp(tension(i)+p.tensao);remember37(i,Math.sign(p.apoio)||1,p.titulo)}
  respond((p.convite?'Convite aceito · ':'Acordo · ')+p.titulo,[-p.custo,p.trabalhadores,p.empresarios,0,0,p.congresso,0,0,0],{text:(p.convite?'O presidente aceitou um convite de ':'O governo fechou um acordo com ')+who37(i)+': '+p.titulo+'.'})
  vida().memoria[i]=['Fechamos em '+date(s.m)+': '+p.titulo,...(vida().memoria[i]||[])].slice(0,12)

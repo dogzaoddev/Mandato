@@ -106,7 +106,7 @@ function filtrarAviso(i,t){
  if(!(q.length>1&&!q.at(-1).mine&&!q.at(-2).mine)&&q.at(-1)?.t!==t)note37(i,t)
  return false
 }
-const contatosQuietos=()=>Object.keys(expansion().threads).map(Number).filter(i=>i>-10||ministro62(i)).filter(esperando67).slice(0,12).map(who37).join('; ')
+const contatosQuietos=()=>Object.keys(expansion().threads).map(Number).filter(i=>i>-10||ministro62(i)||gov87(i)).filter(esperando67).slice(0,12).map(who37).join('; ')
 const maxFalas=()=>4
 function lerTudo67(){const e=expansion();e.unread=0;e.badges={};$('#alert44')?.remove();persist();phoneList();toast('Tudo marcado como lido.')}
 // Uma pessoa, um assunto, algumas mensagens seguidas com tempo de digitar. Se o jogador responder no meio, ela para.

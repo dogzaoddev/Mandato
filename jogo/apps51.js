@@ -25,7 +25,7 @@ const apps51=[
   ['Mundo Vivo','go(22)'],['Diplomacia e pactos','panel46(3)'],['Viagem de Estado','telaViagem()'],['Encontros presidenciais','go(18)'],['Potências mundiais','hub37(7)'],['Mapa mundial','go(0);flyTo(9)']
  ]],
  ['Maya','#974877','M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9Z',()=>chat37(-5)],
- ['Mapa','#237f68',icons[0],()=>go(0)],
+ ['Estados','#237f68',icons[0],()=>go(0)],
  ['Cúpula','#12243f','M12 3A9 9 0 1 0 12 21A9 9 0 1 0 12 3M3.5 9H20.5M3.5 15H20.5M12 3C8 8 8 16 12 21C16 16 16 8 12 3',()=>telaCupula()],
  ['Império','#7a4b12','M3 18H21M4 18L3 7L8 11L12 4L16 11L21 7L20 18',()=>telaImperio()]
 ]
@@ -37,7 +37,7 @@ function launcher51(){
 }
 const extras51=[...departments.map((n,i)=>[agencyName(i)+' · '+n,i===7?'go(14)':'agencyTab('+agencySections.findIndex(a=>a[1]===i)+')',i===7?18:5]),
  ['Bastidores','backstage48()',0],['Empresas','go(29)',7],['Segurança e prisões','go(19)',10],['Organograma · ministros e diretores','go(11)',6],['Assessor de leis','go(9)',12],['Formação profissional','go(33)',7],['Mudar governo','go(5)',12],
- ['Agentes e missões','ir80(1)',8],['Dossiês e informes','ir80(1,1)',8],['Contraespionagem','ir80(1,2)',8],['Sentinela e órbitas ao vivo','ir80(0)',9],['Lua, Marte e estação orbital','ir80(0,1)',9],['Internet por satélite · Rede Cruzeiro','ir80(0,2)',9],
+ ['Produção dos estados','launch51(15)',15],['Pedidos dos governadores','launch51(15);choose52(\'mode\',1)',15],['Agentes e missões','ir80(1)',8],['Dossiês e informes','ir80(1,1)',8],['Contraespionagem','ir80(1,2)',8],['Sentinela e órbitas ao vivo','ir80(0)',9],['Lua, Marte e estação orbital','ir80(0,1)',9],['Internet por satélite · Rede Cruzeiro','ir80(0,2)',9],
  ['Programa nuclear','ir80(2)',18],['Energia nuclear civil','ir80(2,1)',18],['Votações e sanções coletivas','ir80(3)',19],['Corrida tecnológica','ir80(4)',20],
  ['Live do presidente','ir80(6)',22],['Coletiva de imprensa','ir80(6,1);pressRoom()',22],['Pronunciamento','ir80(6,1);speech()',22],['Pesquisa de opinião','ir80(6,2)',22],['Nome e bandeira do país','ir80(7)',23]]
 function find51(input){

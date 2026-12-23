@@ -27,7 +27,7 @@ const sede80=i=>btn('Verba e sede · '+agencyName(i),'agencyTab('+agencySections
 function pastas80(){
  const e=phoneState()
  return PASTAS80.map(([nome,l])=>'<section class="pasta80"><h3>'+nome+'</h3><div class="apps38">'+l.map(j=>{
-  const a=apps51[j],n=j===0?e.unread:j===1?s.unread:j===16?novas68():j===17?imperio74().rebeldes.length:j===8?Number(!!state49().intruder):j===11?vida().prontasNovas||0:0
+  const a=apps51[j],n=j===0?e.unread:j===1?s.unread:j===16?novas68():j===17?imperio74().rebeldes.length:j===8?Number(!!state49().intruder):j===11?vida().prontasNovas||0:j===15?eco87().ped.length:0
   return btn(appIcon51(a)+(n?'<em>'+n+'</em>':'')+'<span>'+a[0]+'</span>','launch51('+j+')','app51')
  }).join('')+'</div></section>').join('')
 }

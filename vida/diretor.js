@@ -42,7 +42,7 @@ function retrato(){
   aliados:neighbors.map((_,i)=>i).filter(allied).slice(0,8).map(cn),
   estado_mais_critico:(u=>({uf:u.uf,apoio:u.pop,saude:u.health,educacao:u.edu,emprego:u.jobs}))(r.regions.reduce((a,b)=>a.pop<b.pop?a:b)),
   objetivo_do_jogador:objetivo()&&objetivo().id!=='livre'?{nome:objetivo().nome,enredo:objetivo().enredo,capitulo_atual:objetivo().capitulos?.[objetivo().cap||0],metas:objetivo().metas.map(metaTexto),avanco_pct:avancoGeral(objetivo())}:'jogo livre',
-  imperio_do_brasil:retratoImperio74(),
+  imperio_do_brasil:retratoImperio74(),estados_brasileiros:retratoEstados87(),
   promessas:socialState().promises.filter(p=>!p.result).slice(0,3).map(p=>p.label),
   historia_recente:semRombo(vida().fatos.slice(0,18)).slice(0,14),rumo:falaDeRombo(vida().rumo)?'':vida().rumo}
 }
@@ -86,7 +86,7 @@ Responda só com JSON neste formato. Omita listas vazias.
 "comentarios":[{"id":0,"nome":"","bio":"","grupo":"","texto":"em uma publicação recente da lista"}],
 "paises":[{"pais":"código de 3 letras","apoio":-6,"tensao":6,"acao":"o que esse governo fez ou decidiu, em 1 frase","fala":"o que o líder publica na Cúpula, a rede só de governos: 1 a 3 frases, voz própria"}],
 "apoio_interno":{"Trabalhadores":0,"Empresários":0,"Estudantes":0,"Forças de segurança":0,"Congresso":0,"Instituições democráticas":0},
-"mensagens":[{"contato":"maya|casa_civil|comando|empresarios|abin|nome exato de um ministro|código do país","textos":["3 ou 4 mensagens curtas em sequência, todas do mesmo assunto"],"proposta":{"titulo":"só se houver oferta concreta","custo_bi":0,"apoio":0,"tensao":0}}],
+"mensagens":[{"contato":"maya|casa_civil|comando|empresarios|abin|nome exato de um ministro ou governador citado|código do país","textos":["3 ou 4 mensagens curtas em sequência, todas do mesmo assunto"],"proposta":{"titulo":"só se houver oferta concreta","custo_bi":0,"apoio":0,"tensao":0}}],
 "ministros":[{"nome":"nome exato da lista","acao":"vazou|demissao|conspirou|brigou|apoiou","com":"rival, se brigou","texto":"o que ele fez, 1 frase"}],
 "guardar":[{"texto":"promessa, dívida, humilhação ou segredo que deve voltar no futuro, 1 frase","quem":"","meses":6}],
 "manchete":{"titulo":"","texto":""},
