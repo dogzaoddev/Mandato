@@ -61,7 +61,7 @@ function agencyLinks51(i){
   [['IA e corrida tecnológica','hub49(4)'],['Indústria nacional','go(13)']],
   [['Hospitais e obras','go(12)'],['Saúde nos estados','desk(1)']],
   [['Programa espacial','go(15)'],['Satélites · AEB e ABIN','go(25)']],
-  [['ABIN · Exterior e espiões','go(20)'],['Central de inteligência','hub49(3)'],['Contraespionagem','desk(3)']]
+  [['ABIN · Exterior e espiões','go(20)'],['O que os países querem','telaPlanos()'],['Central de inteligência','hub49(3)'],['Contraespionagem','desk(3)']]
  ]
  return '<div class="links51">'+links[i].map(([n,fn])=>btn(n,fn,'worldLink')).join('')+btn('Equipe · '+(escapeText(s.dev.staff['d'+i]?.name||'Diretoria')),'go(11);focusTeam51('+i+')','link')+'</div>'
 }

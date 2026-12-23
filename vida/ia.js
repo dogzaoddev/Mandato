@@ -22,22 +22,34 @@ const IA=(()=>{
   if(r.truncated)throw {code:'formato'}
   return r.text
  }
- async function gemini(pedido,signal,chave=cfg.chave){
-  const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(cfg.modelo||PADRAO)+':generateContent',{
+ async function gemini(pedido,signal,chave=cfg.chave,aoVivo){
+  const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(cfg.modelo||PADRAO)+(aoVivo?':streamGenerateContent?alt=sse':':generateContent'),{
    method:'POST',signal,referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json','x-goog-api-key':chave},
    body:JSON.stringify({contents:[{role:'user',parts:[{text:pedido}]}],generationConfig:{responseMimeType:'application/json',maxOutputTokens:8192,temperature:1}})})
   if(!r.ok)throw {code:r.status===429?'rate_limited':[400,401,403].includes(r.status)?'not_granted':r.status===404?'modelo':'servico'}
-  const d=await r.json()
-  return (d.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('')
+  const partes=d=>(d?.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('')
+  if(!aoVivo||!r.body)return partes(await r.json())
+  const leitor=r.body.getReader(),dec=new TextDecoder();let resto='',texto='',bruto=''
+  const linha=l=>{if(!l.startsWith('data:'))return;try{texto+=partes(JSON.parse(l.slice(5)))}catch{}}
+  for(;;){
+   const {done,value}=await leitor.read()
+   const t=done?dec.decode():dec.decode(value,{stream:true});bruto+=t;resto+=t
+   const ls=resto.split(/\r?\n/);resto=done?'':ls.pop();ls.forEach(linha)
+   if(texto)try{aoVivo(texto)}catch{}
+   if(done)break
+  }
+  // Alguns intermediários devolvem a resposta inteira de uma vez.
+  if(!texto)try{texto=partes([].concat(JSON.parse(bruto))[0])}catch{}
+  return texto
  }
- async function json(pedido,limite=30000){
+ async function json(pedido,limite=30000,aoVivo){
   if(!viva())throw {code:'desligada'}
   pedido=tratar(pedido)+tratoIA()+(s?.vida?tratoFora():'')
   const c=new AbortController()
   let relogio
   const tempo=new Promise((_,nao)=>relogio=setTimeout(()=>{nao({code:'demora'});c.abort()},limite))
   try{
-   const texto=await Promise.race([noClaude?claude(pedido,c.signal):gemini(pedido,c.signal),tempo])
+   const texto=await Promise.race([noClaude?claude(pedido,c.signal):gemini(pedido,c.signal,cfg.chave,aoVivo&&(t=>{if(!c.signal.aborted)aoVivo(t)})),tempo])
    const r=extrair(texto)
    falhas=0;hoje++
    return r
@@ -88,4 +100,13 @@ function telaIA(aviso=''){
   try{await IA.conectarGemini(chave,$('#modelo60').value.trim());if(f.isConnected)telaIA('Gemini conectado. O mundo já está vivo.')}
   catch(e){if(f.isConnected)telaIA(({not_granted:'O Google recusou a chave. Confira se ela está ativa e sem restrições de site.',rate_limited:'A cota da chave acabou por agora.',modelo:'Esse modelo não existe ou não está liberado para a tua chave.'})[e.code]||'Não consegui falar com o Google. Tente de novo.')}
  }
+}
+
+// Lê o que já chegou de uma resposta em JSON ainda pela metade.
+const solto64=x=>{x=x.replace(/\\(u[0-9a-fA-F]{0,3})?$/,'');try{return JSON.parse('"'+x+'"')}catch{return ''}}
+const campoAoVivo=(t,campo)=>{const m=t.match(new RegExp('"'+campo+'"\\s*:\\s*"((?:[^"\\\\]|\\\\.)*\\\\?)'));return m?limpo(solto64(m[1]),900):''}
+function falasAoVivo(t){
+ const falas=[];let voz=''
+ for(const [,k,v] of t.matchAll(/"(voz|texto)"\s*:\s*"((?:[^"\\]|\\.)*\\?)/g)){const x=limpo(solto64(v),480);if(k==='voz')voz=x;else{if(x)falas.push({voz,t:x});voz=''}}
+ return falas.slice(0,4)
 }

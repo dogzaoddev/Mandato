@@ -87,7 +87,7 @@ RESULTADO: ${r==='vitoria'?'cumpriu o objetivo':r==='derrota'?'não cumpriu o ob
 OBJETIVO: ${JSON.stringify(o?{nome:o.nome,enredo:o.enredo||'',capitulos:o.capitulos||[]}:'jogo livre')}
 FATOS EM ORDEM INVERSA: ${JSON.stringify(vida().fatos.slice(0,45))}
 ESTADO FINAL: ${JSON.stringify(retrato())}
-Conte a história deste governo pelo que realmente aconteceu, com nomes e viradas, sem bajular e sem lição de moral. Responda só com JSON: {"titulo":"como ficou conhecido","texto":"3 parágrafos curtos","marcos":["4 a 6 momentos decisivos"],"povo":"o que o povo dizia, em 1 frase","mundo":"como os outros países lembram, em 1 ou 2 frases","frase":"frase final de livro de história"}`,60000)
+Conte a história deste governo pelo que realmente aconteceu, com nomes e viradas, sem bajular e sem lição de moral. Responda só com JSON: {"titulo":"como ficou conhecido","texto":"3 parágrafos curtos","marcos":["4 a 6 momentos decisivos"],"povo":"o que o povo dizia, em 1 frase","mundo":"como os outros países lembram, em 1 ou 2 frases","frase":"frase final de livro de história"}`,60000,t=>{const p=marca.querySelector('p'),x=campoAoVivo(t,'texto');if(p&&x)p.textContent=x})
   if(limpo(x.texto,20))l={titulo:limpo(x.titulo,90),texto:limpar61(x.texto,1800),marcos:(Array.isArray(x.marcos)?x.marcos:[]).map(t=>limpo(t,180)).filter(Boolean).slice(0,6),povo:limpo(x.povo,200),mundo:limpo(x.mundo,320),frase:limpo(x.frase,200)}
  }catch{}
  if(s!==jogo||!marca.isConnected||!modal.open)return
@@ -156,7 +156,7 @@ function vencerPrazos(){
 }
 function fimDoMes(){
  if(!s.vida)return
- vencerPrazos();conferirObjetivo();brotar();foraMes()
+ vencerPrazos();conferirObjetivo();brotar();planosMes64();foraMes()
 }
 // ---------- tempo com o celular aberto ----------
 let meio61=0

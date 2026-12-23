@@ -30,6 +30,7 @@ Para testar no computador: `python3 -m http.server 3000` e abra http://localhost
 - `vida/salvar.js` salva no navegador e em arquivo, e cuida do login, dos perfis e da cópia no Supabase. A chave que aparece nele é pública por natureza: quem protege os dados são as regras do banco (RLS), que só entregam a cada login o que é dele.
 - `vida/dificuldade.js` tem os quatro modos de jogo.
 - `vida/guerra.js` conduz a guerra por ordens. O jogo calcula, a IA narra e comanda o inimigo.
+- `vida/planos.js` dá um plano secreto a cada governo estrangeiro: pactos, exigências, ultimatos e ataques.
 - `vida/equipe.js` dá ambição, segredo e rivalidade aos ministros.
 - `vida/memoria.js` guarda a memória longa e o que volta para cobrar.
 - `vida/queda.js` tem a oposição, o exílio e a volta ao poder.
@@ -44,3 +45,7 @@ Mapas do Natural Earth, em domínio público. Textura do mapa inicial da coleç�
 A versão anterior (v58, com servidor Python) está guardada na branch `versao-antiga`.
 
 Ao publicar mudanças, aumente juntos o número `?v=` no `index.html`, o `v` do `versao.json` e o nome do cache no `sw.js`. O botão **Atualizar jogo** usa esse número.
+
+## Como editar
+
+Edite os arquivos de `jogo/`, `vida/` e `estilo/`. A lista deles fica em `dev.html`, que abre o jogo sem juntar nada. Depois rode `npm i esbuild && node montar.mjs`: ele gera `index.html`, `jogo/pronto.js` e `estilo/pronto.css`, que são o que o site usa. A cada versão, troque o número em `dev.html`, `sw.js` e `versao.json`.

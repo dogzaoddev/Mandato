@@ -227,7 +227,7 @@ function peaceTalk(){
  const limit=limitePaz62()
  show('Mesa de paz · '+cn(w.i),meter('Controle brasileiro',w.control)+
  '<p>O cessar-fogo devolve as áreas ocupadas nesta guerra. A rendição brasileira também reduz o apoio interno em 8 pontos. Todo acordo inclui três meses de trégua.</p>'+
- peaceOptions.map((t,k)=>k===1&&(w.control<limit||w.control<=w.start)?'<p>Cessão disponível com avanço e controle de '+limit+'%.</p>':k===2&&w.control<100?'<p>Rendição adversária disponível com 100%.</p>':btn(t,'reviewPeace('+k+')','card')).join('')+btn('Retomar negociação depois','warRoom()','link'))
+ peaceOptions.map((t,k)=>k===0&&presoNaMesa64()?'<p>'+cn(w.i)+' só aceita cessar-fogo depois que um emissário for recebido ou a invasão cair para 25%.</p>':k===1&&(w.control<limit||w.control<=w.start)?'<p>Cessão disponível com avanço e controle de '+limit+'%.</p>':k===2&&w.control<100?'<p>Rendição adversária disponível com 100%.</p>':btn(t,'reviewPeace('+k+')','card')).join('')+btn('Retomar negociação depois','warRoom()','link'))
 }
 function settlement(k,w){
  return k===2?100:k===1?w.start+Math.ceil((w.control-w.start)/2):w.start
@@ -238,7 +238,7 @@ function reviewPeace(k){
 }
 function endCampaign(k){
  const d=defense(),w=d.war
- if(!w||k===2&&w.control<100||k===1&&(w.control<=w.start||w.control<limitePaz62()))return
+ if(!w||k===0&&presoNaMesa64()||k===2&&w.control<100||k===1&&(w.control<=w.start||w.control<limitePaz62()))return
  const i=w.i
  d.land[i]=settlement(k,w);d.truce[i]=s.m+3
  if(annexed(i)){
@@ -314,5 +314,5 @@ function occupationArt(){
 }
 function campaignBanner(){
  const w=defense().war
- return '<div class="liveStrip" style="--phase:#cc463e"><button class="focusFront" onclick="forcesMap('+w.i+')"><span class="phase">BRASIL · '+w.control+'% DE CONTROLE</span><strong>'+cn(w.i)+' · '+men(strength(w.i))+' militares</strong><small>'+w.last+'</small></button><div>'+btn('Comando','warRoom()','frontInfo')+btn('Paz','peaceTalk()','nextFront')+'</div></div>'
+ return '<div class="liveStrip" style="--phase:#cc463e"><button class="focusFront" onclick="forcesMap('+w.i+')"><span class="phase">'+(w.invasao>0?'INVASÃO DO BRASIL · '+w.invasao+'%':'BRASIL · '+w.control+'% DE CONTROLE')+'</span><strong>'+cn(w.i)+' · '+men(strength(w.i))+' militares</strong><small>'+w.last+'</small></button><div>'+btn('Comando','warRoom()','frontInfo')+btn('Paz','peaceTalk()','nextFront')+'</div></div>'
 }

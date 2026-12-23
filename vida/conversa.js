@@ -6,7 +6,7 @@ function papel60(i){
  if(ministro62(i))return papelMinistro(i)
  if(i>=0){
   const c=s.countries[i]
-  return {quem:who37(i),papel:'Chefe de governo de '+cn(i)+'. Perfil '+profiles46[profile46(i)]+'. Defende os interesses do próprio país, pode discordar, negociar duro, ironizar, desconfiar ou mudar de assunto. Escreve em português, às vezes solta uma palavra do próprio idioma.',dados:{apoio_ao_brasil:c[1],tensao:tension(i),aliado:allied(i),embargo:blocked(i),em_guerra_com_o_brasil:enemy(i),pib_pct:c[0],lembrancas:expansion().mem[i]?.events.slice(0,6)}}
+  return {quem:who37(i),papel:'Chefe de governo de '+cn(i)+'. Perfil '+profiles46[profile46(i)]+'. Defende os interesses do próprio país, pode discordar, negociar duro, ironizar, desconfiar ou mudar de assunto. Escreve em português, às vezes solta uma palavra do próprio idioma.'+planoDe64(i),dados:{apoio_ao_brasil:c[1],tensao:tension(i),aliado:allied(i),embargo:blocked(i),em_guerra_com_o_brasil:enemy(i),pib_pct:c[0],lembrancas:expansion().mem[i]?.events.slice(0,6)}}
  }
  if(creator53(i)){const k=-60-i;return {quem:who37(i),papel:bio53(voices53[k])+'. Influenciador que vive de audiência, quer furo e entrevista, e pode publicar trechos da conversa.'}}
  if(private48(i)){const p=people48[index48(i)],b=backstage();return {quem:p[0],papel:p[1]+(i===-34?'. Advogada do presidente, direta e prudente. Nunca ajuda a esconder crime.':'. Lobista de bastidor, simpático e escorregadio. Tenta obter vantagem para si. Nunca ensina como cometer crime. Só o botão do jogo fecha acordo.'),dados:i===-34?wallet48():contact48(b.offer)===i?{oferta_em_aberto:p[4]}:null}}
@@ -39,7 +39,7 @@ function chat37(i){
 function decisoes60(i){
  const e=expansion(),p=vida().propostas[i]
  if(muted49(i))return btn('Desbloquear','block49('+i+')')
- let h=p?'<div class="acordo60"><small>Proposta na mesa</small><b>'+escapeText(p.titulo)+'</b><span>'+escapeText(resumoAcordo(p))+'</span><div>'+btn('Fechar acordo','fechar60('+i+')')+btn('Recusar','largar60('+i+')')+'</div></div>':''
+ let h=(i>=0?cartaoExige64(i):'')+(p?'<div class="acordo60"><small>Proposta na mesa</small><b>'+escapeText(p.titulo)+'</b><span>'+escapeText(resumoAcordo(p))+'</span><div>'+btn('Fechar acordo','fechar60('+i+')')+btn('Recusar','largar60('+i+')')+'</div></div>':'')
  let b=creator53(i)?tools53(-60-i):chatTools49(i)
  if(private48(i))b+=info48(i)+controls48(i)
  else if(group46(i))b+=groupButtons46(i)
@@ -57,7 +57,7 @@ function pintarChat(i){
  const el=$('#history38')
  if(!el||el.dataset.contact!==String(i))return
  const q=expansion().threads[i]||[],escreve=digitando60.has(chave60(i))
- el.innerHTML=(q.map((m,k)=>(m.date!==q[k-1]?.date?'<div class="day38">'+escapeText(m.date)+'</div>':'')+'<div class="bubble38 '+(m.mine?'mine38 ':'')+(q[k-1]?.mine===m.mine&&q[k-1]?.date===m.date?'segue60':'')+'">'+(m.voz?'<b class="voz60">'+escapeText(m.voz)+'</b>':'')+escapeText(m.t)+'<small>'+(m.time||'')+(m.mine?' ✓✓':'')+'</small></div>').join('')||'<div class="day38">Mande a primeira mensagem</div>')+(escreve?'<div class="bubble38 digita60" aria-label="Digitando"><i></i><i></i><i></i></div>':'')+(business48(i)?proposal44(firmIndex44(i)):'')
+ el.innerHTML=(q.map((m,k)=>(m.date!==q[k-1]?.date?'<div class="day38">'+escapeText(m.date)+'</div>':'')+'<div class="bubble38 '+(m.mine?'mine38 ':'')+(q[k-1]?.mine===m.mine&&q[k-1]?.date===m.date?'segue60':'')+'">'+(m.voz?'<b class="voz60">'+escapeText(m.voz)+'</b>':'')+escapeText(m.t)+'<small>'+(m.time||'')+(m.mine?' ✓✓':'')+'</small></div>').join('')||'<div class="day38">Mande a primeira mensagem</div>')+(escreve?'<div id="vivo64">'+vivoHTML64(chave60(i))+'</div>':'')+(escreve&&!aoVivo64.get(chave60(i))?.length?'<div class="bubble38 digita60" aria-label="Digitando"><i></i><i></i><i></i></div>':'')+(business48(i)?proposal44(firmIndex44(i)):'')
  $('.choices38').innerHTML=decisoes60(i)
  $('#estado60').textContent=escreve?'digitando…':muted49(i)?'Contato bloqueado':creator53(i)?shows53[-60-i]:special49(i)?role49(i)[1]:private48(i)?people48[index48(i)][1]:ministro62(i)?(pessoa62(i)?'Lealdade '+pessoa62(i).loyalty+'%':'Cargo vago'):group46(i)?'Grupo presidencial':i>=0?'Apoio '+s.countries[i][1]+'% · Tensão '+tension(i)+'%':business48(i)?'Empresa':IA.viva()?'online':'modo reserva'
  el.scrollTop=el.scrollHeight
@@ -82,12 +82,13 @@ async function responder60(i,texto){
  digitando60.set(k,n);persist();pintarChat(i)
  const atual=()=>s===jogo&&digitando60.get(k)===n&&!muted49(i)
  let falas,r=null
- if(IA.viva())try{r=await IA.json(pedidoChat(i),40000)}catch{}
+ if(IA.viva())try{r=await IA.json(pedidoChat(i),40000,t=>{if(atual()){aoVivo64.set(k,falasAoVivo(t));pintarVivo64(i)}})}catch{}
  if(!atual()){if(digitando60.get(k)===n)digitando60.delete(k);return}
+ const visto=aoVivo64.get(k)?.length>0&&!!r;aoVivo64.delete(k)
  if(r)falas=aplicarChat(i,r,texto)
  if(!falas?.length)falas=reservaChat(i,texto).map(t=>({t}))
  for(const [j,f] of falas.entries()){
-  if(!r||j)await new Promise(ok=>setTimeout(ok,Math.min(2600,450+f.t.length*16)))
+  if((!r||j)&&!visto)await new Promise(ok=>setTimeout(ok,Math.min(2600,450+f.t.length*16)))
   if(!atual()){if(digitando60.get(k)===n)digitando60.delete(k);return}
   if(j===falas.length-1)digitando60.delete(k)
   receber(i,f.t,j===0)
@@ -150,4 +151,20 @@ function largar60(i){
  const p=vida().propostas[i]
  if(!p)return
  delete vida().propostas[i];note37(i,'Não vou aceitar essa proposta: '+p.titulo+'.',true);responder60(i,'Não vou aceitar essa proposta')
+}
+
+// Mostra a resposta enquanto a IA escreve. Só a bolha nova é redesenhada.
+const aoVivo64=new Map()
+const vivoHTML64=k=>(aoVivo64.get(k)||[]).map(f=>'<div class="bubble38 vivo64">'+(f.voz?'<b class="voz60">'+escapeText(f.voz)+'</b>':'')+escapeText(f.t)+'</div>').join('')
+let pintura64=0
+function pintarVivo64(i){
+ if(pintura64)return
+ pintura64=setTimeout(()=>{
+  pintura64=0
+  const h=$('#history38'),v=$('#vivo64'),x=vivoHTML64(chave60(i))
+  if(!h||!v||!x||h.dataset.contact!==String(i))return
+  const fim=h.scrollHeight-h.scrollTop-h.clientHeight<90
+  v.innerHTML=x;h.querySelector('.digita60')?.remove()
+  if(fim)h.scrollTop=h.scrollHeight
+ },70)
 }

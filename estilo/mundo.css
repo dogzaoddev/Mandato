@@ -22,3 +22,7 @@
 .queda62>p:first-child{font:400 18px/1.5 Georgia,serif}
 #welcome .gold.wide+h3{margin-top:22px}
 dialog button.wide+h3{margin-top:22px}
+.exige64{border-color:#d98a3c!important;text-align:left}.ultimato64{border-color:#b2382f!important}.contra64{border-color:#b2382f88}
+.invasao64 progress{accent-color:#c8442f}.invasao64{font-size:14px;margin-top:8px}
+.vivo64::after{content:'';display:inline-block;width:7px;height:7px;margin-left:5px;border-radius:50%;background:currentColor;opacity:.45;animation:pisca64 1s infinite alternate}@keyframes pisca64{to{opacity:.1}}
+.invasao64 progress::-webkit-progress-value{background:#d2533c!important}.invasao64 progress::-moz-progress-bar{background:#d2533c}

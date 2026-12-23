@@ -1,3 +1,2 @@
-.env*
-*.key
-*.zip
+node_modules/
+package*.json

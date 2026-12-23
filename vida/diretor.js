@@ -72,6 +72,7 @@ ESTADO DO JOGO:
 ${JSON.stringify(retrato())}
 MINISTROS E DIRETORES (cada um com vontade própria): ${JSON.stringify(retratoEquipe())}
 LEMBRANÇAS ANTIGAS LIGADAS AO QUE ACONTECEU: ${JSON.stringify(lembrar62(ev.map(e=>e.t).join(' ')+' '+vida().rumo,6))}
+PLANOS SECRETOS DE OUTROS GOVERNOS (as reações combinam com eles, sem revelar o plano): ${JSON.stringify(planosIA64())}
 PUBLICAÇÕES RECENTES NA REDE SOCIAL "PULSO":
 ${JSON.stringify(posts)}
 PERSONAGENS QUE JÁ EXISTEM (reaproveite alguns, crie outros): ${authors.filter((a,i)=>i!==12&&(i<12||i>=BASE_AUTORES)).slice(-26).map(a=>a[0]+' ('+a[1]+')').join('; ')}
@@ -175,7 +176,7 @@ Quantidade: ${rates44[pace44()][5]===1?'1 post':rates44[pace44()][5]-1+' a '+rat
  return {notar,pensar,
   remarcar(){const [,a,b,c,d]=rates44[pace44()];s.next44=Date.now()+sorteio44(a,b);proximaFala=Date.now()+sorteio44(c,d)},
   avisar(i,t){avisos.push({contato:who37(i),aviso:limpo(t,260)});avisos=avisos.slice(-4)},
-  comecar(){clearInterval(relogio);proximaReserva=Date.now()+4000;forte=forte||Date.now();relogio=setInterval(passo,1000)},
+  comecar(){clearInterval(relogio);setTimeout(planejar64,9000);proximaReserva=Date.now()+4000;forte=forte||Date.now();relogio=setInterval(passo,1000)},
   parar(){clearInterval(relogio);eventos=[];avisos=[];forte=0;ultima=0},
   pensando:()=>ocupado}
 })()
