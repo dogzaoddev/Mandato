@@ -21,7 +21,7 @@ function torcida68(p){
  p.cr=livres.filter(k=>!p.ap.includes(k)&&(hostil?allied(k)||s.countries[k][1]>74:e?.contra&&allied(k))).sort(()=>Math.random()-.5).slice(0,4)
 }
 function publicar68(i,t,a=0,n=0,acao=''){
- const v=vida(),l=cupula(),igual=(x,y)=>normalize(x||'')===normalize(y||''),p={id:++v.serie68,i,t,m:date(s.m),h:Date.now(),a,n,r:[],ap:[],cr:[]}
+ const v=vida(),l=cupula(),igual=(x,y)=>normalize(x||'')===normalize(y||''),p={id:v.serie68=(v.serie68||0)+1,i,t,m:date(s.m),h:Date.now(),a,n,r:[],ap:[],cr:[]}
  if(acao){
   p.q=acao;p.tipo=tipo68(acao);if(igual(acao,t))p.t=''
   // A ação já tinha entrado sozinha: agora ela ganha a fala do líder.

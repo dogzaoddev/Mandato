@@ -208,17 +208,15 @@ function map(){
 }
 const CAMADAS61=['Relações com o Brasil','PIB regional','Apoio externo','Obras públicas','Bases e agências','Segurança',...worldLayers,'Aprovação por estado','Tropas']
 function ferramentas61(){
- const novas=posts68().filter(p=>!p.lida&&!p.mundo),fora=novas[0]
  const n=republic().news[0],alerta=expansion().alert&&!expansion().alert.help?expansion().alert:null,obj=typeof linhaObjetivo==='function'?linhaObjetivo():''
  const linha=defense().war?btn('<b>Guerra</b> Brasil × '+escapeText(cn(defense().war.i)),'forceDetail('+defense().war.i+')'):
-  fora?btn('<span><b>'+escapeText(fora.i<0?'Responderam ao Brasil':cn(fora.i))+'</b>'+(novas.length>1?' e mais '+(novas.length-1):'')+' na Cúpula</span><span class="trecho68">'+escapeText(fora.t||fora.q)+'</span><em>Ler ›</em>','telaCupula('+fora.id+')','cupulaMapa68'):
   alerta?btn('<b>Alerta</b> '+weather37[alerta.i][0],'hub37(6)'):obj||btn('<b>Agora</b> '+(n?escapeText(n.title):'Central da República'),'desk()')
  return (previousView?'<button class="volta61" onclick="leaveFocus()">‹ Voltar</button>':'')+
  '<div class="lado61"><button class="cell40" aria-label="Abrir celular" onclick="phoneHome()"><svg width="20" height="24" viewBox="0 0 20 25" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="1" width="14" height="23" rx="3"/><path d="M8 20h4"/></svg>'+(expansion().unread?'<em>'+Math.min(99,expansion().unread)+'</em>':'')+'</button>'+
  '<button aria-label="'+(Globo61.ligado?'Voltar ao mapa plano':'Ver o globo')+'" aria-pressed="'+Globo61.ligado+'" class="'+(Globo61.ligado?'on61':'')+'" onclick="Globo61.alternar()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12H21M12 3Q5 12 12 21Q19 12 12 3"/></svg></button>'+
  '<button aria-label="Centralizar no Brasil" onclick="centralizar61()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="6"/><path d="M12 2V6M12 18V22M2 12H6M18 12H22"/></svg></button></div>'+
- '<div class="gaveta61 '+(gaveta61?'aberta61':'')+'"><button class="puxa61" aria-label="'+(gaveta61?'Fechar':'Abrir')+' opções do mapa" aria-expanded="'+gaveta61+'" onclick="gaveta61=!gaveta61;map()"><i></i></button><div class="linha61">'+linha+'</div>'+
- '<div class="extra61"><label>O que o mapa mostra<select aria-label="Camada do mapa" onchange="trocarCamada61(+this.value)">'+CAMADAS61.map((n,i)=>'<option value="'+i+'" '+(layer===i?'selected':'')+'>'+n+'</option>').join('')+'</select></label><label>Região'+regionMenu()+'</label>'+legend44()+
+ '<div class="gaveta61 '+(gaveta61?'aberta61':'')+'"><button class="puxa61" aria-label="'+(gaveta61?'Fechar':'Abrir')+' opções do mapa" aria-expanded="'+gaveta61+'" onclick="gaveta61=!gaveta61;map()"><i></i><span>Informações do mapa <b>'+(gaveta61?'⌄':'⌃')+'</b></span></button>'+
+ '<div class="extra61"><div class="linha61">'+linha+'</div><label>O que o mapa mostra<select aria-label="Camada do mapa" onchange="trocarCamada61(+this.value)">'+CAMADAS61.map((n,i)=>'<option value="'+i+'" '+(layer===i?'selected':'')+'>'+n+'</option>').join('')+'</select></label><label>Região'+regionMenu()+'</label>'+legend44()+
  '<div class="par61"><button class="time43" aria-label="Horário e iluminação do mapa" onclick="clockMap43()"></button>'+(reduced.matches?'':btn(motion?'Pausar animação':'Animar mapa','toggleMotion()'))+btn('Países','tradeDirectory()')+btn(joint()?'Ação conjunta':'Polícia','go(19)')+'</div>'+(layer===14?troopSummary():newsBar())+'<div id="worldNews">'+mapTicker()+'</div></div>'+
  '<div class="acoes61">'+btn('＋ Criar lei','createLaw()','gold')+btn('Avançar mês ›','advance()')+'</div></div>'
 }
