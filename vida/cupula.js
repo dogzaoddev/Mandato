@@ -34,7 +34,8 @@ function publicar68(i,t,a=0,n=0,acao=''){
 }
 const eu68=()=>s.fora?.tipo?{nome:s.fora.nome,pais:'Ex-'+(s.fora.titulo||'presidente').toLowerCase(),cod:'EX'}:{nome:tituloDe(s)+' '+s.name,pais:country37(),cod:'BRA'}
 const quem68=i=>i<0?eu68():{nome:who37(i).split(' · ')[0],pais:cn(i),cod:neighbors[i][0]}
-const selo68=(i,c='')=>'<span class="selo68 '+c+'" style="--c:'+(i<0?'#1d8a4e':['#2c6e8f','#50649a','#964858','#95602e','#6e537e','#3d7a66'][i%6])+'">'+quem68(i).cod+'</span>'
+// No tamanho pequeno vai a bandeira. No grande, o rosto do líder com a bandeira no canto.
+const selo68=(i,c='')=>'<span class="selo68 '+c+'">'+(c.includes('mini68')?bandeira89(i):(i<0?eu89():lider89(i))+bandeira89(i,'canto89'))+'</span>'
 const nome68=i=>{const q=quem68(i);return '<div><strong>'+escapeText(q.nome)+' <i aria-label="Conta oficial">✓</i></strong><small>'+escapeText(q.pais)+'</small></div>'}
 function cartao68(p){
  const meu=p.i<0,f=[p.a?'<span class="'+(p.a>0?'bom68':'mau68')+'">Apoio ao Brasil '+signed(p.a)+'</span>':'',p.n?'<span class="'+(p.n>0?'mau68':'bom68')+'">Tensão '+signed(p.n)+'</span>':''].join('')
@@ -133,7 +134,8 @@ Responda só com JSON: {"respostas":[{"pais":"código de 3 letras","texto":"até
  if(!$('#lista68')){p.lida=false;if(!modal.open)toast('Cúpula · '+cn(l[0].i)+' respondeu')}
  persist();pintarCupula()
 }
-function lerBalao68(i){telaCupula(posts68().find(p=>p.i===i)?.id)}
+// Tocou, leu: o balão sai do mapa na hora e a fala continua guardada na Cúpula.
+function lerBalao68(i){vida().baloes=(vida().baloes||[]).filter(b=>b.i!==i);persist();map();telaCupula(posts68().find(p=>p.i===i)?.id)}
 // ---- O que cada país faz ----
 const TIPOS68=[[/golpe|elei[çc]|posse|assume o governo|renunci/i,'Mudança de governo'],[/guerra|ataque|combate|bombarde|invad/i,'Guerra'],[/ex[ée]rcito|militar|tropa|manobra|m[íi]ssil|frota|fronteira|base|nuclear/i,'Militar'],[/ultimato|exig|condicion|chantag/i,'Exigência'],[/san[çc][õãa]|embargo|tarifa|sobretax|boicot|suspend.*(?:compra|import|export|com[ée]rcio)/i,'Sanção'],[/espion|agente|vazou|hacker/i,'Espionagem'],[/pacto|alian[çc]a|bloco|acordo|tratado|parceria|coopera/i,'Acordo'],[/embaixad|chancel|itamaraty|c[úu]pula|onu|diplom|nota/i,'Diplomacia'],[/com[ée]rcio|mercado|invest|export|import|recess|pib|econom|compr/i,'Economia']]
 const tipo68=t=>TIPOS68.find(([r])=>r.test(t))?.[1]||'Decisão'

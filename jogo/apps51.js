@@ -32,7 +32,7 @@ const apps51=[
 const appIcon51=([name,color,path])=>'<div class="tile51" style="--tile:'+color+'">'+(path?'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>':waLogo)+'</div>'
 function launcher51(){
  const e=phoneState(),i=phoneContacts().filter(j=>e.badges[j]).sort((a,b)=>(e.threads[b]?.at(-1)?.seq||0)-(e.threads[a]?.at(-1)?.seq||0))[0]
- const notice=i==null?'':btn('<span>WhatsApp · '+e.unread+' nova'+(e.unread>1?'s':'')+'</span><strong>'+escapeText(who37(i))+'</strong><div>'+escapeText(e.threads[i]?.at(-1)?.t||brief37(i))+'</div>','chat37('+i+')','notice38')
+ const notice=i==null?'':btn(avatar38(i)+'<span>WhatsApp · '+e.unread+' nova'+(e.unread>1?'s':'')+'</span><strong>'+escapeText(who37(i))+'</strong><div>'+escapeText(e.threads[i]?.at(-1)?.t||brief37(i))+'</div>','chat37('+i+')','notice38')
  return '<section class="launcher51"><div class="phoneTitle51"><small>'+date(s.m)+' · Presidência</small><h2>Celular</h2></div><input type="search" placeholder="Buscar apps e funções" aria-label="Buscar apps e funções" oninput="find51(this)"><div class="results51"></div><div class="pastas80">'+pastas80()+'</div>'+notice+'</section>'
 }
 const extras51=[...departments.map((n,i)=>[agencyName(i)+' · '+n,i===7?'go(14)':'agencyTab('+agencySections.findIndex(a=>a[1]===i)+')',i===7?18:5]),
@@ -49,7 +49,7 @@ function find51(input){
 }
 function launch51(j){
  modal.close();modal.replaceChildren()
- phoneGroup=0;phoneQuery=''
+ phoneGroup=0;phoneQuery='';aba89='conversas'
  const action=apps51[j][3]
  if(j===0)return phoneList()
  if(j===16)return telaCupula()

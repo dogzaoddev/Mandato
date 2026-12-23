@@ -204,8 +204,8 @@ function options49(i){
  const msg=expansion().threads[i].findLast(m=>m.mine&&!m.removed)
  const opts=btn(muted49(i)?'Desbloquear contato':'Bloquear contato','block49('+i+')','wide')+
  (msg?btn('Apagar minha última mensagem','erase49('+i+','+msg.seq+')','wide'):'')+
- (i>=-5||ministro62(i)||gov87(i)?btn('Fazer ligação','call49('+i+')','wide'):'')+btn('Voltar à conversa','chat37('+i+')','link')
- show(who37(i),'<p>Bloquear silencia mensagens desse contato. Apagar não desfaz decisões nem repercussões.</p>'+opts)
+ (i>=-5||ministro62(i)||gov87(i)?btn('Fazer ligação','call49('+i+')','wide'):'')+btn('Dados do contato, fixar ou apagar','perfil89('+i+')','wide')+btn('Voltar à conversa','chat37('+i+')','link')
+ show(escapeText(who37(i)),'<p>Bloquear silencia mensagens desse contato. Apagar não desfaz decisões nem repercussões.</p>'+opts)
 }
 function block49(i){
  const g=state49()
@@ -219,7 +219,7 @@ function erase49(i,seq){
  persist();chat37(i)
 }
 function decline49(i){
- delete state49().ringing;note37(i,'Chamada recusada');persist();modal.close()
+ delete state49().ringing;state49().calls.unshift({i,m:s.m,msg:'',perdida:true});state49().calls.length=Math.min(15,state49().calls.length);note37(i,'Chamada recusada');persist();modal.close()
 }
 function meeting49(){
  const g=state49()

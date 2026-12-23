@@ -13,6 +13,8 @@ function phoneState(){
    }
   }
  }
+ // Aviso só existe para quem mandou mensagem.
+ for(const i of Object.keys(e.badges))if(!e.threads[i]?.length){e.unread=Math.max(0,e.unread-e.badges[i]);delete e.badges[i]}
  return e
 }
 function incoming38(i,t){
@@ -31,25 +33,6 @@ function phoneFrame(content,mode){
 }
 function phoneHome(){
  if(device52)exit52()
- phoneGroup=0;phoneQuery=''
+ phoneGroup=0;phoneQuery='';aba89='conversas'
  phoneFrame(launcher51(),'wall38');modal.querySelector('.exit38').focus({preventScroll:true})
-}
-function avatar38(i){
- const letters=who37(i).split(' · ')[0].replace(/^(Gen|Dep|Sen)\. /,'').split(' ').slice(0,2).map(n=>n[0]).join('').toUpperCase()
- return '<span class="face38" style="background:'+['#246e64','#50649a','#964858','#95602e','#6e537e'][Math.abs(i)%5]+'">'+letters+'</span>'
-}
-function phoneList(){
- if((phoneGroup===0||phoneGroup===6)&&intro48())persist()
- phoneFrame('<div class="waBar">'+btn('‹','phoneHome()')+'WhatsApp'+(phoneState().unread>0?btn('Ler tudo','lerTudo67()','lerTudo67'):'')+'</div>'+seloIA()+'<input id="find38" placeholder="Pesquisar conversas" aria-label="Pesquisar conversas" oninput="phoneQuery=this.value;phoneRows()"><div class="filters38"></div><div id="rows38"></div>','waList')
- $('#find38').value=phoneQuery;phoneRows()
-}
-function phoneRows(){
- const e=phoneState()
- $('.filters38').innerHTML=['Todas','Não lidas','Governo','Exterior','Empresas','Grupos','Bastidores','Influenciadores','Governadores'].map((n,j)=>btn(n,'phoneGroup='+j+';phoneRows()',j===phoneGroup?'sel38':'')).join('')
- const last=i=>e.threads[i]?.at(-1)
- const order=i=>(e.badges[i]?1e9:0)+(last(i)?.seq||0)
- $('#rows38').innerHTML=phoneContacts().filter(i=>[true,e.badges[i],i<0&&i>=-5||ministro62(i),i>=0,business48(i),group46(i)||i===-41||i===-42,private48(i)||i===-40,creator53(i),gov87(i)][phoneGroup]&&normalize(who37(i)).includes(normalize(phoneQuery))).sort((a,b)=>order(b)-order(a)).map(i=>{
- const m=last(i)
- return btn(avatar38(i)+'<div><strong>'+who37(i)+'</strong><span>'+escapeText(m?.t||('Toque para conversar'))+'</span></div><small>'+(m?.time||'')+(e.badges[i]?'<b>'+e.badges[i]+'</b>':'')+'</small>','chat37('+i+')','contact38')
- }).join('')||'<div class="empty38">Nenhuma conversa encontrada.</div>'
 }

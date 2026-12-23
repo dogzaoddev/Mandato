@@ -185,7 +185,7 @@ function alert44(id,preview){
  const box=document.createElement('div')
  box.id='alert44'
  box.setAttribute('role','status')
- box.innerHTML=btn('<small>WhatsApp presidencial · agora</small><strong>'+escapeText(who37(id))+'</strong>'+escapeText(preview),'chat37('+id+')')+'<button aria-label="Dispensar aviso">×</button>'
+ box.innerHTML=btn(avatar38(id)+'<small>WhatsApp · agora</small><strong>'+escapeText(who37(id))+'</strong>'+escapeText(preview),'chat37('+id+')')+'<button aria-label="Dispensar aviso">×</button>'
  box.lastElementChild.onclick=()=>box.remove()
  ;(modal.open?modal:device52?.host||document.body).append(box)
  setTimeout(()=>box.remove(),14000)

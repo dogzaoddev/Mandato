@@ -236,7 +236,7 @@ function strategyMonth46(){
 }
 const groupNames46=['Ministros','Governadores','Presidentes']
 const group46=i=>i>=-8&&i<=-6
-function showGroups46(){phoneGroup=5;phoneQuery='';phoneList()}
+function showGroups46(){contatos89(5)}
 function groupBrief46(i){
  if(i===-6){
   const p=Object.values(s.dev.staff).sort((a,b)=>a.loyalty-b.loyalty)[0]

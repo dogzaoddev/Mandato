@@ -84,7 +84,7 @@ function pintarPontos61(){
    const [mx,my]=capitals[b.i],[a,c,v]=naTela61(mx,my)
    if(!v||a<30||a>larg61-30||c<90||c>alt61-120||postos.length>1||postos.some(q=>Math.abs(q[0]-a)<200&&Math.abs(q[1]-c)<92))return ''
    postos.push([a,c]);usados.push([a,c-62,200,70])
-   return '<button class="balao61 '+(b.a-b.n<0?'mau61':'bom61')+'" data-x="'+mx+'" data-y="'+my+'" style="--d:'+Math.max(-88,Math.min(88,larg61/2-a>0?Math.max(0,110-a):Math.min(0,larg61-110-a)))+'px" onclick="lerBalao68('+b.i+')"><b>'+escapeText(cn(b.i))+'</b>'+escapeText(b.t.length>86?b.t.slice(0,84)+'…':b.t)+'</button>'
+   return '<button class="balao61 '+(b.a-b.n<0?'mau61':'bom61')+'" data-x="'+mx+'" data-y="'+my+'" style="--d:'+Math.max(-88,Math.min(88,larg61/2-a>0?Math.max(0,110-a):Math.min(0,larg61-110-a)))+'px" onclick="lerBalao68('+b.i+')"><b>'+bandeira89(b.i)+escapeText(cn(b.i))+'</b>'+escapeText(b.t.length>86?b.t.slice(0,84)+'…':b.t)+'</button>'
   }).join('')
  }
  // Nomes: os maiores primeiro, e só onde cabem.
@@ -147,7 +147,7 @@ function vozNoMapa61(p){
  const el=document.createElement('button')
  el.className='balao61 povo61';el.mx=seats[j][0];el.my=seats[j][1];el.style.setProperty('--d','0px')
  el.textContent=p.text.length>64?p.text.slice(0,62)+'…':p.text
- el.onclick=()=>discussion(p.uid)
+ el.onclick=()=>{el.remove();discussion(p.uid)}
  $('#sobre61').querySelectorAll('.povo61').forEach(x=>x.remove())
  $('#sobre61').append(el);posicionar61();setTimeout(()=>el.remove(),8000)
 }

@@ -165,3 +165,52 @@ body:has(>#alert44) #aviso85,#device52:has(>#alert44) #aviso85,dialog:has(>#aler
 .setor87{border-left:5px solid var(--c)!important;margin:10px 0}.setor87 strong{font-size:17px}.setor87 p{margin:6px 0;font-size:14.5px}.nivel87{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:9px 0}.nivel87 u{height:9px;border-radius:3px;background:#ffffff22}.nivel87 .on87{background:var(--c);filter:brightness(1.35)}.acoes87{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.acoes87 button{flex:1 1 auto;width:auto;margin:0;padding:9px 10px;font-size:14.5px}
 .ped87{border:1px solid #ffbf61!important}.ped87 h3{margin:4px 0}
 #device52 .chips88 button{padding:6px 11px;min-height:36px;font-size:13px}
+/* Telefone: rostos, bandeiras, conversas e contatos */
+.face38{position:relative;background:#dfe7e6}.face38>img:first-child,.avatar>img:first-child,.selo68>img:first-child{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.bandeira89{object-fit:cover;display:block;background:#fff;box-shadow:0 0 0 1px #0002}.emo89{display:grid;place-items:center;font-size:20px;border-radius:50%;background:#fff}
+.canto89{position:absolute;right:-3px;bottom:-2px;border-radius:50%!important;border:2px solid #fff;box-sizing:content-box;box-shadow:none;width:17px!important;height:17px!important;font-size:12px}
+.firma89{display:grid;place-items:center;background:#0b7a5c;color:#fff}
+.glifo89{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--c);color:#fff}
+.handset .face38{width:50px;height:50px}.waChat .waBar .face38{width:40px;height:40px;border:0}.waChat .waBar .canto89{border-color:#075e54}
+.selo68{position:relative;background:#26343c;box-shadow:none}.selo68 .canto89{border-color:#10202b}.selo68.mini68{width:34px;height:34px;box-shadow:0 0 0 1px #ffffff40}
+.pub60 .avatar,.fala60 .avatar,.escrever60 .avatar,#falasTopo60 .avatar{position:relative;background:#dfe7e6}
+.waList .waBar{font-size:23px;color:#10242a}.waList .waBar button:first-child{color:#0b7a5c}
+.contact38 .tique89,.bubble38 .tique89{font-style:normal;letter-spacing:-3px;margin-right:3px;color:#8a9ba0}.contact38 .lida89.tique89,.bubble38 .lida89.tique89{color:#2f9be0}
+.escreve89{font-style:normal;color:#0b8a5e;font-weight:600}.contact38>small{align-self:flex-start;padding-top:3px;text-align:right;white-space:nowrap}.contact38>small.novo89{color:#0b8a5e;font-weight:700}.contact38>small i{display:flex;gap:5px;justify-content:flex-end;align-items:center;font-style:normal;margin-top:5px;min-height:16px}
+.handset .contact38 strong{font-size:16px;font-weight:600}.handset .contact38{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;flex:none}
+.waList #rows38{padding-bottom:74px;-webkit-overflow-scrolling:touch}
+.letra89{margin:0;padding:10px 18px 4px;font:700 13px system-ui;color:#0b7a5c}
+.abas89{flex:none;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #e3e9e9;background:#fff;padding:6px 4px 2px}
+.handset .abas89 button{display:grid;justify-items:center;gap:2px;margin:0;padding:2px 0;background:none;border:0;box-shadow:none;color:#4c5f64;font:600 12px system-ui;min-height:50px;border-radius:12px}
+.abas89 span{position:relative;display:grid;place-items:center;width:58px;height:30px;border-radius:16px}.abas89 [aria-current] span{background:#cdf3dc;color:#04573b}.handset .abas89 [aria-current]{color:#10242a}
+.abas89 em{position:absolute;top:-3px;right:6px;min-width:18px;padding:2px 4px;box-sizing:border-box;border-radius:10px;background:#0b8a5e;color:#fff;font:700 11px/14px system-ui}
+.handset .nova89{position:absolute;right:20px;bottom:104px;z-index:2;display:grid;place-items:center;width:56px;height:56px;margin:0;padding:0;border:0;border-radius:18px;background:#0b8a5e;color:#fff;box-shadow:0 5px 16px #0004}
+.vazio89{display:grid;justify-items:center;gap:8px;padding:52px 30px;text-align:center;color:#5e7076}.vazio89 strong{color:#10242a;font-size:19px}.vazio89 p{margin:0 0 8px;font-size:15px}.handset .vazio89 button{background:#0b8a5e;color:#fff;border:0;border-radius:22px;padding:12px 24px}
+.handset .dono89{display:flex;align-items:center;gap:9px;flex:1;min-width:0;width:auto;height:auto;margin:0;padding:0;background:none;border:0;box-shadow:none;color:inherit;text-align:left;font:inherit}.dono89>span:last-child{flex:1;min-width:0}.dono89 strong{font-size:16px}.dono89 small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.handset .tel89{display:grid;place-items:center;flex:none;width:40px;height:44px;margin:0;padding:0;background:none;border:0;box-shadow:none;color:#0b7a5c}.waChat .handset .tel89,.handset.waChat .tel89{color:#fff;width:32px}
+.inicio89{display:grid;justify-items:center;gap:4px;margin:26px 22px;padding:22px 16px;border-radius:18px;background:#fff;text-align:center;color:#5e7076;box-shadow:0 1px 2px #0002}.inicio89 strong{color:#10242a;font-size:19px;margin-top:8px}.inicio89 span,.inicio89 p{font-size:14px;margin:0}.inicio89 p{margin-top:8px}
+.handset .face38.grande89{width:112px;height:112px}.grande89>.canto89{width:32px!important;height:32px!important;right:0;bottom:0;border-width:3px}
+#perfil89{flex:1;overflow:auto;min-height:0;background:#f0f3f3;padding-bottom:20px}.ficha89{display:grid;justify-items:center;padding:14px 16px 18px;background:#fff;text-align:center}.ficha89 h2{margin:10px 0 2px;font-size:22px;color:#10242a}.ficha89 p{margin:0;color:#5e7076;font-size:15px}
+.acoes89{display:flex;gap:10px;margin-top:16px;width:100%}.handset .acoes89 button{flex:1;display:grid;justify-items:center;gap:5px;margin:0;padding:11px 4px;border:1px solid #d9e2e2;border-radius:14px;background:#fff;color:#0b7a5c;box-shadow:none;font:600 13px system-ui}.acoes89 b{font-size:19px;line-height:22px}
+.bloco89{margin-top:10px;padding:12px 18px;background:#fff;color:#10242a}.bloco89>small{margin-bottom:6px;letter-spacing:.4px}.bloco89 p{margin:0;font-size:15px}.pais89{display:flex;align-items:center;gap:14px}.pais89 .bandeira89{width:66px;height:44px;border-radius:6px}.pais89 strong{font-size:17px}
+#rows38 .bloco89 .contact38{padding:8px 0!important}
+.dado89{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid #edf1f1}.dado89:last-child{border:0}.dado89 span{color:#5e7076;flex:none}.dado89 b{text-align:right;font-weight:600}
+.handset .lista89 button{display:block;width:100%;margin:0;padding:13px 0;border:0;background:none;box-shadow:none;text-align:left;color:#10242a;font:600 15px system-ui}.handset .lista89 .ruim89{color:#b3322c}
+.handset .trocar89{display:block;margin:14px auto 0;padding:10px 20px;border:0;border-radius:20px;background:#d7f4e2;color:#04573b;font-weight:600}
+.handset .chamar89 button{display:flex;align-items:center;gap:14px;width:100%;margin:0;padding:14px 18px;border:0;background:none;box-shadow:none;color:#0b7a5c;font:600 16px system-ui}
+.handset .quem89{display:flex;align-items:center;gap:12px;flex:1;min-width:0;margin:0;padding:0;border:0;background:none;box-shadow:none;text-align:left;color:inherit}.perdida89{font-style:normal;color:#b3322c}
+.rostos89{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:12px 22px}.handset .rostos89 button{aspect-ratio:1;margin:0;padding:3px;border:3px solid transparent;border-radius:50%;background:none;box-shadow:none}.handset .rostos89 .on89{border-color:#0b8a5e}.rostos89 img{width:100%;display:block;border-radius:50%}
+.sexo89{display:flex;gap:8px;padding:4px 18px}.handset .sexo89 button{margin:0;padding:9px 18px;border:0;border-radius:20px;background:#eff2f4;color:#3b4f52}.handset .sexo89 .sel38{background:#d0f6dc;color:#006140}
+.voz60{display:flex;align-items:center;gap:6px}.handset .voz60 .face38{width:24px;height:24px;flex:none}
+.handset .call49 .face38{width:128px;height:128px}.call49 .canto89{width:34px!important;height:34px!important}
+#alert44 button:first-child{position:relative;padding-left:70px;min-height:68px}#alert44 .face38{position:absolute;left:13px;top:13px;width:45px;height:45px}#alert44 .canto89{border-color:#092f31}
+.launcher51 .notice38{position:relative;padding-left:72px!important;min-height:72px}.launcher51 .notice38 .face38{position:absolute;left:13px;top:13px;width:46px;height:46px;margin:0}
+.agente81 i.face38{border-radius:12px;overflow:hidden;height:46px}.agente81 .face38>img:first-child{border-radius:0}
+.capa89{display:flex;align-items:center;gap:12px;margin:4px 0 14px}.capa89>.bandeira89{width:78px;height:52px;border-radius:7px}.capa89 .face38{width:52px;height:52px}.capa89 .face38 .canto89{display:none}.capa89 small{display:block;opacity:.8}
+.dono90{display:flex;align-items:center;gap:12px}
+.balao61 .bandeira89{display:inline-block;width:21px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+.handset .vazio89 p,.handset .inicio89 p,.handset .ficha89 p,.handset .bloco89 p{color:#5e7076}.handset .dado89 b,.handset .ficha89 h2{color:#10242a}.handset .ficha89 h2{font-family:system-ui;font-weight:700}.handset .acoes89 button b{color:#0b7a5c}
+.handset svg[aria-hidden] path{stroke:currentColor}.handset .abas89 svg,.handset .acoes89 svg,.handset .tel89 svg{color:inherit}
+.handset .waBar~.nova89{background:#0b8a5e!important;color:#fff!important}.handset .ficha89 .trocar89,.handset #rows38 .trocar89{background:#d7f4e2!important;color:#04573b!important;padding:11px 22px!important;margin:14px auto 0!important;width:auto}
+.waList>.abas89{padding-bottom:0}@media(max-width:350px){.waList .waBar{font-size:18px}.waList .waBar button.lerTudo67{padding:6px 8px!important;font-size:12px!important}.handset .abas89 button{font-size:11px}}
+#alert44 strong{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}

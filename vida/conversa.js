@@ -21,15 +21,13 @@ function chat37(i){
  if(creator53(i)&&tab===8&&filter===7)render()
  if(private48(i))intro48()
  $('#alert44')?.remove()
- if(business48(i)&&!expansion().threads[i]&&site44(firmIndex44(i)).stage==='open')present44(firmIndex44(i))
  if(ministro62(i))conferirOcupante(i)
  const e=phoneState()
  e.threads[i]??=[]
- if(!e.threads[i].length&&!IA.viva())note37(i,private48(i)?'Oi, presidente. Em que posso ajudar?':brief37(i))
  e.unread=Math.max(0,e.unread-(e.badges[i]||0));delete e.badges[i];persist()
  const selo=$('.cell40 em')
  if(selo){if(e.unread)selo.textContent=e.unread;else selo.remove()}
- phoneFrame('<div class="waBar">'+btn('‹','phoneList()')+avatar38(i)+'<div><strong>'+escapeText(who37(i))+'</strong><small id="estado60"></small></div><button class="more49" aria-label="Opções da conversa" onclick="options49('+i+')">⋮</button></div><div id="history38"></div><div class="choices38"></div><form class="write38" onsubmit="event.preventDefault();send38('+i+')"><input id="msg38" aria-label="Mensagem" maxlength="500" placeholder="Mensagem" autocomplete="off" enterkeyhint="send" required><button aria-label="Enviar mensagem">➤</button></form>','waChat')
+ phoneFrame('<div class="waBar">'+btn('‹','phoneList()')+'<button class="dono89" aria-label="Dados do contato" onclick="perfil89('+i+')">'+avatar38(i)+'<span><strong>'+escapeText(nome89(i))+'</strong><small id="estado60"></small></span></button>'+(liga89(i)?'<button class="tel89" aria-label="Ligar" onclick="call49('+i+')">'+svg89('tel')+'</button>':'')+'<button class="more49" aria-label="Opções da conversa" onclick="options49('+i+')">⋮</button></div><div id="history38"></div><div class="choices38"></div><form class="write38" onsubmit="event.preventDefault();send38('+i+')"><input id="msg38" aria-label="Mensagem" maxlength="500" placeholder="Mensagem" autocomplete="off" enterkeyhint="send" required><button aria-label="Enviar mensagem">➤</button></form>','waChat')
  const el=$('#history38');el.dataset.contact=i
  el.classList.add('chat49')
  if(creator53(i))el.classList.add('creatorChat53')
@@ -59,9 +57,9 @@ function pintarChat(i){
  const el=$('#history38')
  if(!el||el.dataset.contact!==String(i))return
  const q=expansion().threads[i]||[],escreve=digitando60.has(chave60(i))
- el.innerHTML=(q.map((m,k)=>(m.date!==q[k-1]?.date?'<div class="day38">'+escapeText(m.date)+'</div>':'')+'<div class="bubble38 '+(m.mine?'mine38 ':'')+(q[k-1]?.mine===m.mine&&q[k-1]?.date===m.date?'segue60':'')+'">'+(m.voz?'<b class="voz60">'+escapeText(m.voz)+'</b>':'')+escapeText(m.t)+'<small>'+(m.time||'')+(m.mine?' ✓✓':'')+'</small></div>').join('')||'<div class="day38">Mande a primeira mensagem</div>')+(escreve?'<div id="vivo64">'+vivoHTML64(chave60(i))+'</div>':'')+(escreve&&!aoVivo64.get(chave60(i))?.length?'<div class="bubble38 digita60" aria-label="Digitando"><i></i><i></i><i></i></div>':'')+(business48(i)?proposal44(firmIndex44(i)):'')
+ el.innerHTML=(q.map((m,k)=>(m.date!==q[k-1]?.date?'<div class="day38">'+escapeText(m.date)+'</div>':'')+'<div class="bubble38 '+(m.mine?'mine38 ':'')+(q[k-1]?.mine===m.mine&&q[k-1]?.date===m.date?'segue60':'')+'">'+(m.voz?'<b class="voz60"><i class="face38">'+retrato89(m.voz,/^gen/i.test(m.voz)?FARDA89:{})+'</i>'+escapeText(m.voz)+'</b>':'')+escapeText(m.t)+'<small>'+(m.time||'')+(m.mine?tique89(i,q,k):'')+'</small></div>').join('')||cartao89(i))+(escreve?'<div id="vivo64">'+vivoHTML64(chave60(i))+'</div>':'')+(escreve&&!aoVivo64.get(chave60(i))?.length?'<div class="bubble38 digita60" aria-label="Digitando"><i></i><i></i><i></i></div>':'')+(business48(i)?proposal44(firmIndex44(i)):'')
  $('.choices38').innerHTML=decisoes60(i)
- $('#estado60').textContent=escreve?'digitando…':muted49(i)?'Contato bloqueado':gov87(i)?(uf84(ufGov87(i)).ally?'Base do governo':'Oposição')+' · apoio '+uf84(ufGov87(i)).pop+'%':creator53(i)?shows53[-60-i]:special49(i)?role49(i)[1]:private48(i)?people48[index48(i)][1]:ministro62(i)?(pessoa62(i)?'Lealdade '+pessoa62(i).loyalty+'%':'Cargo vago'):group46(i)?'Grupo presidencial':i>=0?opiniao70(i)+' · apoio '+s.countries[i][1]+'%':business48(i)?'Empresa':IA.viva()?'online':'modo reserva'
+ $('#estado60').textContent=escreve?'digitando…':muted49(i)?'Contato bloqueado':gov87(i)?(uf84(ufGov87(i)).ally?'Base do governo':'Oposição')+' · apoio '+uf84(ufGov87(i)).pop+'%':creator53(i)?shows53[-60-i]:special49(i)?role49(i)[1]:private48(i)?people48[index48(i)][1]:ministro62(i)?(pessoa62(i)?'Lealdade '+pessoa62(i).loyalty+'%':'Cargo vago'):group46(i)?'Grupo presidencial':i>=0?cn(i)+' · '+opiniao70(i)+' · apoio '+s.countries[i][1]+'%':business48(i)?'Empresa':IA.viva()?'online':'modo reserva'
  el.scrollTop=el.scrollHeight
 }
 const chave60=i=>slot+'#'+i

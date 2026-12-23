@@ -85,10 +85,9 @@ function check48(){
  if(--b.delay<=0){intro48(true);persist()}
 }
 function backstage48(){
- phoneGroup=6;phoneQuery=''
  intro48()
  if(backstage().offer!=null)chat37(contact48(backstage().offer))
- else phoneList()
+ else contatos89(6)
 }
 function wallet48(){
  const b=backstage()
@@ -105,7 +104,7 @@ function controls48(i){
  }else if(k!=null&&b.last!==s.m)buttons=send('Fazer proposta','draft')
  return buttons+btn('Bastidores','showPrivate48()')+btn('Falar com Lívia','chat37(-34)')
 }
-function showPrivate48(){phoneGroup=6;phoneQuery='';phoneList()}
+function showPrivate48(){intro48();contatos89(6)}
 function info48(i){
  const b=backstage(),j=index48(i),k=favor48[j]
  let line=''

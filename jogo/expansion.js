@@ -19,7 +19,7 @@ flashpoints.push([34,35],[40,41],[42,47],[48,50],[49,55],[56,57])
 function expansion(){
  const w=world()
  while(w.stability.length<neighbors.length)w.stability.push(68)
- return s.expansion??={rules:{name:'',flag:'🇧🇷',form:0,term:48,vote:0,house:0,court:0},ministries:[],uniform:'#456942',ensign:'★',works:{},mem:{},threads:{},last:{},papers:[],sides:{},alert:null,night:true,teams:[],tech:[],launch:s.m,unread:1}
+ return s.expansion??={rules:{name:'',flag:'🇧🇷',form:0,term:48,vote:0,house:0,court:0},ministries:[],uniform:'#456942',ensign:'★',works:{},mem:{},threads:{},last:{},papers:[],sides:{},alert:null,night:true,teams:[],tech:[],launch:s.m,unread:0}
 }
 const charter=()=>expansion().rules,advisory=()=>s.reg===3||charter().court===1
 const clean37=t=>t.replace(/[^\p{L}\p{N} .'-]/gu,'').trim().slice(0,29)

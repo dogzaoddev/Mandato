@@ -17,7 +17,7 @@ function campo81(){
  const q=publicSafety(),r=republic(),n=livres81().length
  return '<div class="mapa80"><canvas id="plano80" aria-label="Mapa de agentes"></canvas><small>Toque em um país para abrir o dossiê</small></div>'+
  (!done(6)?spaceAccess(6)||btn('Criar a ABIN','agencyBudget(6)','gold wide'):s.budget[6]<3?spaceAccess(6)||btn('Reforçar a verba da ABIN','agencyBudget(6)','gold wide'):n?btn('Nova missão · '+n+(n>1?' agentes livres':' agente livre'),'novaMissao81()','gold wide'):'<p>Os três agentes estão em campo.</p>')+
- fieldAgents.map((nome,k)=>{const a=q.agents.find(a=>a.agent===k),x=r.spies[k];return '<article class="agente81"><i>'+nome[0]+'</i><div><strong>'+nome+'</strong><small>'+x.xp+' XP · confiança '+x.trust+'%</small><p>'+(a?MISSOES81[a.tipo||'observar'].nome+' em '+escapeText(cn(a.i))+' · volta em '+date(a.due)+' · risco '+a.risk+'%':'Livre em Brasília')+'</p></div>'+(a?btn('Resgatar','resgatar81('+k+')','link'):'')+'</article>'}).join('')+
+ fieldAgents.map((nome,k)=>{const a=q.agents.find(a=>a.agent===k),x=r.spies[k];return '<article class="agente81"><i class="face38">'+retrato89(nome)+'</i><div><strong>'+nome+'</strong><small>'+x.xp+' XP · confiança '+x.trust+'%</small><p>'+(a?MISSOES81[a.tipo||'observar'].nome+' em '+escapeText(cn(a.i))+' · volta em '+date(a.due)+' · risco '+a.risk+'%':'Livre em Brasília')+'</p></div>'+(a?btn('Resgatar','resgatar81('+k+')','link'):'')+'</article>'}).join('')+
  (q.reports.length?'<h3>Últimos retornos</h3>'+q.reports.slice(0,4).map(t=>'<article class="folha81">'+escapeText(t)+'</article>').join(''):'')
 }
 function novaMissao81(){
