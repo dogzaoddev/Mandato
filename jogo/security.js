@@ -155,7 +155,7 @@ function foreignMonth(){
  q.agents=q.agents.filter(a=>a.due>s.m)
  q.tension.forEach((n,i)=>{
   const c=s.countries[i]
-  q.tension[i]=clamp(n+(c[1]<40?3:c[1]>=70?-2:0)+(frontierClosed()?3:0))
+  q.tension[i]=clamp(n+(c[1]<38&&!abertura70()?2:c[1]>=60&&n>6?-2:c[1]>=45&&n>14?-1:0)+(frontierClosed()?3:0))
   if(q.tension[i]>=70){
    c[1]=clamp(c[1]-2);c[0]=Math.max(-6,round(c[0]-.2))
    if(n<70||s.m%3===0)log('Crise diplomática • '+neighbors[i][1],'O comércio regional perdeu força. Considere enviar uma missão diplomática.')

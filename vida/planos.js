@@ -10,7 +10,7 @@ const MODELOS64=[
  [['Ganhar território e recursos pela força',['Modernizar o exército','Testar a reação de Brasília','Dar um ultimato']],['Cercar o Brasil com bases aliadas',['Espionar as forças brasileiras','Fechar um pacto militar','Pressionar a fronteira']]]]
 function atores64(){
  const p=planos64(),vivos=Object.keys(p).map(Number).filter(i=>!annexed(i))
- const tensos=neighbors.map((_,i)=>i).filter(i=>!annexed(i)).sort((a,b)=>tension(b)-tension(a)).slice(0,4)
+ const tensos=neighbors.map((_,i)=>i).filter(i=>!annexed(i)&&tension(i)>=35).sort((a,b)=>tension(b)-tension(a)).slice(0,4)
  return [...new Set([...vivos,...tensos,...POTENCIAS64.map(paisDe).filter(i=>i>=0&&!annexed(i))])].slice(0,9)
 }
 function criarPlano64(i,objetivo,passos,alvo='brasil',motivo=''){
@@ -30,7 +30,7 @@ async function planejar64(){
   const r=await IA.json(`Você cria a estratégia secreta de governos em um jogo de política mundial. ${REGRAS}
 ESTADO DO JOGO: ${JSON.stringify(retrato())}
 GOVERNOS: ${JSON.stringify(faltam.map(i=>({pais:neighbors[i][0],nome:cn(i),lider:who37(i),perfil:profiles46[profile46(i)],apoio_ao_brasil:s.countries[i][1],tensao:tension(i),pib_pct:s.countries[i][0]})))}
-Dê a cada governo um objetivo próprio, concreto e diferente dos outros. Alguns querem algo do Brasil, outros têm rixa entre si, alguns querem ser amigos por interesse. Nem todos são inimigos.
+Dê a cada governo um objetivo próprio, concreto e diferente dos outros. Alguns querem algo do Brasil, outros têm rixa entre si, alguns querem ser amigos por interesse. Nem todos são inimigos. O governo brasileiro é avaliado pelo que faz: os primeiros passos são de conhecer, sondar e se aproximar, e só o último pode endurecer, se o Brasil der motivo.
 Responda só com JSON: {"planos":[{"pais":"código","objetivo":"1 frase","motivo":"por que quer isso, 1 frase","alvo":"brasil ou código de outro país","passos":["3 passos, do mais discreto ao mais ousado"]}]}`,60000)
   if(s!==jogo)return
   for(const p of Array.isArray(r.planos)?r.planos:[]){
@@ -54,7 +54,9 @@ const podeAtacar64=i=>!defense().war&&!s.fora&&!annexed(i)&&!allied(i)&&!(defens
 // Uma jogada de cada vez. O efeito é do jogo, a história é da IA.
 function jogada64(m){
  const i=paisDe(m?.pais),p=planos64()[i],texto=limpo(m?.texto,230)
- if(i<0||annexed(i)||enemy(i)||!texto||falaDeRombo(texto+' '+m.fala))return
+ if(i<0||annexed(i)||enemy(i)||!texto||falaDeRombo(texto+' '+m.fala)||semMotivo70(i,texto+' '+m.fala))return
+ // Sem motivo dado por este governo, ninguém pressiona o Brasil.
+ if(!motivo70(i)){if(['chantagem','ultimato','sancao','exercicio'].includes(m.acao)||m.acao==='guerra'&&paisDe(m.com)<0)return;m.contra_brasil=false}
  let acao=m.acao;const j=paisDe(m.com),mexe=(a,t)=>{s.countries[i][1]=clamp(s.countries[i][1]+a);s.safety.tension[i]=clamp(tension(i)+t)}
  if(['chantagem','ultimato','guerra'].includes(acao)&&(s.fora||exige64()[i]||enemy(i)||exigeDemais64()))acao='exercicio'
  // Ninguém ataca do nada: primeiro vem o ultimato, e só com a relação já ruim.
@@ -64,6 +66,7 @@ function jogada64(m){
  if(acao==='alianca'&&j>=0&&j!==i&&!annexed(j)){aliar64(i,j,m.nome_do_bloco,m.contra_brasil===true);if(m.contra_brasil===true)for(const n of [i,j])s.safety.tension[n]=clamp(tension(n)+4)}
  else if(acao==='romper'){const e=eixoDe64(i);if(e){e.m=e.m.filter(n=>n!==i);if(e.m.length<2)eixos64().splice(eixos64().indexOf(e),1)}}
  else if(acao==='acordo'&&!s.fora){mexe(2,-3);guardarProposta(i,{titulo:limpo(m.exigencia,90)||'Acordo com '+cn(i),custo_bi:entre(m.preco_bi,0,12),apoio:6,tensao:-6,empresarios:1})}
+ else if(acao==='convite'&&!s.fora){mexe(1,-2);guardarProposta(i,{titulo:limpo(m.exigencia,90)||'Visita a '+cn(i),custo_bi:0,apoio:5,tensao:-5,convite:1})}
  else if(acao==='chantagem'||acao==='ultimato')exigir64(i,acao,limpo(m.exigencia,220)||texto,entre(m.preco_bi,0,40),entre(m.prazo_meses,1,4)||2)
  else if(acao==='sancao'){mexe(-6,5);apply([0,-1,-3,0,0,0,-1,0,-.1],'Sanção · '+cn(i))}
  else if(acao==='exercicio')mexe(-2,7)
@@ -75,7 +78,7 @@ function jogada64(m){
  }
  if(p){p.agiu=s.m;if(m.passo_concluido===true&&p.passo<p.passos.length)p.passo++;if(p.passo>=p.passos.length){fato(cn(i)+' alcançou o que queria: '+p.obj);p.fim=true}}
  if(!publico)return
- remember37(i,['alianca','acordo'].includes(acao)?0:-1,texto)
+ remember37(i,['alianca','acordo'].includes(acao)?1:['publico','convite','secreto','romper','conflito'].includes(acao)?0:-1,texto)
  if(acao!=='espionagem'&&acao!=='secreto'){recordNews(cn(i),texto,'country'+i,'Mundo Vivo');fato(cn(i)+': '+texto);const c=cupula()[0];if(c?.i===i&&c.q){c.tipo={alianca:'Acordo',romper:'Rompimento',acordo:'Acordo',chantagem:'Exigência',ultimato:'Ultimato',sancao:'Sanção',exercicio:'Militar',conflito:'Guerra'}[acao]||c.tipo;[c.a,c.n]={acordo:[2,-3],sancao:[-6,5],exercicio:[-2,7],chantagem:[0,5],ultimato:[0,10]}[acao]||[0,0];torcida68(c)}}
  const fala=limpo(m.fala,600)
  if(fala){reagir61(i,fala,...({acordo:[2,-3],sancao:[-6,5],exercicio:[-2,7],chantagem:[0,5],ultimato:[0,10]}[acao]||[0,0]),texto)}
@@ -144,13 +147,13 @@ async function moverMundo64(){
  if(Date.now()-ultimoMundo64<pausa)return
  movendo64=true;ultimoMundo64=Date.now();const jogo=s
  try{
-  const r=await IA.json(`Você joga por todos os governos estrangeiros em um jogo de política mundial. Cada um persegue o próprio plano, com ou sem provocação do Brasil. ${REGRAS}
+  const r=await IA.json(`Você joga por todos os governos estrangeiros em um jogo de política mundial. Cada um persegue o próprio plano e reage ao que o Brasil faz. ${REGRAS}
 PLANOS SECRETOS: ${JSON.stringify(planosIA64())}
 BLOCOS QUE JÁ EXISTEM: ${JSON.stringify(eixos64().map(e=>({nome:e.nome,membros:e.m.map(n=>neighbors[n][0]),contra_o_brasil:e.contra})))}
 ESTADO DO JOGO: ${JSON.stringify(retrato())}
 LEMBRANÇAS LIGADAS: ${JSON.stringify(lembrar62(planosIA64().map(p=>p.nome).join(' '),5))}
 Escolha de 1 a 3 governos para agir agora, de preferência quem está há mais tempo parado, e faça cada um dar um passo coerente do próprio plano. Varie: nem tudo é contra o Brasil.
-Ações: alianca (com outro país), romper (sai do bloco), acordo (oferta boa ao Brasil), chantagem (exige algo do Brasil), ultimato (exige sob ameaça de guerra, só com tensão alta), sancao, exercicio (militar), conflito (contra outro país, em "com"), espionagem, secreto (passo escondido), publico (ação aberta qualquer).
+Ações: alianca (com outro país), romper (sai do bloco), convite (visita, cúpula ou evento com o presidente, com o título em "exigencia"), acordo (oferta boa ao Brasil), chantagem (exige algo do Brasil), ultimato (exige sob ameaça de guerra, só com tensão alta), sancao, exercicio (militar), conflito (contra outro país, em "com"), espionagem, secreto (passo escondido), publico (ação aberta qualquer).
 Responda só com JSON: {"movimentos":[{"pais":"código","acao":"","com":"código ou vazio","contra_brasil":false,"nome_do_bloco":"","texto":"o que o governo fez, 1 frase concreta","fala":"declaração pública do líder, ou vazio se foi escondido","exigencia":"o que quer do Brasil, em 1 frase, se for chantagem, ultimato ou acordo","preco_bi":0,"prazo_meses":2,"passo_concluido":false}]}
 No máximo uma exigência ao Brasil por vez.`,60000)
   if(s!==jogo)return
@@ -168,8 +171,8 @@ function moverReserva64(){
  if(Math.random()<.45)return
  const i=pick(atores64().filter(n=>planos64()[n]&&!enemy(n)));if(i==null)return
  const p=planos64()[i],t=tension(i),outro=pick(atores64().filter(n=>n!==i&&!enemy(n)))
- const a=t>65?pick(['ultimato','exercicio','sancao']):t>40?pick(['chantagem','exercicio','espionagem','alianca']):pick(['alianca','acordo','secreto'])
- const T={ultimato:['Governo exige que o Brasil recue e dá prazo.','Exigimos uma compensação e um pedido público de desculpas.'],chantagem:['Governo condiciona o comércio a uma ajuda brasileira.','Queremos crédito brasileiro para manter os contratos.'],acordo:['Governo propõe uma aproximação com o Brasil.','Acordo de cooperação e crédito'],exercicio:['Forças armadas fazem manobras perto da rota brasileira.',''],sancao:['Governo sobretaxa produtos brasileiros.',''],espionagem:['Agentes tentaram acessar documentos do governo brasileiro.',''],secreto:[p.passos[Math.min(p.passo,p.passos.length-1)]+'.',''],alianca:['Governo fecha um pacto com '+cn(outro)+'.','']}[a]
+ const a=t>65?pick(['ultimato','exercicio','sancao']):t>40?pick(['chantagem','exercicio','espionagem','alianca']):abertura70()?pick(['acordo','convite','alianca']):pick(['alianca','acordo','convite','secreto'])
+ const T={ultimato:['Governo exige que o Brasil recue e dá prazo.','Exigimos uma compensação e um pedido público de desculpas.'],chantagem:['Governo condiciona o comércio a uma ajuda brasileira.','Queremos crédito brasileiro para manter os contratos.'],convite:['Governo convida o presidente do Brasil para uma visita de Estado.','Visita de Estado a '+cn(i)],acordo:['Governo propõe uma aproximação com o Brasil.','Acordo de cooperação e crédito'],exercicio:['Forças armadas fazem manobras perto da rota brasileira.',''],sancao:['Governo sobretaxa produtos brasileiros.',''],espionagem:['Agentes tentaram acessar documentos do governo brasileiro.',''],secreto:[p.passos[Math.min(p.passo,p.passos.length-1)]+'.',''],alianca:['Governo fecha um pacto com '+cn(outro)+'.','']}[a]
  jogada64({pais:neighbors[i][0],acao:a,com:a==='alianca'?neighbors[outro][0]:'',contra_brasil:t>50,texto:T[0],exigencia:T[1],preco_bi:['chantagem','ultimato','acordo'].includes(a)?4+Math.floor(Math.random()*9):0,prazo_meses:2,passo_concluido:Math.random()<.35})
 }
 function planosMes64(){

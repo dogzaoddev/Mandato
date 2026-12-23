@@ -151,7 +151,7 @@ function acao68(titulo,texto,lugar,especie){
  if(especie!=='Mundo Vivo'){p.tipo=limpo(prefixo,30);p.mundo=!/ataque|ultimato|apoio militar|aliado/i.test(prefixo)}
 }
 const ultima68=i=>posts68().find(p=>p.i===i)
-const relacao68=i=>enemy(i)?'Em guerra com o Brasil':blocked(i)?'Sob embargo':allied(i)?'Aliado do Brasil':tension(i)>=60?'Relação em crise':s.countries[i][1]>=65?'Amigo':s.countries[i][1]<=35?'Hostil':'Neutro'
+const relacao68=i=>enemy(i)?'Em guerra com o Brasil':blocked(i)?'Sob embargo':allied(i)?'Aliado do Brasil':tension(i)>=60?'Relação em crise':opiniao70(i)
 function listaPaises68(){
  const ordem=neighbors.map((_,i)=>i).filter(i=>!annexed(i)).map(i=>[i,ultima68(i)]).sort((a,b)=>(b[1]?.id||0)-(a[1]?.id||0)||tension(b[0])-tension(a[0]))
  return ordem.map(([i,p])=>'<button class="pais68" onclick="verPais68('+i+')">'+selo68(i)+'<span><strong>'+escapeText(cn(i))+'</strong><em>'+escapeText(p?(p.q||p.t):'Sem movimento recente.')+'</em><small>'+relacao68(i)+' · apoio '+s.countries[i][1]+'% · tensão '+tension(i)+'%</small></span></button>').join('')

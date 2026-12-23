@@ -31,7 +31,7 @@ function seguir62(tipo,pais){
  fato(f.nome+(tipo==='exilio'?' partiu para o exílio em '+cn(pais):' virou líder da oposição'));Diretor.notar(f.nome+', que acabou de perder o poder, '+(tipo==='exilio'?'fugiu para '+cn(pais):'decidiu ficar e liderar a oposição a '+s.name)+'.',true)
  persist();modal.close();go(2)
 }
-function assumir62(){const n=s.name;delete s.fora;montarEquipe();if(s.obj&&s.obj.id!=='livre')s.obj={id:'livre',nome:'Jogo livre',metas:[],inicio:s.m};persist();modal.close();render();toast('Agora você governa como '+n+'.')}
+function assumir62(){const n=s.name;delete s.fora;zerarOpinioes70(true);montarEquipe();setTimeout(boasVindas70,2500);if(s.obj&&s.obj.id!=='livre')s.obj={id:'livre',nome:'Jogo livre',metas:[],inicio:s.m};persist();modal.close();render();toast('Agora você governa como '+n+'.')}
 function encerrar62(){if(objetivo()&&objetivo().id!=='livre')objetivo().acabou??='derrota';telaLegado('derrota',s.fora?.motivo||'')}
 const ACOES62={
  oposicao:[['comicio','Fazer um comício','Encher uma praça e medir a força.',7,4],['alianca','Costurar alianças','Convencer partidos a trocar de lado.',6,2],['dossie','Soltar um dossiê','Expor um podre do governo. Pode virar contra você.',10,12],['quartel','Conversar com quartéis','Sondar generais descontentes.',8,14],['base','Ouvir o povo','Viajar pelos estados, sem palanque.',4,-6]],
@@ -83,7 +83,7 @@ function tentar62(como,chance){
  s.name=nome;s.reg=como==='voto'?0:Math.max(2,f.reg);if(como==='voto'){delete s.mandato}else s.mandato=f.reg>=2?f.mandato:undefined
  s.a=s.a.map((n,i)=>clamp(Math.max(n,[56,46,52,como==='voto'?50:64,como==='voto'?56:42,como==='voto'?58:34,como==='voto'?66:38][i])))
  if(como!=='voto'&&f.form)charter().form=f.form
- delete s.fora;world().challenge=null;republic().generals=republic().generals.map(g=>Math.max(g,55));montarEquipe()
+ delete s.fora;zerarOpinioes70(true);world().challenge=null;republic().generals=republic().generals.map(g=>Math.max(g,55));montarEquipe()
  fato(nome+' voltou ao poder '+(como==='voto'?'pelas urnas':'por um levante')+' depois de '+meses+' meses e derrubou '+caiu);semear(caiu+' perdeu o poder para você e quer vingança',7,caiu)
  Diretor.notar('REVIRAVOLTA: '+nome+' voltou ao poder '+(como==='voto'?'eleito pelo povo':'por um levante')+' depois de '+meses+' meses fora.',true)
  Som.tocar('vitoria');persist();render()

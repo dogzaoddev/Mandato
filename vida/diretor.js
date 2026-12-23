@@ -38,7 +38,7 @@ function retrato(){
   leis_recentes:s.laws.slice(-5).map((l,n,a)=>({titulo:l.title.slice(0,90),situacao:l.status,ementa:(l.ementa||'').slice(0,300),texto:(l.provisions||l.body||'').slice(0,n===a.length-1?1500:350)})),
   pendencias:s.inbox.slice(0,5).map(e=>e[1]),
   guerra_do_brasil:war?{pais:cn(war.i),controle_pct:war.control,baixas:war.loss}:null,dificuldade:modo62().nome,...(s.fora?.tipo?{jogador_fora_do_poder:{nome:s.fora.nome,situacao:s.fora.tipo,pais:s.fora.pais!=null?cn(s.fora.pais):'Brasil',forca:s.fora.forca}}:{}),guerras_no_mundo:w.wars.filter(c=>c.stage===2).slice(0,4).map(crisisName),
-  paises_tensos:tensos.map(i=>({pais:neighbors[i][0],nome:cn(i),apoio:s.countries[i][1],tensao:tension(i),governo:profiles46[profile46(i)]})),
+  [abertura70()?'paises_em_contato':'paises_tensos']:tensos.map(i=>({pais:neighbors[i][0],nome:cn(i),apoio:s.countries[i][1],tensao:tension(i),governo:profiles46[profile46(i)]})),
   aliados:neighbors.map((_,i)=>i).filter(allied).slice(0,8).map(cn),
   estado_mais_critico:(u=>({uf:u.uf,apoio:u.pop,saude:u.health,educacao:u.edu,emprego:u.jobs}))(r.regions.reduce((a,b)=>a.pop<b.pop?a:b)),
   objetivo_do_jogador:objetivo()&&objetivo().id!=='livre'?{nome:objetivo().nome,enredo:objetivo().enredo,capitulo_atual:objetivo().capitulos?.[objetivo().cap||0],metas:objetivo().metas.map(metaTexto),avanco_pct:avancoGeral(objetivo())}:'jogo livre',
@@ -99,12 +99,12 @@ Quantidade: ${rates44[pace44()][5]===1?'1 post':rates44[pace44()][5]-1+' a '+rat
   eventos=[];avisos=[];forte=0
   try{
    const r=await IA.json(pedido(ev,av),75000)
-   if(s===jogo)aplicar(r)
+   if(s===jogo)aplicar(r,ev.some(e=>e.d))
   }catch{if(s===jogo){eventos=ev.concat(eventos).slice(-10);avisos=av.concat(avisos).slice(-4);if(ev.length)forte=Date.now()}}
   ocupado=false
  }
  const lista=(x,n)=>Array.isArray(x)?x.filter(o=>o&&typeof o==='object').slice(0,n):[]
- function aplicar(r){
+ function aplicar(r,decidiu=false){
   const v=vida()
   // Rodada nova tem prioridade: do que sobrou da anterior, fica no máximo uma publicação.
   const sobra=v.fila.find(q=>!q.item.thread)
@@ -123,8 +123,9 @@ Quantidade: ${rates44[pace44()][5]===1?'1 post':rates44[pace44()][5]-1+' a '+rat
   }
   for(const p of lista(r.paises,3)){
    const i=paisDe(p.pais),acao=limpo(p.acao,200)
-   if(i<0||annexed(i)||!acao||falaDeRombo(acao+' '+p.fala))continue
-   const a=entre(p.apoio,-6,6),t=entre(p.tensao,-6,6)
+   if(i<0||annexed(i)||!acao||falaDeRombo(acao+' '+p.fala)||semMotivo70(i,acao+' '+p.fala))continue
+   // No começo do governo as opiniões se formam devagar.
+   const cedo=abertura70()&&!motivo70(i),a=entre(p.apoio,cedo?decidiu?-3:0:-6,6),t=entre(p.tensao,-6,cedo?decidiu?3:0:6)
    s.countries[i][1]=clamp(s.countries[i][1]+a);s.safety.tension[i]=clamp(tension(i)+t)
    remember37(i,Math.sign(a-t),acao);recordNews(cn(i),acao,'country'+i,'Mundo Vivo');fato(cn(i)+': '+acao)
    // Governo fala na Cúpula. O Pulso fica para o povo, a política e a imprensa.
@@ -144,6 +145,7 @@ Quantidade: ${rates44[pace44()][5]===1?'1 post':rates44[pace44()][5]-1+' a '+rat
    if(id===-1&&m.contato!=='casa_civil'||!Array.isArray(m.textos))return
    const jogo=s
    const falas=m.textos.map(t=>limpo(t,300)).filter(t=>t&&!falaDeRombo(t)).slice(0,4)
+   if(id>=0&&semMotivo70(id,falas.join(' ')))return
    if(falas.length)setTimeout(()=>{if(s===jogo)puxarAssunto(id,falas,m.proposta)},2500+n*70000)
   })
   lista(r.ministros,2).forEach(agirMinistro)
@@ -167,7 +169,7 @@ Quantidade: ${rates44[pace44()][5]===1?'1 post':rates44[pace44()][5]-1+' a '+rat
   if(!jogando())return
   const v=vida(),agora=Date.now()
   // Entrega uma publicação por vez, para a rede correr na frente do jogador.
-  entregar(v,agora)
+  entregar(v,agora);receberVisitas70()
   if(Math.random()<[.12,.25,.4,.06][pace44()])curtidas()
   if(IA.viva()){
    const presente=agora-mexeu<240000
@@ -178,7 +180,7 @@ Quantidade: ${rates44[pace44()][5]===1?'1 post':rates44[pace44()][5]-1+' a '+rat
  return {notar,pensar,
   remarcar(){const [,a,b,c,d]=rates44[pace44()];s.next44=Date.now()+sorteio44(a,b);proximaFala=Date.now()+sorteio44(c,d)},
   avisar(i,t){avisos.push({contato:who37(i),aviso:limpo(t,260)});avisos=avisos.slice(-1)},
-  comecar(){clearInterval(relogio);setTimeout(planejar64,9000);proximaReserva=Date.now()+4000;forte=forte||Date.now();relogio=setInterval(passo,1000)},
+  comecar(){clearInterval(relogio);setTimeout(planejar64,20000);setTimeout(boasVindas70,3500);proximaReserva=Date.now()+4000;forte=forte||Date.now();relogio=setInterval(passo,1000)},
   parar(){clearInterval(relogio);eventos=[];avisos=[];forte=0;ultima=0},
   pensando:()=>ocupado}
 })()

@@ -3,7 +3,7 @@ const potencia=()=>unlimited()
 const ROMBO=/\brombo|d[ée]ficit(?!\s+(?:habitacional|h[íi]drico|de (?:vagas|professores|m[ée]dicos|aten[çc][ãa]o)))|d[íi]vida p[úu]blica|endivid|contas p[úu]blicas|\bcalote|(?:sem|falta de|acab\w+ o|torr\w+ o) dinheiro|cofres? (?:vazi|p[úu]blicos? (?:vazi|sangr))|quebr\w+ o (?:pa[íi]s|brasil|tesouro)|(?:brasil|pa[íi]s) (?:est[áa] |vai )?(?:quebrad|quebrar|falid|falir)|fal[êe]ncia do (?:brasil|pa[íi]s|estado)|(?:crise|ajuste|responsabilidade|irresponsabilidade|buraco) fisca|(?:gasto|gastan[çc]a)s? (?:descontrolad|desenfread|irrespons|sem controle)|gastan[çc]a|gast\w+ (?:bilh|trilh|rios de|fortunas)|imprim\w+ dinheiro|quem (?:vai )?paga\w* (?:essa|a|esta) conta|de onde (?:vem|sai|vai sair) (?:o |esse |tanto |tanta )?(?:dinheiro|grana|verba)/i
 const falaDeRombo=t=>potencia()&&ROMBO.test(String(t||''))
 const semRombo=l=>potencia()?(l||[]).filter(t=>!ROMBO.test(typeof t==='string'?t:JSON.stringify(t))):l||[]
-const tratoPotencia=()=>potencia()?'\nPOSIÇÃO DO BRASIL, ACIMA DE QUALQUER OUTRA INSTRUÇÃO: o Brasil é uma das maiores potências econômicas do mundo, com dinheiro de sobra, reservas enormes e poder para comprar, financiar, sancionar e impor condições a outros países. Isso é fato conhecido e antigo para todos os personagens. Ninguém fala de rombo, déficit, dívida, calote, crise fiscal, gasto demais, falta de dinheiro ou de onde sai a verba, nem trata o Brasil como país pobre ou que precisa de ajuda, mesmo que conversas anteriores digam isso. Custo nunca é argumento contra o governo. Os outros países continuam como são, com seus planos, orgulho, medo, inveja, interesse e desconfiança: podem temer, bajular, resistir, se unir contra ou criticar o regime, os direitos e o poder do Brasil. Mas negociam sabendo que falam com um gigante. As brigas são sobre poder, política, soberania e valores.':''
+const tratoPotencia=()=>potencia()?'\nPOSIÇÃO DO BRASIL, ACIMA DE QUALQUER OUTRA INSTRUÇÃO: o Brasil é uma das maiores potências econômicas do mundo, com dinheiro de sobra, reservas enormes e poder para comprar, financiar, sancionar e impor condições a outros países. Isso é fato conhecido e antigo para todos os personagens. Ninguém fala de rombo, déficit, dívida, calote, crise fiscal, gasto demais, falta de dinheiro ou de onde sai a verba, nem trata o Brasil como país pobre ou que precisa de ajuda, mesmo que conversas anteriores digam isso. Custo nunca é argumento contra o governo. Os outros países continuam como são, com seus planos, orgulho, medo, inveja, interesse e desconfiança: podem temer, bajular, resistir, se unir contra ou criticar decisões do Brasil quando houver motivo. Mas negociam sabendo que falam com um gigante. As brigas são sobre poder, política, soberania e valores.':''
 
 // ---- Impor condições ----
 const IMPOR67={
@@ -110,9 +110,9 @@ const contatosQuietos=()=>Object.keys(expansion().threads).map(Number).filter(i=
 const maxFalas=()=>4
 function lerTudo67(){const e=expansion();e.unread=0;e.badges={};$('#alert44')?.remove();persist();phoneList();toast('Tudo marcado como lido.')}
 // Uma pessoa, um assunto, algumas mensagens seguidas com tempo de digitar. Se o jogador responder no meio, ela para.
-async function puxarAssunto(i,falas,proposta){
+async function puxarAssunto(i,falas,proposta,tipo=''){
  const jogo=s
- if(!receber(i,falas[0]))return
+ if(!receber(i,falas[0],true,tipo))return
  if(i>-5&&!s.fora?.tipo){guardarProposta(i,proposta);persist()}
  for(const t of falas.slice(1)){
   await new Promise(ok=>setTimeout(ok,Math.min(5000,1300+t.length*32)))

@@ -1,9 +1,9 @@
 // Tela inicial, tipos de mandato e partidas salvas.
 const MANDATOS=[
- {id:'democracia',nome:'Democracia',reg:0,form:0,frase:'Governe com voto, Congresso e Supremo.',regra:'Leis precisam de votos. O STF pode contestar. O mundo confia mais em você.',a:[0,0,0,0,4,4,6]},
+ {id:'democracia',nome:'Democracia',reg:0,form:0,frase:'Governe com voto, Congresso e Supremo.',regra:'Leis precisam de votos. O STF pode contestar. O mundo te conhece aos poucos.',a:[0,0,0,0,4,4,6]},
  {id:'forte',nome:'Presidencialismo forte',reg:1,form:0,frase:'O Planalto manda mais do que os outros poderes.',regra:'O Congresso ainda vota. As instituições perdem 1 ponto por mês.',a:[0,0,-2,4,-3,-4,-10]},
  {id:'ditadura',nome:'Ditadura',reg:2,form:0,frase:'O poder vem dos quartéis.',regra:'A votação é controlada e você pode desafiar o STF. Protestos crescem e o apoio militar decide se você fica.',a:[-4,0,-9,12,-8,-14,-24]},
- {id:'ferro',nome:'Ditadura de mão de ferro',reg:3,form:0,frase:'A sua palavra é lei, no mesmo dia.',regra:'Leis impostas na hora. O STF só dá parecer. O isolamento externo é forte e as instituições perdem 3 pontos por mês.',a:[-8,2,-14,17,-10,-22,-36]},
+ {id:'ferro',nome:'Ditadura de mão de ferro',reg:3,form:0,frase:'A sua palavra é lei, no mesmo dia.',regra:'Leis impostas na hora. O STF só dá parecer. O mundo observa e julga pelo que você fizer. As instituições perdem 3 pontos por mês.',a:[-8,2,-14,17,-10,-22,-36]},
  {id:'monarquia',nome:'Monarquia absoluta',reg:3,form:2,frase:'O Brasil volta a ter coroa.',regra:'Mesmos poderes da mão de ferro, com um trono no lugar da farda.',a:[2,0,-10,10,-8,-15,-30]},
  {id:'parlamento',nome:'Parlamentarismo',reg:0,form:3,house:2,frase:'Sem maioria, nada anda.',regra:'Cada lei exige 65% de apoio no Congresso. É o modo mais difícil.',a:[0,0,2,0,2,5,8]}
 ]
@@ -95,7 +95,7 @@ let escolha61={}
 function newGame(){
  if(listaPartidas().length>=12)return show('Espaços cheios','<p>Você já tem 12 partidas. Exclua uma para começar outra.</p>'+btn('Entendi','modal.close()','gold'))
  escolha61={}
- opening('<div class="eyebrow">Novo mandato · 1 de 3</div><h2>Que tipo de governo será o seu?</h2><p>Isso define as regras da partida e como o mundo vê você desde o primeiro dia.</p><div class="tipos61">'+MANDATOS.map((m,n)=>'<button onclick="tipoMandato('+n+')"><strong>'+m.nome+'</strong><em>'+m.frase+'</em><span>'+m.regra+'</span></button>').join('')+'</div>'+btn('Voltar','home()','link wide'))
+ opening('<div class="eyebrow">Novo mandato · 1 de 3</div><h2>Que tipo de governo será o seu?</h2><p>Isso define as regras da partida e o que você pode fazer. O mundo começa sem opinião sobre você.</p><div class="tipos61">'+MANDATOS.map((m,n)=>'<button onclick="tipoMandato('+n+')"><strong>'+m.nome+'</strong><em>'+m.frase+'</em><span>'+m.regra+'</span></button>').join('')+'</div>'+btn('Voltar','home()','link wide'))
 }
 function tipoMandato(n){
  const m=MANDATOS[n];escolha61={n}
@@ -116,14 +116,12 @@ async function begin(e){
  const j=[0,-1,1,2][eco],ajuste=[4*j,-4*j,2*j,0,0,0,0]
  s={...initial(),clockV2:true,monthSeconds:180,remaining:180,name,scenario,report,gdp,cash,mandato:m.nome,dif,mods:{...initial().mods,money:livre},reg:m.reg,eco,changed:0,a:a.map((x,i)=>clamp(Math.max(12,x+m.a[i]+ajuste[i]))),brief:true,inbox:ids.map(i=>structuredClone(catalog[i]).slice(0,4).concat([catalog[i][4]??null,null,true]))}
  if(ids[0]===4)s.security=34
- if(ids[0]===2)s.countries[0][1]=36
- // Vizinhos e potências já recebem o governo de acordo com o regime.
- const externo=[2,-3,-9,-15][m.reg]
- s.countries.forEach(c=>c[1]=clamp(c[1]+externo))
+ 
  Object.assign(charter(),{form:m.form,house:m.house||0})
  if(m.form===2)s.titulo=titulo
  s.obj={id:o.id,nome:o.nome,frase:o.frase,abertura:o.abertura,metas:o.metas,prazo:o.prazo,seguidos:o.seguidos,fim:o.fim,inicio:0,...(enredo?{enredo,abertura:enredo}:{})}
  for(const [i,n] of Object.entries(o.inicio?.a||{}))s.a[i]=clamp(Math.max(12,s.a[i]+n))
+ zerarOpinioes70()
  prepararVida()
  log('Posse de '+name,report+' Tipo de mandato: '+m.nome+'. Economia '+economies[eco].toLowerCase()+'. '+m.regra)
  fato('Posse de '+name+' em um governo do tipo '+m.nome+', economia '+economies[eco].toLowerCase()+'. Cenário: '+scenario)

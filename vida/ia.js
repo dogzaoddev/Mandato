@@ -67,7 +67,7 @@ const IA=(()=>{
  addEventListener('online',()=>{if(falhas||pausada()){pausaAte=0;falhas=0}reanimar();mudou()})
  async function json(pedido,limite=30000,aoVivo,saida){
   if(!viva())throw {code:'desligada'}
-  pedido=tratar(pedido)+tratoIA()+(s?.vida?tratoFora()+tratoPotencia():'')
+  pedido=tratar(pedido)+tratoIA()+(s?.vida?tratoFora()+tratoPotencia()+tratoPosse():'')
   const c=new AbortController()
   let relogio
   const tempo=new Promise((_,nao)=>relogio=setTimeout(()=>{nao({code:'demora'});c.abort()},limite))

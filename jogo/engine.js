@@ -248,7 +248,7 @@ function month(){
  s.security=clamp(s.security+Math.floor((army+2*police+intel-12)/3))
  s.science=clamp(s.science+Math.floor((tech*2+edu+space-14)/4))
  const trend=n=>Math.max(-3,Math.min(3,Math.round(n/3)))
- apply([0,trend(health-8)+(s.security<35?-3:0)+(!canPay(0)?-4:0),trend(tech-4),trend(edu-7),trend(army+police-9),!canPay(0)?-3:0,s.reg>=2?-1:0,-s.reg,round((s.science-45)/150+(!canPay(0)?-.4:0)+(s.security-60)/200+(2-s.gdp)*.08)],'Efeito mensal · '+regimes[s.reg])
+ apply([0,trend(health-8)+(s.security<35?-3:0)+(!canPay(0)?-4:0),trend(tech-4),trend(edu-7),trend(army+police-9),!canPay(0)?-3:0,0,-s.reg,round((s.science-45)/150+(!canPay(0)?-.4:0)+(s.security-60)/200+(2-s.gdp)*.08)],'Efeito mensal · '+regimes[s.reg])
  for(const i of s.running){
   const [title,,need,min]=projects[i]
   if(done(i)||s.budget[i]<min)continue
@@ -271,7 +271,7 @@ function month(){
  s.queue=s.queue.filter(q=>q[0]>s.m)
  s.countries.forEach((c,i)=>{
   c[0]=round(Math.max(-6,Math.min(10,c[0]*.87+neighbors[i][2]*.13+(c[1]-60)/120+Math.sin(i+s.m)*.2)))
-  c[1]=clamp(c[1]+Math.round((s.a[5]-62)/18))
+  c[1]=clamp(c[1]+(abertura70()?0:Math.trunc((s.a[5]-50)/16)))
  })
  const e=nextEvent()
  if(done(5)&&e[0]==='Defesa Civil'){e[3][0]=-4;e[2]+=' O satélite antecipou o alerta e poupou R$ 6 bi.'}
