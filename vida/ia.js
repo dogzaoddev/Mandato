@@ -67,7 +67,7 @@ const IA=(()=>{
  addEventListener('online',()=>{if(falhas||pausada()){pausaAte=0;falhas=0}reanimar();mudou()})
  async function json(pedido,limite=30000,aoVivo,saida){
   if(!viva())throw {code:'desligada'}
-  pedido=tratar(pedido)+tratoIA()+(s?.vida?tratoFora():'')
+  pedido=tratar(pedido)+tratoIA()+(s?.vida?tratoFora()+tratoPotencia():'')
   const c=new AbortController()
   let relogio
   const tempo=new Promise((_,nao)=>relogio=setTimeout(()=>{nao({code:'demora'});c.abort()},limite))
@@ -117,6 +117,7 @@ function telaIA(aviso=''){
  (IA.noClaude?'<p>Neste link, ela usa os limites da tua conta do Claude. Na primeira vez, aparece um pedido de permissão. Se o limite acabar, a partida continua no modo reserva, com falas simples do próprio jogo.</p>'+(e==='negada'?btn('Pedir permissão de novo','IA.ligar(true);telaIA()','gold wide'):'')
  :cartaoChave()+'<form id="gem60"><label for="chave60">Chave do Gemini</label><input id="chave60" type="password" autocomplete="off" spellcheck="false" autocapitalize="none" placeholder="'+(IA.cfg.chave?'Chave salva. Cole outra para trocar':'Cole a chave do Google AI Studio')+'"><label for="modelo60">Modelo</label><input id="modelo60" value="'+escapeText(IA.cfg.modelo||IA.PADRAO).replaceAll('"','')+'" autocapitalize="none" spellcheck="false"><button class="gold wide">Testar e ligar</button></form>'+(IA.cfg.chave?btn('Remover a chave','removerChave()','danger')+'</details>':'')+'<p><small>Cotas e cobrança seguem a tua conta do Google. Se a cota acabar, a partida continua no modo reserva e a IA volta sozinha.</small></p>')+
  btn(on?'Desligar a IA':'Ligar a IA','IA.ligar('+!on+');telaIA()','wide')+
+ '<h3>Mensagens no WhatsApp</h3><p>Quanto os contatos puxam assunto sozinhos. Quem ficou sem resposta não insiste.</p>'+actions(...RITMO67.map(([n],k)=>btn(((IA.cfg.zap??0)===k?'✓ ':'')+n,'IA.cfg.zap='+k+';IA.gravar();telaIA()')))+
  '<h3>Ritmo do mundo</h3><p>Sem nenhuma decisão tua, de quanto em quanto tempo a IA movimenta o mundo.</p>'+actions(...[['Calmo',300],['Normal',150],['Agitado',80]].map(([n,t])=>btn(((IA.cfg.ritmo||150)===t?'✓ ':'')+n,'IA.cfg.ritmo='+t+';IA.gravar();telaIA()')))+
  '<small>'+IA.usos()+' respostas da IA desde que o jogo foi aberto.</small>')
  const f=$('#gem60')

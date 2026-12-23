@@ -16,7 +16,7 @@ function phoneState(){
  return e
 }
 function incoming38(i,t){
- if(muted49(i)||guardarAviso(i,t))return
+ if(muted49(i)||guardarAviso(i,t)||!deIA&&!filtrarAviso(i,t))return
  const e=phoneState()
  note37(i,t);e.badges[i]=(e.badges[i]||0)+1;e.unread++
 }
@@ -40,7 +40,7 @@ function avatar38(i){
 }
 function phoneList(){
  if((phoneGroup===0||phoneGroup===6)&&intro48())persist()
- phoneFrame('<div class="waBar">'+btn('‹','phoneHome()')+'WhatsApp</div>'+seloIA()+'<input id="find38" placeholder="Pesquisar conversas" aria-label="Pesquisar conversas" oninput="phoneQuery=this.value;phoneRows()"><div class="filters38"></div><div id="rows38"></div>','waList')
+ phoneFrame('<div class="waBar">'+btn('‹','phoneHome()')+'WhatsApp'+(phoneState().unread>0?btn('Ler tudo','lerTudo67()','lerTudo67'):'')+'</div>'+seloIA()+'<input id="find38" placeholder="Pesquisar conversas" aria-label="Pesquisar conversas" oninput="phoneQuery=this.value;phoneRows()"><div class="filters38"></div><div id="rows38"></div>','waList')
  $('#find38').value=phoneQuery;phoneRows()
 }
 function phoneRows(){

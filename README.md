@@ -32,6 +32,7 @@ Para testar no computador: `python3 -m http.server 3000` e abra http://localhost
 - `vida/dificuldade.js` tem os quatro modos de jogo.
 - `vida/guerra.js` conduz a guerra por ordens. O jogo calcula, a IA narra e comanda o inimigo.
 - `vida/planos.js` dá um plano secreto a cada governo estrangeiro: pactos, exigências, ultimatos e ataques.
+- `vida/potencia.js` trata o Brasil como potência no dinheiro ilimitado, com imposições a outros países, e controla o ritmo do WhatsApp.
 - `vida/equipe.js` dá ambição, segredo e rivalidade aos ministros.
 - `vida/memoria.js` guarda a memória longa e o que volta para cobrar.
 - `vida/queda.js` tem a oposição, o exílio e a volta ao poder.

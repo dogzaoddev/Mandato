@@ -35,7 +35,7 @@ const canPay=cost=>unlimited()||s.cash>=cost
 const treasury=(cost=0)=>unlimited()?'∞':s.cash-cost
 function transfer(amount){if(!unlimited())s.cash+=amount}
 const income=()=>Math.round(29+s.gdp+[0,2,-1,-2][s.eco])
-const balance=()=>income()+(typeof devNet==="function"?devNet():0)-s.budget.reduce((a,b)=>a+b)
+const balance=()=>{const n=income()+(typeof devNet==="function"?devNet():0)-s.budget.reduce((a,b)=>a+b);return unlimited()?Math.max(0,n):n}
 function log(title,body,v,notice){if(typeof Diretor!=='undefined')Diretor.notar(title+' — '+body+(notice?.law?' TEXTO DA LEI: '+notice.law.body.slice(0,4500):notice?.text?' '+notice.text.slice(0,300):''),!!(v||notice));if(typeof reportPulse==="function")reportPulse(title,body,v,notice);s.log.unshift([date(s.m),title,body]);s.log.length=Math.min(200,s.log.length)}
 function apply(v,reason='Decisão de governo',pesado=false){
  if(!pesado)v=ajustarModo(v)
@@ -289,5 +289,5 @@ function month(){
  if(typeof month53==='function')month53()
  if(s.safety?.history[0])s.safety.history[0].end=s.security
  if(typeof fimDoMes==='function')fimDoMes()
- log('Balanço mensal','Aprovação '+approval()+'% ('+signed(approval()-before)+' p.p.) · Saldo mensal '+signed(net)+' bi. '+(!canPay(0)?'Dívida pública pressiona a economia. ':'')+(s.republic?.result||''))
+ log('Balanço mensal','Aprovação '+approval()+'% ('+signed(approval()-before)+' p.p.)'+(unlimited()?'. ':' · Saldo mensal '+signed(net)+' bi. ')+(!canPay(0)?'Dívida pública pressiona a economia. ':'')+(s.republic?.result||''))
 }

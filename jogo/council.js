@@ -185,10 +185,10 @@ function present44(i,notify=false){
  const intro='Presidente '+s.name+', tudo bem? Aqui é '+directors44[i]+', da equipe de investimentos da '+name+'.'
  const project=f.existing?'Queremos ampliar nossa operação de '+type+' em '+uf+'.':'Estamos avaliando '+uf+' para uma nova unidade de '+type+'.'
  const ask='Com isenção total, conseguimos abrir '+men(jobs)+' vagas em '+months+' meses. O governo teria interesse? Podemos discutir outro incentivo.'
- if(!expansion().threads[id]?.length)note37(id,intro)
- note37(id,project)
- if(notify)incoming38(id,ask)
- else note37(id,ask)
+ const nova=!expansion().threads[id]?.length
+ // Quando a empresa chama, chega uma mensagem só.
+ if(notify)incoming38(id,(nova?intro+' ':'')+project+' '+ask)
+ else{if(nova)note37(id,intro);note37(id,project);note37(id,ask)}
  f.asked=true
 }
 function proposal44(i){
@@ -198,7 +198,7 @@ function proposal44(i){
  return '<div class="offer44"><b>'+(f.counter?'Contraproposta':'Proposta inicial')+' · '+provinces[f.r]+'</b><strong>'+men(t.jobs)+' vagas em '+t.months+' meses</strong>'+t.label+' · R$ '+t.cost+' bi'+btn('Comparar condições ›','negotiate44('+i+')')+'</div>'
 }
 function alert44(id,preview){
- if(muted49(id))return
+ if(muted49(id)||Date.now()-(negado67.get(id)||0)<500)return
  Som.tocar('msg');$('#alert44')?.remove()
  const box=document.createElement('div')
  box.id='alert44'
@@ -221,7 +221,7 @@ function outreach44(){
  const e=phoneState()
  const pool=firms44.map((_,i)=>i).filter(i=>!muted49(firmID44(i))&&!site44(i).asked&&site44(i).stage==='open')
  const waiting=Object.keys(e.badges).filter(id=>business48(+id)&&e.badges[id]).length
- if(waiting>=3)return
+ if(waiting>=3||!podeChamar())return
  if(pool.length&&(!c.lastCall||Math.random()<.65)){
   const i=pick(pool)
   present44(i,true)

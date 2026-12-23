@@ -159,7 +159,7 @@ function relations(){
 function partner(i){
  if(annexed(i))return forceDetail(i)
  const c=s.countries[i]
- show(neighbors[i][1],([1,2,6,7,8,9,10,11,12].includes(layer)?'<p>'+$('#atlas select').selectedOptions[0].textContent+' · '+metric44(i)+'</p>':'')+contactButton(i)+btn('Defesa · bases e alianças','foreignCommand('+i+')','worldLink')+btn('Mercado e alianças','modal.close();counterpart='+i+';go(22);worldTab(1)','link')+(blocked(i)?'<p>Embargo ativo</p>':c[3]===s.m?'<b>Acordo firmado neste mês</b>':btn('Negociar acordo','bilateral('+i+')','gold wide'))+meter('Apoio ao Brasil',c[1])+meter('Tensão política',tension(i))+'<p>PIB '+signed(c[0])+'% • Uma missão custa R$ 3 bi, reduz a tensão em 12, aumenta o apoio em 8 pontos e estimula o comércio.</p>'+(enemy(i)?'Guerra em andamento':c[2]===s.m?'Missão já realizada neste mês.':btn('Enviar missão','mission('+i+')','gold')))
+ show(neighbors[i][1],(podeImpor(i)?btn('Impor condição','telaImpor('+i+')','gold wide'):'')+([1,2,6,7,8,9,10,11,12].includes(layer)?'<p>'+$('#atlas select').selectedOptions[0].textContent+' · '+metric44(i)+'</p>':'')+contactButton(i)+btn('Defesa · bases e alianças','foreignCommand('+i+')','worldLink')+btn('Mercado e alianças','modal.close();counterpart='+i+';go(22);worldTab(1)','link')+(blocked(i)?'<p>Embargo ativo</p>':c[3]===s.m?'<b>Acordo firmado neste mês</b>':btn('Negociar acordo','bilateral('+i+')','gold wide'))+meter('Apoio ao Brasil',c[1])+meter('Tensão política',tension(i))+'<p>PIB '+signed(c[0])+'% • Uma missão custa R$ 3 bi, reduz a tensão em 12, aumenta o apoio em 8 pontos e estimula o comércio.</p>'+(enemy(i)?'Guerra em andamento':c[2]===s.m?'Missão já realizada neste mês.':btn('Enviar missão','mission('+i+')','gold')))
 }
 function mission(i){if(enemy(i))return;remember37(i,1,'Missão comercial');s.safety.tension[i]=clamp(tension(i)-12);let c=s.countries[i];c[2]=s.m;c[1]=clamp(c[1]+8);c[0]=round(c[0]+.2);respond('Missão • '+neighbors[i][1],[-3,0,2,0,0,0,1,0,.1],{text:'Enviamos uma missão comercial para ampliar as trocas com '+neighbors[i][1]+'.'});save('Acordo firmado')}
 function support(){
@@ -208,7 +208,7 @@ function advance(auto=false){
 }
 
 function modSettings(){
- show('MODs','<article><span class="eyebrow">Somente nesta partida</span><h3>∞ Dinheiro ilimitado</h3><p>Faça investimentos mesmo sem saldo. Receitas, despesas e penalidades por dívida ficam suspensas. Os prazos e as consequências políticas continuam valendo.</p><p>Saldo '+(unlimited()?'preservado':'atual')+' de R$ '+s.cash+' bi. Ao desligar, os gastos mensais voltam a valer e você mantém o que construiu.</p>'+btn(unlimited()?'Desativar dinheiro ilimitado':'Ativar dinheiro ilimitado','toggleMoney()','gold wide')+'</article>')
+ show('MODs','<article><span class="eyebrow">Somente nesta partida</span><h3>∞ Dinheiro ilimitado</h3><p>Faça investimentos mesmo sem saldo. O Brasil vira uma das maiores potências do mundo e pode impor condições a outros países. Receitas, despesas e dívida ficam suspensas. Os prazos e as consequências políticas continuam valendo.</p><p>Saldo '+(unlimited()?'preservado':'atual')+' de R$ '+s.cash+' bi. Ao desligar, os gastos mensais voltam a valer e você mantém o que construiu.</p>'+btn(unlimited()?'Desativar dinheiro ilimitado':'Ativar dinheiro ilimitado','toggleMoney()','gold wide')+'</article>')
 }
 function toggleMoney(){
  s.mods={...s.mods,money:!unlimited()}

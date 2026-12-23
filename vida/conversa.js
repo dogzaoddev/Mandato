@@ -50,7 +50,7 @@ function decisoes60(i){
   const op=i>=0?['Visita reservada','Pacto científico · 3 bi','Cobrar concessões']:[['Receber ministra'],['Autorizar exercício · 2 bi'],['Aprovar incentivo · 2 bi'],done(6)?['Solicitar mediação']:[]][-i-1]
   if(e.last[i]!==s.m)b+=(i>=0&&!blocked(i)&&!(council44().pitches[i]>s.m)?btn('Investir','offerTrade44('+i+')'):'')+op.map((t,k)=>btn(t,'answer37('+i+','+k+')')).join('')
  }
- return h+'<div class="fichas60">'+b+'</div>'
+ return h+'<div class="fichas60">'+(podeImpor(i)?btn('Impor condição','telaImpor('+i+')','impor67'):'')+b+'</div>'
 }
 // Redesenha só as mensagens. O campo de texto e o teclado ficam como estão.
 function pintarChat(i){
@@ -82,16 +82,16 @@ async function responder60(i,texto){
  digitando60.set(k,n);persist();pintarChat(i)
  const atual=()=>s===jogo&&digitando60.get(k)===n&&!muted49(i)
  let falas,r=null
- if(IA.viva())try{r=await IA.json(pedidoChat(i),40000,t=>{if(atual()){aoVivo64.set(k,falasAoVivo(t));pintarVivo64(i)}})}catch{}
+ if(IA.viva())try{r=await IA.json(pedidoChat(i),40000,t=>{if(atual()){aoVivo64.set(k,falasAoVivo(t).slice(0,maxFalas(i)));pintarVivo64(i)}})}catch{}
  if(!atual()){if(digitando60.get(k)===n)digitando60.delete(k);return}
  const visto=aoVivo64.get(k)?.length>0&&!!r;aoVivo64.delete(k)
  if(r)falas=aplicarChat(i,r,texto)
- if(!falas?.length)falas=reservaChat(i,texto).map(t=>({t}))
+ if(!falas?.length)falas=(i>=0&&reservaImpor(i)||reservaChat(i,texto)).map(t=>({t}))
  for(const [j,f] of falas.entries()){
   if((!r||j)&&!visto)await new Promise(ok=>setTimeout(ok,Math.min(2600,450+f.t.length*16)))
   if(!atual()){if(digitando60.get(k)===n)digitando60.delete(k);return}
   if(j===falas.length-1)digitando60.delete(k)
-  receber(i,f.t,j===0)
+  receber(i,f.t,j===0,'resposta')
   if(f.voz)expansion().threads[i].at(-1).voz=f.voz
   pintarChat(i)
  }
@@ -100,20 +100,20 @@ async function responder60(i,texto){
 function pedidoChat(i){
  const p=papel60(i),v=vida(),q=expansion().threads[i].slice(-18)
  return `Você interpreta um contato do WhatsApp do presidente em um jogo. Responda como essa pessoa responderia de verdade, à última mensagem, seja ela sobre governo, vida pessoal, piada ou provocação. ${REGRAS}
-VOCÊ É: ${p.quem}. ${p.papel}
+VOCÊ É: ${p.quem}. ${p.papel}${i>=0?resultadoImpor(i):''}
 SEU HUMOR COM O PRESIDENTE (-10 a 10): ${v.humor[i]||0}
-O QUE VOCÊ LEMBRA DELE: ${JSON.stringify(v.memoria[i]||[])}
+O QUE VOCÊ LEMBRA DELE: ${JSON.stringify(semRombo(v.memoria[i]))}
 COISAS ANTIGAS QUE TÊM A VER COM O ASSUNTO (use quando fizer sentido, cobre se foi promessa ou traição): ${JSON.stringify(lembrar62((q.findLast(m=>m.mine)?.t||'')+' '+who37(i),5))}
 DADOS QUE VOCÊ CONHECE: ${JSON.stringify(p.dados??null)}
 ESTADO DO JOGO: ${JSON.stringify(retrato())}
 CONVERSA: ${JSON.stringify(q.map(m=>[m.mine?nomeJogador():m.voz||'Você',m.t]))}
-Escreva de 1 a 3 mensagens curtas, como no celular. Não repita ideias nem frases suas de antes. Não cite números sem necessidade. Você não executa decisões: o presidente decide nos botões do jogo. ${p.grupo?'É um grupo: de 2 a 4 pessoas falam, e podem discordar entre si. Preencha "voz".':''}
+Escreva 1 mensagem curta, como no celular. Use 2 só se a segunda disser algo novo. Não insista, não cobre resposta e não termine sempre com pergunta. Não repita ideias nem frases suas de antes. Não cite números sem necessidade. Você não executa decisões: o presidente decide nos botões do jogo. ${p.grupo?'É um grupo: 2 ou 3 pessoas falam, uma mensagem cada, e podem discordar entre si. Preencha "voz".':''}
 Se a conversa chegou a um acordo concreto que depende só do presidente aceitar, preencha "proposta". Se ele pedir uma ideia que vira lei, preencha "lei" com a ideia completa, com todos os números, prazos e condições combinados.
 Responda só com JSON: {"mensagens":[{"voz":"","texto":""}],"humor":0,"lembrar":"algo novo e duradouro sobre ele ou o combinado, ou vazio","apoio":0,"tensao":0,"proposta":{"titulo":"","custo_bi":0,"apoio":0,"tensao":0,"congresso":0,"empresarios":0,"trabalhadores":0},"lei":"","abrir":"${Object.keys(ABRIR60).join('|')} ou vazio","promessa":"o que ele prometeu para depois, ou vazio","repercute":"o que o resto do mundo ficaria sabendo desta conversa, ou vazio"}
 humor é a mudança, de -3 a 3. apoio e tensao de -3 a 3, só para chefes de governo e só se a mensagem justificar. Omita o que não se aplica.`
 }
 function aplicarChat(i,r,texto){
- const v=vida(),falas=(Array.isArray(r.mensagens)?r.mensagens:[]).map(m=>typeof m==='string'?{t:limpo(m,480)}:{t:limpo(m?.texto,480),voz:group46(i)||i===-42?limpo(m?.voz,30):''}).filter(m=>m.t).slice(0,4)
+ const v=vida(),falas=(Array.isArray(r.mensagens)?r.mensagens:[]).map(m=>typeof m==='string'?{t:limpo(m,480)}:{t:limpo(m?.texto,480),voz:group46(i)||i===-42?limpo(m?.voz,30):''}).filter((m,k,a)=>m.t&&!(k&&falaDeRombo(m.t))).slice(0,maxFalas(i))
  v.humor[i]=entre((v.humor[i]||0)+entre(r.humor,-3,3),-10,10)
  const l=limpo(r.lembrar,160)
  if(l&&!/^vazio$/i.test(l))v.memoria[i]=[l,...(v.memoria[i]||[])].slice(0,12)

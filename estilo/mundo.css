@@ -32,3 +32,6 @@ dialog button.wide+h3{margin-top:22px}
 #idea,.law39 textarea{resize:vertical;overflow-y:auto}#conta67{font-size:14px;margin:6px 0 12px;opacity:.85}
 .pedido67{margin:10px 0;padding:10px 12px;border:1px solid #d0a95688;border-radius:10px;font:15px/1.5 system-ui}.pedido67 summary{cursor:pointer;font-weight:600}.pedido67 .pre,#vivo67{white-space:pre-wrap;overflow-wrap:anywhere}
 #vivo67{max-height:42vh;overflow:auto;display:flex;flex-direction:column-reverse}#vivo67[hidden]{display:none}
+.meios67{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.meios67 button{margin:0}.meios67 [aria-pressed=true]{outline:2px solid #e8b04b;background:#173b48}
+.fichas60 button.impor67{background:#e8b04b!important;color:#14232b!important;font-weight:700!important}
+.waList .waBar button.lerTudo67{margin-left:auto!important;margin-right:52px!important;width:auto!important;min-height:36px;font-size:14px!important;padding:6px 14px!important;border-radius:14px;background:#e3f4ea!important}

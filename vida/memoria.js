@@ -10,7 +10,7 @@ function lembrar62(assunto,n=5){
  const a=vida().arquivo||[],p=palavras62(assunto)
  if(!p.length)return []
  const recentes=new Set(vida().fatos.slice(0,14))
- return a.filter(([,t])=>!recentes.has(t)).map(([m,t])=>[palavras62(t).filter(w=>p.includes(w)).length+(m/(s.m+1))*.4,t]).filter(([q])=>q>=1).sort((x,y)=>y[0]-x[0]).slice(0,n).map(x=>x[1])
+ return a.filter(([,t])=>!recentes.has(t)&&!falaDeRombo(t)).map(([m,t])=>[palavras62(t).filter(w=>p.includes(w)).length+(m/(s.m+1))*.4,t]).filter(([q])=>q>=1).sort((x,y)=>y[0]-x[0]).slice(0,n).map(x=>x[1])
 }
 function semear(texto,meses,quem=''){
  const x=vida().sementes??=[],t=limpo(texto,240)

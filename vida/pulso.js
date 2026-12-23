@@ -191,13 +191,13 @@ async function pessoasReagem(raiz,texto){
 PUBLICAÇÃO ORIGINAL de ${authors[o.author][0]}: ${JSON.stringify(o.text)}
 CONVERSA ATÉ AQUI: ${JSON.stringify(falas60(raiz).slice(-10).map(c=>[authors[c.author][0],c.text]))}
 ${quemSou()} ACABOU DE ESCREVER: ${JSON.stringify(texto)}
-CONTEXTO: ${JSON.stringify({aprovacao:approval(),tesouro_bi:treasury(),data:date(s.m),fatos:vida().fatos.slice(0,8)})}
+CONTEXTO: ${JSON.stringify({aprovacao:approval(),...(potencia()?{}:{tesouro_bi:treasury()}),data:date(s.m),fatos:semRombo(vida().fatos.slice(0,12)).slice(0,8)})}
 Se ele respondeu a alguém, essa pessoa responde primeiro, ao ponto exato do que ele disse. Depois entram outras, concordando, duvidando, zoando ou discutindo entre si.
 Responda só com JSON: {"comentarios":[{"nome":"","bio":"ocupação · cidade","grupo":"Povo|Política|Imprensa|Exterior","texto":"até 200 caracteres"}],"trabalhadores":0,"empresarios":0,"estudantes":0} com 4 a 6 comentários e efeitos de -1 a 1.`,30000)
   if(s!==jogo)return
   let t=0
   for(const c of (Array.isArray(r.comentarios)?r.comentarios:[]).slice(0,7)){
-   if(!limpo(c?.texto))continue
+   if(!limpo(c?.texto)||falaDeRombo(c.texto))continue
    const item={author:pessoa(c.nome,c.bio,c.grupo),topic:o.topic,text:limpo(c.texto,260),when:date(s.m),thread:raiz,ia:1}
    vida().fila.push({item,direto:1,due:Date.now()+(t+=900+Math.random()*2600)})
   }

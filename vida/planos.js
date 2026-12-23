@@ -48,13 +48,15 @@ function aliar64(i,j,nome,contra){
  if(e){for(const n of [i,j])if(!e.m.includes(n)&&e.m.length<6&&!eixoDe64(n))e.m.push(n);if(contra)e.contra=true}
  else if(eixos64().length<5)eixos64().push({nome:limpo(nome,40)||'Pacto '+cn(i)+' e '+cn(j),m:[i,j],contra:!!contra,em:s.m})
 }
+// Uma exigência de cada vez, com folga entre elas. Uma potência é pressionada menos vezes.
+const exigeDemais64=()=>Object.keys(exige64()).length>0||s.m-(vida().exigiu??-9)<(potencia()?5:3)
 const podeAtacar64=i=>!defense().war&&!s.fora&&!annexed(i)&&!allied(i)&&!(defense().truce[i]>s.m)&&s.m>=4
 // Uma jogada de cada vez. O efeito é do jogo, a história é da IA.
 function jogada64(m){
  const i=paisDe(m?.pais),p=planos64()[i],texto=limpo(m?.texto,230)
- if(i<0||annexed(i)||enemy(i)||!texto)return
+ if(i<0||annexed(i)||enemy(i)||!texto||falaDeRombo(texto+' '+m.fala))return
  let acao=m.acao;const j=paisDe(m.com),mexe=(a,t)=>{s.countries[i][1]=clamp(s.countries[i][1]+a);s.safety.tension[i]=clamp(tension(i)+t)}
- if(['chantagem','ultimato','guerra'].includes(acao)&&(s.fora||exige64()[i]||enemy(i)))acao='exercicio'
+ if(['chantagem','ultimato','guerra'].includes(acao)&&(s.fora||exige64()[i]||enemy(i)||exigeDemais64()))acao='exercicio'
  // Ninguém ataca do nada: primeiro vem o ultimato, e só com a relação já ruim.
  if(acao==='guerra')acao=j>=0?'conflito':'ultimato'
  if(acao==='ultimato'&&(tension(i)<50||!podeAtacar64(i)))acao=tension(i)<35?'exercicio':'chantagem'
@@ -80,9 +82,9 @@ function jogada64(m){
  return acao
 }
 function exigir64(i,tipo,texto,preco,meses){
- exige64()[i]={tipo,texto,preco,ate:s.m+meses}
+ vida().exigiu=s.m;exige64()[i]={tipo,texto,preco,ate:s.m+meses}
  s.safety.tension[i]=clamp(tension(i)+(tipo==='ultimato'?10:5));Som.tocar('alerta')
- receber(i,(tipo==='ultimato'?'Este é um ultimato. ':'')+texto+(preco?' O valor é de R$ '+preco+' bi.':'')+' Espero a sua resposta até '+date(s.m+meses)+'.')
+ receber(i,(tipo==='ultimato'?'Este é um ultimato. ':'')+texto+(preco?' O valor é de R$ '+preco+' bi.':'')+' Espero a sua resposta até '+date(s.m+meses)+'.',true,'urgente')
 }
 function cartaoExige64(i){
  const e=exige64()[i]
