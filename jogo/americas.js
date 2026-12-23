@@ -49,9 +49,6 @@ const areas=['América do Sul','América do Norte','América Central','Caribe','
 const centers=[[420,420,1],[-435,-570,.53],[-101,-64,1.7],[125,-131,1.32],[-280,-165,.34]]
 let area=0
 const regionOf=i=>i<southCount?0:i<14?1:i<21?2:i<oldCount?3:overseas[i-oldCount][0]
-function regionMenu(){
- return '<select class="region" aria-label="Região do mapa" onchange="flyTo(+this.value)">'+areas.map((n,i)=>'<option value="'+i+'" '+(i===area?'selected':'')+'>'+n+'</option>').join('')+'</select>'
-}
 function flyTo(i){
  clearFocus()
  if(i===9){area=0;return Globo61.abrir(560,120)}

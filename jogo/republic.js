@@ -36,12 +36,6 @@ function newsPage(){
  const r=republic()
  return btn('Crises internacionais　›','go(22)','worldLink')+r.news.map(n=>'<article><small>'+n.kind+' · '+n.when+'</small><h3>'+escapeText(n.title)+'</h3><p>'+escapeText(n.text)+'</p>'+(n.place!=null?btn('Ver no mapa ↗','locateNews('+n.id+')','link'):'')+'</article>').join('')
 }
-function newsBar(){
- const r=republic(),n=r.news[0]
- if(expansion().alert&&!expansion().alert.help&&layer===0)return '<div class="bulletins">'+btn('<b>ALERTA</b> '+weather37[expansion().alert.i][0],'hub37(6)')+btn('Localizar','weatherFocus()')+'</div>'
- if(layer===13)return '<div class="bulletins">'+btn('<b>Apoio</b> 🟢 ≥60%　🟡 45–59%　🔴 &lt;45%','desk(1)')+btn('Estados ›','desk(1)')+'</div>'
- return '<div class="bulletins">'+btn('<b>AGORA</b> '+(n?escapeText(n.title):'Central da República'),n?.place!=null?'locateNews('+n.id+')':'desk()')+btn('Todas ›','desk()')+'</div>'
-}
 function locateNews(id){
  const n=republic().news.find(x=>x.id===id)
  if(!n)return desk()

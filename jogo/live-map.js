@@ -19,19 +19,6 @@ function advanceFronts(){
   changeFront(c)
  }
 }
-function mapTicker(){
- if(defense().war&&!watching)return campaignBanner()
- const fronts=liveFronts()
- const c=fronts.find(c=>keyOf(c)===watching)||fronts.slice().sort((a,b)=>(b.updated||0)-(a.updated||0))[0]
- if(!c)return btn('Mundo Vivo · Sem conflitos ativos','go(22)','worldLink')
- const index=world().wars.indexOf(c),selected=watching===keyOf(c)
- const detail=c.stage===2?'Rotas afetadas':c.stage===3?'Cessar-fogo em debate':c.stage===1?c.cause:'Combates encerrados'
- return `<div class="liveStrip" style="--phase:${phaseColor[c.stage]}">
- <button class="focusFront" onclick="focusFront(${index})">
- <span class="phase">${stages[c.stage]} · ${c.heat}% ${c.delta?signed(c.delta)+' p.p.':''}</span>
- <strong>${crisisName(c)}</strong><small>${selected?detail:'Localizar no mapa ↗'}</small></button>
- <div>${btn('Detalhes','frontDetail('+index+')','frontInfo')}${fronts.length>1?btn('Próxima ›','nextFront('+index+')','nextFront'):''}</div></div>`
-}
 function nextFront(index){
  const fronts=liveFronts(),c=fronts[(fronts.indexOf(world().wars[index])+1)%fronts.length]
  if(c)focusFront(world().wars.indexOf(c))

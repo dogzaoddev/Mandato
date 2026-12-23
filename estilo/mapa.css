@@ -22,8 +22,6 @@
 .lado61 button,.volta61{width:46px;height:46px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;position:relative;background:#071923e8;color:#ffefce;border:1px solid #dfc48577}
 .lado61 .on61{background:#ffdc8f;color:#14303c}.lado61 em{position:absolute;right:-4px;top:-5px;background:#c8402f;color:#fff;border-radius:12px;font:700 11px/18px system-ui;min-width:18px;padding:0 4px;font-style:normal}
 .volta61{position:absolute;z-index:4;left:12px;top:12px;width:auto;padding:0 16px;border-radius:24px}
-.gaveta61{position:absolute;z-index:5;left:8px;right:8px;bottom:8px;padding:0 10px 10px;border-radius:20px;background:#071923f2;border:1px solid #dfc48555;box-shadow:0 8px 30px #00101a88;max-height:78%;overflow:auto;scrollbar-width:none}
-.puxa61{display:grid;place-items:center;width:100%;height:24px;min-height:0;padding:0;background:none;border:0}.puxa61 i{width:44px;height:5px;border-radius:4px;background:#ffffff66}
 .linha61 button{width:100%;min-height:38px;padding:4px 8px;background:none;border:0;text-align:left;color:#e9f0ee;font-weight:500;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.linha61 b,.faixa61 b{color:#ffdc8f;margin-right:5px}
 .acoes61{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.acoes61 button{padding:10px 6px}
 .extra61{display:none}.aberta61 .extra61{display:grid;gap:12px;padding:8px 2px 10px}.extra61 label{margin:0;font-size:13px;color:#b9cbd0}.extra61 select{width:100%;max-width:none!important;margin-top:5px;font-size:16px;background:#12303d;color:#fff;border-radius:12px;padding:11px}
@@ -40,7 +38,7 @@
 .caps61{padding-left:22px}.caps61 li{margin:8px 0;color:#8fa5ab}.caps61 span{display:block;font-size:14px}.caps61 .atual61c{color:#fff}.caps61 .feito61{color:#78e3bb}
 .lista61,.legado61 ul{padding-left:20px;line-height:1.5}.legado61 small{color:#ffdc8f}.legado61 blockquote{margin:18px 0;padding:0;font:italic 19px/1.4 Georgia,serif;color:#ffdc8f}.pre{white-space:pre-line}
 .mes61{position:absolute;z-index:9;top:50px;left:50%;translate:-50%;padding:7px 15px;border-radius:20px;background:#06202cf2;color:#ffdc8f;font:600 13px system-ui;white-space:nowrap}
-@media(min-width:851px){.gaveta61{left:50%;right:auto;translate:-50%;width:min(480px,calc(100% - 24px))}}
+
 @media(max-height:560px){.linha61{display:none}.aberta61 .linha61{display:block}}
 @media(prefers-reduced-motion:no-preference){
  .pt61.p4:after,.pt61.p5:after,.pt61.p6:after{animation:onda61 2s ease-out infinite}@keyframes onda61{to{transform:scale(1.7);opacity:0}}

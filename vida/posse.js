@@ -34,7 +34,7 @@ const SAUDAR70=['ARG','USA','PRY','CHN','URY','FRA','BOL','CHL','COL','IND']
 let recebendo70=false
 async function boasVindas70(){
  const v=vida()
- if(v.boas||recebendo70||s.fora||s.m-posse70()>1)return
+ if(!s.name||v.boas||recebendo70||s.fora||s.m-posse70()>1)return
  const quem=SAUDAR70.map(paisDe).filter(i=>i>=0&&!annexed(i)&&!enemy(i)).slice(0,7),jogo=s
  let l=[]
  recebendo70=true

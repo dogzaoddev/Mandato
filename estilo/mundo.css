@@ -58,7 +58,7 @@ dialog button.wide+h3{margin-top:22px}
 .barra68{display:grid;grid-template-columns:1fr auto;gap:4px;margin:12px 0 0;font-size:14px;color:#c9d6e6}.barra68 i{grid-column:1/-1;height:7px;border-radius:5px;background:linear-gradient(90deg,var(--c) var(--v),#0b1728 var(--v))}
 .ficha68{background:#1a3152!important}.ficha68 details{margin-top:10px;font-size:15px}.ficha68 details p{margin:7px 0;color:#c9d6e6}.ficha68 summary{color:#e8c987;font-weight:600;cursor:pointer}
 #lista68{display:flex!important;flex-direction:column}#lista68>*{flex:none}.pais68{height:auto!important;min-height:0;white-space:normal;align-items:center;width:100%}
-.puxa61{height:auto!important;min-height:44px!important;gap:5px;padding:8px 0 6px!important}.puxa61 span{font-size:14px;font-weight:600;color:#c9d8dc}.puxa61 b{color:#ffdc8f;margin-left:4px}.aberta61 .linha61 button{white-space:normal;min-height:44px;border-radius:12px;background:#12303d;padding:10px 12px;font-size:15px;line-height:1.4}
+
 /* Palco: viagem e coletiva */
 #palco72{position:fixed;inset:0;width:100%;max-width:560px;height:100dvh;max-height:none;margin:0 auto;padding:0;border:0;background:#0c1c25;color:#eef4f5;font-family:system-ui;overflow:hidden}
 #palco72[open]{display:flex;flex-direction:column}#palco72::backdrop{background:#04090ccc}
@@ -139,3 +139,14 @@ dialog button.wide+h3{margin-top:22px}
 #device52 #aviso85,dialog:has(.handset) #aviso85{position:absolute;top:50px;left:16px;right:16px;width:auto}
 body:has(>#alert44) #aviso85,#device52:has(>#alert44) #aviso85,dialog:has(>#alert44) #aviso85{margin-top:118px}
 .pronta85{display:grid!important;grid-template-columns:38px 1fr;gap:12px;align-items:start}.pronta85>i{font-style:normal;font-size:28px;line-height:1.2}.pronta85 h3{margin:2px 0 4px}.pronta85 p{margin:0 0 8px;font-size:15px}.nova85{border:2px solid #ffbf61!important}
+/* Informações do mapa ao lado */
+.acoes61{position:absolute;z-index:4;left:8px;right:8px;bottom:8px;padding:10px;border-radius:20px;background:#071923f2;border:1px solid #dfc48555;box-shadow:0 8px 30px #00101a88}
+@media(min-width:851px){.acoes61{left:50%;right:auto;translate:-50%;width:min(420px,calc(100% - 24px))}.lado61 .so86{display:none}}
+@media(max-width:850px){nav>.nav86{display:none!important}}
+#painel86{position:absolute;z-index:6;top:0;bottom:0;right:0;width:min(330px,86%);padding:0 14px 20px;overflow-y:auto;overscroll-behavior:contain;background:#071923f7;border-left:1px solid #dfc48566;box-shadow:-10px 0 34px #00101a99;color:#eef4f3;scrollbar-width:thin}#painel86[hidden]{display:none}
+@media(min-width:851px){#painel86{right:auto;left:0;width:310px;border-left:0;border-right:1px solid #dfc48566;box-shadow:10px 0 34px #00101a77}}
+.topo86{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 -14px;padding:10px 10px 10px 16px;background:#071923;border-bottom:1px solid #ffffff1f}.topo86 h2{margin:0;font-size:19px}.topo86 button{flex:none;width:46px;height:46px;min-height:0;margin:0;padding:0;border-radius:50%;background:#173846;color:#fff;font-size:18px}
+#painel86 h3{margin:18px 0 8px;font:600 14px system-ui;color:#b9cbd0}#painel86 .linha61{display:grid!important;gap:8px;margin-top:12px}#painel86 .linha61 button{white-space:normal;min-height:44px;height:auto;margin:0;border-radius:12px;background:#12303d;padding:10px 12px;font-size:15px;line-height:1.4}
+.lista86{display:grid;grid-template-columns:1fr 1fr;gap:8px}#painel86 .lista86 button{position:static;width:100%;height:auto;min-height:46px;margin:0;padding:8px 10px;border-radius:12px;background:#12303d;border:1px solid #ffffff1c;color:#eef4f3;font:500 14.5px/1.3 system-ui;text-align:left;white-space:normal}#painel86 .lista86 [aria-pressed=true]{background:#ffdc8f;color:#14303c;border-color:#ffdc8f;font-weight:700}
+#painel86 .key44{position:static;max-width:none;width:100%;flex-wrap:wrap;justify-content:flex-start;font-size:14px;border-radius:12px;background:#12303d;padding:10px 12px;gap:7px 12px;margin:0}#painel86 .key44 span{display:inline!important}#painel86 .key44 i{width:13px;height:13px}#painel86 .bulletins{display:flex!important;position:static;width:100%;max-width:none;margin:8px 0 0}
+@media(min-width:851px){#atlas:has(#painel86:not([hidden])) .acoes61{left:calc(50% + 155px);width:min(420px,calc(100% - 334px))}}

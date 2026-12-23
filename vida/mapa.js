@@ -9,7 +9,7 @@ const ICONE61={alerta:'M12 4L21 19H3ZM12 10V14M12 16.5V17',protesto:'M4 10V14H8L
 const COR61={alerta:'#c8452f',protesto:'#c8452f',clima:'#b9641c',guerra:'#9d2b2b',pedido:'#a97412',lei:'#a97412',obra:'#ad6a1f',empresa:'#514292',base:'#1a5b50',tropa:'#1a5b50',missao:'#24568c',visita:'#24568c'}
 const CAPITAIS61={AC:'Rio Branco',AL:'Maceió',AP:'Macapá',AM:'Manaus',BA:'Salvador',CE:'Fortaleza',DF:'Brasília',ES:'Vitória',GO:'Goiânia',MA:'São Luís',MT:'Cuiabá',MS:'Campo Grande',MG:'Belo Horizonte',PA:'Belém',PB:'João Pessoa',PR:'Curitiba',PE:'Recife',PI:'Teresina',RJ:'Rio de Janeiro',RN:'Natal',RS:'Porto Alegre',RO:'Porto Velho',RR:'Boa Vista',SC:'Florianópolis',SP:'São Paulo',SE:'Aracaju',TO:'Palmas'}
 const GRANDES61=['USA','CAN','MEX','ARG','RUS','CHN','IND','AUS','ZAF','EGY','FRA','JPN','SAU','NGA','COL','PER','GBR','IDN']
-let gaveta61=false,pontos61=[],grupos61=[],caixa61=null,k61=.5,offX61=0,offY61=0,larg61=0,alt61=0
+let pontos61=[],grupos61=[],caixa61=null,k61=.5,offX61=0,offY61=0,larg61=0,alt61=0
 const caminho61=(t,n=18)=>'<svg width="'+n+'" height="'+n+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(ICONE61[t]||ICONE61.pedido)+'"/></svg>'
 
 // ---------- o que aparece no mapa principal ----------
@@ -153,7 +153,7 @@ function vozNoMapa61(p){
 }
 // ---------- desenho ----------
 function initMap50(){
- $('#atlas').innerHTML='<div id="mapa61"><svg id="world" viewBox="0 0 840 850" aria-label="Mapa mundial"><g id="terrain"><g id="land50"></g><g id="borders50"></g><g id="states50" class="states40" stroke="#6ea78d" stroke-width="1" fill="#a9d8b5" pointer-events="none"></g><g id="light50"></g><g id="air50"></g><g id="names50"></g><g id="signals50"></g><g id="effects50"></g><g id="arcos61" fill="none" pointer-events="none"></g></g></svg><canvas id="globo61" hidden aria-label="Globo. Arraste para girar"></canvas><div id="sobre61"></div></div><div id="tools50"></div>'
+ $('#atlas').innerHTML='<div id="mapa61"><svg id="world" viewBox="0 0 840 850" aria-label="Mapa mundial"><g id="terrain"><g id="land50"></g><g id="borders50"></g><g id="states50" class="states40" stroke="#6ea78d" stroke-width="1" fill="#a9d8b5" pointer-events="none"></g><g id="light50"></g><g id="air50"></g><g id="names50"></g><g id="signals50"></g><g id="effects50"></g><g id="arcos61" fill="none" pointer-events="none"></g></g></svg><canvas id="globo61" hidden aria-label="Globo. Arraste para girar"></canvas><div id="sobre61"></div></div><div id="tools50"></div><section id="painel86" aria-label="Informações do mapa" hidden></section>'
  caixa61=$('#mapa61')
  const base=$('#land50')
  Object.entries(land).forEach(([id,d])=>{
@@ -197,22 +197,16 @@ function map(){
   paint50('signals50',layer>=13?'':signals())
   paint50('effects50',`${[3,4,13].includes(layer)?domesticArt()+militaryArt():''}${troopsArt()}${layer===14?militaryArt():''}${[4,6,7,14].includes(layer)?battlefieldArt():''}${layer===4?orbitalArt():''}${serviceArt()}${expansionArt()}${cityArt49()}${routes49()}`)
  }
- paint50('tools50',ferramentas61())
+ paint50('tools50',ferramentas61());pintar86()
  updateLight43();transform();pintarPontos61();Globo61.atualizar();motion50()
 }
 const CAMADAS61=['Relações com o Brasil','PIB regional','Apoio externo','Obras públicas','Bases e agências','Segurança',...worldLayers,'Aprovação por estado','Tropas']
 function ferramentas61(){
- const n=republic().news[0],alerta=expansion().alert&&!expansion().alert.help?expansion().alert:null,obj=typeof linhaObjetivo==='function'?linhaObjetivo():''
- const linha=defense().war?btn('<b>Guerra</b> Brasil × '+escapeText(cn(defense().war.i)),'forceDetail('+defense().war.i+')'):
-  alerta?btn('<b>Alerta</b> '+weather37[alerta.i][0],'hub37(6)'):obj||btn('<b>Agora</b> '+(n?escapeText(n.title):'Central da República'),'desk()')
  return (previousView?'<button class="volta61" onclick="leaveFocus()">‹ Voltar</button>':'')+
  '<div class="lado61"><button class="cell40" aria-label="Abrir celular" onclick="phoneHome()"><svg width="20" height="24" viewBox="0 0 20 25" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="1" width="14" height="23" rx="3"/><path d="M8 20h4"/></svg>'+((expansion().unread+(vida().prontasNovas||0))?'<em>'+Math.min(99,expansion().unread+(vida().prontasNovas||0))+'</em>':'')+'</button>'+
  '<button aria-label="'+(Globo61.ligado?'Voltar ao mapa plano':'Ver o globo')+'" aria-pressed="'+Globo61.ligado+'" class="'+(Globo61.ligado?'on61':'')+'" onclick="Globo61.alternar()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12H21M12 3Q5 12 12 21Q19 12 12 3"/></svg></button>'+
- '<button aria-label="Centralizar no Brasil" onclick="centralizar61()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="6"/><path d="M12 2V6M12 18V22M2 12H6M18 12H22"/></svg></button></div>'+
- '<div class="gaveta61 '+(gaveta61?'aberta61':'')+'"><button class="puxa61" aria-label="'+(gaveta61?'Fechar':'Abrir')+' opções do mapa" aria-expanded="'+gaveta61+'" onclick="gaveta61=!gaveta61;map()"><i></i><span>Informações do mapa <b>'+(gaveta61?'⌄':'⌃')+'</b></span></button>'+
- '<div class="extra61"><div class="linha61">'+linha+'</div><label>O que o mapa mostra<select aria-label="Camada do mapa" onchange="trocarCamada61(+this.value)">'+CAMADAS61.map((n,i)=>'<option value="'+i+'" '+(layer===i?'selected':'')+'>'+n+'</option>').join('')+'</select></label><label>Região'+regionMenu()+'</label>'+legend44()+
- '<div class="par61"><button class="time43" aria-label="Horário e iluminação do mapa" onclick="clockMap43()"></button>'+(reduced.matches?'':btn(motion?'Pausar animação':'Animar mapa','toggleMotion()'))+btn('Países','tradeDirectory()')+btn(joint()?'Ação conjunta':'Polícia','go(19)')+'</div>'+(layer===14?troopSummary():newsBar())+'<div id="worldNews">'+mapTicker()+'</div></div>'+
- '<div class="acoes61">'+btn('＋ Criar lei','createLaw()','gold')+btn('Avançar mês ›','advance()')+'</div></div>'
+ '<button aria-label="Centralizar no Brasil" onclick="centralizar61()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="6"/><path d="M12 2V6M12 18V22M2 12H6M18 12H22"/></svg></button><button class="nav86 so86 '+(aberto86?'on61':'')+'" aria-label="Informações do mapa" aria-expanded="'+aberto86+'" onclick="alternar86()">'+svg86()+'</button></div>'+
+ '<div class="acoes61">'+btn('＋ Criar lei','createLaw()','gold')+btn('Avançar mês ›','advance()')+'</div>'
 }
 function verReacao61(i){const [a,b]=capitals[i];Globo61.ligado?Globo61.olhar(a,b):voarPara61(a,b,1.1)}
 function trocarCamada61(n){

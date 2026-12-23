@@ -70,7 +70,7 @@ function lerLei(r,escrever=true){
 }
 // Rascunho guardado enquanto se escreve: fechar a janela não perde o texto.
 const RASCUNHO='mandato.rascunho'
-const lerRascunho=()=>{const r=lerJSON(RASCUNHO,null);return r?.k===slot?r.t:''}
+const lerRascunho=()=>{const r=lerJSON(RASCUNHO,null);return r&&r.k===slot?r.t||'':''}
 const largarRascunho=()=>porJSON(RASCUNHO,null)
 function ajustar67(el){if(!el||!el.offsetParent)return;el.style.height='auto';el.style.height=Math.min(innerHeight*.6,el.scrollHeight+4)+'px'}
 function createLaw(ideia=''){
