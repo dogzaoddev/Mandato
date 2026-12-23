@@ -2,7 +2,7 @@ function hub49(j=0){
  modal.close();tab=31;filter=j;render();$('aside').scrollTop=0
 }
 function page49(){
- return [office49,room49,assembly49,intel49,science49,studio49,cities49][filter]()
+ return [office49,room49,office49,office49,office49,office49,cities49][filter]()
 }
 function office49(){
  const g=state49(),r=risks49()[0],rain=g.rain

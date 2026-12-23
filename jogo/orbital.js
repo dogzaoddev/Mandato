@@ -8,9 +8,6 @@ function spaceAccess(i){
  const active=s.running.includes(i)
  return '<p>'+agencies[i][0]+' · '+(done(i)?'verba insuficiente':active?'implantação '+s.progress[i]+'/'+projects[i][2]:'aguardando criação')+'</p>'+btn(active||done(i)?'Ajustar verba da '+agencies[i][0]:'Criar '+agencies[i][0],'agencyBudget('+i+')','card')
 }
-function spacePage(){
- return '<h2>Programa espacial</h2>'+networkPanel()+observerPanel()
-}
 function networkPanel(){
  const o=orbit(),count=o.covered.length
  return '<article class="hq"><small>AEB　·　INTERNET POR SATÉLITE</small><h3>Rede Cruzeiro</h3>'+
@@ -20,16 +17,6 @@ function networkPanel(){
  '<p>Cada lançamento conecta 9 estados no mês seguinte, começando pelos de menor índice de educação. As escolas recebem +5 em educação e a aprovação local sobe 3 pontos.</p>'+
  (count===27?'<b>Cobertura nacional concluída</b>':o.launch?'<p>'+(spaceReady(5)?'Próximo lançamento em '+date(o.launch):'Lançamento pausado')+'</p>'+spaceAccess(5):spaceAccess(5)||btn('Lançar 36 satélites · 6 bi','expandOrbit()','gold wide'))+
  '</article>'
-}
-function observerPanel(){
- const o=orbit(),a=o.observer
- const countries=neighbors.map((n,i)=>[i,n[1]]).filter(([i])=>!annexed(i)&&i!==a?.i)
- return '<article class="hq"><small>ABIN　·　OBSERVAÇÃO</small><h3>Sentinela</h3>'+
- '<p>Satélite de observação da ABIN lançado pela AEB. Gera um relatório reservado por mês sobre a situação do país escolhido.</p>'+
- (a?'<b>'+cn(a.i)+' · '+(a.arrived?'em observação':'em trânsito')+'</b>'+btn('Ver satélite no mapa','orbitalMap('+a.i+')','link'):'')+
- (!spaceReady(5)||!spaceReady(6)?spaceAccess(5)+spaceAccess(6):countries.length?btn(a?'Mudar país · 1 bi':'Lançar satélite · 5 bi','chooseOrbit()','gold wide'):'')+
- (a?btn('Encerrar observação','endOrbit()','link'):'')+
- '</article><h3>Relatórios da ABIN</h3>'+(o.reports.map(b=>'<article><small>'+b.when+' · RESERVADO</small><h3>'+b.name+'</h3><p>'+b.text+'</p></article>').join('')||'<p>O primeiro relatório chega na próxima virada do mês após o lançamento.</p>')
 }
 function expandOrbit(){
  const o=orbit()
@@ -47,7 +34,7 @@ function sendObserver(){
  if(!spaceReady(5)||!spaceReady(6)||!neighbors[i]||annexed(i)||i===o.observer?.i||!paySimple(o.observer?1:5))return
  if(!o.observer){s.launchMonth=s.m;setTimeout(()=>scene40(3,"Alcântara"),60)}
  o.observer={i,arrived:false}
- persist();orbitalMap(i)
+ foco80='s';persist();ir80(SAT80)
 }
 function endOrbit(){
  orbit().observer=null

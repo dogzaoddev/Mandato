@@ -14,11 +14,12 @@ function toast(msg){
 function show(title,body){delete modal.dataset.conversation;modal.classList.toggle('folha61',!!device52||modal.open&&!!modal.querySelector('.handset'));modal.innerHTML='<div class="row"><h2>'+title+'</h2>'+btn('✕','modal.close()','plain')+'</div>'+body;modal.showModal();modal.scrollTop=0}
 function go(t){if(t===4)return phoneHome();if(t===0&&modal.querySelector('.launcher51'))modal.close();if(t===28)return backstage48();$('output').textContent='';tab=t;filter=0;render();$('aside').scrollTop=0}
 function save(msg,t=tab){
- modal.close();setupDev();persist();if(t===32)render();else if(t===23)desk(filter);else if(t===10&&tab===10)agencyTab(filter);else go(t)
+ modal.close();setupDev();persist();if(t===32||t===34)render();else if(t===23)desk(filter);else if(t===10&&tab===10)agencyTab(filter);else go(t)
  toast(msg)
 
 }
 function render(){
+ desviar80()
  abrirNoCelular()
  sync52()
  setupDev()
@@ -31,9 +32,10 @@ function render(){
  const navigation=['Mapa','Leis','Gabinete','Relações','Celular'].map((n,i)=>btn((i===4?'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 18H14"/></svg>':icon(i))+n+(i===2&&s.inbox.length?'<em>'+s.inbox.length+'</em>':''),'go('+i+')',tab===i||i===4&&[32,33,10,11].includes(tab)?'active':'')).join('')
  paint50('navigation50',navigation)
  map()
- const pages=[cabinet,laws,cabinet,relations,launcher51,support,budget,diary,()=>pulse(fresh),advisor,agencyPage,...divisions.map(()=>devPage),safetyPage,foreignDesk,shop,worldPage,republicPage,industryPage,spacePage,servicePage,expansionPage,null,business44,strategyPage46,page49,section52,jobs51]
+ const pages=[cabinet,laws,cabinet,relations,launcher51,support,budget,diary,()=>pulse(fresh),advisor,agencyPage,...divisions.map(()=>devPage),safetyPage,null,shop,worldPage,republicPage,industryPage,null,servicePage,expansionPage,null,business44,strategyPage46,page49,section52,jobs51,pagina80]
  if(tab===0&&compact50.matches){updateBriefs();$('aside').replaceChildren();return}
  $('aside').innerHTML=(device52?'':tab===9?btn('‹ Gabinete','go(2)','link'):tab>4&&tab!==8?btn('‹ Celular','go(4)','link'):'')+pages[tab]()
+ montar80()
  if(tab===27&&filter===8)$('#rank37').onchange=()=>$('#scores37').innerHTML=scores37(value37('rank'))
 }
 // Keep the SVG and its paths alive across tab changes, zoom and state updates.
@@ -154,7 +156,7 @@ function publish(){
  s.speech=s.m;respond('Pronunciamento • '+t,[0,...[0,1,2,3].map(i=>i===$('dialog select').selectedIndex?3:-1),0,0,0,0]);save('Pronunciamento publicado',7)
 }
 function relations(){
- return '<h2>Relações exteriores</h2>'+(s.fora?'':faixaExige64())+'<div class="par61">'+btn('♛ Império','telaImperio()','gold')+btn('✈ Viajar','telaViagem()','gold')+'</div>'+btn('O que os países querem','telaPlanos()','wide')+btn('Defesa · bases e alianças','foreignList()','card')+btn('Mundo Vivo · Mercado e alianças','go(22)','worldLink')+btn('ABIN · Tensões','go(20)','link')+btn('Encontros presidenciais','go(18)','link')+meter('Apoio mundial',s.a[5])+'<p>Escolha um país para negociar.</p><select aria-label="Região diplomática" onchange="filter=+this.value;render()">'+areas.map((n,i)=>'<option value="'+i+'" '+(filter===i?'selected':'')+'>'+n+'</option>').join('')+'</select>'+neighbors.map(([,n],i)=>!inZone(i,filter)?'':btn('<div class="row">'+n+'<b>PIB '+signed(s.countries[i][0])+'%</b></div>'+meter('Apoio',s.countries[i][1]),'partner('+i+')','card')).join('')
+ return '<h2>Relações exteriores</h2>'+(s.fora?'':faixaExige64())+'<div class="par61">'+btn('♛ Império','telaImperio()','gold')+btn('✈ Viajar','telaViagem()','gold')+'</div>'+btn('O que os países querem','telaPlanos()','wide')+btn('Defesa · bases e alianças','foreignList()','card')+btn('Mundo Vivo · Mercado e alianças','go(22)','worldLink')+btn('Espionagem','launch51(8)','link')+btn('Encontros presidenciais','go(18)','link')+meter('Apoio mundial',s.a[5])+'<p>Escolha um país para negociar.</p><select aria-label="Região diplomática" onchange="filter=+this.value;render()">'+areas.map((n,i)=>'<option value="'+i+'" '+(filter===i?'selected':'')+'>'+n+'</option>').join('')+'</select>'+neighbors.map(([,n],i)=>!inZone(i,filter)?'':btn('<div class="row">'+n+'<b>PIB '+signed(s.countries[i][0])+'%</b></div>'+meter('Apoio',s.countries[i][1]),'partner('+i+')','card')).join('')
 }
 function partner(i){
  if(annexed(i))return forceDetail(i)

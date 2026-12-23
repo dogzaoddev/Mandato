@@ -30,7 +30,7 @@ function desk(i=0){
  modal.close();tab=23;filter=i;render();$('aside').scrollTop=0
 }
 function republicPage(){
- return '<h2>Central da República</h2><div class="tabs pulseTabs desks">'+sections.map((n,i)=>btn(n,'desk('+i+')',filter===i?'active':'')).join('')+'</div>'+[newsPage,regionPage,commandPage,secretPage,advisory46,legacyPage][filter]()
+ return '<h2>Central da República</h2><div class="tabs pulseTabs desks">'+sections.map((n,i)=>i===3?'':btn(n,'desk('+i+')',filter===i?'active':'')).join('')+'</div>'+[newsPage,regionPage,commandPage,newsPage,advisory46,legacyPage][filter]()
 }
 function newsPage(){
  const r=republic()
@@ -281,13 +281,6 @@ function classified(title,text){
  r.briefs.unshift({title,text,when:date(s.m)})
  r.briefs=r.briefs.slice(0,24)
  recordNews('ABIN · Relatório reservado','Abra a central da ABIN para consultar.',9,'Sigiloso')
-}
-function secretPage(){
- const r=republic()
- if(!done(6))return '<article><h3>Relatórios confidenciais</h3><p>Conclua o projeto da ABIN para acessar os dossiês.</p>'+btn('Implantar ABIN','go(10)','gold')+'</article>'
- return btn('Central de inteligência','hub49(3)','worldLink')+btn('Sentinela · Satélites da ABIN','agencyTab(3)','worldLink')+btn('Missões no exterior ↗','go(20)','worldLink')+r.spies.map((a,i)=>'<article><b>'+fieldAgents[i]+' · '+a.xp+' XP</b>'+meter('Confiança',a.trust)+'</article>').join('')+
- '<h3>Dossiês</h3><select id="dossier">'+optionsOf(partiesNames.map((n,i)=>[-i-1,n]).concat(neighbors.map((n,i)=>[i,n[1]])))+'</select>'+actions(btn('Consultar','readDossier()'),btn('Contraespionagem · 2 bi','shield29()','gold'))+
- (r.shield>=s.m?'<p>Proteção até '+date(r.shield)+'</p>':'')+r.briefs.map(b=>'<article><small>RESERVADO · '+b.when+'</small><h3>'+escapeText(b.title)+'</h3><p>'+escapeText(b.text)+'</p></article>').join('')
 }
 function readDossier(){
  const i=+$('#dossier').value,w=world()

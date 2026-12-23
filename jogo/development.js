@@ -102,7 +102,7 @@ function newInvite(){
 }
 function devPage(){
  const i=tab-11
- return '<h2>'+divisions[i]+'</h2><p>Tesouro · R$ '+treasury()+' bi　 Saldo '+signed(balance())+' bi/mês</p>'+[team,works,()=>planList([4,5,6]),atomic,space,forces,audit,summit][i]()
+ return '<h2>'+divisions[i]+'</h2><p>Tesouro · R$ '+treasury()+' bi　 Saldo '+signed(balance())+' bi/mês</p>'+[team,works,()=>planList([4,5,6]),atomic,null,forces,audit,summit][i]()
 }
 function planList(ids,city=0){
  return ids.map(id=>{
@@ -134,14 +134,13 @@ function works(){
 function worksMap(){layer=3;resetView();go(0)}
 function site(i){show(hubs[i][0],planList([0,1,2,3],i))}
 function atomic(){
- return btn('Equipe da ANEC','go(11);focusTeam51(7)','worldLink')+btn('Diplomacia e programa militar nuclear','panel46(2)','worldLink')+meter('Autonomia energética',energy())+'<p>Agência Nacional de Energia Civil · ANEC</p>'+(s.dev.atomic?'<b>Sede em '+hubs[s.dev.sites[7]][0]+' · R$ 1 bi/mês</b>'+planList([7,8],s.dev.sites[7]):btn('Fundar ANEC · R$ 1 bi/mês','foundEnergy()','gold'))
+ return btn('Equipe da ANEC','go(11);focusTeam51(7)','worldLink')+'<p>Agência Nacional de Energia Civil · ANEC</p>'+(s.dev.atomic?'<b>Sede em '+hubs[s.dev.sites[7]][0]+' · R$ 1 bi/mês</b>'+planList([7,8],s.dev.sites[7]):btn('Fundar ANEC · R$ 1 bi/mês','foundEnergy()','gold'))
 }
 function foundEnergy(){
  s.dev.atomic=true;setupDev()
  log('ANEC fundada','Sede em '+hubs[s.dev.sites[7]][0]+'. A pesquisa civil está disponível.')
  save('Agência criada')
 }
-function space(){return btn("Corrida tecnológica","hub49(4)","worldLink")+btn('Exploração espacial','hub37(3)','worldLink')+networkPanel()+(done(5)?planList([9,10,11]):'<p>Conclua a implantação da AEB para iniciar a campanha lunar.</p>'+btn('Abrir agências','agencyTab(2)'))}
 const firstNames=['Ana','Ivo','Rita','Caio','Dora','Breno','Inês','Pedro','Joana','André','Marta','Léo','Iara','Raul','Sara','Davi']
 const families=['Miranda','Menezes','Pontes','Vidal','Vargas','Barros','Sá','Rocha','Farias','Salas','Oliveira']
 function candidate(i,j){

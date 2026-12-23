@@ -144,8 +144,8 @@ const builds37=[
 const legacy37=i=>s.dev.build.find(b=>b.id===({4:9,8:10,10:11}[i]))
 const built37=i=>expansion().works[i]?.done||({4:9,8:10,10:11}[i]!=null&&finished({4:9,8:10,10:11}[i]))
 function works37(space){
- return (space?spaceAccess(5)+btn('Rede Cruzeiro e Sentinela','go(25)','link')+'<p>Parceria com tratado de pesquisa reduz o prazo em um mês.</p>':'<p>Pagamento único. Cada obra concluída aumenta o PIB em 0,2 ponto.</p>')+builds37.map(([n,x,y,c,d,b,req],i)=>{
- if(space!==(i>=8&&i<14))return ''
+ return (space?spaceAccess(5)+'<p>Parceria com tratado de pesquisa reduz o prazo em um mês.</p>':'<p>Pagamento único. Cada obra concluída aumenta o PIB em 0,2 ponto.</p>')+builds37.map(([n,x,y,c,d,b,req],i)=>{
+ if(space!==(i===4||i>=8&&i<14))return ''
  const p=expansion().works[i]
  if(legacy37(i)?.left)return '<article>'+n+' · em andamento · '+legacy37(i).left+' meses</article>'
  return '<article><h3>'+n+'</h3><p>'+b+'</p>'+(built37(i)?btn('Concluído · localizar','locate37('+i+')'):p?meter('Entrega em '+date(p.end),clamp(100*(s.m-p.start)/(p.end-p.start))):space&&!spaceReady(5)?'Requer AEB ativa':req!=null&&!built37(req)?'Requer '+builds37[req][0]:btn(c+' bi · '+d+' meses','start37('+i+')','gold'))+'</article>'

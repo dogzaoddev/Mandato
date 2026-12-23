@@ -118,29 +118,9 @@ function deliveries(){
 const fieldAgents=['Arara','Jatobá','Orion']
 const tension=i=>publicSafety().tension[i]
 const risk=(i,j)=>Math.max(3,Math.min(85,15+Math.floor(tension(i)*.65)-(republic().shield>=s.m?12:0)-Math.min(10,republic().spies[j]?.xp||0)))
-function foreignDesk(){
- const q=publicSafety()
- return '<h2>ABIN · Exterior</h2>'+btn('Sentinela · Satélites da ABIN','agencyTab(3)','worldLink')+btn('Dossiês e agentes','desk(3)','worldLink')+intelPanel()+'<p>Espionagem fictícia. Uma missão dura dois meses. Se descoberta, a delegação pode provocar uma crise. A partir de 70% de tensão, as relações e o comércio se deterioram.</p>'+
- (!done(6)?btn('Implantar a ABIN','go(10)','gold'):s.budget[6]<3?btn('Reforçar verba da ABIN','go(6)'): '<b>'+q.agents.length+' de 3 agentes em missão</b>')+
- q.agents.map(a=>'<article>'+fieldAgents[a.agent]+' · '+neighbors[a.i][1]+'<br><small>Retorno em '+date(a.due)+'</small></article>').join('')+
- q.reports.slice(0,3).map(t=>'<article>'+t+'</article>').join('')+
- neighbors.map(([,name],i)=>'<article><h3>'+name+'</h3>'+meter('Tensão',tension(i))+'<p>Apoio bilateral '+s.countries[i][1]+'% · Risco de incidente '+risk(i)+'%</p>'+
- (done(6)&&s.budget[6]>=3&&q.agents.length<3&&!q.agents.some(a=>a.i===i)?btn('Enviar espião','agentOffer('+i+')'):'')+' '+btn('Diplomacia','partner('+i+')','link')+'</article>').join('')
-}
-function agentOffer(i){
- const q=publicSafety(),agent=fieldAgents.findIndex((_,n)=>!q.agents.some(a=>a.agent===n))
- show(neighbors[i][1],'<p>Agente '+fieldAgents[agent]+' · R$ 2 bi · dois meses. Risco de exposição de '+risk(i,agent)+'%. Um relatório bem-sucedido revela a posição do parceiro e reduz a tensão em 5 pontos. Incidente aumenta a tensão em 30 e reduz o apoio em 15.</p>'+(canPay(2)?btn('Autorizar envio','sendAgent('+i+','+agent+')','gold'):'Saldo insuficiente'))
-}
-function sendAgent(i,agent){
- const q=publicSafety()
- if(!done(6)||s.budget[6]<3||!canPay(2)||agent<0||q.agents.some(a=>a.i===i||a.agent===agent))return
- transfer(-2)
- q.agents.push({agent,i,due:s.m+2,risk:risk(i,agent)})
- save('Missão iniciada')
-}
 function foreignMonth(){
  const q=publicSafety()
- for(const {i,due,agent,risk} of q.agents)if(s.m>=due){
+ for(const {i,due,agent,risk,tipo='observar'} of q.agents)if(s.m>=due){
   const c=s.countries[i],name=neighbors[i][1],caught=Math.random()*100<risk
   q.tension[i]=clamp(tension(i)+(caught?30:-5))
   agentResult(agent,i,caught)
@@ -149,7 +129,7 @@ function foreignMonth(){
    c[1]=clamp(c[1]-15)
    respond('Incidente diplomático • '+name,[0,0,-2,0,0,-2,-5,0,0])
   }
-  q.reports.unshift(title+' — '+(caught?'Agente descoberto. O governo local protestou.':'Relatório reservado. '+(c[1]>=50?'Há abertura a um acordo comercial.':c[1]>=35?'Há interesse em pesquisa, mas resistência ao comércio.':'O parceiro exige reaproximação antes de negociar.')+' PIB '+signed(c[0])+'%.'))
+  q.reports.unshift(title+' — '+(caught||tipo!=='observar'?resultado81(tipo,i,caught):'Relatório reservado. '+(c[1]>=50?'Há abertura a um acordo comercial.':c[1]>=35?'Há interesse em pesquisa, mas resistência ao comércio.':'O parceiro exige reaproximação antes de negociar.')+' PIB '+signed(c[0])+'%.'))
  }
  q.reports.length=Math.min(q.reports.length,15)
  q.agents=q.agents.filter(a=>a.due>s.m)

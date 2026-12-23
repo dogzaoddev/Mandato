@@ -15,7 +15,7 @@ function record46(title,text){
 function panel46(i=0){modal.close();tab=30;filter=i;render();$('aside').scrollTop=0}
 const menu46=['Conselho','Exército','Nuclear','Diplomacia','Memória']
 function strategyPage46(){
- return '<h2>Poder e crises</h2><div class="nav46">'+menu46.map((n,i)=>btn(n,'panel46('+i+')',filter===i?'gold':'')).join('')+'</div>'+[advisory46,ranks46,nuclear46,diplomacy46,history46][filter]()
+ return '<h2>Poder e crises</h2><div class="nav46">'+menu46.map((n,i)=>i===2?'':btn(n,'panel46('+i+')',filter===i?'gold':'')).join('')+'</div>'+[advisory46,ranks46,nuclear46,diplomacy46,history46][filter]()
 }
 const profiles46=['Conciliador','Nacionalista','Pragmático','Militarista']
 const profile46=i=>strategy46().countries[i].profile
@@ -24,17 +24,17 @@ const stages46=['Sem programa','Debate nacional','Em construção','Suspenso','A
 function support46(){
  return clamp(Math.round((s.a[3]+s.a[4]+100-s.a[5])/3))
 }
-function nuclear46(){
+function nuclear46(fora=false){
  const g=strategy46(),b=g.br
  const button=(label,k)=>btn(label,'atom46('+k+')','wide')
  const phase=b.phase
- return '<article class="focus46"><small>BRASIL · SIMULAÇÃO MILITAR</small><h2>Programa de bomba atômica</h2>'+meter(stages46[phase],b.progress)+
+ if(!fora)return '<article class="focus46"><small>BRASIL · SIMULAÇÃO MILITAR</small><h2>Programa de bomba atômica</h2>'+meter(stages46[phase],b.progress)+
  '<p>Defesa quer dissuasão. O Itamaraty alerta para sanções. A população cobra recursos para serviços públicos.</p>'+meter('Apoio político estimado',support46())+
  (phase===0||phase===5?button('Abrir debate nacional',1):phase===1?'<p>O Congresso exige 50% de apoio ao programa. Uma decisão unilateral custa 10 pontos institucionais. O projeto leva 10 meses ativos.</p>'+button('Votar autorização · 15 bi',2)+button('Impor programa · 15 bi',6)+button('Arquivar proposta',0):
  phase===2?button('Suspender programa',3):phase===3?button('Retomar construção',2):'<p>Arsenal declarado. Outros governos cobram um acordo.</p>')+
  ([2,3,4].includes(phase)?button('Encerrar e aceitar inspeções',5):'')+
- '<p>Sanções em vigor · '+(g.sanctions||0)+' bi/mês</p></article>'+btn('Energia nuclear civil · ANEC','go(14)','worldLink')+
- '<h3>Observatório internacional</h3><p>Cenários fictícios. Cada governo pode abrir um debate, construir, suspender ou aceitar o desarmamento.</p>'+
+ '<p>Sanções em vigor · '+(g.sanctions||0)+' bi/mês</p></article>'
+ return '<h3>Observatório internacional</h3><p>Cenários fictícios. Cada governo pode abrir um debate, construir, suspender ou aceitar o desarmamento.</p>'+
  g.countries.map((c,i)=>({c,i})).filter(({c,i})=>c.phase&&!annexed(i)).sort((a,b)=>b.c.phase-a.c.phase).map(({c,i})=>'<article><small>'+profiles46[c.profile]+' · '+c.regime+'</small><h3>'+cn(i)+'</h3>'+meter(stages46[c.phase],c.progress)+(c.phase===1?'<p>Decisão em '+date(c.until)+'</p>':'')+(c.phase!==5?actions(btn('Propor acordo','talkAtom46('+i+',false)'),btn(c.sanction?'Retirar sanção':'Sancionar','talkAtom46('+i+',true)')):'')+'</article>').join('')
 }
 function atom46(k){
@@ -88,7 +88,7 @@ function atomicMonth46(){
   if(g.br.progress>=100){
    g.br.phase=4;g.sanctions=4
    headline('Brasil declara arsenal nuclear','Sanções ampliadas para R$ 4 bi/mês.','O governo aceitará inspeções internacionais?')
-   incoming38(-5,'O arsenal foi declarado. Em Poder e crises → Nuclear, você pode negociar o fim das sanções com inspeções.')
+   incoming38(-5,'O arsenal foi declarado. No app Nuclear, você pode negociar o fim das sanções com inspeções.')
   }
  }
  if(s.m%6===0){
@@ -109,7 +109,7 @@ function atomicMonth46(){
   if(c.phase===4)s.safety.tension[i]=clamp(tension(i)+15)
   const msg=cn(i)+' · '+stages46[c.phase]
   headline('Programa nuclear • '+cn(i),msg)
-  incoming38(done(6)?-4:-5,msg+'. Avalie uma resposta no painel Nuclear.')
+  incoming38(done(6)?-4:-5,msg+'. Avalie uma resposta no app Nuclear.')
  })
 }
 function diplomacy46(){

@@ -7,7 +7,7 @@ const apps51=[
   ['Cópia de segurança','telaSalvar()'],['Inteligência artificial','telaIA()'],['Restaurar partida','restaurarArquivo()'],['MODs','modSettings()'],['Gráficos e animações','graphics40()'],['Tempo do jogo','clockSettings()'],['Dia e noite','clockMap43()'],['Ritmo do Pulso','preferences44()'],['Partidas salvas','telaPartidas()'],['Nova partida','newGame()'],['Atualizar jogo','atualizarJogo()'],['Dificuldade','telaModo()'],['Sons','telaSom()'],['Conta e perfis','telaConta()']
  ]],
  ['Exército','#547345',agencies[0][2],[
-  ['Sala de guerra · Patrulhas','hub49(1)'],['Patentes e oficiais','panel46(1)'],['Alto comando e operações','desk(2)'],['Divisões e equipamentos','barracks()'],['Bases e alianças','foreignList()'],['Mapa de tropas','troopMap()'],['Fronteiras, Marinha e Aeronáutica','go(16)'],['Agenda militar','go(26)'],['Produção militar · lotes','go(24)'],['Compras nacionais','go(21)'],['Projetos secretos','programs()'],['Identidade militar','hub37(4)'],['Defesa estratégica · ADE','agencyTab(1)'],['Programa nuclear mundial','panel46(2)'],['Relatórios militares','militaryReports()']
+  ['Sala de guerra · Patrulhas','hub49(1)'],['Patentes e oficiais','panel46(1)'],['Alto comando e operações','desk(2)'],['Divisões e equipamentos','barracks()'],['Bases e alianças','foreignList()'],['Mapa de tropas','troopMap()'],['Fronteiras, Marinha e Aeronáutica','go(16)'],['Agenda militar','go(26)'],['Produção militar · lotes','go(24)'],['Compras nacionais','go(21)'],['Projetos secretos','programs()'],['Identidade militar','hub37(4)'],['Defesa estratégica · ADE','agencyTab(1)'],['Relatórios militares','militaryReports()']
  ]],
  ['Agências','#22678d',icons[2],()=>go(10),'Agências federais'],
  ['Equipe','#8652a6','M9 3H15V9H9ZM12 9V13M5 16V13H19V16M2 16H8V21H2ZM16 16H22V21H16Z',()=>go(11),'Equipe e diretores'],
@@ -16,13 +16,13 @@ const apps51=[
  ['AEB','#4658aa',agencies[5][2],()=>agencyTab(2)],
  ['Segurança','#247b8a',agencies[1][2],()=>agencyTab(4)],
  ['Obras','#ab6634','M3 21H21M5 21V4H14V21M14 9H19V21M8 8H11M8 12H11M8 16H11',[
-  ['Obras públicas','go(12)'],['Megaprojetos','hub37(2)'],['Cidades e infraestrutura','hub49(6)'],['Estados e governadores','desk(1)'],['Indústria nacional','go(13)'],['Energia civil · ANEC','go(14)'],['Clima e alertas','hub37(6)']
+  ['Obras públicas','go(12)'],['Cidades e infraestrutura','hub49(6)'],['Estados e governadores','desk(1)'],['Indústria nacional','go(13)'],['Clima e alertas','hub37(6)']
  ]],
  ['Governo','#297568',icons[2],[
-  ['Escritório presidencial','hub49()'],['Governo e apoio','go(5)'],['Instituições · Como melhorar','trust44()'],['Poder e crises · Conselho','panel46()'],['Orçamento e projetos','go(6)'],['Controladoria','go(17)'],['Constituição','hub37(5)'],['Central da República','desk()'],['Diário oficial','go(7)'],['Pronunciamento','speech()'],['Coletiva de imprensa','pressRoom()'],['Pesquisas e transmissões','hub49(5)'],['Memória política','hub37(8)']
+  ['Escritório presidencial','hub49()'],['Governo e apoio','go(5)'],['Instituições · Como melhorar','trust44()'],['Poder e crises · Conselho','panel46()'],['Orçamento e projetos','go(6)'],['Controladoria','go(17)'],['Central da República','desk()'],['Diário oficial','go(7)'],['Memória política','hub37(8)']
  ]],
  ['Mundo','#2468a8','M12 2A10 10 0 1 0 12 22A10 10 0 1 0 12 2M2 12H22M12 2C5 8 5 16 12 22C19 16 19 8 12 2',[
-  ['Mundo Vivo','go(22)'],['Organização Mundial','hub49(2)'],['Diplomacia e pactos','panel46(3)'],['Viagem de Estado','telaViagem()'],['Encontros presidenciais','go(18)'],['Potências mundiais','hub37(7)'],['Corrida tecnológica','hub49(4)'],['Mapa mundial','go(0);flyTo(9)']
+  ['Mundo Vivo','go(22)'],['Diplomacia e pactos','panel46(3)'],['Viagem de Estado','telaViagem()'],['Encontros presidenciais','go(18)'],['Potências mundiais','hub37(7)'],['Mapa mundial','go(0);flyTo(9)']
  ]],
  ['Maya','#974877','M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9Z',()=>chat37(-5)],
  ['Mapa','#237f68',icons[0],()=>go(0)],
@@ -33,16 +33,17 @@ const appIcon51=([name,color,path])=>'<div class="tile51" style="--tile:'+color+
 function launcher51(){
  const e=phoneState(),i=phoneContacts().filter(j=>e.badges[j]).sort((a,b)=>(e.threads[b]?.at(-1)?.seq||0)-(e.threads[a]?.at(-1)?.seq||0))[0]
  const notice=i==null?'':btn('<span>WhatsApp · '+e.unread+' nova'+(e.unread>1?'s':'')+'</span><strong>'+escapeText(who37(i))+'</strong><div>'+escapeText(e.threads[i]?.at(-1)?.t||brief37(i))+'</div>','chat37('+i+')','notice38')
- return '<section class="launcher51"><div class="phoneTitle51"><small>'+date(s.m)+' · Presidência</small><h2>Celular</h2></div><input type="search" placeholder="Buscar apps e funções" aria-label="Buscar apps e funções" oninput="find51(this)"><div class="results51"></div><div class="apps38">'+[0,1,16,17,...apps51.keys()].filter((j,k,l)=>l.indexOf(j)===k).map(j=>{
-  const a=apps51[j],n=j===0?e.unread:j===1?s.unread:j===16?novas68():0
-  return btn(appIcon51(a)+(n?'<em>'+n+'</em>':'')+'<span>'+a[0]+'</span>','launch51('+j+')','app51')
- }).join('')+'</div>'+notice+'</section>'
+ return '<section class="launcher51"><div class="phoneTitle51"><small>'+date(s.m)+' · Presidência</small><h2>Celular</h2></div><input type="search" placeholder="Buscar apps e funções" aria-label="Buscar apps e funções" oninput="find51(this)"><div class="results51"></div><div class="pastas80">'+pastas80()+'</div>'+notice+'</section>'
 }
-const extras51=[...departments.map((n,i)=>[agencyName(i)+' · '+n,i===7?'go(14)':'agencyTab('+agencySections.findIndex(a=>a[1]===i)+')']),['Bastidores','backstage48()'],['Empresas e empregos','go(29)'],['Espiões e tensões','go(20)'],['Segurança e prisões','go(19)'],['Satélites · AEB e ABIN','go(25)'],['Organograma · ministros e diretores','go(11)'],['Assessor de leis','go(9)'],['Rede Cruzeiro','agencyTab(2)'],['Sentinela','agencyTab(3)'],['Formação profissional','go(33)'],['Central de inteligência','hub49(3)'],['Mudar governo','go(5)']]
+const extras51=[...departments.map((n,i)=>[agencyName(i)+' · '+n,i===7?'go(14)':'agencyTab('+agencySections.findIndex(a=>a[1]===i)+')',i===7?18:5]),
+ ['Bastidores','backstage48()',0],['Empresas','go(29)',7],['Segurança e prisões','go(19)',10],['Organograma · ministros e diretores','go(11)',6],['Assessor de leis','go(9)',12],['Formação profissional','go(33)',7],['Mudar governo','go(5)',12],
+ ['Agentes e missões','ir80(1)',8],['Dossiês e informes','ir80(1,1)',8],['Contraespionagem','ir80(1,2)',8],['Sentinela e órbitas ao vivo','ir80(0)',9],['Lua, Marte e estação orbital','ir80(0,1)',9],['Internet por satélite · Rede Cruzeiro','ir80(0,2)',9],
+ ['Programa nuclear','ir80(2)',18],['Energia nuclear civil','ir80(2,1)',18],['Votações e sanções coletivas','ir80(3)',19],['Corrida tecnológica','ir80(4)',20],['Megaprojetos','ir80(5)',21],
+ ['Live do presidente','ir80(6)',22],['Coletiva de imprensa','ir80(6,1);pressRoom()',22],['Pronunciamento','ir80(6,1);speech()',22],['Pesquisa de opinião','ir80(6,2)',22],['Nome e bandeira do país','ir80(7)',23]]
 function find51(input){
  const box=input.closest('.launcher51'),q=normalize(input.value.trim())
  box.classList.toggle('searching51',!!q)
- const items=apps51.flatMap(([n,,,items,title],j)=>[[title||n,'launch51('+j+')',j],...(Array.isArray(items)?items.map(([label,fn])=>[label,fn,j]):[])]).concat(extras51.map(([label,fn],i)=>[label,fn,i<8?5:[0,7,8,10,9,6,12,9,8,7,8,12][i-8]]))
+ const items=apps51.flatMap(([n,,,items,title],j)=>[[title||n,'launch51('+j+')',j],...(Array.isArray(items)?items.map(([label,fn])=>[label,fn,j]):[])]).concat(extras51)
  items.push(['Influenciadores · Pulso','launch51(1);filter=7;render()',1])
  box.querySelector('.results51').innerHTML=q?items.filter(([name],j)=>normalize(name).includes(q)&&items.findIndex(a=>a[0]===name)===j).map(([name,fn,j])=>btn(name,fn.startsWith('launch51')?fn:'launch51('+j+');'+fn,'result51')).join('')||'<p>Nenhuma função encontrada.</p>':''
 }
@@ -62,10 +63,10 @@ function agencyLinks51(i){
   [['Aplicativo Exército','launch51(4)']],
   [['Segurança e prisões','go(19)'],['Mapa de segurança','securityLayer()']],
   [['Estados e escolas','desk(1)'],['Formação profissional','go(33)']],
-  [['IA e corrida tecnológica','hub49(4)'],['Indústria nacional','go(13)']],
+  [['Abrir o app Laboratório','launch51(20)'],['Indústria nacional','go(13)']],
   [['Hospitais e obras','go(12)'],['Saúde nos estados','desk(1)']],
-  [['Programa espacial','go(15)'],['Satélites · AEB e ABIN','go(25)']],
-  [['ABIN · Exterior e espiões','go(20)'],['O que os países querem','telaPlanos()'],['Central de inteligência','hub49(3)'],['Contraespionagem','desk(3)']]
+  [['Abrir o app Satélites','launch51(9)']],
+  [['Abrir o app Espionagem','launch51(8)']]
  ]
  return '<div class="links51">'+links[i].map(([n,fn])=>btn(n,fn,'worldLink')).join('')+btn('Equipe · '+(escapeText(s.dev.staff['d'+i]?.name||'Diretoria')),'go(11);focusTeam51('+i+')','link')+'</div>'
 }

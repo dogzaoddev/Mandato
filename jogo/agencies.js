@@ -31,8 +31,8 @@ function agencyTab(index){
 function agencyPage(){
  const selected=agencySections[filter][1]
  if(selected==null)return directory51()
- if(device52&&[1,5,6].includes(selected))return agency52(selected)
- const panel=selected===0?'<article class="hq"><small>ADE · DEFESA</small>'+industryPage()+btn('Identidade militar','hub37(4)','worldLink')+btn('Alto comando','desk(2)','link')+'</article>':selected===5?btn('Exploração espacial','hub37(3)','worldLink')+networkPanel():selected===6?observerPanel():''
+ if(device52&&selected===1)return agency52(selected)
+ const panel=selected===0?'<article class="hq"><small>ADE · DEFESA</small>'+industryPage()+btn('Identidade militar','hub37(4)','worldLink')+btn('Alto comando','desk(2)','link')+'</article>':''
  if(device52)return agency52(selected)+panel
  const tabs=agencySections.map(([name],i)=>btn(name,'agencyTab('+i+')',filter===i?'active':'')).join('')
  return '<div class="row"><h2>Agências federais</h2><small>v58</small></div><div class="agencyTabs">'+tabs+'</div>'+agencyLinks51(selected)+agencyCard51(selected)+panel
@@ -57,7 +57,7 @@ function agencyCard51(i){
   return `<article class="agency"><div class="row"><strong><svg width="26" height="26" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"><path d="${path}"/></svg>${name}</strong><small>${state}</small></div><h3>${title}</h3>${active?'<small>Sede em '+hubs[s.dev.sites[i]][0]+'</small>':''}<p>${desc}</p>
   ${active&&!ready?meter(eta,Math.floor(s.progress[i]*100/need)):''}
   <p>${sectors[i]} · R$ ${s.budget[i]} bi/mês<br><small>Mínimo de R$ ${min} bi/mês · ${ready?'Missões':project}</small></p>
-  ${ready?operations(i):''}
+  ${ready?[3,5,6].includes(i)?btn('Missões no app '+apps51[{3:20,5:9,6:8}[i]][0],'launch51('+{3:20,5:9,6:8}[i]+')','card'):operations(i):''}
   ${btn(active||ready?'Ajustar verba':'Criar agência','agencyBudget('+i+')',active||ready?'link':'gold')}</article>`
 }
 function agencyBudget(i){
@@ -91,7 +91,7 @@ function executeMission(i,j){
  if(!done(i)||s.budget[i]<projects[i][3]||s.operations?.[i]?.m===s.m||!canPay(cost))return
  s.operations??={}
  s.operations[i]={m:s.m,j}
- if(i===5&&j===3)s.launchMonth=s.m
+ if(i===5){const o=extras80();if(j===3){s.launchMonth=s.m;o.pesquisa++}else o.ambiente=1}
  if(i===6&&j===3)s.forecastUntil=s.m+2
  s.security=clamp(s.security+security)
  s.science=clamp(s.science+science)
