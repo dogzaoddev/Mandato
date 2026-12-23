@@ -23,6 +23,7 @@ function recordNews(title,text,place=null,kind='Brasil'){
  const r=republic()
  r.news.unshift({id:++r.serial,title,text,place,kind,when:date(s.m)})
  if(r.news.length>60)r.news.pop()
+ acao68(title,text,place,kind)
 }
 const sections=['Agora','Estados','Defesa','ABIN','Conselho','Legado']
 function desk(i=0){

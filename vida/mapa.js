@@ -84,7 +84,7 @@ function pintarPontos61(){
    const [mx,my]=capitals[b.i],[a,c,v]=naTela61(mx,my)
    if(!v||a<30||a>larg61-30||c<90||c>alt61-120||postos.length>1||postos.some(q=>Math.abs(q[0]-a)<200&&Math.abs(q[1]-c)<92))return ''
    postos.push([a,c]);usados.push([a,c-62,200,70])
-   return '<button class="balao61 '+(b.a-b.n<0?'mau61':'bom61')+'" data-x="'+mx+'" data-y="'+my+'" style="--d:'+Math.max(-88,Math.min(88,larg61/2-a>0?Math.max(0,110-a):Math.min(0,larg61-110-a)))+'px" onclick="falar61pais('+b.i+')"><b>'+escapeText(cn(b.i))+'</b>'+escapeText(b.t.length>86?b.t.slice(0,84)+'…':b.t)+'</button>'
+   return '<button class="balao61 '+(b.a-b.n<0?'mau61':'bom61')+'" data-x="'+mx+'" data-y="'+my+'" style="--d:'+Math.max(-88,Math.min(88,larg61/2-a>0?Math.max(0,110-a):Math.min(0,larg61-110-a)))+'px" onclick="lerBalao68('+b.i+')"><b>'+escapeText(cn(b.i))+'</b>'+escapeText(b.t.length>86?b.t.slice(0,84)+'…':b.t)+'</button>'
   }).join('')
  }
  // Nomes: os maiores primeiro, e só onde cabem.
@@ -135,7 +135,8 @@ function falar61pais(i){
  if(b&&!q.slice(-6).some(m=>m.t===b.t)){deIA=true;note37(i,b.t);deIA=false}
  persist();chat37(i);pintarPontos61()
 }
-function reagir61(i,t,a,n){
+function reagir61(i,t,a,n,acao=''){
+ publicar68(i,limpo(t,600),a,n,limpo(acao,300))
  const v=vida()
  v.baloes=[{i,t:limpo(t,200),a,n,em:Date.now()},...(v.baloes||[]).filter(b=>b.i!==i)].slice(0,6)
  const p=[...document.querySelectorAll('#land50 path')].find(p=>p.country50===i)
@@ -207,10 +208,10 @@ function map(){
 }
 const CAMADAS61=['Relações com o Brasil','PIB regional','Apoio externo','Obras públicas','Bases e agências','Segurança',...worldLayers,'Aprovação por estado','Tropas']
 function ferramentas61(){
- const fora=reagiram61().find(b=>{const [a,c,v]=naTela61(...capitals[b.i]);return !v||a<30||a>larg61-30||c<90||c>alt61-120})
+ const novas=posts68().filter(p=>!p.lida&&!p.mundo),fora=novas[0]
  const n=republic().news[0],alerta=expansion().alert&&!expansion().alert.help?expansion().alert:null,obj=typeof linhaObjetivo==='function'?linhaObjetivo():''
  const linha=defense().war?btn('<b>Guerra</b> Brasil × '+escapeText(cn(defense().war.i)),'forceDetail('+defense().war.i+')'):
-  fora?btn('<b>'+escapeText(cn(fora.i))+' reagiu</b> '+escapeText(fora.t.slice(0,70)),'verReacao61('+fora.i+')'):
+  fora?btn('<span><b>'+escapeText(fora.i<0?'Responderam ao Brasil':cn(fora.i))+'</b>'+(novas.length>1?' e mais '+(novas.length-1):'')+' na Cúpula</span><span class="trecho68">'+escapeText(fora.t||fora.q)+'</span><em>Ler ›</em>','telaCupula('+fora.id+')','cupulaMapa68'):
   alerta?btn('<b>Alerta</b> '+weather37[alerta.i][0],'hub37(6)'):obj||btn('<b>Agora</b> '+(n?escapeText(n.title):'Central da República'),'desk()')
  return (previousView?'<button class="volta61" onclick="leaveFocus()">‹ Voltar</button>':'')+
  '<div class="lado61"><button class="cell40" aria-label="Abrir celular" onclick="phoneHome()"><svg width="20" height="24" viewBox="0 0 20 25" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="1" width="14" height="23" rx="3"/><path d="M8 20h4"/></svg>'+(expansion().unread?'<em>'+Math.min(99,expansion().unread)+'</em>':'')+'</button>'+

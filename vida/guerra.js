@@ -93,7 +93,7 @@ Responda só com JSON: {"relato":"o que aconteceu, 2 ou 3 frases","inimigo":"o q
    const antes=w.lados[i]
    if(m.lado==='neutro')delete w.lados[i];else if(['brasil','inimigo'].includes(m.lado)&&(m.lado==='brasil'||!allied(i))&&Object.values(w.lados).filter(v=>v===m.lado).length<5)w.lados[i]=m.lado
    if(w.lados[i]!==antes){const n=w.lados[i]==='brasil'?4:w.lados[i]==='inimigo'?-6:1;s.countries[i][1]=clamp(s.countries[i][1]+n);s.safety.tension[i]=clamp(tension(i)-n);remember37(i,Math.sign(n),w.lados[i]==='brasil'?'Ficou do lado do Brasil na guerra com '+cn(w.i):w.lados[i]==='inimigo'?'Ficou contra o Brasil na guerra com '+cn(w.i):'Declarou neutralidade na guerra')}
-   if(limpo(m.fala))reagir61(i,limpo(m.fala),w.lados[i]==='inimigo'?-4:3,w.lados[i]==='inimigo'?5:-2)
+   if(limpo(m.fala))reagir61(i,limpo(m.fala,600),w.lados[i]==='inimigo'?-4:3,w.lados[i]==='inimigo'?5:-2)
   }
  }catch{if(defense().war===w)w.cena={relato:w.last,opcoes:opcoesPadrao(w)}}
  else w.cena={relato:w.last,opcoes:opcoesPadrao(w)}

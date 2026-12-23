@@ -25,14 +25,15 @@ const apps51=[
   ['Mundo Vivo','go(22)'],['Organização Mundial','hub49(2)'],['Diplomacia e pactos','panel46(3)'],['Encontros presidenciais','go(18)'],['Potências mundiais','hub37(7)'],['Corrida tecnológica','hub49(4)'],['Mapa mundial','go(0);flyTo(9)']
  ]],
  ['Maya','#974877','M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9Z',()=>chat37(-5)],
- ['Mapa','#237f68',icons[0],()=>go(0)]
+ ['Mapa','#237f68',icons[0],()=>go(0)],
+ ['Cúpula','#12243f','M12 3A9 9 0 1 0 12 21A9 9 0 1 0 12 3M3.5 9H20.5M3.5 15H20.5M12 3C8 8 8 16 12 21C16 16 16 8 12 3',()=>telaCupula()]
 ]
 const appIcon51=([name,color,path])=>'<div class="tile51" style="--tile:'+color+'">'+(path?'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>':waLogo)+'</div>'
 function launcher51(){
  const e=phoneState(),i=phoneContacts().filter(j=>e.badges[j]).sort((a,b)=>(e.threads[b]?.at(-1)?.seq||0)-(e.threads[a]?.at(-1)?.seq||0))[0]
  const notice=i==null?'':btn('<span>WhatsApp · '+e.unread+' nova'+(e.unread>1?'s':'')+'</span><strong>'+escapeText(who37(i))+'</strong><div>'+escapeText(e.threads[i]?.at(-1)?.t||brief37(i))+'</div>','chat37('+i+')','notice38')
- return '<section class="launcher51"><div class="phoneTitle51"><small>'+date(s.m)+' · Presidência</small><h2>Celular</h2></div><input type="search" placeholder="Buscar apps e funções" aria-label="Buscar apps e funções" oninput="find51(this)"><div class="results51"></div><div class="apps38">'+apps51.map((a,j)=>{
-  const n=j===0?e.unread:j===1?s.unread:0
+ return '<section class="launcher51"><div class="phoneTitle51"><small>'+date(s.m)+' · Presidência</small><h2>Celular</h2></div><input type="search" placeholder="Buscar apps e funções" aria-label="Buscar apps e funções" oninput="find51(this)"><div class="results51"></div><div class="apps38">'+[0,1,16,...apps51.keys()].filter((j,k,l)=>l.indexOf(j)===k).map(j=>{
+  const a=apps51[j],n=j===0?e.unread:j===1?s.unread:j===16?novas68():0
   return btn(appIcon51(a)+(n?'<em>'+n+'</em>':'')+'<span>'+a[0]+'</span>','launch51('+j+')','app51')
  }).join('')+'</div>'+notice+'</section>'
 }
@@ -49,6 +50,7 @@ function launch51(j){
  phoneGroup=0;phoneQuery=''
  const action=apps51[j][3]
  if(j===0)return phoneList()
+ if(j===16)return telaCupula()
  start52(j)
  if(Array.isArray(action)||j===14||j===15){tab=32;filter=j;render();$('aside').scrollTop=0;return}
  action()

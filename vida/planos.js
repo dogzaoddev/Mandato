@@ -71,14 +71,14 @@ function jogada64(m){
  else if(acao==='espionagem'||acao==='secreto'){
   publico=Math.random()*100<25+s.budget[6]*6
   if(acao==='espionagem'){s.security=clamp(s.security-2);mexe(0,2)}
-  if(publico&&p){p.sabe=Math.min(2,p.sabe+1);receber(-4,'Pegamos um movimento de '+cn(i)+' que era para ser escondido. '+texto)}
+  if(publico&&p){p.sabe=Math.min(2,p.sabe+1);receber(-4,'Pegamos um movimento de '+cn(i)+' que era para ser escondido. '+texto);publicar68(i,'',0,2,texto).tipo='Espionagem descoberta'}
  }
  if(p){p.agiu=s.m;if(m.passo_concluido===true&&p.passo<p.passos.length)p.passo++;if(p.passo>=p.passos.length){fato(cn(i)+' alcançou o que queria: '+p.obj);p.fim=true}}
  if(!publico)return
  remember37(i,['alianca','acordo'].includes(acao)?0:-1,texto)
- if(acao!=='espionagem'&&acao!=='secreto'){recordNews(cn(i),texto,'country'+i,'Mundo Vivo');fato(cn(i)+': '+texto)}
- const fala=limpo(m.fala,240)
- if(fala){reagir61(i,fala,['acordo'].includes(acao)?3:-2,3);vida().fila.push({item:stamp({author:leaderID(i),topic:cn(i),text:fala,when:date(s.m),ia:1})})}
+ if(acao!=='espionagem'&&acao!=='secreto'){recordNews(cn(i),texto,'country'+i,'Mundo Vivo');fato(cn(i)+': '+texto);const c=cupula()[0];if(c?.i===i&&c.q){c.tipo={alianca:'Acordo',romper:'Rompimento',acordo:'Acordo',chantagem:'Exigência',ultimato:'Ultimato',sancao:'Sanção',exercicio:'Militar',conflito:'Guerra'}[acao]||c.tipo;[c.a,c.n]={acordo:[2,-3],sancao:[-6,5],exercicio:[-2,7],chantagem:[0,5],ultimato:[0,10]}[acao]||[0,0];torcida68(c)}}
+ const fala=limpo(m.fala,600)
+ if(fala){reagir61(i,fala,...({acordo:[2,-3],sancao:[-6,5],exercicio:[-2,7],chantagem:[0,5],ultimato:[0,10]}[acao]||[0,0]),texto)}
  return acao
 }
 function exigir64(i,tipo,texto,preco,meses){

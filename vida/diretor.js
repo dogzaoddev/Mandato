@@ -83,7 +83,7 @@ Responda só com JSON neste formato. Omita listas vazias.
 {"rumo":"1 ou 2 frases: histórias em aberto e o que pode vir depois",
 "posts":[{"nome":"","bio":"ocupação · cidade","grupo":"Povo|Política|Imprensa|Exterior","topico":"2 a 4 palavras","texto":"até 240 caracteres","comentarios":[{"nome":"","bio":"","grupo":"","texto":"responde ao post ou a outro comentário"}]}],
 "comentarios":[{"id":0,"nome":"","bio":"","grupo":"","texto":"em uma publicação recente da lista"}],
-"paises":[{"pais":"código de 3 letras","apoio":-6,"tensao":6,"acao":"o que esse governo fez ou decidiu, em 1 frase","fala":"declaração pública do líder"}],
+"paises":[{"pais":"código de 3 letras","apoio":-6,"tensao":6,"acao":"o que esse governo fez ou decidiu, em 1 frase","fala":"o que o líder publica na Cúpula, a rede só de governos: 1 a 3 frases, voz própria"}],
 "apoio_interno":{"Trabalhadores":0,"Empresários":0,"Estudantes":0,"Forças de segurança":0,"Congresso":0,"Instituições democráticas":0},
 "mensagens":[{"contato":"maya|casa_civil|comando|empresarios|abin|nome exato de um ministro|código do país","textos":["3 ou 4 mensagens curtas em sequência, todas do mesmo assunto"],"proposta":{"titulo":"só se houver oferta concreta","custo_bi":0,"apoio":0,"tensao":0}}],
 "ministros":[{"nome":"nome exato da lista","acao":"vazou|demissao|conspirou|brigou|apoiou","com":"rival, se brigou","texto":"o que ele fez, 1 frase"}],
@@ -127,8 +127,8 @@ Quantidade: ${rates44[pace44()][5]===1?'1 post':rates44[pace44()][5]-1+' a '+rat
    const a=entre(p.apoio,-6,6),t=entre(p.tensao,-6,6)
    s.countries[i][1]=clamp(s.countries[i][1]+a);s.safety.tension[i]=clamp(tension(i)+t)
    remember37(i,Math.sign(a-t),acao);recordNews(cn(i),acao,'country'+i,'Mundo Vivo');fato(cn(i)+': '+acao)
-   reagir61(i,limpo(p.fala)||acao,a,t)
-   if(limpo(p.fala))agendar(stamp({author:leaderID(i),topic:cn(i)+(a?' · apoio '+signed(a):'')+(t?' · tensão '+signed(t):''),text:limpo(p.fala,260),when:date(s.m),ia:1}))
+   // Governo fala na Cúpula. O Pulso fica para o povo, a política e a imprensa.
+   reagir61(i,limpo(p.fala,600)||acao,a,t,acao)
   }
   if(r.apoio_interno&&typeof r.apoio_interno==='object')groups.forEach((g,i)=>{const n=entre(r.apoio_interno[g],-2,2);if(n&&i!==5)s.a[i]=clamp(s.a[i]+n)})
   if(limpo(r.manchete?.titulo)&&!falaDeRombo(r.manchete.titulo+' '+r.manchete.texto)){recordNews(limpo(r.manchete.titulo,90),limpo(r.manchete.texto,280));world().events.unshift({title:limpo(r.manchete.titulo,90),text:limpo(r.manchete.texto,280),when:date(s.m)});world().events.length=Math.min(30,world().events.length)}
