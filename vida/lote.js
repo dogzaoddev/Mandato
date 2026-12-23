@@ -66,7 +66,3 @@ function fazer84(tipo,j,ids){
  recordNews('Pacote de obras · '+o.t,t,null,tipo==='base'||tipo==='exterior'?'Defesa':'Obras');log('Pacote de obras • '+o.t,t);Diretor.notar('O governo lançou de uma vez: '+t,true)
  Som.tocar('vitoria');modal.close();persist();const el=$('aside'),y=el.scrollTop;render();el.scrollTop=y;toast(plural84(o,l.length)+(tipo==='exterior'?' com base nova · ':' em obra · ')+c+' bi')
 }
-function menu84(){
- const op=(t,sub,q)=>'<button class="card tipo74" onclick="escolher84('+q+')"><strong>'+t+'</strong><span>'+sub+'</span></button>',linha=(tipo,j)=>{const o=obra84(tipo,j),n=livres84(o).length,q=o.todos.filter(o.tem).length,e=o.obra?o.todos.filter(o.obra).length:0;return op(o.t+' · '+o.c+' bi',o.frase+' '+(tipo==='exterior'?n?plural84(o,n)+(n>1?' aceitam hoje.':' aceita hoje.'):'Nenhum país aceita hoje.':'</span><span class="ja84'+(q===o.todos.length?' tudo84':'')+'">'+(q===o.todos.length?'✓ Já tem em todos':q?'✓ '+q+' de '+o.todos.length+' já têm':'Ainda não tem em nenhum')+(e?' · 🏗 '+e+' em obra':'')),"'"+tipo+"',"+(j??'null'))}
- show('Construir em vários lugares','<p>Escolha a obra e depois marque os lugares.</p><h3>Nos estados</h3>'+localWorks.map((_,j)=>linha('local',j)).join('')+linha('base')+linha('turma')+districts49.map((_,j)=>linha('bairro',j)).join('')+'<h3>Nas grandes cidades</h3>'+[0,1,2,3].map(j=>linha('cidade',j)).join('')+'<h3>Fora do Brasil</h3>'+linha('exterior'))
-}

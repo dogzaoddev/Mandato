@@ -6,6 +6,6 @@ function abrirNoCelular(){
  if(document.body.classList.contains('opening')&&!s.vida)return
  if(tab<4){base61=[tab,filter];return}
  if(device52||APP61[tab]==null)return
- start52(tab===34?APPS80[filter]:tab===31?APPS31[filter]??12:tab===27?APPS27[filter]??2:APP61[tab])
+ start52(tab===32&&apps51[filter]?filter:tab===34?APPS80[filter]:tab===31?APPS31[filter]??12:tab===27?APPS27[filter]??2:APP61[tab])
  device52.origin=[...base61,0]
 }

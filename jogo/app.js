@@ -19,7 +19,7 @@ function save(msg,t=tab){
 
 }
 function render(){
- desviar80()
+ desviar80();desviar88()
  abrirNoCelular()
  sync52()
  setupDev()

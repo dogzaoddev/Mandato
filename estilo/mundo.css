@@ -153,3 +153,9 @@ body:has(>#alert44) #aviso85,#device52:has(>#alert44) #aviso85,dialog:has(>#aler
 .tem72{opacity:.92}.pais72:disabled{opacity:.62;cursor:default}.pais72 .selo72{background:#17493a;color:#8ff0c2;font-size:13px;white-space:nowrap}
 .tipo74 .ja84{color:#8ff0c2;font-weight:600;opacity:1}.tipo74 .tudo84{color:#ffd98a}
 .tem84{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:10px 0 14px}.tem84 b{width:100%;font-size:15px}.tem84 span{padding:6px 11px;border-radius:12px;background:#17493a;color:#a5f3cd;font-size:14px}.tem84 em{font-style:normal;font-size:14px;opacity:.8}
+/* Tela única de obras */
+.planta82 path{cursor:pointer}#device52[data-app="11"] .planta82{padding:10px;border-radius:14px;background:#0c3466;margin:4px 0 10px}#device52[data-app="11"] .planta82 svg{height:235px}
+#device52 .chips88{flex-wrap:wrap;overflow:visible}#device52 .chips80 button[aria-pressed=true]{background:var(--accent);color:var(--surface);border-color:var(--accent)}
+.grupo88{margin:16px 0 8px!important;font-size:18px!important}
+#device52 .obra88{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;margin:8px 0;padding:12px}.obra88>i{font-style:normal;font-size:27px;text-align:center}.obra88 h3{margin:0;font-size:17px;line-height:1.25}.obra88 small{font-size:13.5px!important}.obra88 p{margin:3px 0;font-size:14.5px;line-height:1.35}.obra88 b{font-size:14px;color:#ffcf85;font-weight:600}#device52 .obra88>button{width:auto;min-height:44px;margin:0;padding:8px 13px;font-size:14.5px}
+.obra88.feita88{border-left:4px solid #3fcf8e!important}.obra88.feita88 b{color:#7fe6b5}.obra88.indo88{border-left:4px solid #ffbf61!important}.obra88.foco88{outline:2px solid #ffd35c}.num88{display:inline-grid;place-items:center;min-width:23px;height:23px;border-radius:12px;background:#0c3466;color:#fff;font:700 12.5px system-ui;vertical-align:2px}

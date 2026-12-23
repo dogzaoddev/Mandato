@@ -16,7 +16,7 @@ const apps51=[
  ['AEB','#4658aa',agencies[5][2],()=>agencyTab(2)],
  ['Segurança','#247b8a',agencies[1][2],()=>agencyTab(4)],
  ['Obras','#ab6634','M3 21H21M5 21V4H14V21M14 9H19V21M8 8H11M8 12H11M8 16H11',[
-  ['Construir em vários lugares','menu84()'],['Obras públicas','go(12)'],['Cidades e infraestrutura','hub49(6)'],['Estados e governadores','desk(1)'],['Indústria nacional','go(13)'],['Clima e alertas','hub37(6)']
+  ['Obras por estado','abrirObras88(\'estado\')'],['Obras nas grandes cidades','abrirObras88(\'cidade\')'],['Indústria e energia','abrirObras88(\'nacional\')'],['Megaobras','abrirObras88(\'mega\')'],['Obras em andamento','abrirObras88(\'tudo\',1)'],['Obras prontas','abrirObras88(\'tudo\',2)'],['Estados e governadores','desk(1)'],['Clima e alertas','hub37(6)']
  ]],
  ['Governo','#297568',icons[2],[
   ['Escritório presidencial','hub49()'],['Governo e apoio','go(5)'],['Instituições · Como melhorar','trust44()'],['Poder e crises · Conselho','panel46()'],['Orçamento e projetos','go(6)'],['Controladoria','go(17)'],['Central da República','desk()'],['Diário oficial','go(7)'],['Memória política','hub37(8)']
@@ -38,12 +38,12 @@ function launcher51(){
 const extras51=[...departments.map((n,i)=>[agencyName(i)+' · '+n,i===7?'go(14)':'agencyTab('+agencySections.findIndex(a=>a[1]===i)+')',i===7?18:5]),
  ['Bastidores','backstage48()',0],['Empresas','go(29)',7],['Segurança e prisões','go(19)',10],['Organograma · ministros e diretores','go(11)',6],['Assessor de leis','go(9)',12],['Formação profissional','go(33)',7],['Mudar governo','go(5)',12],
  ['Agentes e missões','ir80(1)',8],['Dossiês e informes','ir80(1,1)',8],['Contraespionagem','ir80(1,2)',8],['Sentinela e órbitas ao vivo','ir80(0)',9],['Lua, Marte e estação orbital','ir80(0,1)',9],['Internet por satélite · Rede Cruzeiro','ir80(0,2)',9],
- ['Programa nuclear','ir80(2)',18],['Energia nuclear civil','ir80(2,1)',18],['Votações e sanções coletivas','ir80(3)',19],['Corrida tecnológica','ir80(4)',20],['Megaprojetos','ir80(5)',21],
+ ['Programa nuclear','ir80(2)',18],['Energia nuclear civil','ir80(2,1)',18],['Votações e sanções coletivas','ir80(3)',19],['Corrida tecnológica','ir80(4)',20],
  ['Live do presidente','ir80(6)',22],['Coletiva de imprensa','ir80(6,1);pressRoom()',22],['Pronunciamento','ir80(6,1);speech()',22],['Pesquisa de opinião','ir80(6,2)',22],['Nome e bandeira do país','ir80(7)',23]]
 function find51(input){
  const box=input.closest('.launcher51'),q=normalize(input.value.trim())
  box.classList.toggle('searching51',!!q)
- const items=apps51.flatMap(([n,,,items,title],j)=>[[title||n,'launch51('+j+')',j],...(Array.isArray(items)?items.map(([label,fn])=>[label,fn,j]):[])]).concat(extras51)
+ const items=apps51.flatMap(([n,,,items,title],j)=>j===21?[]:[[title||n,'launch51('+j+')',j],...(Array.isArray(items)?items.map(([label,fn])=>[label,fn,j]):[])]).concat(extras51)
  items.push(['Influenciadores · Pulso','launch51(1);filter=7;render()',1])
  box.querySelector('.results51').innerHTML=q?items.filter(([name],j)=>normalize(name).includes(q)&&items.findIndex(a=>a[0]===name)===j).map(([name,fn,j])=>btn(name,fn.startsWith('launch51')?fn:'launch51('+j+');'+fn,'result51')).join('')||'<p>Nenhuma função encontrada.</p>':''
 }
@@ -63,8 +63,8 @@ function agencyLinks51(i){
   [['Aplicativo Exército','launch51(4)']],
   [['Segurança e prisões','go(19)'],['Mapa de segurança','securityLayer()']],
   [['Estados e escolas','desk(1)'],['Formação profissional','go(33)']],
-  [['Abrir o app Laboratório','launch51(20)'],['Indústria nacional','go(13)']],
-  [['Hospitais e obras','go(12)'],['Saúde nos estados','desk(1)']],
+  [['Abrir o app Laboratório','launch51(20)'],['Indústria nacional','abrirObras88(\'nacional\')']],
+  [['Obras','abrirObras88()'],['Saúde nos estados','desk(1)']],
   [['Abrir o app Satélites','launch51(9)']],
   [['Abrir o app Espionagem','launch51(8)']]
  ]

@@ -59,7 +59,7 @@ function focusRegion(i){
 }
 function regionPage(){
  const r=republic()
- return btn('🏗 Construir em vários estados','menu84()','gold wide')+btn('Projetos urbanos','hub49(6)','worldLink')+btn('Mapa de aprovação ↗','resetView();layer=13;go(0)','worldLink')+'<p>Escolha onde investir. As obras terminam no mês seguinte.</p>'+r.regions.map((u,i)=>btn('<b>'+u.uf+'　'+u.pop+'%</b> · '+u.gov+'<br><small>'+(u.ally?'Base':'Oposição')+' · '+(u.work!=null?localWorks[u.work]+' em obra':u.protest?'Manifestação':'Desemprego '+(100-u.jobs)+'%')+'</small>','regional('+i+')','card')).join('')
+ return btn('🏗 Todas as obras','abrirObras88()','gold wide')+btn('Mapa de aprovação ↗','resetView();layer=13;go(0)','worldLink')+'<p>Escolha onde investir. As obras terminam no mês seguinte.</p>'+r.regions.map((u,i)=>btn('<b>'+u.uf+'　'+u.pop+'%</b> · '+u.gov+'<br><small>'+(u.ally?'Base':'Oposição')+' · '+(u.work!=null?localWorks[u.work]+' em obra':u.protest?'Manifestação':'Desemprego '+(100-u.jobs)+'%')+'</small>','regional('+i+')','card')).join('')
 }
 function regional(i){
  const u=republic().regions[i]

@@ -56,7 +56,7 @@ function sync52(){
  }
  if(modo80!=null){d.mode=modo80;modo80=null}
  d.last=[tab,filter,d.mode,d.state,d.country,0]
- const id=tab===34?APPS80[filter]:tab===10?([5,4,5,5,10,5,5,5][filter]??5):tab===11?6:tab===8?1:tab===33?7:tab===29?7:tab===27&&filter===1?2:d.j
+ const id=tab===34?APPS80[filter]:tab===32&&apps51[filter]?filter:tab===10?([5,4,5,5,10,5,5,5][filter]??5):tab===11?6:tab===8?1:tab===33?7:tab===29?7:tab===27&&filter===1?2:d.j
  const [bg,ink]=schemes52[id]
  d.host.style.setProperty('--surface',bg);d.host.style.setProperty('--accent',ink)
  d.host.classList.toggle('light52',[2,3,7].includes(id))
@@ -141,8 +141,7 @@ function section52(){
  if(filter===4)return army52()
  if(filter===13)return globe52()
  if(filter===11){
-  const n=vivas85().length,novas=vida().prontasNovas||0
-  return '<div class="blueprint52"><small>CARTEIRA NACIONAL</small><h2>'+n+(n===1?' obra em andamento':' obras em andamento')+'</h2><p>'+(k=>k===1?'1 já concluída':k+' já concluídas')((vida().prontas||[]).length)+'</p></div>'+tabs52(['Estados','Andamento','Prontas'+(novas?' · '+novas:'')])+(m===2?prontas85():m?andamento85():geo52('build')+menu52(11,[0,1,2,3,4,5]))
+  return paginaObras88(m)
  }
  if(filter===12)return '<section class="seal52"><small>★　'+escapeText(country37())+'　★</small><h2>'+escapeText(s.name)+'</h2>'+date(s.m)+'</section>'+stats52([['Aprovação',approval()+'%','go(5)'],['Congresso',s.a[4]+'%','panel46()'],['Instituições',s.a[6]+'%','trust44()']])+tabs52(['Gabinete','Contas','Registros'])+menu52(12,[[0,1,2,3],[4,5],[6,7,8]][m])
  if(filter===14)return '<div class="maya52"><i>✦</i><h2>Bom trabalho, presidente.</h2><p>'+date(s.m)+' · Pautas prioritárias</p></div>'+btn('Conversar com Maya','chat37(-5)','gold wide')+risks49().slice(0,4).map((r,i)=>btn('<small>0'+(i+1)+'</small><h3>'+escapeText(r.title)+'</h3><p>'+escapeText(r.action)+'</p>Ver orientação ›','advise52('+i+')','card')).join('')

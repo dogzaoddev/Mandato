@@ -1,7 +1,7 @@
 {
- "v": 23,
+ "v": 24,
  "notas": [
-  "As obras feitas ficam salvas em cada estado, com o selo Já tem",
-  "A lista mostra todos os estados: o que já tem, o que está em obra e o que falta"
+  "Todas as obras em uma tela só: estados, grandes cidades, indústria, megaobras e exterior",
+  "Cada obra mostra se já tem, se está em andamento ou se falta"
  ]
 }

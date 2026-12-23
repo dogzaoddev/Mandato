@@ -52,17 +52,17 @@ function abrir85(){tirar85();launch51(11);choose52('mode',2)}
 // Botão para começar outra igual ou abrir o app certo.
 function outra85(o){
  const lote={local:1,turma:1,base:1,bairro:1,cidade:1}[o.tipo]
- if(o.parou)return btn('Retomar a obra','hub49(6)','wide')
+ if(o.parou)return btn('Retomar a obra','abrirObras88(\'tudo\',1)','wide')
  if(lote){const n=livres84(obra84(o.tipo,o.j)).length;return n?btn('Construir em outros lugares · '+n+' livres',"escolher84('"+o.tipo+"',"+(o.j??'null')+')','gold wide'):'<small>Já existe em todos os lugares.</small>'}
- const [t,f]={mega:['Ver outras megaobras','ir80(5)'],espaco:['Próxima missão espacial','ir80(0,1)'],tec:['Próximo projeto','ir80(4)'],rede:['Lançar mais satélites','ir80(0,2)'],empresa:['Negociar outra empresa','go(29)'],agencia:['Abrir a agência','agencyTab('+agencySections.findIndex(a=>a[1]===o.j)+')'],compra:['Comprar mais','go(21)'],nacional:o.j>=7?['Ver energia','ir80(2,1)']:['Ver indústria','go(13)']}[o.tipo]
+ const [t,f]={mega:['Ver outras megaobras','abrirObras88(\'mega\')'],espaco:['Próxima missão espacial','ir80(0,1)'],tec:['Próximo projeto','ir80(4)'],rede:['Lançar mais satélites','ir80(0,2)'],empresa:['Negociar outra empresa','go(29)'],agencia:['Abrir a agência','agencyTab('+agencySections.findIndex(a=>a[1]===o.j)+')'],compra:['Comprar mais','go(21)'],nacional:o.j>=7?['Ver energia','ir80(2,1)']:['Ver indústria','abrirObras88(\'nacional\')']}[o.tipo]
  return btn(t,f,'gold wide')
 }
 function prontas85(){
  const v=vida(),l=v.prontas||[],novas=v.prontasNovas||0;if(novas){v.prontasNovas=0;persist()}
  tirar85()
- return btn('＋ Começar uma obra nova','menu84()','wide')+(l.map((o,k)=>'<article class="pronta85 '+(k<novas?'nova85':'')+'"><i>'+(o.parou?'⚠️':ICONE85[o.tipo]||'🏗')+'</i><div><small>'+(k<novas?'NOVO · ':'')+date(o.m)+'</small><h3>'+escapeText(o.t)+(o.parou?' · parada':'')+'</h3>'+(o.l.length?'<p>'+(o.l.length>1?o.l.length+' lugares: ':'')+escapeText(lugares85(o.l,8))+'</p>':'')+(k<Math.max(novas,8)?outra85(o):'')+'</div></article>').join('')||'<p>Quando uma obra terminar, ela aparece aqui e o celular te avisa.</p>')
+ return btn('＋ Começar uma obra nova','abrirObras88()','wide')+(l.map((o,k)=>'<article class="pronta85 '+(k<novas?'nova85':'')+'"><i>'+(o.parou?'⚠️':emoji85(o))+'</i><div><small>'+(k<novas?'NOVO · ':'')+date(o.m)+'</small><h3>'+escapeText(o.t)+(o.parou?' · parada':'')+'</h3>'+(o.l.length?'<p>'+(o.l.length>1?o.l.length+' lugares: ':'')+escapeText(lugares85(o.l,8))+'</p>':'')+(k<Math.max(novas,8)?outra85(o):'')+'</div></article>').join('')||'<p>Quando uma obra terminar, ela aparece aqui e o celular te avisa.</p>')
 }
 function andamento85(){
  const l=juntar85(vivas85()).sort((a,b)=>(a.fim??999)-(b.fim??999))
- return l.map(o=>'<article class="pronta85"><i>'+(ICONE85[o.tipo]||'🏗')+'</i><div><small>'+(o.fim==null?'PARADA POR FALTA DE VERBA':'PRONTA EM '+date(o.fim).toUpperCase()+' · '+(o.fim-s.m<=1?'MÊS QUE VEM':'FALTAM '+(o.fim-s.m)+' MESES'))+'</small><h3>'+escapeText(o.t)+'</h3>'+(o.lugares.length?'<p>'+escapeText(lugares85(o.lugares,8))+'</p>':'')+'</div></article>').join('')||'<p>Nada em andamento.</p>'
+ return l.map(o=>'<article class="pronta85"><i>'+emoji85(o)+'</i><div><small>'+(o.fim==null?'PARADA POR FALTA DE VERBA':'PRONTA EM '+date(o.fim).toUpperCase()+' · '+(o.fim-s.m<=1?'MÊS QUE VEM':'FALTAM '+(o.fim-s.m)+' MESES'))+'</small><h3>'+escapeText(o.t)+'</h3>'+(o.lugares.length?'<p>'+escapeText(lugares85(o.lugares,8))+'</p>':'')+'</div></article>').join('')||'<p>Nada em andamento.</p>'
 }

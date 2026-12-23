@@ -102,7 +102,7 @@ function newInvite(){
 }
 function devPage(){
  const i=tab-11
- return '<h2>'+divisions[i]+'</h2><p>Tesouro · R$ '+treasury()+' bi　 Saldo '+signed(balance())+' bi/mês</p>'+[team,works,()=>planList([4,5,6]),atomic,null,forces,audit,summit][i]()
+ return '<h2>'+divisions[i]+'</h2><p>Tesouro · R$ '+treasury()+' bi　 Saldo '+signed(balance())+' bi/mês</p>'+[team,null,null,atomic,null,forces,audit,summit][i]()
 }
 function planList(ids,city=0){
  return ids.map(id=>{
@@ -128,9 +128,6 @@ function construct(id,city){
  s.dev.build.push(b);transfer(-cost)
  log(name+' • '+locationName(b),'Investimento aprovado de R$ '+cost+' bi.')
  save('Investimento iniciado',tab===0?0:tab)
-}
-function works(){
- return btn('Megaprojetos','hub37(2)','worldLink')+btn('Escolher cidade no mapa','worksMap()','gold')+'<p>Toque em um marcador para contratar uma obra ou acompanhar o andamento.</p>'+hubs.map(([n],i)=>btn(n+'　·　'+s.dev.build.filter(b=>b.id<4&&b.city===i).length+' obras','site('+i+')','card')).join('')
 }
 function worksMap(){layer=3;resetView();go(0)}
 function site(i){show(hubs[i][0],planList([0,1,2,3],i))}

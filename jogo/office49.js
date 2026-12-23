@@ -2,7 +2,7 @@ function hub49(j=0){
  modal.close();tab=31;filter=j;render();$('aside').scrollTop=0
 }
 function page49(){
- return [office49,room49,office49,office49,office49,office49,cities49][filter]()
+ return [office49,room49,office49,office49,office49,office49,office49][filter]()
 }
 function office49(){
  const g=state49(),r=risks49()[0],rain=g.rain
@@ -37,13 +37,6 @@ function calls49(){
  show('Chamadas recentes',state49().calls.map(c=>btn(date(c.m)+' · '+escapeText(who37(c.i)),'chat37('+c.i+')','card')).join('')||'<p>Nenhuma chamada atendida.</p>')
 }
 const districts49=['Centro tecnológico','Ferrovia e rodovia','Parque solar','Base e hangar','Terminal comercial','Universidade']
-function cities49(){
- const g=state49()
- return '<h2>Cidades em transformação</h2><p>4 bi por obra · entrega em dois meses. As obras aparecem na camada Estados. Risco de corrupção acima de 70% pode paralisar a obra.</p>'+
- '<label>Estado<select id="uf49">'+provinces.map((u,i)=>'<option value="'+i+'">'+u+'</option>').join('')+'</select></label>'+
- districts49.map((d,j)=>btn(d+' · '+['Ciência +4','Empregos +8','Energia +4','Prontidão aérea +5','Empregos +10','Educação +12'][j],'perguntar84(\'bairro\','+j+',+$(\'#uf49\').value)','card')).join('')+
- Object.entries(g.cities).map(([k,p])=>'<article><b>'+provinces[p.i]+' · '+districts49[p.j]+'</b><p>'+(p.abandoned?'Obra abandonada':p.done?'Em operação':'Entrega em '+date(p.end))+'</p>'+btn('Localizar','focusRegion('+p.i+')','link')+(p.abandoned?btn('Retomar · 1 bi','restart49('+k+')','wide'):'')+'</article>').join('')
-}
 function district49(j,i=+$('#uf49').value){
  const k=i*10+j,g=state49()
  if(g.cities[k])return toast('Projeto já registrado neste estado.')
@@ -61,7 +54,7 @@ function cityArt49(){
  return Object.values(state49().cities).map(p=>{
   const [a,b]=seats[p.i],x=a+(p.j%3-1)*32,y=b+31+Math.floor(p.j/3)*32
   const route=p.done&&p.j===1?'<g transform="translate('+a+' '+b+')" pointer-events="none"><path d="M-40 6Q0 22 40 -8" stroke="#575359" stroke-width="6" fill="none"/><path d="M-40 6Q0 22 40 -8" stroke="#fff" stroke-dasharray="3 3" fill="none"/>'+movingEvent('M-40 6Q0 22 40 -8','<rect x="-6" y="-3" width="12" height="6" rx="2" fill="#f7ba33"/>',7,'auto')+'</g>':''
-  return route+'<g transform="translate('+x+' '+y+')" class="country" onclick="hub49(6)"><title>'+districts49[p.j]+'</title><rect x="-14" y="-14" width="28" height="28" rx="6" fill="'+(p.abandoned?'#9e4144':p.done?'#17665d':'#ba812f')+'"/><path d="'+(p.abandoned?'M-8 -8L8 8M-8 8L8 -8':paths[p.j])+'" fill="none" stroke="white" stroke-width="2"/></g>'
+  return route+'<g transform="translate('+x+' '+y+')" class="country" onclick="regional('+p.i+')"><title>'+districts49[p.j]+'</title><rect x="-14" y="-14" width="28" height="28" rx="6" fill="'+(p.abandoned?'#9e4144':p.done?'#17665d':'#ba812f')+'"/><path d="'+(p.abandoned?'M-8 -8L8 8M-8 8L8 -8':paths[p.j])+'" fill="none" stroke="white" stroke-width="2"/></g>'
  }).join('')
 }
 function national49(){

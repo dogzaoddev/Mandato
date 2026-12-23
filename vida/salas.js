@@ -57,17 +57,6 @@ function paginaLab82(){
  '<h3>Projetos</h3><div class="tubos82">'+tech49.map(([n,c,d,b],j)=>{const p=state49().tech[j],f=p?p.done?100:clamp(Math.round(100*(1-(p.end-s.m)/d))):0;return '<article><div class="tubo82"><i style="height:'+f+'%"></i><b>'+['🧠','💻','📱','⚛','🌐'][j]+'</b></div><div><h3>'+n+'</h3><p>'+b+'</p>'+(p?p.done?'<strong>Pronto</strong>':'<small>Fica pronto em '+date(p.end)+' · '+f+'%</small>':btn('Investir '+c+' bi · '+d+' meses','fund49('+j+')','wide'))+'</div></article>'}).join('')+'</div>'+
  (done(3)?'<h3>Missões da '+agencies[3][0]+'</h3>'+operations(3):'')+sede80(3)
 }
-// ---- Megaobras ----
-let obra82=0
-const obras82=()=>builds37.map((_,i)=>i).filter(i=>i!==4&&(i<8||i>=14))
-function paginaMega82(){
- const l=obras82();if(!l.includes(obra82))obra82=l[0]
- const e=expansion(),est=i=>built37(i)?'feita82':e.works[i]?'indo82':'',cont=l.filter(built37).length
- const [n,,,c,d,b,req]=builds37[obra82],p=e.works[obra82]
- return '<section class="planta82"><small>PLANTA NACIONAL · '+cont+' DE '+l.length+' PRONTAS</small><svg viewBox="50 53 715 720" aria-label="Mapa das megaobras">'+Object.values(states).map(x=>'<path d="'+x+'"/>').join('')+l.map((i,k)=>{const [x,y]=place44(i),X=x||110+(k%4)*46,Y=y||700;return '<g class="'+est(i)+(i===obra82?' on82':'')+'" transform="translate('+X+' '+Y+')" onclick="obra82='+i+';mexer82()"><circle r="30" fill="transparent"/><circle r="20"/><text y="8" text-anchor="middle">'+(k+1)+'</text></g>'}).join('')+(l.some(i=>!place44(i)[0])?'<text x="80" y="755" class="nota82">Local definido no início</text>':'')+'</svg></section>'+
- '<article class="obra82"><h3>'+(l.indexOf(obra82)+1)+'. '+n+'</h3><p>'+b+' · PIB +0,2</p>'+(built37(obra82)?'<strong>Obra concluída</strong>'+btn('Ver no mapa','locate37('+obra82+')','link'):p?meter('Entrega em '+date(p.end),clamp(Math.round(100*(s.m-p.start)/(p.end-p.start)))):req!=null&&!built37(req)?'<p>Precisa antes de: '+builds37[req][0]+'</p>':btn('Construir · '+c+' bi · '+d+' meses','start37('+obra82+')','gold wide'))+'</article>'+
- '<div class="lista82">'+l.map((i,k)=>'<button aria-pressed="'+(i===obra82)+'" class="'+est(i)+'" onclick="obra82='+i+';mexer82();$(\'aside\').scrollTop=0"><b>'+(k+1)+'</b><span>'+builds37[i][0]+'</span><small>'+(built37(i)?'✓ pronta':e.works[i]?'até '+date(e.works[i].end):builds37[i][3]+' bi')+'</small></button>').join('')+'</div>'
-}
 // ---- Estúdio ----
 function paginaEst82(){
  const g=state49(),m=device52?.mode||0
