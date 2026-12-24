@@ -123,7 +123,7 @@ async function fazerFolga95(){
  if(IA.viva())try{r=await IA.json(`Em um jogo, o presidente tirou uma folga. Conte o que aconteceu, com um detalhe engraçado ou bonito e específico. ${REGRAS}
 QUEM ELE É: ${JSON.stringify(texto95())}
 PROGRAMA: ${n}${junto}. ${ruim?'O país está em crise e tem gente reclamando que ele saiu.':''} DATA: ${date(s.m)}. FATOS: ${JSON.stringify(semRombo(vida().fatos.slice(0,5)))}
-Ambiente de família, nada sexual. Responda só com JSON: {"historia":"2 ou 3 frases, em segunda pessoa","legenda":"legenda de foto que ele postaria, no estilo dele, até 120 caracteres"}`,25000)}catch{}
+Ambiente de família, nada sexual. Responda só com JSON: {"historia":"2 ou 3 frases, em segunda pessoa","legenda":"legenda de foto que ele postaria, no estilo dele, até 120 caracteres"}`,25000,null,undefined,false,'conversa')}catch{}
  if(s!==jogo)return
  const h=limpo(r?.historia,420)||HIST95[f.k],leg=limpo(r?.legenda,160)||{praia:'Recarregando.',churrasco:'Domingo é sagrado.',dormir:'Bom dia para quem dormiu.',jantar:'Boa companhia.'}[f.k]||n+junto+'. Era disso que eu precisava.'
  fato('Vida pessoal: '+n+junto);persist()

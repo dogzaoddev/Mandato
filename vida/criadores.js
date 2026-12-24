@@ -94,7 +94,7 @@ async function cortes92(p){
 CONVERSA: ${JSON.stringify(p.falas.slice(-26))}
 ${p.cedo?'ELE SAIU NO MEIO DA GRAVAÇÃO.':''} CLIMA FINAL: ${p.clima} de 100. OUTRO INFLUENCIADOR QUE VAI REAGIR: ${voiceName53(outro)} (${CRIADORES92[outro].area}, ${CRIADORES92[outro].jeito}, postura ${postura92(outro)}).
 Responda só com JSON: {"cortes":[{"titulo":"título chamativo do corte, até 70 caracteres","frase":"trecho EXATO dito pelo presidente","legenda":"o que ${nome} escreve ao publicar, 1 ou 2 frases","tom":"apoio|critica|zoeira","viral":true}],"postura":0,"reacao":"o que ${voiceName53(outro)} comenta sobre o primeiro corte","meme":"como o povo usa a frase dele, 1 frase","promessas":["promessa concreta que ele fez, se fez"],"grupos":{"trabalhadores":0,"empresarios":0,"estudantes":0,"congresso":0,"instituicoes":0}}
-2 ou 3 cortes. "viral" só para frase forte, engraçada ou desastrosa. postura de -20 a 20: quanto a opinião de ${nome} sobre o presidente mudou. grupos de -4 a 4.`,45000)}catch{}
+2 ou 3 cortes. "viral" só para frase forte, engraçada ou desastrosa. postura de -20 a 20: quanto a opinião de ${nome} sobre o presidente mudou. grupos de -4 a 4.`,45000,null,undefined,false,'conversa')}catch{}
  if(!noPalco72(p))return
  const junto=normalize(falas.join(' ')),base=Math.round((p.clima-50)/14),tomDe=p.clima>=60?'apoio':p.clima<40?'critica':'zoeira'
  let l=(Array.isArray(r?.cortes)?r.cortes:[]).map(x=>({t:limpo(x?.titulo,90),f:limpo(x?.frase,260),l:limpo(x?.legenda,260),tom:['apoio','critica','zoeira'].includes(x?.tom)?x.tom:'zoeira',v:x?.viral===true})).filter(x=>x.t&&x.f&&junto.includes(normalize(x.f).replace(/[.…!?]+$/,''))).slice(0,3)
@@ -108,7 +108,7 @@ Responda só com JSON: {"cortes":[{"titulo":"título chamativo do corte, até 70
  shift53(p.k,r?entre(r.postura,-20,20):p.cedo?-15:Math.round((p.clima-50)/3));vida().humor[i]=entre((vida().humor[i]||0)+Math.round((p.clima-50)/12),-10,10)
  const g=r?.grupos||{},e=(q,b)=>r?entre(g[q],-4,4):b,peso=ajustarModo([0,e('trabalhadores',base),e('empresarios',Math.trunc(base/2)),e('estudantes',base),0,e('congresso',0),0,e('instituicoes',p.cedo?-2:0),0]);s.a=s.a.map((x,q)=>clamp(x+(peso[q+1]||0)))
  for(const t of (Array.isArray(r?.promessas)?r.promessas:[]).map(t=>limpo(t,160)).filter(Boolean).slice(0,2))semear('Você prometeu no '+c.show+': '+t,4,nome)
- vida().memoria[i]=['Gravamos em '+date(s.m)+'. Ele disse: '+(l[0].f||'nada, foi embora'),...(vida().memoria[i]||[])].slice(0,12)
+ vida().memoria[i]=['Gravamos em '+date(s.m)+'. Ele disse: '+(l[0].f||'nada, foi embora'),...(vida().memoria[i]||[])].slice(0,30)
  recordNews(l[0].t,'Corte do '+c.show+', de '+nome+'.',null,'Política');fato('Podcast '+c.show+': '+(l[0].f?'“'+l[0].f.slice(0,140)+'”':'ele saiu no meio'))
  Diretor.notar('O presidente gravou o podcast '+c.show+' com '+nome+'. Cortes que estão rodando: '+l.map(x=>x.t+(x.f?' (“'+x.f+'”)':'')).join(' / ').slice(0,700),true)
  Som.tocar(p.clima>=50?'vitoria':'queda');persist()
@@ -136,10 +136,10 @@ async function contratar92(k,oculta){
  transfer(-1);pagas92().push({k,m:s.m,t,oculta});modal.close();toast('Fechado com '+nome+'. O vídeo sai em instantes.')
  let r=null
  if(IA.viva())try{r=await IA.json(`${nome}, do ${c.show} (${c.area}; ${c.jeito}), publica em um jogo um vídeo que defende: ${JSON.stringify(t)}. ${oculta?'Foi pago em segredo, então ele fala como se fosse opinião própria.':'É publicidade paga e ele avisa isso logo no começo, do jeito dele.'} ${REGRAS}
-Responda só com JSON: {"titulo":"até 70 caracteres","texto":"legenda do vídeo na voz dele, até 260 caracteres"}`,25000)}catch{}
+Responda só com JSON: {"titulo":"até 70 caracteres","texto":"legenda do vídeo na voz dele, até 260 caracteres"}`,25000,null,undefined,false,'conversa')}catch{}
  if(s!==jogo)return
  naFila92({author:voices53[k],topic:c.show,text:limpo(r?.texto,300)||(oculta?'Fui ver de perto antes de falar. '+t+' Gostei do que vi e falo porque quero.':'Publi do Governo Federal. '+t+' Comenta aí se já chegou na tua cidade.'),when:date(s.m),ia:1,clip53:{k,format:'Campanha',stance:'Favorável',question:limpo(r?.titulo,90)||t.slice(0,80),quote:'',titulo:limpo(r?.titulo,90)||t.slice(0,80),forca:oculta?2:1,publi:!oculta}},1200)
- vida().memoria[i]=[(oculta?'Recebeu dinheiro escondido do governo para defender: ':'Fez publi declarada do governo sobre: ')+t.slice(0,120),...(vida().memoria[i]||[])].slice(0,12)
+ vida().memoria[i]=[(oculta?'Recebeu dinheiro escondido do governo para defender: ':'Fez publi declarada do governo sobre: ')+t.slice(0,120),...(vida().memoria[i]||[])].slice(0,30)
  if(!oculta)Diretor.notar('O governo pagou publicidade declarada no '+c.show+': '+t,true)
  persist()
 }

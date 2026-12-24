@@ -48,7 +48,7 @@ async function manchetes75(p){
 COLETIVA: ${JSON.stringify(p.falas.slice(-24))}
 ${p.cedo?'ELE ABANDONOU A COLETIVA NO MEIO.':''} HUMOR FINAL DA SALA: ${p.clima} de 100.
 Responda só com JSON: {"manchetes":[{"veiculo":"","titulo":"manchete que cita algo que ele disse"}],"meme":"a frase dele que virou meme e como o povo usa, 1 frase","promessas":["promessas concretas que ele fez, se fez"],"grupos":{"trabalhadores":0,"empresarios":0,"estudantes":0,"congresso":0,"instituicoes":0}}
-3 manchetes de linhas opostas: uma a favor, uma contra, uma debochada. grupos de -4 a 4.`,40000)}catch{}
+3 manchetes de linhas opostas: uma a favor, uma contra, uma debochada. grupos de -4 a 4.`,40000,null,undefined,false,'roteiro')}catch{}
  if(!noPalco72(p))return
  const g=r?.grupos||{},base=Math.round((p.clima-50)/14),e=(k,b)=>r?entre(g[k],-4,4):b,v=[e('trabalhadores',base),e('empresarios',Math.trunc(base/2)),e('estudantes',base),0,e('congresso',Math.trunc(base/2)),0,e('instituicoes',p.cedo?-2:1)]
  let m=(Array.isArray(r?.manchetes)?r.manchetes:[]).map(x=>({v:limpo(x?.veiculo,40),t:limpo(x?.titulo,150)})).filter(x=>x.t).slice(0,3)

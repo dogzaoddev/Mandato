@@ -101,7 +101,7 @@ function saldoViagem73(p,a){
  s.a[5]=clamp(s.a[5]+(p.clima>=62?2:p.clima<30?-2:0));if(p.clima>=75)s.a[0]=clamp(s.a[0]+1)
  const momento=p.falas.filter(f=>f[0]==='jogador').map(f=>f[1]).at(2)||p.falas.find(f=>f[0]==='jogador')?.[1]||'',t='Viagem de Estado a '+n+': clima '+climaNome72(p.clima).toLowerCase()+(a?', com acordo assinado ('+a.titulo+')':', sem acordo')+'.'
  visit46(i);remember37(i,d>0?2:d<0?-2:0,t);if(a)vida().acertos=[...(vida().acertos||[]),'Visitou '+n+' e assinou: '+a.titulo].slice(-20)
- vida().memoria[i]=[t+(momento?' Ele não esqueceu quando o presidente disse ou fez: '+momento.slice(0,120):''),...(vida().memoria[i]||[])].slice(0,12)
+ vida().memoria[i]=[t+(momento?' Ele não esqueceu quando o presidente disse ou fez: '+momento.slice(0,120):''),...(vida().memoria[i]||[])].slice(0,30)
  recordNews(a?'Acordo com '+n:'Visita a '+n,t,'country'+i,'Política');Diretor.notar('O presidente voltou de uma '+t+(momento?' Momento que repercutiu: “'+momento.slice(0,160)+'”':''),true)
  const fala=p.falas.filter(f=>f[0]!=='jogador'&&f[0]!=='cena').at(-1)?.[1];if(fala)publicar68(i,p.clima>=62?'Recebemos o presidente do Brasil. '+fala:fala,d,-d,'Recebeu o presidente do Brasil em visita de Estado')
  if(d<-3)semear('A visita a '+n+' terminou mal: '+momento.slice(0,120),5,n)

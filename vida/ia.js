@@ -22,15 +22,26 @@ const IA=(()=>{
   if(r.truncated)throw {code:'formato'}
   return r.text
  }
- async function gemini(pedido,signal,chave=cfg.chave,aoVivo,saida=8192){
-  const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(cfg.modelo||PADRAO)+(aoVivo?':streamGenerateContent?alt=sse':':generateContent'),{
+ // Três papéis, uma chave só. Cada modelo tem a própria cota, e quem cansa passa a vez para o próximo.
+ const PAPEIS={conversa:['gemma-4-31b-it','gemma-4-26b-a4b-it','@'],mundo:['@','gemma-4-31b-it','gemma-4-26b-a4b-it'],roteiro:['gemini-3.8-flash','gemini-3.6-flash','@','gemma-4-31b-it']}
+ const fila=papel=>[...new Set((PAPEIS[papel]||PAPEIS.mundo).map(m=>m==='@'?cfg.modelo||PADRAO:m))]
+ const descanso={},mortos=new Set(),simples=new Set(),usados={}
+ const disponivel=m=>!mortos.has(m)&&Date.now()>=(descanso[m]||0)
+ async function gemini(corpo,signal,chave=cfg.chave,aoVivo,saida=8192,modelo=cfg.modelo||PADRAO){
+  const leve=simples.has(modelo),ajuste={maxOutputTokens:saida,temperature:1}
+  if(corpo.json&&!leve)ajuste.responseMimeType='application/json'
+  if(/^gemma-4/.test(modelo)&&!leve)ajuste.thinkingConfig={thinkingLevel:'minimal'}
+  else if(/^gemini-3\.[68]-flash$/.test(modelo)&&!leve)ajuste.thinkingConfig={thinkingLevel:'low'}
+  const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(modelo)+(aoVivo?':streamGenerateContent?alt=sse':':generateContent'),{
    method:'POST',signal,referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json','x-goog-api-key':chave},
-   body:JSON.stringify({contents:[{role:'user',parts:[{text:pedido}]}],generationConfig:{responseMimeType:'application/json',maxOutputTokens:saida,temperature:1}})})
+   body:JSON.stringify({...(corpo.sistema?{systemInstruction:{parts:[{text:corpo.sistema}]}}:{}),contents:corpo.turnos.map(t=>({role:t.eu?'user':'model',parts:[{text:t.t}]})),generationConfig:ajuste})})
   if(!r.ok){
    const t=await r.text().catch(()=>'')
    // Um pedido torto também devolve 400: só culpa a chave quando o Google diz que é ela.
    const chaveRuim=[401,403].includes(r.status)||r.status===400&&/api[ _]?key/i.test(t)
-   throw {code:r.status===429?'rate_limited':chaveRuim?'not_granted':r.status===404?'modelo':'servico',espera:+(t.match(/"retryDelay"\s*:\s*"(\d+)/)?.[1]||0),passa:r.status>=500}
+   // Modelo que não aceita algum ajuste: repete o pedido sem enfeite.
+   if(r.status===400&&!chaveRuim&&!leve&&(ajuste.responseMimeType||ajuste.thinkingConfig)){simples.add(modelo);return gemini(corpo,signal,chave,aoVivo,saida,modelo)}
+   throw {code:r.status===429?'rate_limited':chaveRuim?'not_granted':r.status===404?'modelo':'servico',espera:+(t.match(/"retryDelay"\s*:\s*"(\d+)/)?.[1]||0),dia:/per ?day/i.test(t),passa:r.status>=500}
   }
   const partes=d=>(d?.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('')
   if(!aoVivo||!r.body)return partes(await r.json())
@@ -47,15 +58,31 @@ const IA=(()=>{
   if(!texto)try{texto=partes([].concat(JSON.parse(bruto))[0])}catch{}
   return texto
  }
- // Falha passageira do Google ou da rede: tenta de novo uma vez antes de desistir.
- async function insistir(pedido,signal,aoVivo,saida){
-  try{return await gemini(pedido,signal,cfg.chave,aoVivo,saida)}
-  catch(e){
-   if(signal.aborted||e?.code&&!e.passa)throw e
-   await new Promise(r=>setTimeout(r,1500))
-   if(signal.aborted)throw e
-   return gemini(pedido,signal,cfg.chave,aoVivo,saida)
+ // Tenta os modelos do papel em ordem. Cota no fim, queda ou demora: passa para o seguinte.
+ async function pedir(corpo,papel,signal,aoVivo,saida,volta=0){
+  const todos=fila(papel),livres=todos.filter(disponivel);let erro={code:'servico'},rede=false
+  for(const [k,m] of livres.entries()){
+   const c=new AbortController(),corta=()=>c.abort(),ultimo=k===livres.length-1;let chegou=false,lento=false
+   signal.addEventListener('abort',corta)
+   const t=ultimo||papel!=='conversa'?0:setTimeout(()=>{if(!chegou){lento=true;c.abort()}},16000)
+   try{
+    const r=await gemini(corpo,c.signal,cfg.chave,papel==='conversa'||aoVivo?x=>{chegou=true;aoVivo?.(x)}:undefined,saida,m)
+    if(!String(r||'').trim())throw {code:'formato'}
+    usados[m]=(usados[m]||0)+1;return r
+   }catch(e){
+    if(signal.aborted||e?.code==='not_granted')throw e
+    erro=e?.code?e:{code:'servico'};rede=!e?.code&&!lento
+    if(erro.code==='rate_limited')descanso[m]=Date.now()+(erro.dia?2400:Math.max(erro.espera+2,30))*1000
+    else if(erro.code==='modelo')mortos.add(m)
+    else if(lento||erro.passa&&!ultimo)descanso[m]=Date.now()+60000
+    if(rede)break
+   }finally{clearTimeout(t);signal.removeEventListener('abort',corta)}
   }
+  // Falha passageira do Google ou da rede: tenta de novo uma vez antes de desistir.
+  if(!volta&&livres.length&&(rede||erro.passa)){await new Promise(r=>setTimeout(r,1500));if(!signal.aborted)return pedir(corpo,papel,signal,aoVivo,saida,1)}
+  const vivos=todos.filter(m=>!mortos.has(m))
+  if(vivos.length&&!vivos.some(disponivel))throw {code:'rate_limited',espera:Math.ceil((Math.min(...vivos.map(m=>descanso[m]))-Date.now())/1000)}
+  throw erro
  }
  // Com chave salva, a IA nunca fica desligada por engano: ela volta a tentar sozinha.
  let volta=null
@@ -65,17 +92,16 @@ const IA=(()=>{
  }
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)reanimar()})
  addEventListener('online',()=>{if(falhas||pausada()){pausaAte=0;falhas=0}reanimar();mudou()})
- async function json(pedido,limite=30000,aoVivo,saida,traducao){
+ const regras=()=>tratoIA()+(s?.vida?tratoFora()+tratoPotencia()+tratoPosse():'')+LINGUA83
+ async function rodar(corpo,papel,limite,aoVivo,saida,ler){
   if(!viva())throw {code:'desligada'}
-  pedido=tratar(pedido)+tratoIA()+(s?.vida?tratoFora()+tratoPotencia()+tratoPosse():'')+LINGUA83
   const c=new AbortController()
   let relogio
   const tempo=new Promise((_,nao)=>relogio=setTimeout(()=>{nao({code:'demora'});c.abort()},limite))
   try{
-   const texto=await Promise.race([noClaude?claude(pedido,c.signal):insistir(pedido,c.signal,aoVivo&&(t=>{if(!c.signal.aborted&&!(t.match(/"(?:[^"\\]|\\.)*"?/g)||[]).some(estrangeiro83))aoVivo(t)}),saida),tempo])
-   const r=extrair(texto)
+   const texto=await Promise.race([noClaude?claude([corpo.sistema,...corpo.turnos.map(t=>corpo.json?t.t:(t.eu?'ELE: ':'VOCÊ: ')+t.t)].filter(Boolean).join('\n\n'),c.signal):pedir(corpo,papel,c.signal,aoVivo&&(t=>{if(!c.signal.aborted&&!(corpo.json?t.match(/"(?:[^"\\]|\\.)*"?/g)||[]:[t]).some(estrangeiro83))aoVivo(t)}),saida),tempo])
+   const r=ler(texto)
    falhas=0;hoje++
-   if(!traducao){const l=textos83(r);if(l.length)await traduzir83(l).catch(()=>{})}
    return r
   }catch(e){
    const code=e?.code||'servico'
@@ -88,15 +114,24 @@ const IA=(()=>{
    throw {code}
   }finally{clearTimeout(relogio)}
  }
- return {noClaude,cfg,json,viva,rotulo,gravar,mudou,PADRAO,
+ async function json(pedido,limite=30000,aoVivo,saida,traducao,papel='mundo'){
+  const r=await rodar({json:true,turnos:[{eu:true,t:tratar(pedido)+regras()}]},papel,limite,aoVivo,saida,extrair)
+  if(!traducao){const l=textos83(r);if(l.length)await traduzir83(l).catch(()=>{})}
+  return r
+ }
+ // Papo de verdade: a pessoa é a instrução, e a conversa vai em turnos.
+ const conversa=({sistema,turnos,aoVivo,limite=60000,governo=false})=>rodar({sistema:tratar(sistema)+(governo?regras():tratoIA()+LINGUA83),turnos},'conversa',limite,aoVivo,1200,t=>{t=String(t||'').trim();if(!t)throw {code:'formato'};return t})
+ return {noClaude,cfg,json,conversa,ler:extrair,viva,tem:()=>!cfg.desligada&&(noClaude?estado!=='ausente':!!cfg.chave),
+  equipe:()=>['conversa','mundo','roteiro'].map(p=>{const l=fila(p),m=l.find(disponivel);return {papel:p,modelo:m||l[0],reserva:!!m&&m!==l[0],parado:!m,feitas:l.slice(0,p==='mundo'?1:2).reduce((n,x)=>n+(usados[x]||0),0)}}),
+  rotulo,gravar,mudou,PADRAO,
   usos:()=>hoje,
   estado:()=>estado,
   ligar(sim){cfg.desligada=!sim;pausaAte=0;falhas=0;if(estado==='negada')estado='pronta';gravar();mudou()},
   async conectarGemini(chave,modelo){
    const antes=cfg.modelo
    cfg.modelo=modelo||undefined
-   try{await gemini('Responda apenas {"ok":true}',AbortSignal.timeout(20000),chave)}catch(e){cfg.modelo=antes;throw e?.code?e:{code:'servico'}}
-   cfg.chave=chave;estado='pronta';cfg.desligada=false;pausaAte=0;falhas=0;delete cfg.dono;gravar();mudou()
+   try{await gemini({json:true,turnos:[{eu:true,t:'Responda apenas {"ok":true}'}]},AbortSignal.timeout(20000),chave)}catch(e){cfg.modelo=antes;throw e?.code?e:{code:'servico'}}
+   cfg.chave=chave;estado='pronta';cfg.desligada=false;pausaAte=0;falhas=0;mortos.clear();for(const m in descanso)delete descanso[m];delete cfg.dono;gravar();mudou()
   },
   // Chave que veio da conta. Já foi testada quando entrou lá.
   receber(chave,modelo,dono){
@@ -116,7 +151,8 @@ function telaIA(aviso=''){
  show('Inteligência artificial','<p class="estado60"><b>'+escapeText(IA.rotulo())+'</b></p>'+(aviso?'<p role="status">'+escapeText(aviso)+'</p>':'')+
  '<p>A IA lê o que acontece no teu governo e decide como o povo, a imprensa, os ministros e os outros países reagem. Ela escreve as conversas e o Pulso, e as reações mudam apoio e tensão na partida.</p>'+
  (IA.noClaude?'<p>Neste link, ela usa os limites da tua conta do Claude. Na primeira vez, aparece um pedido de permissão. Se o limite acabar, a partida continua no modo reserva, com falas simples do próprio jogo.</p>'+(e==='negada'?btn('Pedir permissão de novo','IA.ligar(true);telaIA()','gold wide'):'')
- :cartaoChave()+'<form id="gem60"><label for="chave60">Chave do Gemini</label><input id="chave60" type="password" autocomplete="off" spellcheck="false" autocapitalize="none" placeholder="'+(IA.cfg.chave?'Chave salva. Cole outra para trocar':'Cole a chave do Google AI Studio')+'"><label for="modelo60">Modelo</label><input id="modelo60" value="'+escapeText(IA.cfg.modelo||IA.PADRAO).replaceAll('"','')+'" autocapitalize="none" spellcheck="false"><button class="gold wide">Testar e ligar</button></form>'+(IA.cfg.chave?btn('Remover a chave','removerChave()','danger')+'</details>':'')+'<p><small>Cotas e cobrança seguem a tua conta do Google. Se a cota acabar, a partida continua no modo reserva e a IA volta sozinha.</small></p>')+
+ :cartaoChave()+'<form id="gem60"><label for="chave60">Chave do Gemini</label><input id="chave60" type="password" autocomplete="off" spellcheck="false" autocapitalize="none" placeholder="'+(IA.cfg.chave?'Chave salva. Cole outra para trocar':'Cole a chave do Google AI Studio')+'"><label for="modelo60">Modelo que move o mundo</label><input id="modelo60" value="'+escapeText(IA.cfg.modelo||IA.PADRAO).replaceAll('"','')+'" autocapitalize="none" spellcheck="false"><button class="gold wide">Testar e ligar</button></form>'+(IA.cfg.chave?btn('Remover a chave','removerChave()','danger')+'</details>':'')+'<p><small>Cotas e cobrança seguem a tua conta do Google. Se a cota de todas acabar, as pessoas ficam sem sinal e respondem quando a IA voltar.</small></p>')+
+ (IA.noClaude||!IA.cfg.chave?'':'<h3>A equipe de IA</h3><div class="equipe99">'+IA.equipe().map(e=>'<div><i class="'+(e.parado?'off99':e.reserva?'meio99':'')+'"></i><span><strong>'+{conversa:'Atriz · conversas',mundo:'Diretora · o mundo',roteiro:'Roteirista · personagens e leis'}[e.papel]+'</strong><small>'+escapeText(e.modelo)+(e.parado?' · descansando':e.reserva?' · reserva em ação':'')+'</small></span></div>').join('')+'</div><p><small>As três usam a mesma chave. Se a cota grátis de uma acaba, outra assume sozinha.</small></p>')+
  btn(on?'Desligar a IA':'Ligar a IA','IA.ligar('+!on+');telaIA()','wide')+
  '<h3>Mensagens no WhatsApp</h3><p>Quanto os contatos puxam assunto sozinhos. Quem ficou sem resposta não insiste.</p>'+actions(...RITMO67.map(([n],k)=>btn(((IA.cfg.zap??0)===k?'✓ ':'')+n,'IA.cfg.zap='+k+';IA.gravar();telaIA()')))+
  '<h3>Ritmo do mundo</h3><p>Sem nenhuma decisão tua, de quanto em quanto tempo a IA movimenta o mundo.</p>'+actions(...[['Calmo',300],['Normal',150],['Agitado',80]].map(([n,t])=>btn(((IA.cfg.ritmo||150)===t?'✓ ':'')+n,'IA.cfg.ritmo='+t+';IA.gravar();telaIA()')))+

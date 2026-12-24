@@ -14,7 +14,7 @@ function textos83(o,l=[]){
  return l
 }
 async function traduzir83(l){
- const r=await IA.json('Traduza cada texto para português do Brasil natural de WhatsApp, mantendo o tom, a intimidade e os emojis. Traduza tudo, até as saudações.\nTEXTOS: '+JSON.stringify(l.map(([o,k],n)=>({n,texto:o[k]})))+'\nResponda só com JSON: {"textos":[{"n":0,"texto":""}]}',30000,null,null,true)
+ const r=await IA.json('Traduza cada texto para português do Brasil natural de WhatsApp, mantendo o tom, a intimidade e os emojis. Traduza tudo, até as saudações.\nTEXTOS: '+JSON.stringify(l.map(([o,k],n)=>({n,texto:o[k]})))+'\nResponda só com JSON: {"textos":[{"n":0,"texto":""}]}',30000,null,undefined,true,'conversa')
  let feitos=0
  for(const x of Array.isArray(r.textos)?r.textos:[]){const a=l[x?.n],t=limpo(x?.texto,900);if(a&&t&&!estrangeiro83(t)){a[0][a[1]]=t;feitos++}}
  return feitos

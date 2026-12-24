@@ -33,7 +33,7 @@ const livre96=()=>!document.hidden&&!!s?.vida&&!document.body.classList.contains
 let criando96=false
 async function nova96(){
  const e=estado96(),jogo=s;if(e.aberta||criando96)return
- criando96=true;e.n++;const tipo=e.n%2?'publica':'pessoal';let x=null
+ criando96=true;e.n++;const tipo=e.n%5===3?'pessoal':'publica';let x=null
  if(IA.viva()&&Math.random()<.65)try{
   const r=await IA.json(`Crie UM acontecimento surpresa para o presidente em um jogo, que precisa de resposta em dois minutos. ${REGRAS}
 TIPO: ${tipo==='publica'?'emergência ou situação pública no Brasil (inusitada, tensa ou engraçada)':'situação da VIDA PESSOAL dele, com família, amigos, bicho, imprensa de fofoca ou saúde'}.
@@ -77,7 +77,7 @@ async function decidir96(k){
   show(escapeText(x.t),'<div class="espera61"><i></i><p>Cumprindo a tua ordem…</p></div>');const marca=modal.querySelector('.espera61');let r=null
   if(IA.viva())try{r=await IA.json(`Em um jogo, aconteceu isto com o presidente: ${JSON.stringify(x.t+'. '+x.d)}. Ele decidiu fazer: ${JSON.stringify(livre)}. ${REGRAS}
 QUEM ELE É: ${JSON.stringify(texto95())}
-Conte o que aconteceu de forma justa: ideia boa funciona, ideia ruim dá errado, com um detalhe concreto. Responda só com JSON: {"resultado":"2 ou 3 frases","custo_bi":0,"grupos":{"trabalhadores":0,"empresarios":0,"estudantes":0,"congresso":0,"instituicoes":0}} com grupos de -5 a 5 e custo de 0 a 8.`,30000)}catch{}
+Conte o que aconteceu de forma justa: ideia boa funciona, ideia ruim dá errado, com um detalhe concreto. Responda só com JSON: {"resultado":"2 ou 3 frases","custo_bi":0,"grupos":{"trabalhadores":0,"empresarios":0,"estudantes":0,"congresso":0,"instituicoes":0}} com grupos de -5 a 5 e custo de 0 a 8.`,30000,null,1200,false,'conversa')}catch{}
   if(s!==jogo)return
   const g=Object.fromEntries([T96,E96,S96,C96,I96].map(q=>[q,r?entre(r.grupos?.[q],-5,5):0]));if(!r)g[T96]=OFENSA95.test(normalize(livre))?-3:Math.random()<.65?2:-1
   o=[livre,r?entre(r.custo_bi,0,8):0,g,limpo(r?.resultado,420)||(g[T96]>0?'Deu certo. Não foi bonito, mas resolveu.':'Não saiu como você queria, e tinha câmera.')]

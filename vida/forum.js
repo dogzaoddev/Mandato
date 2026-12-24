@@ -35,7 +35,7 @@ EQUIPE: ${JSON.stringify(Object.values(s.dev?.staff||{}).slice(0,7).map(p=>p.nam
 ${dm97().some(d=>d.m.some(m=>m.eu))?'BASTIDOR: ele anda trocando mensagens no direct com '+dm97().filter(d=>d.m.some(m=>m.eu)).slice(0,2).map(d=>d.n).join(' e ')+(par?', e está com '+par[0].n:'')+'. Alguém pode ter visto.':''}
 JÁ APARECEU: ${JSON.stringify(f.posts.slice(0,8).map(p=>p.t.slice(0,70)))}
 Pelo menos dois são fofoca que dá para apurar (boato true), e diga se é verdade. Humor, detalhe concreto, exagero de internet. Nada sexual, nenhuma acusação de crime violento, nada constrangedor sobre crianças.
-Responda só com JSON: {"posts":[{"apelido":"","sala":"${SALAS98.join('|')}","texto":"até 280 caracteres","boato":true,"verdade":false,"apuracao":"o que se descobre ao investigar, com um detalhe","comentarios":["2 ou 3 respostas anônimas curtas"]}]}`,35000)
+Responda só com JSON: {"posts":[{"apelido":"","sala":"${SALAS98.join('|')}","texto":"até 280 caracteres","boato":true,"verdade":false,"apuracao":"o que se descobre ao investigar, com um detalhe","comentarios":["2 ou 3 respostas anônimas curtas"]}]}`,35000,null,undefined,false,'conversa')
   l=(Array.isArray(r.posts)?r.posts:[]).filter(p=>limpo(p?.texto)&&!falaDeRombo(p.texto)).slice(0,3).map(p=>({ap:limpo(p.apelido,24),sala:p.sala,t:p.texto,boato:p.boato===true&&!!limpo(p.apuracao),real:p.verdade===true,prova:p.apuracao,com:(Array.isArray(p.comentarios)?p.comentarios:[]).map(c=>limpo(c,180)).filter(Boolean).slice(0,3).map(t=>({ap:pick(APELIDOS98),t}))}))
  }catch{}
  if(s!==jogo)return
@@ -105,7 +105,7 @@ QUEM ELE É DE VERDADE: ${JSON.stringify({nome:s.name,...texto95(),familia:undef
 CONVERSA: ${JSON.stringify(p.com.slice(-8).map(c=>[c.ap,c.t.slice(0,200)]))}
 Os outros não sabem quem ele é: respondem como anônimos de internet, com ironia, apoio, dúvida ou história parecida. Se o texto entregar que é ele (defende demais o governo, conta detalhe que só ele saberia, fala na primeira pessoa como presidente), alguém desconfia.
 Responda só com JSON: {"respostas":["2 a 4 respostas curtas"],"pista":0,"efeito":{"trabalhadores":0,"congresso":0,"instituicoes":0},"votos":0}
-pista de 0 a 100: o quanto o texto denuncia quem escreveu. efeito de -2 a 2: só se a fofoca pega. votos de -40 a 300.`,30000)}catch{}
+pista de 0 a 100: o quanto o texto denuncia quem escreveu. efeito de -2 a 2: só se a fofoca pega. votos de -40 a 300.`,30000,null,undefined,false,'conversa')}catch{}
  if(s!==jogo)return
  const pista=r?entre(r.pista,0,100):/eu (sou|como) (o |a )?president|meu governo|meu mandato|quando eu assumi/.test(normalize(t))?90:/president|governo/.test(normalize(t))?25:8
  let l=(Array.isArray(r?.respostas)?r.respostas:[]).map(x=>limpo(x,220)).filter(x=>x&&!falaDeRombo(x)).slice(0,4)

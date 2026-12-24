@@ -96,7 +96,7 @@ ESTADO DO JOGO: ${JSON.stringify(retrato())}
 FALAS DELE NA LIVE, EM ORDEM: ${JSON.stringify(v.falas)}
 Escreva os comentários que sobem na tela logo depois da ÚLTIMA fala: gente de cidades diferentes, fãs, críticos, piadistas, quem pede coisa concreta. Curtos, com emoji às vezes, reagindo ao que ele disse.
 Responda só com JSON: {"comentarios":[{"nome":"apelido curto","texto":"até 80 caracteres"}],"efeito":0}
-12 comentários. efeito de -3 a 3: quanto essa fala agradou o público.`,30000)
+12 comentários. efeito de -3 a 3: quanto essa fala agradou o público.`,30000,null,undefined,false,'conversa')
   l=(Array.isArray(r.comentarios)?r.comentarios:[]).map(c=>[limpo(c?.nome,24)||'anônimo',limpo(c?.texto,120)]).filter(c=>c[1]).slice(0,14);if(live82===v)v.efeito+=entre(r.efeito,-3,3)
  }catch{}
  if(live82!==v)return

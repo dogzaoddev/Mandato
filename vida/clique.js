@@ -81,7 +81,7 @@ FATOS RECENTES: ${JSON.stringify(semRombo(vida().fatos.slice(0,6)))}
 Aqui ele é visto como pessoa: fã, hater, tia, meme, cantada boba, gente comovida. Família pode aparecer. Ninguém fala de imposto a troco de nada.
 Meça a gravidade: 0 = papo normal; 1 = dá o que falar; 2 = vira notícia no Brasil; 3 = só se ofendeu ou ameaçou outro país, povo ou líder, ou fez algo que choca o mundo.
 Responda só com JSON: {"comentarios":[{"nome":"","bio":"ocupação · cidade","texto":"até 160 caracteres"}],"gravidade":0,"manchete":"só se 2 ou 3","grupos":{"trabalhadores":0,"empresarios":0,"estudantes":0,"instituicoes":0},"mundo":[{"pais":"código de 3 letras","fala":"o que esse governo diz","apoio":-5}],"seguidores":"cresce|igual|cai"}
-4 a 6 comentários. grupos de -3 a 3, quase sempre 0 ou 1. "mundo" vazio se a gravidade for menor que 3.`,35000)}catch{}
+4 a 6 comentários. grupos de -3 a 3, quase sempre 0 ou 1. "mundo" vazio se a gravidade for menor que 3.`,35000,null,undefined,false,'conversa')}catch{}
  if(s!==jogo)return
  delete p.esp
  const t=normalize(texto),ofende=OFENSA95.test(t),alvo=ofende?citado94(texto):-1
@@ -136,7 +136,7 @@ PODEM POSTAR: família e amigos dele (${texto95().familia.join('; ')}), influenc
 O PRESIDENTE: ${JSON.stringify(texto95())}. FATOS: ${JSON.stringify(semRombo(vida().fatos.slice(0,8)))}. JÁ APARECEU: ${JSON.stringify(c.posts.slice(0,8).map(p=>p.leg.slice(0,60)))}
 Vida real: comida, viagem, treino, indireta, saudade, festa. Um deles pode ser polêmico, do tipo que o presidente não deveria curtir. Um pode citar o presidente.
 "cena" é uma destas: ${Object.keys(CENAS95).join(', ')}.
-Responda só com JSON: {"posts":[{"nome":"","bio":"","cena":"","legenda":"até 180 caracteres","polemico":false,"comentario":{"nome":"","texto":""}}]}`,35000)
+Responda só com JSON: {"posts":[{"nome":"","bio":"","cena":"","legenda":"até 180 caracteres","polemico":false,"comentario":{"nome":"","texto":""}}]}`,35000,null,undefined,false,'conversa')
   l=(Array.isArray(r.posts)?r.posts:[]).filter(p=>limpo(p?.legenda)&&limpo(p?.nome)&&!falaDeRombo(p.legenda)&&normalize(p.nome)!==normalize(s.name)).slice(0,5).map(p=>({q:acharQ95(p.nome)||{n:limpo(p.nome,30),bio:limpo(p.bio,40)},cena:p.cena,leg:limpo(p.legenda,240),pol:p.polemico===true,c:limpo(p.comentario?.texto,160)?{q:acharQ95(p.comentario.nome)||{n:limpo(p.comentario.nome,30)||'Seguidor',bio:''},t:limpo(p.comentario.texto,160)}:null}))
  }catch{}
  if(s!==jogo)return

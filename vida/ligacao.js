@@ -52,7 +52,7 @@ async function dizer61(t){
   const r=await IA.json(pedidoChat(c.i)+`
 ATENÇÃO: isto é uma LIGAÇÃO por voz, não uma troca de mensagens. ${c.recebida?'Foi você quem ligou, então tem um motivo claro.':'O presidente ligou para você.'}
 FALAS DA LIGAÇÃO ATÉ AGORA: ${JSON.stringify(c.falas.slice(-12))}
-Devolva uma única mensagem com o que você diz agora, em 1 a 3 frases faladas, sem emoji.${t?'':' É a sua primeira fala.'}`,30000)
+Devolva uma única mensagem com o que você diz agora, em 1 a 3 frases faladas, sem emoji.${t?'':' É a sua primeira fala.'}`,30000,null,undefined,false,'conversa')
   if(chamada61!==c||c.vez!==n||s!==c.jogo)return
   fala=aplicarChat(c.i,r,t||'').map(f=>f.t).join(' ')
  }catch{}
@@ -67,7 +67,7 @@ function desligar61(){
  const seg=Math.round((Date.now()-c.inicio)/1000),g=state49()
  note37(c.i,'📞 Ligação encerrada · '+Math.floor(seg/60)+' min '+seg%60+' s'+(c.falas.length>1?'. Última fala: “'+c.falas.at(-1)[1].slice(0,140)+'”':''))
  g.calls.unshift({i:c.i,m:s.m,msg:c.falas[0]?.[1]||''});g.calls.length=Math.min(15,g.calls.length)
- if(c.falas.length>2)vida().memoria[c.i]=['Ligação em '+date(s.m)+': '+c.falas.slice(-3).map(f=>f.join(': ')).join(' / ').slice(0,260),...(vida().memoria[c.i]||[])].slice(0,12)
+ if(c.falas.length>2)vida().memoria[c.i]=['Ligação em '+date(s.m)+': '+c.falas.slice(-3).map(f=>f.join(': ')).join(' / ').slice(0,260),...(vida().memoria[c.i]||[])].slice(0,30)
  persist();chat37(c.i)
 }
 modal.addEventListener('close',()=>{if(chamada61){window.speechSynthesis?.cancel();chamada61=null}})

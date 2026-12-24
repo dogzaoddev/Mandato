@@ -47,7 +47,7 @@ VOCÊ É: ${JSON.stringify(papelGov87(id))}
 O PEDIDO: ${VERBOS87[p.tipo]} para "${x.n}" (${TIPOS87[x.t].nome}). MOTIVO: ${p.motivo}. ${p.tipo==='exportar'?'Quer que o presidente negocie a venda com '+cn(p.alvo)+' e outros países.':p.tipo==='subsidio'?'Custa R$ 1 bi por mês, por 4 meses.':'Custa R$ '+p.c+' bi.'} PRAZO: ${date(p.ate)}.
 ÚLTIMAS MENSAGENS ENTRE VOCÊS: ${JSON.stringify((expansion().threads[id]||[]).slice(-5).map(m=>[m.mine?'presidente':'você',m.t]))}
 Conte com detalhe do lugar: cidade, produtor, estrada, festa, clima. Jeito de falar da região, sem caricatura. Diga o valor uma vez só.
-Responda só com JSON: {"mensagens":["3 ou 4 mensagens curtas em sequência, que terminam no pedido"]}`,35000)
+Responda só com JSON: {"mensagens":["3 ou 4 mensagens curtas em sequência, que terminam no pedido"]}`,35000,null,undefined,false,'conversa')
   f=(Array.isArray(r.mensagens)?r.mensagens:[]).map(t=>limpo(t,300)).filter(t=>t&&!falaDeRombo(t)).slice(0,4)
  }catch{}
  if(s!==jogo||!eco87().ped.includes(p))return
@@ -71,7 +71,7 @@ function fimPed87(p,ok,txt){
  v.humor[id]=entre((v.humor[id]||0)+(ok?2:-2),-10,10);const h=e.sim[p.i]??={};h.s=(h.s||0)+(ok?1:-1)
  if(ok&&!u.ally&&h.s>=2&&Math.random()<.5){u.ally=true;recordNews(u.gov+' passa para a base','O governo '+doEst87(p.i)+' agora apoia o presidente.',p.i,'Política')}
  if(!ok&&u.ally&&h.s<=-2&&Math.random()<.5){u.ally=false;recordNews(u.gov+' rompe com o governo',u.gov+' reclama de falta de atenção com '+x.n+'.',p.i,'Política')}
- v.memoria[id]=[(ok?'Atendeu':'Negou')+' em '+date(s.m)+': '+VERBOS87[p.tipo].toLowerCase()+' para '+x.n,...(v.memoria[id]||[])].slice(0,12)
+ v.memoria[id]=[(ok?'Atendeu':'Negou')+' em '+date(s.m)+': '+VERBOS87[p.tipo].toLowerCase()+' para '+x.n,...(v.memoria[id]||[])].slice(0,30)
  Diretor.notar('O governo '+(ok?'atendeu':'recusou')+' o pedido do governador '+u.gov+' ('+provinces[p.i]+'): '+VERBOS87[p.tipo].toLowerCase()+' para '+x.n+', porque '+p.motivo+'.',true)
  persist();if(txt)falar87(p.i,txt)
 }

@@ -33,7 +33,7 @@ function retrato(){
  const r=republic(),tensos=neighbors.map((_,i)=>i).sort((a,b)=>tension(b)-tension(a)).slice(0,6)
  const w=world(),war=defense().war
  return {
-  data:date(s.m),presidente:s.name,vida_pessoal:texto95(),tratamento:tituloDe(s),tipo_de_mandato:s.mandato||regimes[s.reg],pais:country37(),regime:regimes[s.reg],economia:economies[s.eco],
+  data:date(s.m),presidente:s.name,vida_pessoal:(p=>({situacao:p.sit,estilo:p.estilo,familia:vivos95().slice(0,5).map(([f])=>f.n+' ('+rotulo95(f).toLowerCase()+')')}))(pessoal95()),tratamento:tituloDe(s),tipo_de_mandato:s.mandato||regimes[s.reg],pais:country37(),regime:regimes[s.reg],economia:economies[s.eco],
   aprovacao:approval(),apoio:Object.fromEntries(groups.map((g,i)=>[g,s.a[i]])),
   ...(potencia()?{tesouro:'ilimitado',posicao_mundial:'uma das maiores potências econômicas do mundo'}:{tesouro_bi:treasury(),saldo_mensal_bi:balance()}),pib_pct:s.gdp,seguranca:s.security,ciencia:s.science,
   orcamento_bi:Object.fromEntries(sectors.map((n,i)=>[n,s.budget[i]])),
@@ -81,6 +81,8 @@ INFLUENCIADORES (cada um com público e lado próprios; brigam entre si e mudam 
 PLANOS SECRETOS DE OUTROS GOVERNOS (as reações combinam com eles, sem revelar o plano): ${JSON.stringify(planosIA64())}
 PUBLICAÇÕES RECENTES NA REDE SOCIAL "PULSO":
 ${JSON.stringify(posts)}
+PESSOAS PRÓXIMAS DELE, COM VONTADE PRÓPRIA (fazem coisas, brigam, mudam de lado, e a voz de cada uma não muda): ${JSON.stringify(elenco99())}
+EQUILÍBRIO: o centro é o governo, os países, o poder e a rua. Vida pessoal do presidente aparece no máximo em 1 de cada 5 itens, e só se algo aconteceu.
 PERSONAGENS QUE JÁ EXISTEM (reaproveite alguns, crie outros): ${authors.filter((a,i)=>i!==12&&(i<12||i>=BASE_AUTORES)).slice(-26).map(a=>a[0]+' ('+a[1]+')').join('; ')}
 
 Responda só com JSON neste formato. Omita listas vazias.

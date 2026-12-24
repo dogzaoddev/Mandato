@@ -194,7 +194,7 @@ CONVERSA ATÉ AQUI: ${JSON.stringify(falas60(raiz).slice(-10).map(c=>[authors[c.
 ${quemFala95()} ACABOU DE ESCREVER: ${JSON.stringify(texto)}
 CONTEXTO: ${JSON.stringify({aprovacao:approval(),...(potencia()?{}:{tesouro_bi:treasury()}),data:date(s.m),fatos:semRombo(vida().fatos.slice(0,12)).slice(0,8)})}
 Se ele respondeu a alguém, essa pessoa responde primeiro, ao ponto exato do que ele disse. Depois entram outras, concordando, duvidando, zoando ou discutindo entre si.
-Responda só com JSON: {"comentarios":[{"nome":"","bio":"ocupação · cidade","grupo":"Povo|Política|Imprensa|Exterior","texto":"até 200 caracteres"}],"trabalhadores":0,"empresarios":0,"estudantes":0} com 4 a 6 comentários e efeitos de -1 a 1.`,30000)
+Responda só com JSON: {"comentarios":[{"nome":"","bio":"ocupação · cidade","grupo":"Povo|Política|Imprensa|Exterior","texto":"até 200 caracteres"}],"trabalhadores":0,"empresarios":0,"estudantes":0} com 4 a 6 comentários e efeitos de -1 a 1.`,30000,null,undefined,false,'conversa')
   if(s!==jogo)return
   let t=0
   for(const c of (Array.isArray(r.comentarios)?r.comentarios:[]).slice(0,7)){

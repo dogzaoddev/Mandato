@@ -108,7 +108,7 @@ async function escreverLei(texto){
   const ia=lerLei(await IA.json(pedidoLei('PEDIDO DO PRESIDENTE: '+JSON.stringify(texto)),longo?150000:75000,t=>{
    const a=daqui()&&artigosAoVivo(t),v=$('#vivo67')
    if(a?.length&&v){v.hidden=false;v.textContent=a.map((x,i)=>'Art. '+ordinal39(i+1)+' '+x).join('\n\n');b.querySelector('p').textContent=t.includes('"efeitos"')?'Lei escrita. Calculando o impacto…':'Escrevendo o artigo '+a.length+'…'}
-  },longo?32768:undefined))
+  },longo?32768:undefined,false,'roteiro'))
   if(!daqui())return
   const {partes,...resto}=ia
   openReview({id:ia.tema,reverse:false,duration:ia.duracao,partes,ementa:ia.ementa,body:corpoDaLei(partes),ideaTitle:ia.titulo,ia:resto,pedido:texto})
@@ -121,7 +121,7 @@ async function adotarTexto(texto){
  const jogo=s,b=esperaLei(texto,'Teu texto está mantido palavra por palavra. Calculando quem ganha e quem perde…','Não esperar o cálculo')
  modal.querySelector('.link.wide').setAttribute('onclick','openReview(leiLiteral(this.dataset.t))')
  try{
-  const {partes,...ia}=lerLei(await IA.json(pedidoLei('TEXTO DA LEI, escrito pelo presidente: '+JSON.stringify(lei.body),false),75000),false)
+  const {partes,...ia}=lerLei(await IA.json(pedidoLei('TEXTO DA LEI, escrito pelo presidente: '+JSON.stringify(lei.body),false),75000,null,undefined,false,'roteiro'),false)
   if(s===jogo&&b.isConnected&&modal.open)openReview({...lei,id:ia.tema,reverse:false,duration:lei.duration||ia.duracao,ementa:partesDaLei(texto).ementa||ia.ementa,ideaTitle:ia.titulo,ia})
  }catch{if(s===jogo&&b.isConnected&&modal.open){openReview(lei);toast('A IA não respondeu. Escolha a área de impacto.')}}
 }
@@ -147,7 +147,7 @@ async function recalcularLei(){
  }
  botoes.forEach(b=>b.disabled=true);$('#impact').textContent='O texto mudou. Recalculando o impacto…'
  try{
-  const {partes,...ia}=lerLei(await IA.json(pedidoLei('TEXTO DA LEI, editado pelo presidente: '+JSON.stringify(info.ementa+' '+info.provisions),false),75000),false)
+  const {partes,...ia}=lerLei(await IA.json(pedidoLei('TEXTO DA LEI, editado pelo presidente: '+JSON.stringify(info.ementa+' '+info.provisions),false),75000,null,undefined,false,'roteiro'),false)
   if(s!==jogo||proposal!==p||!$('#impact'))return
   p.ia=ia;p.id=ia.tema;p.original39=info.provisions;estimarIA();toast('Impacto atualizado. Confira e confirme.')
  }catch{if(proposal===p&&$('#impact')){estimarIA();toast('Não consegui recalcular agora. Tente de novo.')}}

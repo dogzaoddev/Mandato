@@ -40,7 +40,7 @@ Responda só com JSON: {"planos":[{"pais":"código","objetivo":"1 frase","motivo
  }catch{}finally{planejando64=false}
  if(s===jogo){planosReserva64();persist()}
 }
-const planosIA64=()=>Object.entries(planos64()).filter(([i])=>!annexed(+i)).map(([i,p])=>({pais:neighbors[i][0],nome:cn(+i),quer:p.obj,alvo:p.alvo==='brasil'?'Brasil':cn(p.alvo),passo_atual:p.passos[Math.min(p.passo,p.passos.length-1)],passo:p.passo+1+' de '+p.passos.length,apoio_ao_brasil:s.countries[i][1],tensao:tension(+i),exigencia_aberta:exige64()[i]?.texto}))
+const planosIA64=()=>Object.entries(planos64()).filter(([i])=>!annexed(+i)).map(([i,p])=>({pais:neighbors[i][0],nome:cn(+i),lider:who37(+i).split(' · ')[0],voz_do_lider:jeito99(+i),quer:p.obj,alvo:p.alvo==='brasil'?'Brasil':cn(p.alvo),passo_atual:p.passos[Math.min(p.passo,p.passos.length-1)],passo:p.passo+1+' de '+p.passos.length,apoio_ao_brasil:s.countries[i][1],tensao:tension(+i),exigencia_aberta:exige64()[i]?.texto}))
 const planoDe64=i=>{const p=planos64()[i];return p?' PLANO SECRETO DO SEU GOVERNO: '+p.obj+' Passo atual: '+p.passos[Math.min(p.passo,p.passos.length-1)]+'. Persiga isso na conversa sem confessar. Só deixe escapar por deslize, raiva ou confiança alta.'+(exige64()[i]?' VOCÊ FEZ UMA EXIGÊNCIA E ESPERA RESPOSTA: '+exige64()[i].texto:''):''}
 const eixoDe64=i=>eixos64().find(e=>e.m.includes(i))
 function aliar64(i,j,nome,contra){

@@ -71,7 +71,7 @@ function vazou92(x){
  const alvo=publi||x.i==null?null:x.i
  mexer92({trabalhadores:-g,congresso:-1,instituicoes:publi?-3:-1})
  if(publi){shift53(x.k,-6)}
- if(x.quem!=null)v.memoria[x.quem]=['Você entregou à imprensa o print em que ele escreveu: “'+x.frase.slice(0,120)+'”. Se ele cobrar, negue, admita ou se justifique, do seu jeito.',...(v.memoria[x.quem]||[])].slice(0,12)
+ if(x.quem!=null)v.memoria[x.quem]=['Você entregou à imprensa o print em que ele escreveu: “'+x.frase.slice(0,120)+'”. Se ele cobrar, negue, admita ou se justifique, do seu jeito.',...(v.memoria[x.quem]||[])].slice(0,30)
  recordNews('Vaza print do presidente',com+': “'+x.frase.slice(0,180)+'”',null,'Política')
  Diretor.notar('VAZOU UM PRINT DO WHATSAPP DO PRESIDENTE '+onde+': “'+x.frase+'”. O país inteiro está lendo. Quem foi citado ou ofendido reage.',true)
  semear('Vazou o print em que o presidente escreveu: '+x.frase.slice(0,150),6,com)
@@ -117,7 +117,7 @@ RESPOSTA PÚBLICA DELE: ${JSON.stringify(texto)}
 ${pego?'DEPOIS DA RESPOSTA APARECEU UM SEGUNDO PRINT QUE PROVA QUE ELE MENTIU.':nega?'Ninguém conseguiu provar que ele mentiu.':''}
 APROVAÇÃO: ${approval()}%
 Responda só com JSON: {"resultado":"2 frases: como a rua, a imprensa e quem foi citado receberam","manchete":"até 80 caracteres","comentarios":[{"nome":"","bio":"ocupação · cidade","texto":"até 160 caracteres"}],"grupos":{"trabalhadores":0,"empresarios":0,"estudantes":0,"congresso":0,"instituicoes":0}}
-4 comentários que discordam entre si. grupos de -4 a 4: resposta sincera ou engraçada recupera, mentira descoberta e arrogância pioram.`,35000)}catch{}
+4 comentários que discordam entre si. grupos de -4 a 4: resposta sincera ou engraçada recupera, mentira descoberta e arrogância pioram.`,35000,null,undefined,false,'conversa')}catch{}
  if(s!==jogo)return
  const boa=pego?-4:({assumir:3,piada:Math.random()<.55?3:-3,atacar:Math.random()<.35?2:-3,contexto:1,negar:2,livre:1})[tom],q=r?.grupos,lim=n=>pego?Math.min(-1,entre(n,-4,4)):entre(n,-4,4)
  const ef=mexer92(q&&typeof q==='object'?{trabalhadores:lim(q.trabalhadores),empresarios:entre(q.empresarios,-4,4),estudantes:lim(q.estudantes),congresso:entre(q.congresso,-4,4),instituicoes:entre(q.instituicoes,-4,4)}:{trabalhadores:boa,estudantes:Math.trunc(boa/2),instituicoes:pego?-4:tom==='assumir'?2:0})
@@ -160,7 +160,7 @@ function vazarDele92(i,seq,k){
  else if(gov87(i))mexePovo87(ufGov87(i),desc?-3:-7)
  else if(creator53(i))shift53(-60-i,desc?-26:-8)
  v.humor[i]=entre((v.humor[i]||0)-(desc?6:1),-10,10)
- v.memoria[i]=[desc?'Descobriu que foi o presidente quem vazou a conversa de vocês para '+voiceName53(k)+'. Está furioso.':'Uma mensagem sua para o presidente vazou no '+CRIADORES92[k].show+'. Você desconfia dele, mas não tem prova.',...(v.memoria[i]||[])].slice(0,12)
+ v.memoria[i]=[desc?'Descobriu que foi o presidente quem vazou a conversa de vocês para '+voiceName53(k)+'. Está furioso.':'Uma mensagem sua para o presidente vazou no '+CRIADORES92[k].show+'. Você desconfia dele, mas não tem prova.',...(v.memoria[i]||[])].slice(0,30)
  recordNews('Vaza mensagem de '+n,'“'+m.t.slice(0,180)+'”',null,'Política')
  Diretor.notar('Vazou uma mensagem que '+quem+' mandou ao presidente: “'+m.t.slice(0,300)+'”. '+(desc?quem+' descobriu que foi o próprio presidente quem entregou.':'Ninguém sabe quem entregou.'),true)
  persist();modal.close();toast(desc?n+' descobriu que foi você.':'Entregue. Ninguém sabe que foi você.')

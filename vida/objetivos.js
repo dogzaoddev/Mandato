@@ -107,7 +107,7 @@ Respeite o que ele escreveu e complete o que faltar, sem trocar a ideia. Crie um
 Indicadores permitidos nas metas: ${Object.keys(INDICES61).join(', ')}. Para democracia, ditadura e paz, use alvo 1. "max" serve para baixar um índice.
 Responda só com JSON: {"titulo":"nome curto da história","abertura":"2 parágrafos curtos, em segunda pessoa","capitulos":[{"titulo":"","gancho":"1 frase"}],"metas":[{"indicador":"","operador":"min|max","alvo":0}],"prazo_meses":36,
 "comeco":{"trabalhadores":0,"empresarios":0,"estudantes":0,"militares":0,"congresso":0,"exterior":0,"instituicoes":0,"tesouro_bi":0},"paises":[{"pais":"código de 3 letras","apoio":0,"motivo":""}]}
-"comeco" traz ajustes de -25 a 20 no estado inicial (tesouro de -100 a 150). 2 a 4 metas. Prazo de 18 a 72, ou 0 se a história não tiver fim. Até 5 países com ajuste de -30 a 25.`,60000)
+"comeco" traz ajustes de -25 a 20 no estado inicial (tesouro de -100 a 150). 2 a 4 metas. Prazo de 18 a 72, ou 0 se a história não tiver fim. Até 5 países com ajuste de -30 a 25.`,60000,null,undefined,false,'roteiro')
   if(s!==jogo)return
   o.nome=limpo(r.titulo,48)||o.nome;o.abertura=limpar61(r.abertura,900)
   o.capitulos=(Array.isArray(r.capitulos)?r.capitulos:[]).map(c=>({titulo:limpo(c?.titulo,60),gancho:limpo(c?.gancho,200)})).filter(c=>c.titulo).slice(0,5);o.cap=0

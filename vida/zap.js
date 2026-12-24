@@ -52,7 +52,7 @@ function phoneList(){
 const cru89=t=>String(t||'').replace(/\s+/g,' ')
 function tique89(i,q,k){
  const lida=q.slice(k+1).some(m=>!m.mine)||digitando60.has(chave60(i))
- return muted49(i)?' <i class="tique89">✓</i>':' <i class="tique89 '+(lida?'lida89':'')+'" aria-label="'+(lida?'Lida':'Entregue')+'">✓✓</i>'
+ return muted49(i)||!lida&&vida().semSinal?.[i]?' <i class="tique89">✓</i>':' <i class="tique89 '+(lida?'lida89':'')+'" aria-label="'+(lida?'Lida':'Entregue')+'">✓✓</i>'
 }
 function phoneRows(){
  const box=$('#rows38');if(!box)return

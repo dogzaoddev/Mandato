@@ -38,28 +38,42 @@ function abrirDm97(id){
 }
 function falas97(){
  const d=achar97(aberta97),el=$('#fala97');if(!d||!el)return
- el.innerHTML='<div class="quem97">'+rosto97(d)+'<b>'+escapeText(d.n)+'</b><small>'+escapeText(d.b)+'</small><span title="Interesse">'+'❤️'.repeat(Math.max(1,Math.round(d.af/20)))+'</span></div>'+d.m.map(m=>'<p class="'+(m.eu?'eu97':m.s?'sis97':'')+'">'+escapeText(m.t)+'</p>').join('')+(d.esp?'<p class="esp97">digitando…</p>':'')
+ el.innerHTML='<div class="quem97">'+rosto97(d)+'<b>'+escapeText(d.n)+'</b><small>'+escapeText(d.b)+'</small><span title="Interesse">'+'❤️'.repeat(Math.max(1,Math.round(d.af/20)))+'</span></div>'+d.m.map(m=>'<p class="'+(m.eu?'eu97':m.s?'sis97':'')+'">'+escapeText(m.t)+'</p>').join('')+(d.esp?'<p class="esp97">digitando…</p>':d.pend?'<p class="sis97">sem sinal · responde quando voltar</p>':'')
  $('#clique95').scrollTop=1e6
 }
 function mandar97(){
  const d=achar97(aberta97),t=limpo($('#txt97')?.value,1000);if(!d||!t||d.esp)return
  $('#txt97').value='';responder97(d,t)
 }
-async function responder97(d,t){
- const jogo=s,par=par95();d.m.push({t,eu:1});if(d.m.length>40)d.m.splice(0,d.m.length-40);d.esp=1;d.at=Date.now();Som.tocar('enviar');falas97()
+async function responder97(d,t,deNovo=false){
+ const jogo=s,par=par95();if(!deNovo)d.m.push({t,eu:1});if(d.m.length>40)d.m.splice(0,d.m.length-40);d.esp=1;d.at=Date.now();Som.tocar('enviar');falas97()
  let r=null
- if(IA.viva())try{r=await IA.json(`Direct de uma rede de fotos dentro de um jogo. Você é ${d.n}, ${d.idade} anos, ${d.b}. Jeito: ${d.j}. Você se interessou pelo presidente e está paquerando com ele. ${d.x?'SEGREDO (não conte, mas deixe escapar pistas): '+d.x+'.':'Seu interesse é sincero.'} ${REGRAS}
-QUEM ELE É: ${JSON.stringify(texto95())}. ${par?'ELE É '+(par[0].rel==='conjuge'?'CASADO':'COMPROMETIDO')+' COM '+par[0].n+', isso é público e você sabe. Mesmo assim ficou curiosa: mistura culpa, provocação e vontade de saber se ele é feliz. Se ele cortar, respeite ou fique sem graça.':''}
-SEU INTERESSE AGORA: ${d.af}/100.
-CONVERSA: ${JSON.stringify(d.m.filter(m=>!m.s).slice(-14).map(m=>[m.eu?'ele':'você',m.t.slice(0,300)]))}
-Vocês ainda não se conhecem: você está curiosa e quer descobrir quem ele é.
+ if(IA.viva())try{
+  const f=fichaSeca99(d.n),txt=await IA.conversa({sistema:`Direct de uma rede de fotos dentro de um jogo. Seja esta pessoa por inteiro. ${FICCAO99}
+VOCÊ É: ${d.n}, ${d.idade} anos, ${d.b}. Jeito: ${d.j}. ${f.passado} Mania: ${f.mania} Medo: ${f.medo}
+Você se interessou por ele e puxou papo. ${d.x?'SEGREDO (não conte, mas deixe escapar pistas): '+d.x+'.':'Seu interesse é sincero.'} Interesse agora: ${d.af} de 100.
+QUEM ELE É: ${JSON.stringify({...texto95(),familia:undefined,nome:s.name})}. ${par?'ELE É '+(par[0].rel==='conjuge'?'CASADO':'COMPROMETIDO')+' COM '+par[0].n+', isso é público e você sabe. Mesmo assim ficou curiosa: mistura culpa, provocação e vontade de saber se ele é feliz. Se ele cortar, respeite ou fique sem graça.':''}
+Vocês ainda não se conhecem.
 ${FLERTE97}
+${FALA99}
 Você pode perder o interesse se ele for chato, grosso ou convencido.
-Responda só com JSON: {"mensagens":["1 a 3 mensagens curtas"],"interesse":0,"flerte":false} com interesse de -20 a 12, conforme a última mensagem dele. flerte é true se a última mensagem dele paquera de volta, dá corda ou esconde o relacionamento; false se é só educada ou corta.`,30000)}catch{}
+FORMATO: só o texto das mensagens, uma por linha, no máximo 3 linhas. Sem nome, sem aspas, sem narração.`,turnos:turnos99(d.m.filter(m=>!m.s))})
+  if(/^\s*(```json\s*)?\{/.test(txt))r=IA.ler(txt)
+  else{
+   r={mensagens:linhas99(txt,d.n,false,d.m.filter(m=>!m.eu).map(m=>m.t)).map(m=>m.t)}
+   const m=await IA.json(`Conversa de paquera em um jogo. Avalie só a ÚLTIMA mensagem dele: ${JSON.stringify(t)}
+CONVERSA: ${JSON.stringify(d.m.filter(m=>!m.s).slice(-6).map(m=>[m.eu?'ele':d.n,m.t]))}
+Responda só com JSON: {"interesse":0,"flerte":false} com interesse de -20 (grosso, chato, desrespeitoso) a 12 (encantou). flerte é true se ele paquera de volta, dá corda ou esconde que tem alguém; false se é só educado ou corta.`,15000,null,200,true,'conversa').catch(()=>null)
+   if(m)Object.assign(r,m)
+  }
+ }catch{}
+ // Sem IA no momento: a mensagem fica entregue e a resposta vem quando o sinal voltar.
+ if(s===jogo&&!r&&IA.tem()){d.esp=0;d.pend=t;persist();if(aberta97===d.id)falas97();return}
+ delete d.pend
  if(s!==jogo)return
  const n=normalize(t),grosso=OFENSA95.test(n)||/nude|pelad|gostosa|transar|sexo/.test(n),ms=(Array.isArray(r?.mensagens)?r.mensagens:[]).map(x=>limpo(x,260)).filter(x=>x&&!falaDeRombo(x)).slice(0,3)
  if(!ms.length)ms.push(grosso?'Opa. Assim não. Achei que você era diferente.':d.m.filter(m=>m.eu).length<3?variar('dm'+d.id,VOLTA97):reservaAmor97('dm'+d.id,t,d.n)[0])
- d.af=clamp(d.af+(r?entre(r.interesse,-20,12):grosso?-20:5+Math.floor(Math.random()*4)))
+ d.af=clamp(d.af+(r&&r.interesse!=null?entre(r.interesse,-20,12):grosso?-20:5+Math.floor(Math.random()*4)))
  await new Promise(k=>setTimeout(k,700+Math.random()*900));if(s!==jogo)return
  delete d.esp;for(const x of ms)d.m.push({t:x});d.at=Date.now()
  if(aberta97!==d.id||!$('#fala97')){d.novo=1;toast('💌 '+d.n+' respondeu')}else Som.tocar('msg')
@@ -107,7 +121,7 @@ setInterval(()=>{
  if(!livre96()||!s.vida.pessoal||gosto97()===3)return
  const c=clique95();c.dmProx??=Date.now()+45000
  if(Date.now()<c.dmProx||novas97()>=3)return
- c.dmProx=Date.now()+(150+Math.random()*210)*(par95()?2.2:1)*1000;chega97()
+ c.dmProx=Date.now()+(240+Math.random()*300)*(par95()?2.2:1)*1000;chega97()
 },2000)
 // ---- O jeito de falar de quem está interessado ----
 // Vale para o direct e para o WhatsApp. Sem isto, a conversa sai com cara de gabinete.
@@ -155,5 +169,6 @@ setInterval(()=>{
  const par=par95(),c=clique95();if(!par)return
  c.amorProx??=Date.now()+240000
  if(Date.now()<c.amorProx||!podeChamar(par[1]))return
- c.amorProx=Date.now()+540000;puxarAssunto(par[1],variar('ini'+par[0].rel,INICIO97[par[0].rel]))
+ c.amorProx=Date.now()+1200000;puxarAssunto(par[1],variar('ini'+par[0].rel,INICIO97[par[0].rel]))
 },5000)
+setInterval(()=>{if(document.hidden||!IA.viva()||!s?.vida?.clique?.dm)return;const d=s.vida.clique.dm.find(d=>d.pend&&!d.esp);if(d)responder97(d,d.pend,true)},20000)
