@@ -1,8 +1,6 @@
 {
- "v": 31,
+ "v": 32,
  "notas": [
-  "O mundo inteiro no jogo: 196 países com líder, bandeira e contato",
-  "Todo país do mapa responde ao toque, e tocar no nome também abre",
-  "A busca do WhatsApp encontra contatos com quem você ainda não falou"
+  "Os nomes dos países ficam presos no lugar quando você move ou dá zoom no mapa"
  ]
 }

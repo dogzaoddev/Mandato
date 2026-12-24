@@ -241,3 +241,5 @@ body:has(>#alert44) #aviso85,#device52:has(>#alert44) #aviso85,dialog:has(>#aler
 /* Nome do país também abre o país */
 #sobre61 .toca94{pointer-events:auto;background:none;border:0;box-shadow:none;margin:0;padding:5px 4px;min-height:0;width:auto;height:auto;color:#fff;border-radius:0;letter-spacing:0}
 .contact38,.pais72{content-visibility:auto;contain-intrinsic-size:auto 72px}
+/* O que está preso ao mapa anda junto com ele, sem animação própria */
+#atlas #sobre61>*{transition:none!important}
