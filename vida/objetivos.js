@@ -156,7 +156,7 @@ function vencerPrazos(){
 }
 function fimDoMes(){
  if(!s.vida)return
- vencerPrazos();conferirObjetivo();brotar();planosMes64();mesImperio74();mesEstados87();mesVazamento92();mesPessoal95();mesPotencia();foraMes()
+ vencerPrazos();conferirObjetivo();brotar();planosMes64();mesImperio74();mesEstados87();mesVazamento92();mesPessoal95();mesForum98();mesPotencia();foraMes()
 }
 // ---------- tempo com o celular aberto ----------
 let meio61=0

@@ -44,7 +44,7 @@ function minhaVida95(){
  return '<div class="cartao95"><h3>'+escapeText(p.nomePerfil)+'</h3><p>'+p.idade+' anos, '+p.sit+'. '+escapeText(p.estilo[0].toUpperCase()+p.estilo.slice(1))+'.</p>'+barra95('Energia',p.energia,p.energia<25?'#e0564a':'#36b37e')+barra95('Saúde',p.saude,p.saude<35?'#e0564a':'#4c9be8')+(p.energia<25?'<p class="alerta95">Exausto. Entrevistas e lives começam com clima pior.</p>':'')+'</div>'+
  '<div class="cartao95"><h3>Folga · '+r+(r===1?' restante':' restantes')+' neste mês</h3><div class="progs95">'+progsDele95().map(k=>'<button '+(r?'':'disabled')+' onclick="telaFolga95(\''+k+'\')"><b>'+PROGS95[k][1]+'</b><span>'+PROGS95[k][0]+'</span>'+(p.gosta.includes(k)?'<em>favorito</em>':'')+'</button>').join('')+'</div></div>'+
  '<div class="cartao95"><h3>Família e gente próxima</h3>'+vivos95().map(([f,i])=>'<button class="fam95" onclick="chat37('+i+')">'+avatar38(i)+'<span><strong>'+escapeText(f.n)+'</strong><small>'+rotulo95(f)+' · '+(f.id?f.id+(f.id>1?' anos':' ano'):'bebê')+'</small><i><b style="width:'+f.af+'%"></b></i></span></button>').join('')+(p.pet?'<p>'+p.pet.e+' <b>'+escapeText(p.pet.n)+'</b>, '+p.pet.d+'</p>':'')+
- (par?btn(pr,'passoPar95()','wide')+btn('Terminar com '+escapeText(par[0].n.split(' ')[0]),'terminar95()','link wide'):btn('💘 Conhecer alguém','telaPar95()','wide'))+'</div>'+btn('Trocar de perfil','trocarPerfil95()','link wide')
+ (vida().caso?.aberto?btn('💣 Explicar o caso com '+escapeText(vida().caso.n),'telaCaso98()','wide'):'')+(par?btn(pr,'passoPar95()','wide')+btn('Terminar com '+escapeText(par[0].n.split(' ')[0]),'terminar95()','link wide'):btn('💘 Conhecer alguém','telaPar95()','wide'))+'</div>'+btn('Trocar de perfil','trocarPerfil95()','link wide')
 }
 // ---- Publicar ----
 let nova95={cena:'selfie',com:[]}
@@ -60,7 +60,7 @@ function marcar95(i){const l=nova95.com,k=l.indexOf(i);if(k>=0)l.splice(k,1);els
 function publicar95(){
  const t=limpo($('#leg95').value,1500);if(!t){toast('Escreva a legenda.');return $('#leg95').focus()}
  const c=nova95.cena,g=c==='comida'?[]:[{eu:1},...nova95.com.map(i=>({i}))],p=novoPost95({eu:1},c,t,g,c==='pet'?pessoal95().pet?.e||'':'')
- p.cur=Math.round(seguidores95()*.01);if(livre97())clique95().dmProx=Date.now()+12000;for(const i of nova95.com)mudarAf95(i,4)
+ p.cur=Math.round(seguidores95()*.01);if(gosto97()<3)clique95().dmProx=Date.now()+(livre97()?12000:35000);for(const i of nova95.com)mudarAf95(i,4)
  Som.tocar('enviar');persist();telaClique(0);clique95().visto=0;abrirFoto95(p.id)
  repercutir95(p,t,'publicou no perfil pessoal uma foto ('+(PROGS95[c]?.[0]||c)+(nova95.com.length?', com '+nova95.com.map(nomeFam95).join(', '):'')+') com a legenda')
 }
