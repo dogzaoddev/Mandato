@@ -332,3 +332,5 @@ dialog:not(:has(.handset)) .foto95,.folha61 .foto95{border-radius:18px;max-width
 .voto101{animation:voto101 2s ease-in infinite}@keyframes voto101{0%{transform:translateY(-10px);opacity:0}25%{opacity:1}70%{transform:translateY(12px);opacity:1}85%,100%{transform:translateY(20px);opacity:0}}
 .gira101{animation:gira101 5s ease-in-out infinite alternate;transform-origin:23px 9px}@keyframes gira101{from{transform:scaleX(1)}to{transform:scaleX(.45)}}.gancho101{animation:gancho101 2.5s ease-in-out infinite alternate}@keyframes gancho101{to{transform:translateY(12px)}}
 .voto101l{animation:corre101 1.2s linear infinite}@keyframes corre101{to{stroke-dashoffset:-12}}}
+.ev101b{font-size:21px;line-height:1}
+.handset 

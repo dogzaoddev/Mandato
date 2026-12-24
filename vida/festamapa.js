@@ -65,3 +65,17 @@ setInterval(()=>{
  const f=festa101(),k=s.vida.ev.l.map(e=>e.id+e.fase+(e.chamada||'')+(e.obras?.length&&e.sede==='br'?pronto100(e):'')+(e.br&&e.fase==='disputa'?conta100(e).br:'')).join()+(f?f.em:'')
  if(k!==assina101){assina101=k;pintarPontos61()}
 },2500)
+// Dentro do app, cada evento tem a própria aba, com tudo dele em uma tela.
+const TEMAS102={copa:{n:'Copa do Mundo',a:'🏆 Copa',x:'Masculina e feminina',t:['copa','copaf']},olimp:{n:'Olimpíadas',a:'🏅 Olimpíadas',x:'E Paralimpíadas',t:['olimp']},f1:{n:'Fórmula 1',a:'🏎️ Fórmula 1',x:'Etapa do Brasil',t:['f1']},shows:{n:'Shows e festivais',a:'🎤 Shows',x:'Música no país inteiro',t:['festival','show']}}
+let tema102k='copa'
+const temaDe102=tipo=>Object.keys(TEMAS102).find(k=>TEMAS102[k].t.includes(tipo))||'copa'
+const telaTema102=k=>{tema102k=k;telaEventos100(4)}
+function abas102(aba){
+ const b=(n,on,f)=>'<button aria-pressed="'+on+'" onclick="'+f+'">'+n+'</button>'
+ return b('📅 Agenda',aba===0,'telaEventos100(0)')+Object.entries(TEMAS102).map(([k,T])=>b(T.a+(ev100().l.some(e=>T.t.includes(e.tipo)&&(e.fase==='agora'&&!e.boi||e.chamada))?' 🔴':''),aba===4&&tema102k===k,"telaTema102('"+k+"')")).join('')+b('🌍 No mundo',aba===2,'telaEventos100(2)')+b('📖 História',aba===3,'telaEventos100(3)')
+}
+function tema102(){
+ const T=TEMAS102[tema102k].t,E=ev100(),l=E.l.filter(e=>T.includes(e.tipo)),o=e=>e.fase==='agora'?0:meu100(e)?1:e.fase==='disputa'?2:3,h=E.hist.filter(x=>T.includes(x.tipo))
+ l.sort((a,b)=>o(a)-o(b));const ja=l.filter(e=>o(e)<2),resto=l.filter(e=>o(e)>1)
+ return (ja.length?'<h3>Agora</h3>'+ja.map(cartao100).join(''):'')+'<h3>Trazer para o Brasil</h3>'+catalogo100(T)+(resto.length?'<h3>No mundo</h3>'+resto.map(cartao100).join(''):'')+(tema102k==='shows'?'':esporte100())+(h.length?'<h3>O que já passou</h3>'+h.map(x=>'<div class="hist100"><i>'+TIPOS100[x.tipo].e+'</i><span><strong>'+escapeText(x.t)+'</strong><small>'+x.d+(x.nota!=null?' · nota '+x.nota:'')+'</small><p>'+escapeText(x.x)+'</p></span></div>').join(''):'')
+}

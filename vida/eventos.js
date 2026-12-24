@@ -56,17 +56,16 @@ const nomeC100=c=>c==='br'?'Brasil':cn(c)
 const min100=t=>t[0].toLowerCase()+t.slice(1)
 // ---- Tela ----
 let aba100=0,foco100=null
-const ABAS100=['📅 Agenda','➕ Trazer','🌍 No mundo','🏆 História']
 const meu100=e=>casa100(e)||e.br&&e.fase==='disputa'
 function telaEventos100(aba=aba100,foco=null){
  aba100=aba;foco100=foco;ev100().novo=0
- phoneFrame('<div class="topo68 topo100">'+btn('‹',foco!=null?'telaEventos100('+aba+')':'phoneHome()')+'<div><strong>Grandes Eventos</strong><small>Do lance à festa</small></div></div><div class="abas100">'+ABAS100.map((n,k)=>'<button aria-pressed="'+(k===aba)+'" onclick="telaEventos100('+k+')">'+n+'</button>').join('')+'</div><div id="ev100"></div>','eventos100')
- pintar100()
+ phoneFrame('<div class="topo68 topo100">'+btn('‹',foco!=null?'telaEventos100('+aba+')':'phoneHome()')+'<div><strong>'+(aba===4?TEMAS102[tema102k].n:'Grandes Eventos')+'</strong><small>'+(aba===4?TEMAS102[tema102k].x:'Do lance à festa')+'</small></div></div><div class="abas100">'+abas102(aba)+'</div><div id="ev100"></div>','eventos100')
+ pintar100();modal.querySelector('.abas100 [aria-pressed=true]')?.scrollIntoView({inline:'center',block:'nearest'})
 }
 function pintar100(){
  const el=$('#ev100');if(!el)return
  const y=el.scrollTop,e=foco100!=null&&acha100(foco100)
- el.innerHTML=e?ficha100(e):[agenda100,catalogo100,mundo100,historia100][aba100]();el.scrollTop=y
+ el.innerHTML=e?ficha100(e):[agenda100,catalogo100,mundo100,historia100,tema102][aba100]();el.scrollTop=y
 }
 const faltam100=m=>{const n=m-s.m;return n<=0?'agora':n===1?'mês que vem':'em '+n+' meses'}
 const estado100=e=>e.fase==='disputa'?(e.br?(e.chamada?'🗳️ Votação aberta':'Campanha · votação '+faltam100(e.prazo)):'Escolha da sede '+faltam100(e.prazo)):e.fase==='prep'?(casa100(e)?'Obras em '+pronto100(e)+'% · começa '+faltam100(e.data):'Começa '+faltam100(e.data)):e.fase==='agora'?'🔴 Acontecendo agora':'Encerrado'
@@ -77,8 +76,8 @@ function agenda100(){
 }
 const esporte100=()=>'<div class="bloco100"><b>Esporte brasileiro</b><p>Investir deixa a seleção e os atletas mais fortes. Nível '+ev100().esporte+' de 5.</p>'+(ev100().esporte<5?btn('Investir · 2 bi','investir100()'):'<p>Já está no máximo.</p>')+'</div>'
 function investir100(){if(!canPay(2))return toast('Falta dinheiro no Tesouro.');transfer(-2);ev100().esporte++;mexer92({estudantes:1});persist();pintar100();toast('Mais força para a seleção e os atletas')}
-function catalogo100(){
- return Object.entries(TIPOS100).reverse().map(([k,t])=>{
+function catalogo100(so=null){
+ return Object.entries(TIPOS100).filter(([k])=>!Array.isArray(so)||so.includes(k)).reverse().map(([k,t])=>{
   const g=GIGA100.includes(k),d=g&&ev100().l.find(e=>e.tipo===k&&e.fase==='disputa'),meu=ev100().l.find(e=>e.tipo===k&&meu100(e)&&e.fase!=='fim')
   const frase={show:'Você escolhe o artista e a praia. Acontece no mês seguinte.',festival:'Negocie com a produtora. Três meses até abrir os portões.',f1:'Convença o dono da categoria. Contrato de três temporadas.',copa:'Vence quem conquistar mais votos entre 21 países.',copaf:'Votação entre países. A seleção feminina joga em casa.',olimp:'Uma cidade, o planeta inteiro. Paralimpíadas logo depois.'}[k]
   return '<article class="cat100"><i>'+t.e+'</i><div><strong>'+t.n+'</strong><p>'+frase+'</p><small>'+(g?'Obras: cerca de '+t.c+' bi ao longo de '+t.prep+' meses':'A partir de '+t.c+' bi')+'</small>'+(meu?btn('Ver o meu','telaEventos100(0,'+meu.id+')'):g?d?btn('Lançar candidatura · 1 bi','lancar100('+d.id+')'):'<small>A próxima disputa ainda não abriu.</small>':btn(k==='show'?'Escolher artista':'Marcar reunião','montar100(\''+k+'\')'))+'</div></article>'
@@ -112,20 +111,20 @@ function apoiar100(id,i){
 }
 // ---- Montar proposta ----
 let prop100=null
-function lancar100(id){const e=acha100(id);if(!e||e.fase!=='disputa')return;if(ev100().l.some(x=>x.tipo===e.tipo&&casa100(x)&&x.fase!=='fim'))return toast('O Brasil já vai sediar a edição anterior.');prop100={id,tipo:e.tipo,cid:[],lema:'povo',orc:'padrao',co:null};telaProposta100()}
-function montar100(tipo){prop100={tipo,cid:[],art:null};tipo==='show'?telaShow100():telaProposta100()}
+function lancar100(id){const e=acha100(id);if(!e||e.fase!=='disputa')return;if(ev100().l.some(x=>x.tipo===e.tipo&&casa100(x)&&x.fase!=='fim'))return toast('O Brasil já vai sediar a edição anterior.');tema102k=temaDe102(e.tipo);prop100={id,tipo:e.tipo,cid:[],lema:'povo',orc:'padrao',co:null};telaProposta100()}
+function montar100(tipo){tema102k=temaDe102(tipo);prop100={tipo,cid:[],art:null};tipo==='show'?telaShow100():telaProposta100()}
 const chipCid100=l=>'<div class="chips100">'+l.map(([n,u])=>'<button aria-pressed="'+prop100.cid.includes(n)+'" onclick="cidade100(\''+n+'\')">'+n+'<small>'+u+'</small></button>').join('')+'</div>'
 function cidade100(n){const p=prop100,max=TIPOS100[p.tipo].cid[1],k=p.cid.indexOf(n);if(k>=0)p.cid.splice(k,1);else{if(max===1)p.cid=[];else if(p.cid.length>=max)return toast('No máximo '+max+' cidades.');p.cid.push(n)}p.tipo==='show'?telaShow100():telaProposta100()}
 const opcao100=(k,v,t,x)=>'<button aria-pressed="'+(prop100[k]===v)+'" onclick="prop100.'+k+'='+(v==null?'null':"'"+v+"'")+';telaProposta100()"><strong>'+t+'</strong><small>'+x+'</small></button>'
-function moldura100(h){if(!$('#ev100')||aba100!==1||foco100!=null)telaEventos100(1);const y=$('#ev100').scrollTop;$('#ev100').innerHTML=h;$('#ev100').scrollTop=y}
+function moldura100(h){if(!$('#ev100')||aba100!==4||foco100!=null)telaEventos100(4);const y=$('#ev100').scrollTop;$('#ev100').innerHTML=h;$('#ev100').scrollTop=y}
 function telaProposta100(){
  const p=prop100,t=TIPOS100[p.tipo],g=GIGA100.includes(p.tipo),viz=neighbors.map((_,i)=>i).filter(i=>regionOf(i)===regionOf(paisDe('ARG'))&&!annexed(i)&&!enemy(i)&&s.countries[i][1]>=50&&!acha100(p.id)?.cand.some(x=>x.i===i)).sort((a,b)=>s.countries[b][1]-s.countries[a][1]).slice(0,4)
- moldura100('<h3>'+t.e+' '+t.n+'</h3><div class="bloco100"><b>'+(t.cid[1]>1?'Cidades-sede · de '+t.cid[0]+' a '+t.cid[1]:'Cidade')+'</b>'+chipCid100(CID100)+'</div>'+(g?'<div class="bloco100"><b>A promessa central</b><div class="ops100">'+Object.entries(LEMA100).map(([k,[n,x]])=>opcao100('lema',k,n,x)).join('')+'</div></div><div class="bloco100"><b>Tamanho do orçamento</b><div class="ops100">'+opcao100('orc','enxuto','Enxuto','Obras 30% mais baratas, menos votos')+opcao100('orc','padrao','Padrão','Cerca de '+t.c+' bi')+opcao100('orc','grande','Grandioso','40% mais caro, impressiona')+'</div></div>'+(viz.length&&p.tipo!=='olimp'?'<div class="bloco100"><b>Dividir com um vizinho?</b><div class="ops100">'+opcao100('co',null,'Só o Brasil','A glória e a conta são nossas')+viz.map(i=>'<button aria-pressed="'+(p.co===i)+'" onclick="prop100.co='+i+';telaProposta100()"><strong>'+escapeText(cn(i))+'</strong><small>Divide a conta e soma votos</small></button>').join('')+'</div></div>':''):'')+btn(g?'Registrar candidatura · 1 bi':'Ir para a reunião','confirmar100()','ouro100')+btn('Voltar','telaEventos100(1)','volta100'))
+ moldura100('<h3>'+t.e+' '+t.n+'</h3><div class="bloco100"><b>'+(t.cid[1]>1?'Cidades-sede · de '+t.cid[0]+' a '+t.cid[1]:'Cidade')+'</b>'+chipCid100(CID100)+'</div>'+(g?'<div class="bloco100"><b>A promessa central</b><div class="ops100">'+Object.entries(LEMA100).map(([k,[n,x]])=>opcao100('lema',k,n,x)).join('')+'</div></div><div class="bloco100"><b>Tamanho do orçamento</b><div class="ops100">'+opcao100('orc','enxuto','Enxuto','Obras 30% mais baratas, menos votos')+opcao100('orc','padrao','Padrão','Cerca de '+t.c+' bi')+opcao100('orc','grande','Grandioso','40% mais caro, impressiona')+'</div></div>'+(viz.length&&p.tipo!=='olimp'?'<div class="bloco100"><b>Dividir com um vizinho?</b><div class="ops100">'+opcao100('co',null,'Só o Brasil','A glória e a conta são nossas')+viz.map(i=>'<button aria-pressed="'+(p.co===i)+'" onclick="prop100.co='+i+';telaProposta100()"><strong>'+escapeText(cn(i))+'</strong><small>Divide a conta e soma votos</small></button>').join('')+'</div></div>':''):'')+btn(g?'Registrar candidatura · 1 bi':'Ir para a reunião','confirmar100()','ouro100')+btn('Voltar','telaEventos100(4)','volta100'))
 }
 function confirmar100(){
  const p=prop100,t=TIPOS100[p.tipo];if(p.cid.length<t.cid[0])return toast(t.cid[0]>1?'Escolha pelo menos '+t.cid[0]+' cidades.':'Escolha a cidade.')
  if(!GIGA100.includes(p.tipo))return contrato100(p)
- const e=acha100(p.id);if(!e||e.fase!=='disputa')return telaEventos100(1)
+ const e=acha100(p.id);if(!e||e.fase!=='disputa')return telaEventos100(4)
  if(!canPay(1))return toast('Falta dinheiro no Tesouro.')
  transfer(-1);Object.assign(e,{br:1,cid:[...p.cid],lema:p.lema,orc:p.orc,co:p.co,trato:{},prop:{},lobby:{},camp:0});if(e.prazo-s.m<3){e.prazo=s.m+3;e.data=e.prazo+t.prep}
  delete e.apoio;const v=eleitores100(e)
@@ -191,8 +190,8 @@ function contrato100(p){
  palco100('contrato',e,{titulo:t.curto+' · '+p.cid[0],quem:t.quem,sobre:p.tipo==='f1'?'Dono da categoria, italiano, elegante, só fala de números e de atraso.':'Produtora de festivais, pernambucana, rápida, já viu presidente tentar furar fila.',clima:clamp(42+approval()*.15),cena:'sala',entrada:'Reunião a portas fechadas. '+t.quem+' chegou antes de você, o que já é um recado.',
   acabar:(q)=>{
    q.pronto=true;const custo=Math.max(1,Math.round(t.c*(q.clima>=75?.6:q.clima>=55?.9:1.35))),ok=q.clima>=38&&!q.cedo;q.custo100=custo
-   if(!ok){finalPalco72('<h3>Não fechou</h3><p>'+escapeText(t.quem)+' apertou a tua mão e foi embora com o contrato no bolso. Dá para tentar de novo no mês que vem.</p>'+btn('Voltar','fecharPalco72();telaEventos100(1)','gold wide'));ev100().conf[p.tipo]=s.m;persist();return}
-   finalPalco72('<h3>Contrato na mesa</h3><p>'+t.n+' em '+escapeText(p.cid[0])+' '+(p.tipo==='f1'?'por três temporadas ':'')+'por <b>'+custo+' bi</b>. '+(q.clima>=75?'Você arrancou um desconto.':q.clima>=55?'Preço justo.':'Saiu mais caro do que devia.')+'</p>'+btn('Assinar','assinar100('+custo+')','gold wide')+btn('Desistir','fecharPalco72();telaEventos100(1)','link wide'))
+   if(!ok){finalPalco72('<h3>Não fechou</h3><p>'+escapeText(t.quem)+' apertou a tua mão e foi embora com o contrato no bolso. Dá para tentar de novo no mês que vem.</p>'+btn('Voltar','fecharPalco72();telaEventos100(4)','gold wide'));ev100().conf[p.tipo]=s.m;persist();return}
+   finalPalco72('<h3>Contrato na mesa</h3><p>'+t.n+' em '+escapeText(p.cid[0])+' '+(p.tipo==='f1'?'por três temporadas ':'')+'por <b>'+custo+' bi</b>. '+(q.clima>=75?'Você arrancou um desconto.':q.clima>=55?'Preço justo.':'Saiu mais caro do que devia.')+'</p>'+btn('Assinar','assinar100('+custo+')','gold wide')+btn('Desistir','fecharPalco72();telaEventos100(4)','link wide'))
   }})
 }
 function assinar100(c){
@@ -202,7 +201,7 @@ function assinar100(c){
  recordNews(t.n+' vem para '+p.cid[0],'O contrato foi assinado. Começa '+faltam100(e.data)+'.',null,'Esporte');fato(t.n+' confirmada em '+p.cid[0]);Diretor.notar('O governo fechou contrato e traz para '+p.cid[0]+': '+t.n+'. Tem gente comemorando e gente perguntando quem paga.',true);mexer92({estudantes:2,empresarios:1});Som.tocar('vitoria');persist();telaEventos100(0,e.id)
 }
 function telaShow100(){
- const p=prop100;moldura100('<h3>🎤 Show gigante na praia</h3><div class="bloco100"><b>Artista</b><div class="ops100">'+ARTISTAS100.map(([n,x,c],k)=>'<button aria-pressed="'+(p.art===k)+'" onclick="prop100.art='+k+';telaShow100()"><strong>'+n+' · '+c+' bi</strong><small>'+x+'</small></button>').join('')+'</div></div><div class="bloco100"><b>Praia</b>'+chipCid100(CID100.filter(c=>c[2]))+'</div>'+btn('Fechar o show'+(p.art!=null?' · '+ARTISTAS100[p.art][2]+' bi':''),'show100()','ouro100')+btn('Voltar','telaEventos100(1)','volta100'))
+ const p=prop100;moldura100('<h3>🎤 Show gigante na praia</h3><div class="bloco100"><b>Artista</b><div class="ops100">'+ARTISTAS100.map(([n,x,c],k)=>'<button aria-pressed="'+(p.art===k)+'" onclick="prop100.art='+k+';telaShow100()"><strong>'+n+' · '+c+' bi</strong><small>'+x+'</small></button>').join('')+'</div></div><div class="bloco100"><b>Praia</b>'+chipCid100(CID100.filter(c=>c[2]))+'</div>'+btn('Fechar o show'+(p.art!=null?' · '+ARTISTAS100[p.art][2]+' bi':''),'show100()','ouro100')+btn('Voltar','telaEventos100(4)','volta100'))
 }
 function show100(){
  const p=prop100,a=ARTISTAS100[p.art];if(!a)return toast('Escolha o artista.');if(!p.cid.length)return toast('Escolha a praia.')
