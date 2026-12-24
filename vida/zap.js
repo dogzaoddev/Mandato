@@ -6,14 +6,15 @@ const FARDA89={roupa:'farda',idade:.8}
 const glifo89=(k,c)=>'<span class="glifo89" style="--c:'+c+'">'+svg89(k,24)+'</span>'
 const farda89=i=>i===-2||ministro62(i)&&cargo62(i)==='m0'&&/^gen/i.test(who37(i))
 function rosto89(i){
- if(i>=0)return lider89(i)
- if(familia95(i)){const f=parente95(i);return retrato89(f.n,opRosto95(f))}
+ const h=cara103(i),H=h?{h}:{}
+ if(i>=0)return lider89(i,h)
+ if(familia95(i)){const f=parente95(i);return retrato89(f.n,{...opRosto95(f),...H})}
  if(group46(i))return glifo89('grupo',['#2f7a68','#8a5a2b','#3d5f9a'][-i-6])
  if(i===-40)return glifo89('contatos','#8a969c')
  if(i===-41)return glifo89('escudo','#3a4654')
  if(i===-42)return glifo89('alerta','#a8443c')
  if(business48(i))return retrato89(directors44[firmIndex44(i)])
- return retrato89(who37(i),farda89(i)?FARDA89:creator53(i)?{roupa:'casual',idade:.2}:{})
+ return retrato89(who37(i),{...(farda89(i)?FARDA89:creator53(i)?{roupa:'casual',idade:.2}:{}),...H})
 }
 function avatar38(i,c=''){
  return '<span class="face38 '+c+'">'+rosto89(i)+(i>=0?bandeira89(i,'canto89'):business48(i)?'<i class="canto89 firma89">'+svg89('predio',11)+'</i>':'')+'</span>'

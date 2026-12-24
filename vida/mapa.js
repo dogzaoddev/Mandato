@@ -87,7 +87,7 @@ function pintarPontos61(){
    return '<button class="balao61 '+(b.a-b.n<0?'mau61':'bom61')+'" data-x="'+mx+'" data-y="'+my+'" style="--d:'+Math.max(-88,Math.min(88,larg61/2-a>0?Math.max(0,110-a):Math.min(0,larg61-110-a)))+'px" onclick="lerBalao68('+b.i+')"><b>'+bandeira89(b.i)+escapeText(cn(b.i))+'</b>'+escapeText(b.t.length>86?b.t.slice(0,84)+'…':b.t)+'</button>'
   }).join('')
  }
- if(layer===0)h+=marcas101(usados)
+ if(layer===0)h+=marcas101(usados)+marcas103(usados)
  // Nomes: os maiores primeiro, e só onde cabem.
  const z=escala61(),nomes=[]
  const nome=(mx,my,t,c,dy=0,i=-1)=>{const [a,b,v]=naTela61(mx,my);if(!v||a<-20||a>larg61+20||b<-10||b>alt61+10)return;const l=t.length*7+8;if(!livre(a,b+dy,l,17))return;usados.push([a,b+dy,l,17]);nomes.push(i<0?'<span class="'+c+'" data-x="'+mx+'" data-y="'+my+'" style="--y:'+dy+'px">'+escapeText(t)+'</span>':'<button tabindex="-1" class="'+c+' toca94" data-x="'+mx+'" data-y="'+my+'" style="--y:'+dy+'px" onclick="partner('+i+')">'+escapeText(t)+'</button>')}
@@ -102,7 +102,7 @@ function pintarPontos61(){
  if(!Globo61.ligado&&z>1.7)provinces.forEach((u,i)=>nome(...seats[i],CAPITAIS61[u],'n61 cid61',22))
  el.innerHTML=nomes.join('')+h
  for(const b of el.children){b.mx=+b.dataset.x;b.my=+b.dataset.y}
- posicionar61();arcos61()
+ posicionar61();arcos61();pintarVivo103()
 }
 function posicionar61(){
  const el=$('#sobre61')
@@ -155,7 +155,7 @@ function vozNoMapa61(p){
 }
 // ---------- desenho ----------
 function initMap50(){
- $('#atlas').innerHTML='<div id="mapa61"><svg id="world" viewBox="0 0 840 850" aria-label="Mapa mundial"><g id="terrain"><g id="land50"></g><g id="borders50"></g><g id="states50" class="states40" stroke="#6ea78d" stroke-width="1" fill="#a9d8b5" pointer-events="none"></g><g id="light50"></g><g id="air50"></g><g id="names50"></g><g id="signals50"></g><g id="effects50"></g><g id="arcos61" fill="none" pointer-events="none"></g></g></svg><canvas id="globo61" hidden aria-label="Globo. Arraste para girar"></canvas><div id="sobre61"></div></div><div id="tools50"></div><section id="painel86" aria-label="Informações do mapa" hidden></section>'
+ $('#atlas').innerHTML='<div id="mapa61"><svg id="world" viewBox="0 0 840 850" aria-label="Mapa mundial"><g id="terrain"><g id="land50"></g><g id="borders50"></g><g id="states50" class="states40" stroke="#6ea78d" stroke-width="1" fill="#a9d8b5" pointer-events="none"></g><g id="light50"></g><g id="air50"></g><g id="names50"></g><g id="signals50"></g><g id="effects50"></g><g id="vivo103" pointer-events="none"></g><g id="arcos61" fill="none" pointer-events="none"></g></g></svg><canvas id="globo61" hidden aria-label="Globo. Arraste para girar"></canvas><div id="sobre61"></div></div><div id="tools50"></div><section id="painel86" aria-label="Informações do mapa" hidden></section>'
  caixa61=$('#mapa61')
  const base=$('#land50')
  terras94().forEach(([id,d])=>{

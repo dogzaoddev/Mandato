@@ -67,7 +67,7 @@ function paint50(id,html){
 function cabinet(){
  if(s.fora?.tipo)return paginaFora()
  const tabs=['Todas','Agenda','Mensagens']
- return '<div class="row"><h2>Gabinete</h2>'+btn('Diário ›','go(7)','link')+'</div>'+faixaExige64()+faixaImperio74()+(linhaObjetivo()?'<div class="faixa61">'+linhaObjetivo()+'</div>':btn('Objetivo · Jogo livre','telaObjetivo()','link'))+'<div class="quick50">'+btn('Gabinete presidencial · Abrir escritório','hub49()','gold wide')+btn('WhatsApp presidencial · '+expansion().unread,'hub37(1)','worldLink')+btn('Jornal da República','hub37(0)','link')+btn('◈ Bastidores','go(28)','worldLink')+advisorLink()+btn('Mundo Vivo · '+world().wars.filter(c=>c.stage).length+' crises','go(22)','worldLink')+'</div><div class="tabs">'+tabs.map((v,i)=>btn(v+(i?'':' ('+s.inbox.length+')'),'filter='+i+';render()',filter===i?'active':'')).join('')+'</div>'+
+ return '<div class="row"><h2>Gabinete</h2>'+btn('Diário ›','go(7)','link')+'</div>'+faixaExige64()+faixaImperio74()+(linhaObjetivo()?'<div class="faixa61">'+linhaObjetivo()+'</div>':btn('Objetivo · Jogo livre','telaObjetivo()','link'))+sala103()+'<div class="assessor103">'+advisorLink()+'</div><div class="tabs" id="pautas103">'+tabs.map((v,i)=>btn(v+(i?'':' ('+s.inbox.length+')'),'filter='+i+';render()',filter===i?'active':'')).join('')+'</div>'+
  (s.safety.history.length?btn('Boletim · '+s.safety.history[0].admit+' prisões · '+s.safety.held+' em custódia','go(19)','card'):'')+
  (s.dev.scandal?btn('Denúncia · Controladoria','go(17)','card'):'')+
  (s.dev.invite?btn('Convite · '+neighbors[s.dev.invite.i][1],'go(18)','card'):'')+
@@ -208,7 +208,7 @@ function advance(auto=false){
  }
  save('Novo mês • '+date(s.m),0)
  const balanceText=s.log[0][2]
- offerAddress(()=>show(date(s.m),'<p>'+escapeText(balanceText)+'</p>'+s.log.slice(1).filter(l=>l[0]===date(s.m)).map(l=>'<p>'+escapeText(l[1])+'</p>').join('')+actions(btn('Gabinete','modal.close();go(2)','gold'),btn('Pulso ('+s.unread+')','modal.close();go(8)'),btn('Mapa','modal.close()'))))
+ offerAddress(()=>show(date(s.m),capa103()+'<p>'+escapeText(balanceText)+'</p>'+s.log.slice(1).filter(l=>l[0]===date(s.m)).map(l=>'<p>'+escapeText(l[1])+'</p>').join('')+actions(btn('Gabinete','modal.close();go(2)','gold'),btn('Pulso ('+s.unread+')','modal.close();go(8)'),btn('Mapa','modal.close()'))))
 }
 
 function modSettings(){

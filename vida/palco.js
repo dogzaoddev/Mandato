@@ -27,6 +27,8 @@ function pintarPalco72(){
  const p=palco72,d=$('#palco72')
  if(!p||!d)return
  const c=p.cena(p);if(d.dataset.cena!==c){d.dataset.cena=c;d.querySelector('.cena72').innerHTML=cena72(c,p.cor)}
+ // O outro lado mostra na cara como a conversa vai.
+ const q=p.i!=null&&p.i>=0||p.quem&&!/mesa|mestre|imprensa/i.test(p.quem),h=p.clima<32?'bravo':p.clima>=72?'feliz':'',R=q?p.i>=0?lider89(p.i,h):retrato89(p.quem,h?{h}:{}):'',C=d.querySelector('.cena72');let r=C.querySelector('.rosto103');if(R){if(!r)C.insertAdjacentHTML('beforeend','<span class="rosto103"></span>'),r=C.querySelector('.rosto103');if(r.innerHTML!==R)r.innerHTML=R}
  $('#etapa72').textContent=p.etapas[Math.min(p.turno,p.etapas.length-1)]+' · '+Math.min(p.turno+1,p.etapas.length)+' de '+p.etapas.length
  const k=d.querySelector('.clima72');k.querySelector('span').textContent=p.rotulo+': '+climaNome72(p.clima);k.querySelector('b').style.width=p.clima+'%';k.dataset.n=p.clima>=62?'bom':p.clima>=42?'meio':'mau'
 }

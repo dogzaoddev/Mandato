@@ -69,7 +69,7 @@ dialog .exit38{top:58px;right:20px}
 #alert44{z-index:130}#device52 #alert44,dialog:has(.handset) #alert44{position:absolute;top:50px;left:16px;right:16px;width:auto}
 /* Tela inicial e partidas */
 .tipos61{display:grid;gap:10px;margin:14px 0}.tipos61 button{display:grid;gap:4px;text-align:left;padding:15px 16px;border-radius:16px;background:linear-gradient(130deg,#173b48,#0e2934);border-color:#cbab6055}
-.tipos61 strong{font:700 20px Georgia,serif;color:#ffdc8f}.tipos61 em{font-style:normal;color:#fff;font-weight:600}.tipos61 span{color:#bdcfd2;font-weight:400;font-size:14px;line-height:1.4}
+.tipos61 strong{font:700 20px system-ui,sans-serif;color:#ffdc8f}.tipos61 em{font-style:normal;color:#fff;font-weight:600}.tipos61 span{color:#bdcfd2;font-weight:400;font-size:14px;line-height:1.4}
 .cover select{width:100%;font-size:17px;margin-bottom:4px}.cover form .gold{margin-top:22px}
 .save61{display:grid;grid-template-columns:minmax(0,1fr) 50px;gap:6px;margin:8px 0}.save61 button{border-radius:15px}.save61 button:first-child{display:grid;gap:2px;text-align:left;padding:12px 15px;font-weight:400}.save61 small{color:#ffd98a}.save61 strong{font-size:17px}.save61 span{font-size:13px;color:#bdcfd2}.save61 button+button{font-size:22px;padding:0}.atual61 button:first-child{border-color:#ffd98a}
 #rotulo61,#nomePonto61{width:100%;font-size:16px;margin-bottom:8px}

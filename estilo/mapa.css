@@ -14,7 +14,7 @@
 .balao61:after{content:'';position:absolute;bottom:-9px;left:calc(50% - 8px - var(--d));border:8px solid transparent;border-top-color:#fffdf6;border-bottom:0}
 .balao61 b{display:block;font-size:12px;color:#5b6f77}.mau61{border-color:#d2503f}.povo61{width:170px;margin-left:-85px;border-left:0;background:#0d2f3ddd;color:#fff;border-radius:18px}.povo61:after{border-top-color:#0d2f3ddd}
 .n61{pointer-events:none;translate:-50% calc(-50% + var(--y));white-space:nowrap;font:600 12px system-ui;color:#fff;text-shadow:0 0 3px #0b2c3a,0 0 5px #0b2c3a,0 1px 2px #0b2c3a}
-.br61{font:700 19px Georgia,serif;letter-spacing:4px;color:#fff6d8}.cid61{font-weight:500;font-size:11px}
+.br61{font:700 19px system-ui,sans-serif;letter-spacing:4px;color:#fff6d8}.cid61{font-weight:500;font-size:11px}
 .reagiu61{stroke:#fff!important;stroke-width:4!important}
 .arco61{stroke-width:2.5;stroke-dasharray:7 7;stroke-linecap:round;opacity:.9}
 /* Botões e gaveta */
@@ -36,7 +36,7 @@
 .cover textarea{width:100%;font-size:16px;line-height:1.45}
 .meta61{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:12px 0;font-size:15px}.meta61 progress{grid-column:1/-1;width:100%}.meta61 b{font-size:14px;color:#b9cbd0}.ok61 span,.ok61 b{color:#78e3bb}
 .caps61{padding-left:22px}.caps61 li{margin:8px 0;color:#8fa5ab}.caps61 span{display:block;font-size:14px}.caps61 .atual61c{color:#fff}.caps61 .feito61{color:#78e3bb}
-.lista61,.legado61 ul{padding-left:20px;line-height:1.5}.legado61 small{color:#ffdc8f}.legado61 blockquote{margin:18px 0;padding:0;font:italic 19px/1.4 Georgia,serif;color:#ffdc8f}.pre{white-space:pre-line}
+.lista61,.legado61 ul{padding-left:20px;line-height:1.5}.legado61 small{color:#ffdc8f}.legado61 blockquote{margin:18px 0;padding:0;font:italic 19px/1.4 system-ui,sans-serif;color:#ffdc8f}.pre{white-space:pre-line}
 .mes61{position:absolute;z-index:9;top:50px;left:50%;translate:-50%;padding:7px 15px;border-radius:20px;background:#06202cf2;color:#ffdc8f;font:600 13px system-ui;white-space:nowrap}
 
 @media(max-height:560px){.linha61{display:none}.aberta61 .linha61{display:block}}

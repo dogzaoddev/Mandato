@@ -12,7 +12,7 @@ const tom89=(c,f)=>'#'+[1,3,5].map(k=>Math.max(0,Math.min(255,Math.round(parseIn
 function desenhar89(chave,o={}){
  const r=sorteio89(semente89(chave)),um=l=>l[Math.floor(r()*l.length)],faixa=(a,b)=>a+Math.floor(r()*(b-a+1))
  const F=o.ela,p=o.pele||[0,5],P=PELES89[faixa(...p)],k=o.cabelo||(PELES89.indexOf(P)>3?[0,1]:PELES89.indexOf(P)>1?[0,3]:[0,6])
- const idade=o.idade??r(),grisalho=idade>.72,H=grisalho?um(['#8d8b89','#b9b6b2','#6d6966','#dedad4']):CABELOS89[faixa(...k)]
+ const idade=o.idade??r(),grisalho=idade>.72||!!o.grisalho,H=grisalho?um(['#8d8b89','#b9b6b2','#6d6966','#dedad4']):CABELOS89[faixa(...k)]
  const sombra=tom89(P,.86),linha=tom89(P,.6),fundo=o.fundo||um(['#8fc1b5','#9db4d8','#e3b58f','#d9a0a5','#b5a5d6','#a9c48a','#e2c878','#8fb9cf']),olho=PELES89.indexOf(P)>2?'#33211a':um(['#33211a','#4b3423','#3d5d4a','#3f6486']),HS=tom89(H,.78)
  const largo=.94+r()*.13,olhos=45+r()*1.5,sep=9.6+r()*1.6,terno=um(['#22314a','#2c2f36','#3b2f3f','#1f4a45','#4a3a30','#5a2734']),grava=um(['#a8323c','#2c5fa0','#d1a13b','#2f7a58','#6b4a9b'])
  let atras='',frente='',barba='',extra=''
@@ -40,9 +40,11 @@ function desenhar89(chave,o={}){
  const bs=(F?1.500:2.200)+r()*.6,arco=2+r()*2,SB=grisalho?tom89(H,.8):tom89(H,.9)
  const sobr=x=>'<path d="M'+(x-5.600)+' '+(olhos-7)+'Q'+x+' '+(olhos-7-arco)+' '+(x+5.600)+' '+(olhos-7)+'" fill="none" stroke="'+SB+'" stroke-width="'+bs+'" stroke-linecap="round"/>'
  const boca=F?'<path fill="'+tom89(um(['#c2575a','#b8484f','#cf7a70']),PELES89.indexOf(P)>3?.8:1)+'" d="M42.500 61Q46.500 58.700 50 60Q53.500 58.700 57.500 61Q50 67 42.500 61Z"/>':'<path d="M43 61Q50 '+(63.500+r()*2.500)+' 57 61" fill="none" stroke="'+tom89(P,.5)+'" stroke-width="1.700" stroke-linecap="round"/>'
+ const h=o.h,sob=x=>h?sobrancelha103(h,x,olhos,SB,bs):sobr(x),labio=h?boca103(h,F?'#8d3a3c':tom89(P,.45)):boca
+ if(h)extra=extra103(h,50-sep,50+sep,olhos,sombra)+extra
  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="'+fundo+'"/><circle cx="50" cy="44" r="44" fill="#fff" opacity=".16"/><g transform="translate(50 0) scale('+largo.toFixed(3)+' 1) translate(-50 0)"><g fill="'+HS+'">'+atras+'</g></g>'+
  '<path fill="'+sombra+'" d="M41 58H59V76Q50 84 41 76Z"/>'+roupa+
- '<g transform="translate(50 0) scale('+largo.toFixed(3)+' 1) translate(-50 0)"><g fill="'+sombra+'"><ellipse cx="27.600" cy="48" rx="3.800" ry="5.600"/><ellipse cx="72.400" cy="48" rx="3.800" ry="5.600"/></g><path fill="'+P+'" d="M28 42Q28 18 50 18Q72 18 72 42Q72 '+(F?'61 59 69Q50 74 41 69Q28 61':'62 60 70Q50 74.500 40 70Q28 62')+' 28 42Z"/><g fill="#e2604f" opacity=".13"><circle cx="36" cy="55" r="4.500"/><circle cx="64" cy="55" r="4.500"/></g>'+barba+olhoSvg(50-sep)+olhoSvg(50+sep)+sobr(50-sep)+sobr(50+sep)+'<path d="M50.500 '+(olhos+2)+'Q47 53 47.500 54.500Q50 56.500 53 54.500" fill="none" stroke="'+linha+'" stroke-width="1.300" stroke-linecap="round" opacity=".75"/>'+boca+'<g fill="'+H+'">'+frente+'</g>'+extra+'</g></svg>'
+ '<g transform="translate(50 0) scale('+largo.toFixed(3)+' 1) translate(-50 0)"><g fill="'+sombra+'"><ellipse cx="27.600" cy="48" rx="3.800" ry="5.600"/><ellipse cx="72.400" cy="48" rx="3.800" ry="5.600"/></g><path fill="'+P+'" d="M28 42Q28 18 50 18Q72 18 72 42Q72 '+(F?'61 59 69Q50 74 41 69Q28 61':'62 60 70Q50 74.500 40 70Q28 62')+' 28 42Z"/><g fill="#e2604f" opacity=".13"><circle cx="36" cy="55" r="4.500"/><circle cx="64" cy="55" r="4.500"/></g>'+barba+olhoSvg(50-sep)+olhoSvg(50+sep)+sob(50-sep)+sob(50+sep)+'<path d="M50.500 '+(olhos+2)+'Q47 53 47.500 54.500Q50 56.500 53 54.500" fill="none" stroke="'+linha+'" stroke-width="1.300" stroke-linecap="round" opacity=".75"/>'+labio+'<g fill="'+H+'">'+frente+'</g>'+extra+'</g></svg>'
 }
 const TONS89={AGO:[5,6],NGA:[5,6],KEN:[5,6],ZAF:[3,6],HTI:[5,6],JAM:[4,6],BRB:[4,6],BHS:[4,6],ATG:[4,6],DMA:[4,6],GRD:[4,6],KNA:[4,6],LCA:[4,6],VCT:[4,6],TTO:[3,5],GUY:[3,5],SUR:[3,5],BLZ:[3,5],DOM:[2,5],CUB:[1,5],IND:[3,4],PAK:[2,4],IDN:[2,3],EGY:[2,3],MAR:[2,3],SAU:[2,3],CHN:[1,2],JPN:[0,1],KOR:[0,1],TUR:[1,2],ESP:[0,2],PRT:[0,2],ITA:[0,2],GBR:[0,1],FRA:[0,1],DEU:[0,1],RUS:[0,1],POL:[0,1],ARG:[0,2],URY:[0,2],CHL:[1,2],USA:[0,5],CAN:[0,4],AUS:[0,2],NZL:[0,3]}
 const ESCUROS89=new Set('AGO NGA KEN ZAF IND PAK IDN EGY MAR SAU CHN JPN KOR HTI JAM BRB BHS ATG DMA GRD KNA LCA VCT TTO GUY SUR BLZ'.split(' '))
@@ -52,7 +54,7 @@ function retrato89(nome,o={}){
  return '<img src="'+guarda89.get(k)+'" alt="" draggable="false">'
 }
 for(const l of MUNDO94)TONS89[l[1]]=l[7]
-const lider89=i=>{const c=neighbors[i][0];return retrato89(world().leaders[i]||presidents[i],{pele:TONS89[c]||[1,4],cabelo:ESCUROS89.has(c)||neighbors.length>BASE94&&i>=BASE94&&TONS89[c][1]>1?[0,1]:TONS89[c]?.[1]<2?[1,6]:[0,3],idade:(semente89(c)%100)/100})}
+const lider89=(i,h='')=>{const c=neighbors[i][0];return retrato89(world().leaders[i]||presidents[i],{...(h?{h}:{}),pele:TONS89[c]||[1,4],cabelo:ESCUROS89.has(c)||neighbors.length>BASE94&&i>=BASE94&&TONS89[c][1]>1?[0,1]:TONS89[c]?.[1]<2?[1,6]:[0,3],idade:(semente89(c)%100)/100})}
 // O jogador escolhe o próprio rosto na aba Você do WhatsApp.
 const meuRosto89=()=>vida().rosto||{n:0,ela:/^(Rainha|Imperatriz|Presidenta|Primeira-ministra)$/.test(tituloDe(s))}
-const eu89=(m=meuRosto89())=>{const k='eu'+m.n+m.ela;if(!guarda89.has(k))guarda89.set(k,svgUrl89(desenhar89('jogador '+m.n,{ela:m.ela,fundo:'#e2c878'})));return '<img src="'+guarda89.get(k)+'" alt="" draggable="false">'}
+const eu89=(m=meuRosto89(),h=minhaCara103())=>{const g=s?.m>=36,k='eu'+m.n+m.ela+h+g;if(!guarda89.has(k))guarda89.set(k,svgUrl89(desenhar89('jogador '+m.n,{ela:m.ela,fundo:'#e2c878',...(g?{grisalho:1}:{}),...(h?{h}:{})})));return '<img src="'+guarda89.get(k)+'" alt="" draggable="false">'}
