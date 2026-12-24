@@ -1,5 +1,5 @@
 // Retratos desenhados. O mesmo nome gera sempre o mesmo rosto, em qualquer tela.
-const ELAS89=new Set('liv astrid aino birta elise liis selma grace aline rose diane reine celeste dulce fatou amal aylar ani thida mere leah lagi ruby pema ayan rudo pilar eleni domingas tran lin mutale aisyah meron marie helena maya iris ana rita dora ines celia sofia livia mari clara vera lucia paula nia maria camille avery valeria elena diana rosa celia irene asha nora kay ada alana marie robin alix nina irina ola thandi sora min ece jess aria andrea dani lia bia mara marina raquel eva joana marta iara sara cris beatriz julia laura carla luiza fernanda patricia renata'.split(' '))
+const ELAS89=new Set('carol yasmin gabi tati karol dona vo beatriz raquel isabel ines iris zefa mel lourdes maite helo alice cecilia liv astrid aino birta elise liis selma grace aline rose diane reine celeste dulce fatou amal aylar ani thida mere leah lagi ruby pema ayan rudo pilar eleni domingas tran lin mutale aisyah meron marie helena maya iris ana rita dora ines celia sofia livia mari clara vera lucia paula nia maria camille avery valeria elena diana rosa celia irene asha nora kay ada alana marie robin alix nina irina ola thandi sora min ece jess aria andrea dani lia bia mara marina raquel eva joana marta iara sara cris beatriz julia laura carla luiza fernanda patricia renata'.split(' '))
 const ELES89=new Set('nikola tevita sokha zeca luca femi joshua mustafa ilya nikita elias'.split(' '))
 const PELES89=['#f6d3b8','#eebf9b','#dba37a','#c48a5f','#a66d45','#804f31','#5d3823']
 const CABELOS89=['#1c1613','#2e2019','#4a3020','#70482a','#a87842','#cfa562','#8d3f22']
@@ -24,7 +24,7 @@ function desenhar89(chave,o={}){
  }else{
   const e=o.corte??(idade>.55&&r()<.45?um([5,6]):faixa(0,4))
   frente=['<path d="M28 41Q25 19 45 16Q74 13 72 41Q70 34 68 30Q52 31 41 25Q32 30 28 41Z"/>','<path d="M28 39Q27 18 50 17Q73 18 72 39Q69 29 66 27H34Q31 29 28 39Z"/>','<path d="M27 41Q23 22 36 18Q44 9 56 14Q74 14 73 41Q71 33 67 29Q61 31 57 26Q50 31 44 26Q38 31 33 29Q29 33 27 41Z"/>','<path d="M28 40Q26 14 58 13Q77 16 72 40Q70 31 66 28Q46 27 36 28Q30 31 28 40Z"/>','<path d="M27 42Q24 17 50 15Q76 17 73 42Q70 28 58 25L42 31Q32 32 27 42Z"/>','<path d="M27.600 47Q26 32 31 27Q31 38 29.500 47ZM72.400 47Q74 32 69 27Q69 38 70.500 47Z"/>','<path d="M27.600 46Q25 22 42 18Q34 26 32 33Q29 38 29.500 46ZM72.400 46Q75 22 58 18Q66 26 68 33Q71 38 70.500 46ZM42 18Q50 15 58 18Q50 20 42 18Z"/>'][e]
-  const b=r()
+  const b=o.crianca?1:r()
   if(b<.2)barba='<path fill="'+H+'" d="M28.500 47Q29 63 41 70Q50 74.500 59 70Q71 63 71.500 47Q68 57 61 57Q50 52 39 57Q32 57 28.500 47Z"/>'
   else if(b<.34)barba='<path fill="'+H+'" d="M40 58Q45 53.500 50 55.500Q55 53.500 60 58Q55 58.500 50 57.500Q45 58.500 40 58Z"/>'
   else if(b<.44)barba='<path fill="'+H+'" d="M40 57Q45 53.500 50 55.500Q55 53.500 60 57Q62 68 56 71Q50 73.500 44 71Q38 68 40 57ZM44 59Q50 66 56 59Q50 57 44 59Z"/>'

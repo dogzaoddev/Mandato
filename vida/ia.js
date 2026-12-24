@@ -120,6 +120,7 @@ function telaIA(aviso=''){
  btn(on?'Desligar a IA':'Ligar a IA','IA.ligar('+!on+');telaIA()','wide')+
  '<h3>Mensagens no WhatsApp</h3><p>Quanto os contatos puxam assunto sozinhos. Quem ficou sem resposta não insiste.</p>'+actions(...RITMO67.map(([n],k)=>btn(((IA.cfg.zap??0)===k?'✓ ':'')+n,'IA.cfg.zap='+k+';IA.gravar();telaIA()')))+
  '<h3>Ritmo do mundo</h3><p>Sem nenhuma decisão tua, de quanto em quanto tempo a IA movimenta o mundo.</p>'+actions(...[['Calmo',300],['Normal',150],['Agitado',80]].map(([n,t])=>btn(((IA.cfg.ritmo||150)===t?'✓ ':'')+n,'IA.cfg.ritmo='+t+';IA.gravar();telaIA()')))+
+ '<h3>Surpresas com relógio</h3><p>Acontecimentos que pedem resposta em dois minutos, do país e da tua vida.</p>'+actions(...RITMO96.map(([n],k)=>btn(((IA.cfg.surp??2)===k?'✓ ':'')+n,'IA.cfg.surp='+k+';IA.gravar();if(s?.vida?.surp)s.vida.surp.prox=Date.now()+60000;telaIA()')))+
  '<small>'+IA.usos()+' respostas da IA desde que o jogo foi aberto.</small>')
  const f=$('#gem60')
  if(f)f.onsubmit=async ev=>{

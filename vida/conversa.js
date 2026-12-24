@@ -3,6 +3,7 @@ const digitando60=new Map() // conversa -> número da vez
 let vez60=0
 const ABRIR60={orcamento:['go(6)','Orçamento'],leis:['go(1)','Leis'],relacoes:['go(3)','Relações'],guerra:['hub49(1)','Sala de guerra'],instituicoes:['trust44()','Instituições'],estados:['desk(1)','Estados'],conselho:['panel46()','Conselho']}
 function papel60(i){
+ if(familia95(i))return papelFam95(i)
  if(gov87(i))return papelGov87(i)
  if(ministro62(i))return papelMinistro(i)
  if(i>=0){
@@ -40,6 +41,7 @@ function decisoes60(i){
  if(muted49(i))return btn('Desbloquear','block49('+i+')')
  let h=(i>=0?cartaoExige64(i):gov87(i)?cartaoPed87(i):'')+(p?'<div class="acordo60"><small>'+(p.convite?'Convite':'Proposta na mesa')+'</small><b>'+escapeText(p.titulo)+'</b><span>'+escapeText(resumoAcordo(p))+'</span><div>'+btn(p.convite?'Aceitar convite':'Fechar acordo','fechar60('+i+')')+btn('Recusar','largar60('+i+')')+'</div></div>':'')
  if(i===-5&&vida().vazou?.aberto)h+=btn('💣 Responder ao vazamento','telaVazou92()')
+ if(familia95(i))return h+'<div class="fichas60">'+btn('❤️ Passar um tempo junto','telaClique(2)')+btn('📸 Postar foto juntos',"postar95('selfie',["+i+'])')+'</div>'
  let b=creator53(i)?tools53(-60-i):chatTools49(i)
  if(private48(i))b+=info48(i)+controls48(i)
  else if(group46(i))b+=groupButtons46(i)
@@ -60,7 +62,7 @@ function pintarChat(i){
  const q=expansion().threads[i]||[],escreve=digitando60.has(chave60(i))
  el.innerHTML=(q.map((m,k)=>(m.date!==q[k-1]?.date?'<div class="day38">'+escapeText(m.date)+'</div>':'')+'<div class="bubble38 '+(m.mine?'mine38 ':'')+(q[k-1]?.mine===m.mine&&q[k-1]?.date===m.date?'segue60':'')+(m.apagada?' apagada92':'')+'" onclick="bolha92('+i+','+(m.seq||0)+')">'+(m.voz?'<b class="voz60"><i class="face38">'+retrato89(m.voz,/^gen/i.test(m.voz)?FARDA89:{})+'</i>'+escapeText(m.voz)+'</b>':'')+escapeText(m.t)+'<small>'+(m.time||'')+(m.mine?tique89(i,q,k):'')+'</small></div>').join('')||cartao89(i))+(escreve?'<div id="vivo64">'+vivoHTML64(chave60(i))+'</div>':'')+(escreve&&!aoVivo64.get(chave60(i))?.length?'<div class="bubble38 digita60" aria-label="Digitando"><i></i><i></i><i></i></div>':'')+(business48(i)?proposal44(firmIndex44(i)):'')
  $('.choices38').innerHTML=decisoes60(i)
- $('#estado60').textContent=escreve?'digitando…':muted49(i)?'Contato bloqueado':gov87(i)?(uf84(ufGov87(i)).ally?'Base do governo':'Oposição')+' · apoio '+uf84(ufGov87(i)).pop+'%':creator53(i)?shows53[-60-i]:special49(i)?role49(i)[1]:private48(i)?people48[index48(i)][1]:ministro62(i)?(pessoa62(i)?'Lealdade '+pessoa62(i).loyalty+'%':'Cargo vago'):group46(i)?'Grupo presidencial':i>=0?cn(i)+' · '+opiniao70(i)+' · apoio '+s.countries[i][1]+'%':business48(i)?'Empresa':IA.viva()?'online':'modo reserva'
+ $('#estado60').textContent=escreve?'digitando…':muted49(i)?'Contato bloqueado':familia95(i)?papel89(i):gov87(i)?(uf84(ufGov87(i)).ally?'Base do governo':'Oposição')+' · apoio '+uf84(ufGov87(i)).pop+'%':creator53(i)?shows53[-60-i]:special49(i)?role49(i)[1]:private48(i)?people48[index48(i)][1]:ministro62(i)?(pessoa62(i)?'Lealdade '+pessoa62(i).loyalty+'%':'Cargo vago'):group46(i)?'Grupo presidencial':i>=0?cn(i)+' · '+opiniao70(i)+' · apoio '+s.countries[i][1]+'%':business48(i)?'Empresa':IA.viva()?'online':'modo reserva'
  el.scrollTop=el.scrollHeight
 }
 const chave60=i=>slot+'#'+i
@@ -86,7 +88,7 @@ async function responder60(i,texto){
  if(!atual()){if(digitando60.get(k)===n)digitando60.delete(k);return}
  const visto=aoVivo64.get(k)?.length>0&&!!r;aoVivo64.delete(k)
  if(r)falas=aplicarChat(i,r,texto);else printReserva92(i,texto)
- if(!falas?.length)falas=(reservaGov87(i,texto)||i>=0&&reservaImpor(i)||reservaChat(i,texto)).map(t=>({t}))
+ if(!falas?.length)falas=(reservaGov87(i,texto)||reservaFam95(i,texto)||i>=0&&reservaImpor(i)||reservaChat(i,texto)).map(t=>({t}))
  for(const [j,f] of falas.entries()){
   if((!r||j)&&!visto)await new Promise(ok=>setTimeout(ok,Math.min(2600,450+f.t.length*16)))
   if(!atual()){if(digitando60.get(k)===n)digitando60.delete(k);return}
@@ -98,6 +100,7 @@ async function responder60(i,texto){
  persist()
 }
 function pedidoChat(i){
+ if(familia95(i))return pedidoFam95(i)
  const p=papel60(i),v=vida(),q=expansion().threads[i].slice(-18)
  return `Você interpreta um contato do WhatsApp do presidente em um jogo. Responda como essa pessoa responderia de verdade, à última mensagem, seja ela sobre governo, vida pessoal, piada ou provocação. ${REGRAS}
 VOCÊ É: ${p.quem}. ${p.papel}${i>=0?resultadoImpor(i):''}
@@ -121,6 +124,7 @@ function aplicarChat(i,r,texto){
   s.countries[i][1]=clamp(s.countries[i][1]+entre(r.apoio,-3,3));s.safety.tension[i]=clamp(tension(i)+entre(r.tensao,-3,3))
  }
  if(gov87(i))mexePovo87(ufGov87(i),entre(r.humor,-2,2))
+ if(familia95(i))mudarAf95(i,entre(r.humor,-3,3)*3)
  if(creator53(i))shift53(-60-i,entre(r.humor,-3,3)*2)
  guardarPrint92(i,r.print,r.gravidade)
  if(ministro62(i)&&pessoa62(i))pessoa62(i).loyalty=clamp(pessoa62(i).loyalty+entre(r.humor,-3,3))

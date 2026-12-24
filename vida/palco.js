@@ -14,6 +14,7 @@ const corPais72=i=>['#c0563f','#3f7fae','#b98a2e','#6d5aa8','#3d8a76','#a8486c',
 const climaNome72=n=>n>=80?'Excelente':n>=62?'Bom':n>=42?'Morno':n>=22?'Tenso':'Péssimo'
 // p: {tipo,titulo,etapas,cena(p),cor,clima,rotulo,pedido(p,t),ler(r,p),reserva(p,t),acabar(p),tempo,livre}
 function abrirPalco72(p){
+ if(s.vida?.pessoal?.energia<25){p.clima=clamp(p.clima-12);setTimeout(()=>{if(palco72===p||$('#palco72'))falaPalco72('narra72','Você chegou exausto, e dá para ver.')},300)}
  $('#palco72')?.remove();modal.open&&modal.close();$('#alert44')?.remove()
  palco72=Object.assign(p,{jogo:s,turno:0,falas:[],opcoes:[],vez:0,voz:!!lerJSON('mandato.voz',false)})
  const d=document.createElement('dialog');d.id='palco72'

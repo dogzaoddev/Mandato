@@ -18,7 +18,8 @@ const printReserva92=(i,texto)=>{if(GRAVE92.test(normalize(texto)))guardarPrint9
 function risco92(i){
  if(NUNCA92.includes(i))return 0
  let r=12
- if(creator53(i)){const k=-60-i,p=postura92(k);r=(p==='Crítica'?48:p==='Favorável'?8:24)+(CRIADORES92[k].fofoca?26:0)}
+ if(familia95(i)){const f=parente95(i);r=({ex:44,exn:40,cunhado:34,amigo:20,pretendente:24}[f.rel]||4)+Math.max(0,40-f.af)*.4}
+ else if(creator53(i)){const k=-60-i,p=postura92(k);r=(p==='Crítica'?48:p==='Favorável'?8:24)+(CRIADORES92[k].fofoca?26:0)}
  else if(ministro62(i))r=pessoa62(i)?(75-pessoa62(i).loyalty)*.9:20
  else if(gov87(i)){const u=uf84(ufGov87(i));r=(u.ally?5:28)+(55-u.pop)*.4}
  else if(i>=0)r=tension(i)*.5+(60-s.countries[i][1])*.4-(allied(i)?12:0)

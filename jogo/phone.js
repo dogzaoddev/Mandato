@@ -1,5 +1,5 @@
 // Telefone da partida. As mensagens ficam no save local.
-const phoneContacts=()=>[-1,-5,-2,-3,-4,...contatosMinistros(),-6,-7,-8,-40,-41,-42,...people48.map((_,j)=>contact48(j)),...firms44.map((_,i)=>firmID44(i)),...voices53.map((_,k)=>contact53(k)),...contatosGov87(),...neighbors.map((_,i)=>i)]
+const phoneContacts=()=>[-1,-5,-2,-3,-4,...contatosFam95(),...contatosMinistros(),-6,-7,-8,-40,-41,-42,...people48.map((_,j)=>contact48(j)),...firms44.map((_,i)=>firmID44(i)),...voices53.map((_,k)=>contact53(k)),...contatosGov87(),...neighbors.map((_,i)=>i)]
 let phoneGroup=0,phoneQuery=''
 function phoneState(){
  const e=expansion()

@@ -33,7 +33,7 @@ function retrato(){
  const r=republic(),tensos=neighbors.map((_,i)=>i).sort((a,b)=>tension(b)-tension(a)).slice(0,6)
  const w=world(),war=defense().war
  return {
-  data:date(s.m),presidente:s.name,tratamento:tituloDe(s),tipo_de_mandato:s.mandato||regimes[s.reg],pais:country37(),regime:regimes[s.reg],economia:economies[s.eco],
+  data:date(s.m),presidente:s.name,vida_pessoal:texto95(),tratamento:tituloDe(s),tipo_de_mandato:s.mandato||regimes[s.reg],pais:country37(),regime:regimes[s.reg],economia:economies[s.eco],
   aprovacao:approval(),apoio:Object.fromEntries(groups.map((g,i)=>[g,s.a[i]])),
   ...(potencia()?{tesouro:'ilimitado',posicao_mundial:'uma das maiores potências econômicas do mundo'}:{tesouro_bi:treasury(),saldo_mensal_bi:balance()}),pib_pct:s.gdp,seguranca:s.security,ciencia:s.science,
   orcamento_bi:Object.fromEntries(sectors.map((n,i)=>[n,s.budget[i]])),
@@ -93,9 +93,10 @@ Responda só com JSON neste formato. Omita listas vazias.
 "ministros":[{"nome":"nome exato da lista","acao":"vazou|demissao|conspirou|brigou|apoiou","com":"rival, se brigou","texto":"o que ele fez, 1 frase"}],
 "guardar":[{"texto":"promessa, dívida, humilhação ou segredo que deve voltar no futuro, 1 frase","quem":"","meses":6}],
 "influenciadores":[{"nome":"nome exato da lista","titulo":"título do vídeo","texto":"legenda na voz dele, até 240 caracteres","tom":"apoio|critica|zoeira","mudanca":0,"contra":"outro influenciador que ele provoca, ou vazio","resposta":"o que esse outro responde"}],
+"assunto_do_dia":{"titulo":"o que o Brasil inteiro discute hoje, sério ou bobo, até 80 caracteres","texto":""},
 "manchete":{"titulo":"","texto":""},
 "decisao":{"origem":"Itamaraty|Congresso|Ruas|Exterior|Defesa Civil|Ministério","titulo":"","texto":"situação que exige aprovar ou recusar","pais":"código ou vazio","custo_bi":0,"trabalhadores":0,"empresarios":0,"estudantes":0,"seguranca":0,"congresso":0,"exterior":0,"instituicoes":0}}
-Quantidade: ${rates44[pace44()][5]===1?'1 post':rates44[pace44()][5]-1+' a '+rates44[pace44()][5]+' posts'}, cada um com 1 a 4 comentários em que as pessoas conversam entre si; 0 a 3 comentários soltos; 0 a 3 países, só os que teriam motivo real (apoio e tensao de -6 a 6); apoio interno de -2 a 2; no máximo 1 contato em "mensagens", e em muitas rodadas nenhum; "ministros" com 0 ou 1 item, só quando ambição, segredo ou rivalidade pedirem; "guardar" com 0 a 2, só para o que merece voltar em 3 a 18 meses;  "influenciadores" com 0 ou 1 item, de quem teria mais a dizer sobre o assunto, sem repetir sempre o mesmo ("mudanca" de -8 a 8 na opinião dele sobre o presidente); "decisao" só quando a situação pedir, com efeitos de -6 a 6 para o caso de o presidente aprovar.`
+Quantidade: ${rates44[pace44()][5]===1?'1 post':rates44[pace44()][5]-1+' a '+rates44[pace44()][5]+' posts'}, cada um com 1 a 4 comentários em que as pessoas conversam entre si; 0 a 3 comentários soltos; 0 a 3 países, só os que teriam motivo real (apoio e tensao de -6 a 6); apoio interno de -2 a 2; no máximo 1 contato em "mensagens", e em muitas rodadas nenhum; "ministros" com 0 ou 1 item, só quando ambição, segredo ou rivalidade pedirem; "guardar" com 0 a 2, só para o que merece voltar em 3 a 18 meses;  "mensagens" também pode vir de alguém da família dele (vida_pessoal), usando o nome da pessoa em "contato" e só assunto de família; "influenciadores" com 0 ou 1 item, de quem teria mais a dizer sobre o assunto, sem repetir sempre o mesmo ("mudanca" de -8 a 8 na opinião dele sobre o presidente); "decisao" só quando a situação pedir, com efeitos de -6 a 6 para o caso de o presidente aprovar.`
  }
  async function pensar(){
   if(ocupado||!IA.viva())return
@@ -154,6 +155,7 @@ Quantidade: ${rates44[pace44()][5]===1?'1 post':rates44[pace44()][5]-1+' a '+rat
    if(falas.length)setTimeout(()=>{if(s===jogo)puxarAssunto(id,falas,m.proposta)},2500+n*70000)
   })
   lista(r.ministros,2).forEach(agirMinistro)
+  if(limpo(r.assunto_do_dia?.titulo)&&!falaDeRombo(r.assunto_do_dia.titulo)&&Date.now()-(vida().assunto?.at||0)>180000)novoAssunto96(limpo(r.assunto_do_dia.titulo,90),limpo(r.assunto_do_dia.texto,160))
   falamCriadores92(lista(r.influenciadores,2))
   lista(r.guardar,2).forEach(g=>semear(g.texto,entre(g.meses,2,24)||6,g.quem))
   const o=objetivo()

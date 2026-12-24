@@ -11,7 +11,7 @@ const cor60=i=>['#e8b04b','#5fc9a4','#7eb2f0','#e78a7c','#b99bea','#e59ac3','#8f
 function rosto60(i){
  const [n]=authors[i]
  const [,bio,g]=authors[i],lider=liderDoAutor94(i),pais=/^Delegação • /.test(n)?neighbors.findIndex(p=>'Delegação • '+p[1]===n):-1
- const dentro=i===12?bandeira89(-1):i===courtAuthor?glifo89('lei','#5b4a7a'):lider>=0?lider89(lider)+bandeira89(lider,'canto89'):pais>=0?bandeira89(pais):g==='Imprensa'||g==='Exterior'?glifo89('jornal',cor60(i)):n===nomeJogador()?eu89():voices53.includes(i)?rosto89(contact53(voices53.indexOf(i))):retrato89(n,g==='Povo'?{roupa:'casual'}:{})
+ const dentro=i===12?bandeira89(-1):i===courtAuthor?glifo89('lei','#5b4a7a'):lider>=0?lider89(lider)+bandeira89(lider,'canto89'):pais>=0?bandeira89(pais):g==='Imprensa'||g==='Exterior'?glifo89('jornal',cor60(i)):n===nomeJogador()||i===s.vida?.autorEu?eu89():voices53.includes(i)?rosto89(contact53(voices53.indexOf(i))):retrato89(n,g==='Povo'?{roupa:'casual'}:{})
  return '<span class="avatar">'+dentro+'</span>'
 }
 function nome60(i){
@@ -67,7 +67,7 @@ function pulse(count,refresh=false){
  const base=meus?reposts():oficial?pulseHistory().filter(p=>p.author===12&&!isRepost(p)):s.posts
  // Comentário aparece dentro da publicação de origem. Só vira cartão se a origem já saiu do histórico.
  const lista=base.filter(p=>!retidos60.has(p.uid)&&(meus||oficial||((!p.thread||p.thread===p.uid||isRepost(p)||!byId(p.thread))&&(infl?voices53.includes(p.author):!filter||authors[p.author]?.[2]===aba)))).slice(0,60)
- const topo='<div class="row"><h2>Pulso</h2>'+seloIA()+'</div><button class="escrever60" onclick="publicar60()">'+rosto60(12)+'<span>O que está acontecendo, presidente?</span></button>'+(filter?'':assuntos60())+
+ const topo='<div class="row"><h2>Pulso</h2>'+seloIA()+'</div><button class="escrever60" onclick="publicar60()">'+rosto60(12)+'<span>O que está acontecendo, presidente?</span></button>'+(filter?'':assunto96()+assuntos60())+
  (republic().rumor!=null?btn('Checar e desmentir boato','refute()','gold wide'):'')+
  '<div class="tabs pulseTabs">'+abas.map((n,i)=>btn(n,n==='Governo'?'openGovernment()':'filter='+i+';render()',filter===i?'active':'')).join('')+'</div>'+(vida().vazou?.aberto?btn('<small>💣 VAZAMENTO EM ABERTO</small><strong>Responder sobre o print com '+escapeText(vida().vazou.com)+'</strong>','telaVazou92()','faixaVaz92'):'')+(infl?panel53():'')+
  '<div class="atalhos60">'+btn('Coletiva','pressRoom()','link')+btn('Promessas ('+socialState().promises.filter(p=>!p.result).length+')','showPromises()','link')+btn('Seguindo','following29()','link')+btn('Perfis','directory29()','link')+btn('Estúdio','hub49(5)','link')+btn('Ritmo','preferences44()','link')+'</div>'
@@ -95,7 +95,7 @@ function mostrarPost(p){
  stamp(p);vozNoMapa61(p);Som.tocar('post')
  if(tab===8){
   s.unread=0
-  if(p.author!==EU()&&p.author!==12&&!(p.thread&&byId(p.thread))){retidos60.add(p.uid);botaoNovas()}
+  if(!ehEu95(p.author)&&!(p.thread&&byId(p.thread))){retidos60.add(p.uid);botaoNovas()}
   else{
    const a=$('aside'),y=a.scrollTop
    pulse(1,true);botaoNovas();a.scrollTop=y
@@ -114,7 +114,7 @@ function pintarConversa(raiz){
  const fim=el.scrollHeight-el.scrollTop-el.clientHeight<90
  el.innerHTML=falas60(raiz).map(c=>{
   stamp(c)
-  return '<div class="fala60 '+([12,EU()].includes(c.author)?'eu60':'')+'">'+rosto60(c.author)+'<div><div class="linha60">'+nome60(c.author)+'<small>'+escapeText(quando60(c))+'</small></div><p>'+texto60(c.text)+'</p><div class="mini60"><button data-gosto="'+c.uid+'" class="'+(c.liked?'amei60':'')+'" aria-label="Curtir" onclick="engage('+c.uid+',0)">'+svg60('gosto',c.liked)+'<span>'+conta60(c.likes)+'</span></button>'+(c.author!==12?'<button onclick="citar60('+c.uid+')">Responder</button>':'')+'</div></div></div>'
+  return '<div class="fala60 '+(ehEu95(c.author)?'eu60':'')+'">'+rosto60(c.author)+'<div><div class="linha60">'+nome60(c.author)+'<small>'+escapeText(quando60(c))+'</small></div><p>'+texto60(c.text)+'</p><div class="mini60"><button data-gosto="'+c.uid+'" class="'+(c.liked?'amei60':'')+'" aria-label="Curtir" onclick="engage('+c.uid+',0)">'+svg60('gosto',c.liked)+'<span>'+conta60(c.likes)+'</span></button>'+(c.author!==12?'<button onclick="citar60('+c.uid+')">Responder</button>':'')+'</div></div></div>'
  }).join('')||'<p class="vazio60">Ninguém comentou ainda.</p>'
  if(reagindo60.has(raiz))el.insertAdjacentHTML('beforeend','<p class="vazio60 digita60">Pessoas estão respondendo<i></i><i></i><i></i></p>')
  if(fim)el.scrollTop=el.scrollHeight
@@ -125,7 +125,7 @@ function discussion(uid){
  if(!p)return
  const raiz=isRepost(p)?p.uid:p.thread&&byId(p.thread)?p.thread:p.uid,o=byId(raiz)||p
  respondendo60=null
- show('Publicação','<div class="conversa60"><div id="falasTopo60">'+rosto60(o.author)+'<div><div class="linha60">'+nome60(o.author)+'<small>'+escapeText(quando60(o))+'</small></div><p>'+texto60(o.text)+'</p></div></div><div id="falas60"></div><div id="promessa60" hidden><small id="interpret"></small><label>O que está sendo prometido?</label><select id="pledge"></select></div><form id="resp60"><div id="citando60"></div><textarea id="reply" rows="1" maxlength="360" placeholder="Comentar como Presidência" aria-label="Comentar como Presidência"></textarea><button class="gold" aria-label="Publicar">➤</button></form></div>')
+ show('Publicação','<div class="conversa60"><div id="falasTopo60">'+rosto60(o.author)+'<div><div class="linha60">'+nome60(o.author)+'<small>'+escapeText(quando60(o))+'</small></div><p>'+texto60(o.text)+'</p></div></div><div id="falas60"></div><div id="promessa60" hidden><small id="interpret"></small><label>O que está sendo prometido?</label><select id="pledge"></select></div>'+contas95()+'<form id="resp60"><div id="citando60"></div><textarea id="reply" rows="1" maxlength="360" placeholder="Comentar" aria-label="Comentar"></textarea><button class="gold" aria-label="Publicar">➤</button></form></div>')
  modal.dataset.conversation=raiz
  pintarConversa(raiz);$('#falas60').scrollTop=1e6
  const campo=$('#reply')
@@ -161,22 +161,22 @@ function comentar60(raiz){
   s.log.unshift([date(s.m),'Resposta a '+n,kind+' · '+groups[i]+' '+signed(d)+' p.p.'])
  }
  publicMemory(texto)
- const item=stamp({author:EU(),topic:'Em resposta a '+authors[(alvo||byId(raiz)).author][0],text:(respondendo60?arroba60(authors[alvo.author][0])+' ':'')+texto+(chave==='none'?'':' • Meta até '+date(s.m+2)+': '+rotulo),when:date(s.m),thread:raiz})
+ const item=stamp({author:quemPublica95(),topic:'Em resposta a '+authors[(alvo||byId(raiz)).author][0],text:(respondendo60?arroba60(authors[alvo.author][0])+' ':'')+texto+(chave==='none'?'':' • Meta até '+date(s.m+2)+': '+rotulo),when:date(s.m),thread:raiz})
  deliver(item);campo.value='';campo.style.height='auto';$('#promessa60').hidden=true;$('#citando60').innerHTML='';respondendo60=null
  persist();mostrarPost(item);$('#falas60').scrollTop=1e6
- Diretor.notar('O presidente comentou em público, em resposta a “'+(alvo||byId(raiz)).text.slice(0,140)+'”: “'+texto+'”')
+ Diretor.notar('O presidente comentou em público'+(conta95?', pelo perfil pessoal':'')+', em resposta a “'+(alvo||byId(raiz)).text.slice(0,140)+'”: “'+texto+'”')
  pessoasReagem(raiz,texto)
 }
 function publicar60(){
- show('Nova publicação','<form id="nova60"><textarea id="post60" rows="5" maxlength="400" placeholder="Fale com o país. O mundo inteiro lê." aria-label="Texto da publicação"></textarea><p>Sai no perfil oficial. Povo, imprensa e outros governos reagem ao que você escrever.</p><button class="gold wide">Publicar</button></form>'+btn('Pronunciamento em rede nacional','speech()','link wide'))
+ show('Nova publicação',contas95()+'<form id="nova60"><textarea id="post60" rows="5" maxlength="1000" placeholder="Fale com o país. O mundo inteiro lê." aria-label="Texto da publicação"></textarea><p>Escolha a conta acima. Na oficial fala o governo. Na pessoal fala você, e o povo reage à pessoa.</p><button class="gold wide">Publicar</button></form>'+btn('Pronunciamento em rede nacional','speech()','link wide'))
  $('#nova60').onsubmit=e=>{
   e.preventDefault()
   const t=$('#post60').value.trim()
   if(!t)return $('#post60').focus()
-  const p=stamp({author:EU(),topic:nomeJogador(),text:t,when:date(s.m)})
+  const p=stamp({author:quemPublica95(),topic:vida().opinou||(conta95?'Perfil pessoal':nomeJogador()),text:t,when:date(s.m)})
   deliver(p);publicMemory(t);persist();modal.close();if(tab!==8)go(8);else pulse(1,true)
   $('aside').scrollTop=0
-  Diretor.notar('O presidente publicou no Pulso: “'+t+'”',true)
+  delete vida().opinou;Diretor.notar('O presidente publicou no Pulso'+(conta95?', pelo perfil pessoal':'')+': “'+t+'”',true)
   pessoasReagem(p.uid,t)
  }
 }
@@ -191,7 +191,7 @@ async function pessoasReagem(raiz,texto){
   const r=await IA.json(`Você escreve os comentários de uma rede social dentro de um jogo sobre a presidência. ${REGRAS}
 PUBLICAÇÃO ORIGINAL de ${authors[o.author][0]}: ${JSON.stringify(o.text)}
 CONVERSA ATÉ AQUI: ${JSON.stringify(falas60(raiz).slice(-10).map(c=>[authors[c.author][0],c.text]))}
-${quemSou()} ACABOU DE ESCREVER: ${JSON.stringify(texto)}
+${quemFala95()} ACABOU DE ESCREVER: ${JSON.stringify(texto)}
 CONTEXTO: ${JSON.stringify({aprovacao:approval(),...(potencia()?{}:{tesouro_bi:treasury()}),data:date(s.m),fatos:semRombo(vida().fatos.slice(0,12)).slice(0,8)})}
 Se ele respondeu a alguém, essa pessoa responde primeiro, ao ponto exato do que ele disse. Depois entram outras, concordando, duvidando, zoando ou discutindo entre si.
 Responda só com JSON: {"comentarios":[{"nome":"","bio":"ocupação · cidade","grupo":"Povo|Política|Imprensa|Exterior","texto":"até 200 caracteres"}],"trabalhadores":0,"empresarios":0,"estudantes":0} com 4 a 6 comentários e efeitos de -1 a 1.`,30000)
