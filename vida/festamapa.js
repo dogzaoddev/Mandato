@@ -18,9 +18,9 @@ function noMapa101(){
  const E=s?.vida?.ev;if(!E||s.fora)return []
  const l=[]
  for(const e of E.l){
-  const t=TIPOS100[e.tipo],meu=e.br||e.sede==='br'
+  const t=TIPOS100[e.tipo],meu=e.sede==='br'
   if(e.fase==='agora'){const c=e.sede==='br'?e.cid:[''];c.forEach((n,k)=>l.push([...ponto101(e,n),k?'bola':qualArte101(e),k?'':'🔴 '+t.curto,e,k?.55:1]))}
-  else if(e.fase==='prep'&&meu)e.cid.forEach((n,k)=>l.push([...ponto101(e,n),'obra',k?'':t.e+' '+(e.obras.length?pronto100(e)+'%':'em breve'),e,k?.5:.72,pronto100(e)]))
+  else if(e.fase==='prep'&&meu)e.cid.forEach((n,k)=>l.push([...ponto101(e,n),'obra',k?'':t.e+' '+(e.obras?.length?pronto100(e)+'%':'em breve'),e,k?.5:.72,pronto100(e)]))
   else if(e.fase==='disputa'&&e.br)l.push([...seats[provinces.indexOf('DF')],'urna',e.chamada?'Votação aberta':t.curto+' · '+conta100(e).br+' votos',e,.8])
   else if(e.fase==='prep'&&e.data-s.m<4)l.push([...ponto101(e),'obra',t.e+' '+faltam100(e.data),e,.55])
  }

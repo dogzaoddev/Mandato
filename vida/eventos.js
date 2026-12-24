@@ -57,7 +57,7 @@ const min100=t=>t[0].toLowerCase()+t.slice(1)
 // ---- Tela ----
 let aba100=0,foco100=null
 const ABAS100=['📅 Agenda','➕ Trazer','🌍 No mundo','🏆 História']
-const meu100=e=>casa100(e)||e.br
+const meu100=e=>casa100(e)||e.br&&e.fase==='disputa'
 function telaEventos100(aba=aba100,foco=null){
  aba100=aba;foco100=foco;ev100().novo=0
  phoneFrame('<div class="topo68 topo100">'+btn('‹',foco!=null?'telaEventos100('+aba+')':'phoneHome()')+'<div><strong>Grandes Eventos</strong><small>Do lance à festa</small></div></div><div class="abas100">'+ABAS100.map((n,k)=>'<button aria-pressed="'+(k===aba)+'" onclick="telaEventos100('+k+')">'+n+'</button>').join('')+'</div><div id="ev100"></div>','eventos100')
@@ -79,7 +79,7 @@ const esporte100=()=>'<div class="bloco100"><b>Esporte brasileiro</b><p>Investir
 function investir100(){if(!canPay(2))return toast('Falta dinheiro no Tesouro.');transfer(-2);ev100().esporte++;mexer92({estudantes:1});persist();pintar100();toast('Mais força para a seleção e os atletas')}
 function catalogo100(){
  return Object.entries(TIPOS100).reverse().map(([k,t])=>{
-  const g=GIGA100.includes(k),d=g&&ev100().l.find(e=>e.tipo===k&&e.fase==='disputa'),meu=ev100().l.find(e=>e.tipo===k&&(e.br||casa100(e))&&e.fase!=='fim')
+  const g=GIGA100.includes(k),d=g&&ev100().l.find(e=>e.tipo===k&&e.fase==='disputa'),meu=ev100().l.find(e=>e.tipo===k&&meu100(e)&&e.fase!=='fim')
   const frase={show:'Você escolhe o artista e a praia. Acontece no mês seguinte.',festival:'Negocie com a produtora. Três meses até abrir os portões.',f1:'Convença o dono da categoria. Contrato de três temporadas.',copa:'Vence quem conquistar mais votos entre 21 países.',copaf:'Votação entre países. A seleção feminina joga em casa.',olimp:'Uma cidade, o planeta inteiro. Paralimpíadas logo depois.'}[k]
   return '<article class="cat100"><i>'+t.e+'</i><div><strong>'+t.n+'</strong><p>'+frase+'</p><small>'+(g?'Obras: cerca de '+t.c+' bi ao longo de '+t.prep+' meses':'A partir de '+t.c+' bi')+'</small>'+(meu?btn('Ver o meu','telaEventos100(0,'+meu.id+')'):g?d?btn('Lançar candidatura · 1 bi','lancar100('+d.id+')'):'<small>A próxima disputa ainda não abriu.</small>':btn(k==='show'?'Escolher artista':'Marcar reunião','montar100(\''+k+'\')'))+'</div></article>'
  }).join('')
