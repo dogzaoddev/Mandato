@@ -2,7 +2,7 @@
 const REL95={mae:['Mãe','Mãe'],pai:['Pai','Pai'],irma:['Irmã','Irmão'],conjuge:['Esposa','Marido'],namoro:['Namorada','Namorado'],pretendente:['Conhecendo','Conhecendo'],filho:['Filha','Filho'],neto:['Neta','Neto'],ex:['Ex-esposa','Ex-marido'],exn:['Ex-namorada','Ex-namorado'],cunhado:['Cunhada','Cunhado'],amigo:['Amiga de infância','Amigo de infância']}
 // Nos nomes em par, o primeiro vale se o presidente é homem e o segundo se é mulher.
 const PERFIS95=[
- {id:'solteirao',nome:'O solteirão',idade:35,e:'🕺',sit:'solteiro',rosto:2,frase:'35 anos, solteiro, vive de show, praia e academia. O país torce, julga e quer saber com quem ele sai.',estilo:'jovem, brincalhão, vaidoso, fala gíria e posta demais',gosta:['show','praia','boteco','academia'],a:[1,0,4,0,-1,1,-2],pet:['Farofa','🐕','cachorro caramelo'],
+ {id:'solteirao',nome:'O solteirão',idade:35,e:'🕺',sit:'solteiro',rosto:2,frase:'35 anos, solteiro, vive de show, praia e academia. O país torce, julga e quer saber com quem ele sai.',estilo:'jovem, brincalhão, vaidoso, fala gíria e posta demais',gosta:['show','praia','boteco','academia'],a:[1,0,4,0,-1,1,-2],pet:null,
   fam:[['mae','Lourdes',61,70,'preocupada, manda áudio longo e cobra um neto'],['irma','Bia',31,72,'debochada, sincera, melhor amiga dele'],['amigo','Juninho',36,68,'amigo de infância, folgado, vive pedindo favor'],['exn',['Nathália Prado','Rodrigo Prado'],33,34,'ex mal resolvida, elegante, sabe demais']]},
  {id:'paizao',nome:'O paizão',idade:46,e:'👨‍👩‍👧',sit:'casado',rosto:7,frase:'Casado, dois filhos, churrasco no domingo. O povo se vê nele, e a família cobra a presença que o cargo rouba.',estilo:'caloroso, piadista de tiozão, emotivo, coloca a família em primeiro lugar',gosta:['churrasco','futebol','parque','igreja'],a:[4,0,0,0,0,0,0],pet:['Thor','🐕','vira-lata grandão'],
   fam:[['conjuge',['Camila','Marcelo'],43,70,'parceira, firme, odeia quando a política invade a casa'],['filho','Pedro',15,58,'adolescente, responde seco, tem vergonha do pai famoso'],['filho','Laura',9,82,'falante, carinhosa, pergunta coisas difíceis'],['pai','Antônio',74,66,'aposentado, teimoso, comenta tudo que vê na TV'],['cunhado','Wagner',45,48,'empresário enrolado, usa o nome dele para abrir portas']]},
@@ -45,7 +45,7 @@ function criarPessoal95(k,o={}){
  const ela=v.rosto?v.rosto.ela:/^(Rainha|Imperatriz|Presidenta|Primeira-ministra)$/.test(tituloDe(s)),fam=(o.fam||base.fam).map(([rel,n,id,af,j])=>({rel,n:Array.isArray(n)?n[+ela]:n,id,af,j}))
  // Quem já tem conversa não pode trocar de número: a família nova entra depois da antiga.
  const velha=(v.pessoal?.fam||[]).map(f=>({...f,fora:1}))
- v.pessoal={perfil:base.id,nomePerfil:base.nome,idade:o.idade||base.idade,sit:o.sit||base.sit,estilo:base.estilo,gosta:base.gosta,pet:o.pet===undefined?{n:base.pet[0],e:base.pet[1],d:base.pet[2]}:o.pet,energia:72,saude:80,fam:[...velha,...fam].slice(-19),folgas:0,mesFolga:s.m,ini:s.m}
+ v.pessoal={perfil:base.id,nomePerfil:base.nome,idade:o.idade||base.idade,sit:o.sit||base.sit,estilo:base.estilo,gosta:base.gosta,pet:o.pet===undefined?base.pet&&{n:base.pet[0],e:base.pet[1],d:base.pet[2]}:o.pet,energia:72,saude:80,fam:[...velha,...fam].slice(-19),folgas:0,mesFolga:s.m,ini:s.m}
  return v.pessoal
 }
 const idFam95=k=>-70-k
@@ -63,10 +63,10 @@ function pele95(){
  return pele95.v<0?{}:{pele:[pele95.v,Math.min(6,pele95.v+1)]}
 }
 const par95=()=>vivos95().find(([f])=>['conjuge','namoro','pretendente'].includes(f.rel))
-const texto95=()=>{const p=pessoal95();return {perfil:p.nomePerfil,idade:p.idade,situacao:p.sit,estilo:p.estilo,energia:p.energia,saude:p.saude,familia:vivos95().map(([f])=>f.n+' ('+rotulo95(f).toLowerCase()+', '+f.id+' anos, relação '+f.af+'/100)'),bicho:p.pet?p.pet.n+', '+p.pet.d:null,ultimas_fotos:clique95().posts.filter(x=>x.q.eu).slice(0,3).map(x=>PROGS95[x.cena]?.[0]+': '+x.leg.slice(0,120))}}
+const texto95=()=>{const p=pessoal95();return {perfil:p.nomePerfil,idade:p.idade,situacao:p.sit,estilo:p.estilo,energia:p.energia,saude:p.saude,familia:semEx95().map(([f])=>f.n+' ('+rotulo95(f).toLowerCase()+', '+f.id+' anos, relação '+f.af+'/100)'),ultimas_fotos:clique95().posts.filter(x=>x.q.eu).slice(0,3).map(x=>PROGS95[x.cena]?.[0]+': '+x.leg.slice(0,120))}}
 function papelFam95(i){
  const f=parente95(i),p=pessoal95(),menor=f.id<18
- return {quem:nomeFam95(i),papel:rotulo95(f)+' do presidente, '+f.id+' anos. Jeito: '+f.j+'. Trata ele pelo nome, "'+s.name.split(' ')[0]+'", ou por apelido de família, nunca como presidente. Fala da vida: casa, saudade, saúde, comida, fofoca, planos. Política só entra se mexer com a família.'+(menor?' É menor de idade: escreve como criança ou adolescente dessa idade, e a conversa é sempre de família.':['pretendente','namoro','conjuge'].includes(f.rel)?' Carinho e ciúme na medida, sem nada sexual.':'')+(f.fora?' Hoje estão afastados.':''),dados:{carinho_por_ele:f.af,energia_dele:p.energia,situacao:p.sit,familia:texto95().familia,bicho:p.pet?.n,ultima_folga:p.ultima||'nenhuma'}}
+ return {quem:nomeFam95(i),papel:rotulo95(f)+' do presidente, '+f.id+' anos. Jeito: '+f.j+'. Trata ele pelo nome, "'+s.name.split(' ')[0]+'", ou por apelido de família, nunca como presidente. Fala da vida: casa, saudade, saúde, comida, fofoca, planos. Política só entra se mexer com a família.'+(menor?' É menor de idade: escreve como criança ou adolescente dessa idade, e a conversa é sempre de família.':['pretendente','namoro','conjuge'].includes(f.rel)?' Carinho e ciúme na medida, sem nada sexual.':'')+(f.fora?' Hoje estão afastados.':''),dados:{carinho_por_ele:f.af,energia_dele:p.energia,situacao:p.sit,familia:texto95().familia,ultima_folga:p.ultima||'nenhuma'}}
 }
 function reservaFam95(i,texto){
  if(!familia95(i))return null
@@ -187,7 +187,7 @@ function mesPessoal95(){
  if(p.energia<20&&(p.aviso??-9)<s.m-2){p.aviso=s.m;puxarAssunto(-5,['Você tá se arrastando.','Hoje te vi ler o mesmo papel três vezes.','Tira uma folga. É ordem, não conselho.'],null,'urgente')}
 }
 // ---- Escolha no começo ----
-const camposPessoal95=()=>'<fieldset class="modos62 perfis95"><legend>Quem é você fora do gabinete?</legend><div class="sexo95"><label><input type="radio" name="sexo95" value="0" checked><span>Homem</span></label><label><input type="radio" name="sexo95" value="1"><span>Mulher</span></label></div>'+PERFIS95.map((p,k)=>'<label><input type="radio" name="perfil95" value="'+k+'" '+(k?'':'checked')+' onchange="montar95(false)"><span><strong>'+p.e+' '+p.nome+' · '+p.idade+' anos</strong><small>'+p.frase+'</small></span></label>').join('')+'<label><input type="radio" name="perfil95" value="m" onchange="montar95(true)"><span><strong>✏️ Montar do meu jeito</strong><small>Você escolhe idade, situação, filhos e bicho.</small></span></label><div id="montar95" hidden><label for="idade95">Idade</label><input id="idade95" type="number" min="25" max="90" value="40"><label for="sit95">Situação</label><select id="sit95"><option value="solteiro">Solteiro(a)</option><option value="casado">Casado(a)</option><option value="divorciado">Divorciado(a)</option><option value="viuvo">Viúvo(a)</option></select><label for="amor95">Nome de quem você casou (se casou)</label><input id="amor95" maxlength="24" placeholder="Ex.: Camila"><label for="filhos95">Nomes dos filhos, separados por vírgula</label><input id="filhos95" maxlength="90" placeholder="Ex.: Pedro, Laura"><label for="estilo95">Teu estilo</label><select id="estilo95">'+PERFIS95.map((p,k)=>'<option value="'+k+'">'+p.estilo.split(', ').slice(0,3).join(', ')+'</option>').join('')+'</select><label for="bicho95">Bicho de estimação</label><select id="bicho95"><option value="🐕">Cachorro</option><option value="🐈">Gato</option><option value="🐎">Cavalo</option><option value="🦜">Papagaio</option><option value="">Nenhum</option></select></div></fieldset>'
+const camposPessoal95=()=>'<fieldset class="modos62 perfis95"><legend>Quem é você fora do gabinete?</legend><div class="sexo95"><label><input type="radio" name="sexo95" value="0" checked><span>Homem</span></label><label><input type="radio" name="sexo95" value="1"><span>Mulher</span></label></div>'+PERFIS95.map((p,k)=>'<label><input type="radio" name="perfil95" value="'+k+'" '+(k?'':'checked')+' onchange="montar95(false)"><span><strong>'+p.e+' '+p.nome+' · '+p.idade+' anos</strong><small>'+p.frase+'</small></span></label>').join('')+'<label><input type="radio" name="perfil95" value="m" onchange="montar95(true)"><span><strong>✏️ Montar do meu jeito</strong><small>Você escolhe idade, situação, filhos e bicho.</small></span></label><div id="montar95" hidden><label for="idade95">Idade</label><input id="idade95" type="number" min="25" max="90" value="40"><label for="sit95">Situação</label><select id="sit95"><option value="solteiro">Solteiro(a)</option><option value="casado">Casado(a)</option><option value="divorciado">Divorciado(a)</option><option value="viuvo">Viúvo(a)</option></select><label for="amor95">Nome de quem você casou (se casou)</label><input id="amor95" maxlength="24" placeholder="Ex.: Camila"><label for="filhos95">Nomes dos filhos, separados por vírgula</label><input id="filhos95" maxlength="90" placeholder="Ex.: Pedro, Laura"><label for="estilo95">Teu estilo</label><select id="estilo95">'+PERFIS95.map((p,k)=>'<option value="'+k+'">'+p.estilo.split(', ').slice(0,3).join(', ')+'</option>').join('')+'</select><label for="bicho95">Bicho de estimação</label><select id="bicho95"><option value="">Nenhum</option><option value="🐕">Cachorro</option><option value="🐈">Gato</option><option value="🐎">Cavalo</option><option value="🦜">Papagaio</option></select></div></fieldset>'
 function montar95(on){$('#montar95').hidden=!on}
 function lerPessoal95(){
  const v=document.querySelector('[name=perfil95]:checked')?.value||'0',ela=document.querySelector('[name=sexo95]:checked')?.value==='1'
@@ -198,10 +198,39 @@ function lerPessoal95(){
  limpo($('#filhos95').value,90).split(',').map(n=>limpo(n,18)).filter(Boolean).slice(0,6).forEach((n,j)=>{const ida=Math.max(1,Math.min(id-20,Math.round((id-22)*.6)-j*3));fam.push(['filho',n,ida,68-j*4,ida<12?'criança falante e curiosa':ida<18?'adolescente, responde curto, sente falta dele':'já é adulto e tem opinião sobre tudo'])})
  if(id<72)fam.push(['mae','Lourdes',Math.min(92,id+24),72,'preocupada, manda áudio longo, reza por ele'])
  fam.push(['amigo','Juninho',id,64,'amigo de infância, folgado e leal'])
- return [k,{ela,idade:id,sit,fam,pet:b?{n:{'🐕':'Farofa','🐈':'Ministro','🐎':'Trovão','🦜':'Louro'}[b],e:b,d:{'🐕':'cachorro caramelo','🐈':'gato','🐎':'cavalo','🦜':'papagaio'}[b]}:null}]
+ return [k,{ela,idade:id,sit,fam,pet:b?{n:{'🐕':'Bolota','🐈':'Ministro','🐎':'Trovão','🦜':'Louro'}[b],e:b,d:{'🐕':'cachorro caramelo','🐈':'gato','🐎':'cavalo','🦜':'papagaio'}[b]}:null}]
 }
 function aplicarPerfil95([k,o]){const p=criarPessoal95(k,o);PERFIS95[k].a.forEach((n,i)=>{s.a[i]=clamp(s.a[i]+n)});return p}
 function trocarPerfil95(k){
  if(k==null)return show('Trocar de perfil','<p>A vida pessoal recomeça com outra família. O governo continua igual.</p>'+PERFIS95.map((p,j)=>'<button class="card cand95" onclick="trocarPerfil95('+j+')"><span class="emo95">'+p.e+'</span><span><strong>'+p.nome+' · '+p.idade+' anos</strong><small>'+p.frase+'</small></span></button>').join('')+btn('Voltar','telaClique(2)','link wide'))
  criarPessoal95(k,{ela:souEla95(),rosto:meuRosto89().n});persist();telaClique(2);toast('Perfil: '+PERFIS95[k].nome)
+}
+// O Farofa se mudou. Some da partida e de tudo o que as pessoas lembravam dele.
+function semFarofa95(){
+ const v=s?.vida;if(!v||v.semFarofa)return;v.semFarofa=1
+ const tem=x=>/farofa/i.test(typeof x==='string'?x:JSON.stringify(x??'')),limpa=l=>{if(Array.isArray(l)&&l.some(tem))l.splice(0,l.length,...l.filter(x=>!tem(x)))}
+ if(v.pessoal?.pet?.n==='Farofa')v.pessoal.pet=null
+ for(const m of [v.memoria,expansion().threads])for(const l of Object.values(m||{}))limpa(l)
+ for(const m of [v.fichas,v.relacao,v.semSinal,v.propostas])for(const k of Object.keys(m||{}))if(tem(m[k]))delete m[k]
+ for(const p of [...(v.clique?.posts||[]),...(v.forum?.posts||[])])limpa(p.com)
+ for(const d of v.clique?.dm||[])limpa(d.m)
+ for(const l of [v.fatos,v.arquivo,v.sementes,v.acertos,v.fila,v.cupula,v.baloes,v.clique?.posts,v.clique?.fila,v.forum?.posts,v.surp?.usadas,republic().news,s.log])limpa(l)
+ if(tem(v.rumo))v.rumo='';if(tem(v.assunto))delete v.assunto;if(tem(v.surp?.aberta))delete v.surp.aberta
+ const fora=new Set((s.posts||[]).filter(p=>tem(p.text)).map(p=>p.id));if(fora.size)s.posts=s.posts.filter(p=>!fora.has(p.id)&&!fora.has(p.thread)&&!fora.has(p.repostId))
+}
+// Quem já foi embora aparece de vez em quando, não toda hora: uma janela curta a cada cinco meses.
+const ehEx95=f=>['ex','exn'].includes(f?.rel)
+function exLivre95(){
+ const v=vida(),x=v.exVez??={m:s.m+5,ate:0}
+ if(x.ate>Date.now())return true
+ if(x.ate){x.ate=0;x.m=s.m+5;return false}
+ if(s.m<x.m)return false
+ x.ate=Date.now()+120000;return true
+}
+const gastaEx95=()=>{vida().exVez={m:s.m+5,ate:0}}
+const semEx95=()=>vivos95().some(([f])=>ehEx95(f))&&!exLivre95()?vivos95().filter(([f])=>!ehEx95(f)):vivos95()
+// Texto que fala da ex fica fora do que a IA lê enquanto não é a vez dela.
+function calada95(x){
+ const l=s?.vida?.pessoal?.fam?.filter(ehEx95);if(!l?.length)return false
+ const t=typeof x==='string'?x:JSON.stringify(x??'');return (l.some(f=>t.includes(f.n.split(' ')[0]))||/\bex[- ](namorad|espos|marid|mulher)/i.test(t))&&!exLivre95()
 }

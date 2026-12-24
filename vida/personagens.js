@@ -68,7 +68,7 @@ ${grupo||semFicha99(i)?'':textoFicha99(i)}
 COM QUEM VOCÊ FALA: ${s.name}, ${tituloDe(s).toLowerCase()} de ${country37()}, ${pr.idade} anos, ${pr.sit}. Jeito dele: ${pr.estilo}.${pr.energia<30?' Anda exausto.':''}
 RELAÇÃO DE VOCÊS: ${v.relacao?.[i]||(i===-5?'amigos há anos, de antes da política':fam&&!['pretendente','cunhado'].includes(parente95(i).rel)?'uma vida inteira juntos':'ainda estão se conhecendo')}. Agora: ${af}.
 VOCÊ LEMBRA: ${JSON.stringify(lembra99(i,dele))}
-${fam?'NA FAMÍLIA: '+JSON.stringify(texto95().familia)+(pr.pet?' Bicho: '+pr.pet.n:''):'NO NOTICIÁRIO, PARA VOCÊ SABER E NÃO PARA CITAR À TOA: '+JSON.stringify({data:date(s.m),aprovacao_dele:approval(),em_guerra:defense().war?cn(defense().war.i):undefined,ultimos_fatos:semRombo(v.fatos.slice(0,5))})}
+${fam?'NA FAMÍLIA: '+JSON.stringify(texto95().familia):'NO NOTICIÁRIO, PARA VOCÊ SABER E NÃO PARA CITAR À TOA: '+JSON.stringify({data:date(s.m),aprovacao_dele:approval(),em_guerra:defense().war?cn(defense().war.i):undefined,ultimos_fatos:semRombo(v.fatos.slice(0,5))})}
 ${p.dados&&!fam?'O QUE VOCÊ SABE PELO TEU TRABALHO: '+JSON.stringify(p.dados):''}
 ${pol?'ELE FALOU DE GOVERNO, ENTÃO CONSULTE: '+JSON.stringify(retrato())+'\nCOISAS ANTIGAS LIGADAS AO ASSUNTO: '+JSON.stringify(lembrar62(dele+' '+who37(i),5)):''}
 
@@ -133,4 +133,4 @@ setInterval(()=>{
  if(!$('#palco72'))escreverFichas99()
 },5000)
 // Quem conversou por último aparece para a diretora do mundo, com desejo e voz.
-const elenco99=()=>Object.entries(expansion().threads).filter(([i,q])=>q?.length&&!semFicha99(+i)&&!muted49(+i)).sort((a,b)=>(b[1].at(-1).seq||0)-(a[1].at(-1).seq||0)).slice(0,6).map(([i])=>{const f=ficha99(+i);return {nome:nome99(+i),quer:f.quer,voz:f.escrita,relacao:vida().relacao?.[i]}})
+const elenco99=()=>Object.entries(expansion().threads).filter(([i,q])=>q?.length&&!semFicha99(+i)&&!muted49(+i)&&!(familia95(+i)&&ehEx95(parente95(+i))&&!exLivre95())).sort((a,b)=>(b[1].at(-1).seq||0)-(a[1].at(-1).seq||0)).slice(0,6).map(([i])=>{const f=ficha99(+i);return {nome:nome99(+i),quer:f.quer,voz:f.escrita,relacao:vida().relacao?.[i]}})

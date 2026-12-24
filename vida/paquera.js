@@ -141,7 +141,7 @@ function pedidoFam95(i){
  return `Você interpreta uma pessoa da vida pessoal de um personagem de jogo, em uma conversa de WhatsApp. Responda à última mensagem dele. ${REGRAS}
 VOCÊ É: ${p.quem}. ${p.papel}
 ${amor?'FASE: '+fase+'\n'+FLERTE97:'COMO VOCÊ FALA: como família ou amizade antiga no celular, com intimidade, implicância, preocupação, história do passado e da casa. Nunca como assessor nem como político. Conte algo do teu dia, reaja ao que ele disse e não faça pergunta toda hora.'}
-QUEM ELE É: ${JSON.stringify({nome:s.name,idade:pr.idade,situacao:pr.sit,estilo:pr.estilo,gosta_de:pr.gosta.map(k=>PROGS95[k]?.[0]),bicho:pr.pet?.n,cansado:pr.energia<35,ultima_folga:pr.ultima||''})}
+QUEM ELE É: ${JSON.stringify({nome:s.name,idade:pr.idade,situacao:pr.sit,estilo:pr.estilo,gosta_de:pr.gosta.map(k=>PROGS95[k]?.[0]),cansado:pr.energia<35,ultima_folga:pr.ultima||''})}
 CARINHO POR ELE: ${f.af}/100. HUMOR AGORA (-10 a 10): ${v.humor[i]||0}
 O QUE VOCÊ LEMBRA DELE: ${JSON.stringify(semRombo(v.memoria[i]))}
 CONVERSA: ${JSON.stringify(q.map(m=>[m.mine?'ele':'você',m.t]))}

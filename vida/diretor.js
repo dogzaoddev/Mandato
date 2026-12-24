@@ -7,7 +7,7 @@ function prepararVida(){
  authors.length=BASE_AUTORES
  for(const [n,b,g] of v.gente)authors.push([n,b,g])
  for(const [i,a] of Object.entries(v.lideres||{}))if(authors[a])authors[a][0]=world().leaders[i]||presidents[i]
- elenco92()
+ elenco92();semFarofa95()
  Diretor.parar()
 }
 const GRUPOS=['Povo','Política','Imprensa','Exterior']
@@ -33,7 +33,7 @@ function retrato(){
  const r=republic(),tensos=neighbors.map((_,i)=>i).sort((a,b)=>tension(b)-tension(a)).slice(0,6)
  const w=world(),war=defense().war
  return {
-  data:date(s.m),presidente:s.name,grandes_eventos:resumo100(),vida_pessoal:(p=>({situacao:p.sit,estilo:p.estilo,familia:vivos95().slice(0,5).map(([f])=>f.n+' ('+rotulo95(f).toLowerCase()+')')}))(pessoal95()),tratamento:tituloDe(s),tipo_de_mandato:s.mandato||regimes[s.reg],pais:country37(),regime:regimes[s.reg],economia:economies[s.eco],
+  data:date(s.m),presidente:s.name,grandes_eventos:resumo100(),vida_pessoal:(p=>({situacao:p.sit,estilo:p.estilo,familia:semEx95().slice(0,5).map(([f])=>f.n+' ('+rotulo95(f).toLowerCase()+')')}))(pessoal95()),tratamento:tituloDe(s),tipo_de_mandato:s.mandato||regimes[s.reg],pais:country37(),regime:regimes[s.reg],economia:economies[s.eco],
   aprovacao:approval(),apoio:Object.fromEntries(groups.map((g,i)=>[g,s.a[i]])),
   ...(potencia()?{tesouro:'ilimitado',posicao_mundial:'uma das maiores potências econômicas do mundo'}:{tesouro_bi:treasury(),saldo_mensal_bi:balance()}),pib_pct:s.gdp,seguranca:s.security,ciencia:s.science,
   orcamento_bi:Object.fromEntries(sectors.map((n,i)=>[n,s.budget[i]])),
@@ -60,7 +60,7 @@ const Diretor=(()=>{
  }
  function pedido(ev,av){
   const chama=podeChamar(),quietos=contatosQuietos()
-  const posts=s.posts.filter(p=>!p.thread&&!falaDeRombo(p.text)).slice(0,8).map(p=>({id:stamp(p).uid,autor:authors[p.author][0],texto:p.text.slice(0,200)}))
+  const posts=s.posts.filter(p=>!p.thread&&!falaDeRombo(p.text)&&!calada95(p.text)).slice(0,8).map(p=>({id:stamp(p).uid,autor:authors[p.author][0],texto:p.text.slice(0,200)}))
   return `Você é o motor de um mundo vivo no jogo "Mandato", em que o jogador governa um país. Pense como cada país, grupo e pessoa reagiria ao que acabou de acontecer, de acordo com seus interesses, sua história com o presidente e o momento. Consequências podem ser indiretas: um vizinho muda de postura, um rival aproveita, a imprensa investiga, um protesto cresce, um meme estoura.
 ${REGRAS}
 
@@ -82,7 +82,7 @@ PLANOS SECRETOS DE OUTROS GOVERNOS (as reações combinam com eles, sem revelar 
 PUBLICAÇÕES RECENTES NA REDE SOCIAL "PULSO":
 ${JSON.stringify(posts)}
 PESSOAS PRÓXIMAS DELE, COM VONTADE PRÓPRIA (fazem coisas, brigam, mudam de lado, e a voz de cada uma não muda): ${JSON.stringify(elenco99())}
-EQUILÍBRIO: o centro é o governo, os países, o poder e a rua. Vida pessoal do presidente aparece no máximo em 1 de cada 5 itens, e só se algo aconteceu.
+EQUILÍBRIO: o centro é o governo, os países, o poder e a rua. Vida pessoal do presidente aparece no máximo em 1 de cada 5 itens, e só se algo aconteceu. VARIE QUEM AGE: quem já apareceu nas últimas publicações descansa, e ninguém ataca o presidente duas vezes seguidas.
 PERSONAGENS QUE JÁ EXISTEM (reaproveite alguns, crie outros): ${authors.filter((a,i)=>i!==12&&(i<12||i>=BASE_AUTORES)).slice(-26).map(a=>a[0]+' ('+a[1]+')').join('; ')}
 
 Responda só com JSON neste formato. Omita listas vazias.
@@ -119,7 +119,7 @@ Quantidade: ${rates44[pace44()][5]===1?'1 post':rates44[pace44()][5]-1+' a '+rat
   v.fila=v.fila.filter(q=>q.direto||q===sobra||q.item.thread&&(byId(q.item.thread)||q.item.thread===sobra?.item.uid))
   const agendar=item=>v.fila.push({item})
   if(r.rumo)v.rumo=limpo(r.rumo,400)
-  for(const p of lista(r.posts,rates44[pace44()][5])){
+  for(const p of lista((Array.isArray(r.posts)?r.posts:[]).filter(p=>!calada95((p?.nome||'')+' '+(p?.texto||''))),rates44[pace44()][5])){
    if(!limpo(p.texto)||falaDeRombo(p.texto))continue
    const a=pessoa(p.nome,p.bio,p.grupo),item=stamp({author:a,topic:limpo(p.topico,48)||'Agora',text:limpo(p.texto,300),when:date(s.m),ia:1})
    agendar(item)
@@ -204,6 +204,7 @@ function guardarAviso(i,t){
 function receber(i,t,avisar=true,tipo=''){
  if(muted49(i))return false
  if(!tipo&&!podeChamar(i))return false
+ if(tipo!=='resposta'&&familia95(i)&&ehEx95(parente95(i))){if(!exLivre95())return false;gastaEx95()}
  if(tipo!=='resposta')chamou67(i)
  negado67.delete(i)
  if(modal.open&&$('#history38')?.dataset.contact===String(i)){note37(i,t);pintarChat(i)}

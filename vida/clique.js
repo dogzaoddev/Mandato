@@ -137,11 +137,11 @@ O PRESIDENTE: ${JSON.stringify(texto95())}. FATOS: ${JSON.stringify(semRombo(vid
 Vida real: comida, viagem, treino, indireta, saudade, festa. Um deles pode ser polêmico, do tipo que o presidente não deveria curtir. Um pode citar o presidente.
 "cena" é uma destas: ${Object.keys(CENAS95).join(', ')}.
 Responda só com JSON: {"posts":[{"nome":"","bio":"","cena":"","legenda":"até 180 caracteres","polemico":false,"comentario":{"nome":"","texto":""}}]}`,35000,null,undefined,false,'conversa')
-  l=(Array.isArray(r.posts)?r.posts:[]).filter(p=>limpo(p?.legenda)&&limpo(p?.nome)&&!falaDeRombo(p.legenda)&&normalize(p.nome)!==normalize(s.name)).slice(0,5).map(p=>({q:acharQ95(p.nome)||{n:limpo(p.nome,30),bio:limpo(p.bio,40)},cena:p.cena,leg:limpo(p.legenda,240),pol:p.polemico===true,c:limpo(p.comentario?.texto,160)?{q:acharQ95(p.comentario.nome)||{n:limpo(p.comentario.nome,30)||'Seguidor',bio:''},t:limpo(p.comentario.texto,160)}:null}))
+  l=(Array.isArray(r.posts)?r.posts:[]).filter(p=>limpo(p?.legenda)&&limpo(p?.nome)&&!falaDeRombo(p.legenda)&&!calada95(p.nome+' '+p.legenda)&&normalize(p.nome)!==normalize(s.name)).slice(0,5).map(p=>({q:acharQ95(p.nome)||{n:limpo(p.nome,30),bio:limpo(p.bio,40)},cena:p.cena,leg:limpo(p.legenda,240),pol:p.polemico===true,c:limpo(p.comentario?.texto,160)?{q:acharQ95(p.comentario.nome)||{n:limpo(p.comentario.nome,30)||'Seguidor',bio:''},t:limpo(p.comentario.texto,160)}:null}))
  }catch{}
  if(s!==jogo)return
  if(!l.length){
-  const fam=vivos95().filter(([f])=>f.id>12&&!['pretendente'].includes(f.rel)).map(([f,i])=>[i,pick(['festa','cozinhar','parque','caminhada','comida']),pick(['Saudade de quem vive ocupado.','Aqui em casa a TV só fala de um certo alguém.','Hoje teve comida de verdade.','Só faltou você.'])])
+  const fam=semEx95().filter(([f])=>f.id>12&&!['pretendente'].includes(f.rel)).map(([f,i])=>[i,pick(['festa','cozinhar','parque','caminhada','comida']),pick(['Saudade de quem vive ocupado.','Aqui em casa a TV só fala de um certo alguém.','Hoje teve comida de verdade.','Só faltou você.'])])
   l=[...BANCO95,...fam].filter(b=>!c.posts.some(p=>p.leg===b[2])).sort(()=>Math.random()-.5).slice(0,4).map(([q,cena,leg,pol])=>({q:typeof q==='number'?{i:q}:q,cena,leg,pol}))
  }
  let t=c.posts.length?4000:0;for(const p of l){c.fila.push({post:p,due:Date.now()+t});t+=c.posts.length?26000+Math.random()*50000:500}
