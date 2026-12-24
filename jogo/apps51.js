@@ -77,15 +77,11 @@ function focusTeam51(i){document.getElementById('team51-'+i)?.scrollIntoView({bl
 function dismiss51(role){
  const p=s.dev.staff[role]
  if(!p)return
- show('Demitir '+escapeText(p.name)+'?','<p>'+roleName(role)+' ficará sem titular. O salário e os efeitos dessa pessoa deixam de contar a partir do próximo mês.</p>'+actions(btn('Cancelar','modal.close()'),btn('Confirmar demissão',"remove51('"+role+"')",'danger')))
+ show('Demitir '+escapeText(p.name)+'?','<p>'+roleName(role)+' fica sem titular na hora. Fora do cargo, essa pessoa fala o que quiser e pode ir para a oposição.</p>'+actions(btn('Cancelar','modal.close()'),btn('Confirmar demissão',"remove51('"+role+"')",'danger')))
 }
 function remove51(role){
- const p=s.dev.staff[role]
- if(!p)return
- delete s.dev.staff[role]
- Diretor.notar('O governo demitiu '+p.name+' do cargo '+roleName(role)+'. Era '+(p.loyalty<50?'pouco leal':'leal')+' e sabe muita coisa.',true);semear(p.name+' foi demitido por você do cargo '+roleName(role)+' e não perdoou',5,p.name)
- log('Demissão • '+p.name,roleName(role))
- save('Cargo vago',11);focusTeam51(+role[1])
+ const e=demitir104(role);if(!e)return
+ modal.close();save(e.n+' está fora do governo',11);focusTeam51(+role[1])
 }
 function jobs51(){
  const r=republic().regions,c=council44(),pending=c.sites.filter(f=>f.stage==='building')

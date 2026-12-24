@@ -204,7 +204,7 @@ function options49(i){
  const msg=expansion().threads[i].findLast(m=>m.mine&&!m.removed)
  const opts=btn(muted49(i)?'Desbloquear contato':'Bloquear contato','block49('+i+')','wide')+
  (msg?btn('Apagar minha última mensagem','erase49('+i+','+msg.seq+')','wide'):'')+
- (i>=-5||ministro62(i)||gov87(i)?btn('Fazer ligação','call49('+i+')','wide'):'')+btn('Dados do contato, fixar ou apagar','perfil89('+i+')','wide')+btn('Voltar à conversa','chat37('+i+')','link')
+ (i>=-5||ministro62(i)||ex104(i)||gov87(i)?btn('Fazer ligação','call49('+i+')','wide'):'')+btn('Dados do contato, fixar ou apagar','perfil89('+i+')','wide')+btn('Voltar à conversa','chat37('+i+')','link')
  show(escapeText(who37(i)),'<p>Bloquear silencia mensagens desse contato. Apagar não desfaz decisões nem repercussões.</p>'+opts)
 }
 function block49(i){

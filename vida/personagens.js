@@ -15,7 +15,8 @@ const nome99=i=>nomeLimpo89(nome89(i))
 function fichaSeca99(n){const r=sorteio89(semente89('ficha '+n)),um=l=>l[Math.floor(r()*l.length)];return {passado:um(PASSADO99),quer:um(QUER99),medo:um(MEDO99),mania:um(MANIA99),escrita:um(ESCRITA99)}}
 const fichas99=()=>vida().fichas??={}
 const semFicha99=i=>group46(i)||special49(i)||i===-42||i===-40||i===-41
-const ficha99=i=>{const f=fichas99()[i],n=nome99(i);return f?.n===n?f:{n,...(BASE99[i]||fichaSeca99(n))}}
+const base99=i=>s?.vida?.aux?.[-i-1]?undefined:BASE99[i]
+const ficha99=i=>{const f=fichas99()[i],n=nome99(i);return f?.n===n?f:{n,...(base99(i)||fichaSeca99(n))}}
 const jeito99=i=>{const f=ficha99(i);return f.escrita+' '+f.mania}
 let fichando99=false
 // A roteirista escreve a vida de até seis pessoas por vez, para gastar pouco.
@@ -29,7 +30,7 @@ async function escreverFichas99(i=null){
   const r=await IA.json(`Você é a roteirista de um jogo sobre um presidente. Crie a vida interior destas pessoas, para que cada uma converse de um jeito inconfundível. Tudo é ficção, sem políticos, artistas ou jornalistas reais. Português do Brasil.
 PRESIDENTE: ${JSON.stringify({nome:s.name,...texto95(),familia:undefined})}
 O QUE JÁ ACONTECEU: ${JSON.stringify(semRombo(v.fatos.slice(0,10)))}
-PESSOAS: ${JSON.stringify(l.map(k=>({id:k,nome:nome99(k),papel:papel60(k).papel.slice(0,420),o_que_ja_se_sabe:BASE99[k],lembra:(v.memoria[k]||[]).slice(0,3)})))}
+PESSOAS: ${JSON.stringify(l.map(k=>({id:k,nome:nome99(k),papel:papel60(k).papel.slice(0,420),o_que_ja_se_sabe:base99(k),lembra:(v.memoria[k]||[]).slice(0,3)})))}
 Fuja do óbvio e do elogio: gente contraditória, com história concreta, lugar, perda, vaidade. As pessoas se conhecem e têm opinião umas das outras. Menores de idade: só gostos, escola e saudade, nada pesado.
 Responda só com JSON: {"fichas":[{"id":0,"passado":"2 frases com fato concreto","quer":"o que quer de verdade","segredo":"algo que esconde e só escapa com confiança","medo":"","mania":"hábito, gosto ou assunto preferido","escrita":"como digita: ritmo, gírias próprias, pontuação, emoji ou não, do que ri","sobre":[{"nome":"outra pessoa","acha":"opinião em 1 frase"}]}]}`,90000,null,8192,false,'roteiro')
   if(s!==jogo)return

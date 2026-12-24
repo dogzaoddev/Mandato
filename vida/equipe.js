@@ -18,7 +18,7 @@ function montarEquipe(){
  for(const r of Object.keys(s.dev.staff))perfil62(r)
 }
 const contatosMinistros=()=>CARGOS62.filter(r=>s.dev?.staff?.[r]).map(idMinistro)
-const idPorNome=n=>{const t=normalize(String(n||'')),x=t&&Object.entries(s.dev?.staff||{}).find(([,p])=>normalize(p.name)===t);return x?idMinistro(x[0]):idPorNomeFam95(n)??idGovPorNome87(n)}
+const idPorNome=n=>{const t=normalize(String(n||'')),x=t&&Object.entries(s.dev?.staff||{}).find(([,p])=>normalize(p.name)===t);return x?idMinistro(x[0]):exNome104(n)?.id??idPorNomeFam95(n)??idGovPorNome87(n)}
 const nomeMinistro=i=>{const p=pessoa62(i);return (p?.name||'Cargo vago')+' · '+(cargo62(i)[0]==='d'?agencyName(+cargo62(i)[1]):departments[+cargo62(i)[1]])}
 // Quando outra pessoa assume o cargo, a conversa começa do zero.
 function conferirOcupante(i){
@@ -37,7 +37,7 @@ function agirMinistro(o){
  const [r,p]=par,t=limpo(o.texto,220),nome=p.name
  const f={
   vazou(){p.loyalty=clamp(p.loyalty-6);p.leaked=s.m;s.a[4]=clamp(s.a[4]+pesar(-3));const x=prints92().find(q=>q.i===idMinistro(r)||q.i===-6);if(x&&livreParaVazar92())vida().vazaEm??={t:Date.now()+20000,p:x}},
-  demissao(){delete s.dev.staff[r];s.a[4]=clamp(s.a[4]+pesar(-2))},
+  demissao(){delete s.dev.staff[r];chamarEx104(registrarSaida104(r,p,'pediu'));s.a[4]=clamp(s.a[4]+pesar(-2))},
   conspirou(){p.loyalty=clamp(p.loyalty-14);world().opposition=clamp(world().opposition+6)},
   brigou(){p.loyalty=clamp(p.loyalty-7);const q=Object.values(s.dev.staff).find(x=>normalize(x.name)===normalize(String(o.com||'')));if(q)q.loyalty=clamp(q.loyalty-7)},
   apoiou(){p.loyalty=clamp(p.loyalty+8)}

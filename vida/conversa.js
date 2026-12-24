@@ -3,6 +3,7 @@ const digitando60=new Map() // conversa -> número da vez
 let vez60=0
 const ABRIR60={orcamento:['go(6)','Orçamento'],leis:['go(1)','Leis'],relacoes:['go(3)','Relações'],guerra:['hub49(1)','Sala de guerra'],instituicoes:['trust44()','Instituições'],estados:['desk(1)','Estados'],conselho:['panel46()','Conselho']}
 function papel60(i){
+ if(ex104(i))return papelEx104(i)
  if(familia95(i))return papelFam95(i)
  if(gov87(i))return papelGov87(i)
  if(ministro62(i))return papelMinistro(i)
@@ -12,11 +13,11 @@ function papel60(i){
  }
  if(creator53(i)){const k=-60-i,c=CRIADORES92[k];return {quem:who37(i),papel:'Influenciador do canal '+c.show+' ('+c.area+'). Jeito: '+c.jeito+'. Postura com o governo: '+postura92(k)+'. Vive de audiência, quer furo e gravação, tem ciúme dos concorrentes e pode publicar o que ler aqui. Gravação e campanha só fecham pelos botões do jogo.'}}
  if(private48(i)){const p=people48[index48(i)],b=backstage();return {quem:p[0],papel:p[1]+(i===-34?'. Advogada do presidente, direta e prudente. Nunca ajuda a esconder crime.':'. Lobista de bastidor, simpático e escorregadio. Tenta obter vantagem para si. Nunca ensina como cometer crime. Só o botão do jogo fecha acordo.'),dados:i===-34?wallet48():contact48(b.offer)===i?{oferta_em_aberto:p[4]}:null}}
- if(group46(i))return {quem:who37(i),grupo:true,papel:['Grupo dos ministros. Falam Helena Prates (Casa Civil), Gen. Rangel (Alto Comando), Íris Moura (ABIN) e outros ministros.','Grupo dos governadores. Cada um puxa para o seu estado.','Grupo de presidentes de outros países. Cada um puxa para o seu interesse.'][-i-6],dados:i===-7?republic().regions.slice().sort((a,b)=>a.pop-b.pop).slice(0,4).map(u=>({uf:u.uf,governador:u.gov,apoio:u.pop})):i===-8?neighbors.map((_,n)=>n).sort((a,b)=>s.countries[b][1]-s.countries[a][1]).slice(0,4).map(who37):Object.values(s.dev.staff||{}).slice(0,6).map(p=>p.name)}
+ if(group46(i))return {quem:who37(i),grupo:true,papel:['Grupo dos ministros. Falam '+[0,1,3].map(k=>aides37[k].replace(' · ',' (')+')').join(', ')+' e os ministros da lista de dados. Quem já saiu do governo não está mais no grupo.','Grupo dos governadores. Cada um puxa para o seu estado.','Grupo de presidentes de outros países. Cada um puxa para o seu interesse.'][-i-6],dados:i===-7?republic().regions.slice().sort((a,b)=>a.pop-b.pop).slice(0,4).map(u=>({uf:u.uf,governador:u.gov,apoio:u.pop})):i===-8?neighbors.map((_,n)=>n).sort((a,b)=>s.countries[b][1]-s.countries[a][1]).slice(0,4).map(who37):Object.values(s.dev.staff||{}).slice(0,6).map(p=>p.name)}
  if(i===-42)return {quem:who37(i),grupo:true,papel:'Reunião de emergência com Maya, o comando militar e a Casa Civil.'}
  if(special49(i))return {quem:who37(i),papel:i===-40?'Fonte anônima e assustada. Fala por pistas, nem tudo que diz se confirma.':'Núcleo reservado de inteligência. Separa fato de hipótese.',dados:intelBrief49()}
  if(business48(i)){const j=firmIndex44(i),f=site44(j);return {quem:directors44[j]+', da '+firms44[j][0],papel:'Representante de empresa que quer investir. Compara incentivos e faz contrapropostas. O contrato só fecha pelo botão do jogo.',dados:{etapa:f.stage,estado:provinces[f.r],opcoes:[0,1,2].map(n=>{const d=terms44(j,n);return {incentivo:['nenhum','parcial','total'][n],custo_bi:d.cost,vagas:d.jobs,meses:d.months}})}}}
- return {quem:who37(i),papel:['Ministra da Casa Civil. Articuladora fria, bem informada, conhece cada deputado.','Comandante das Forças Armadas. Formal, seco, leal até certo ponto.','Líder empresarial. Simpático, pensa em custo, emprego e imposto.','Diretora da ABIN. Discreta, irônica, desconfia de todo mundo.','Assessora e amiga de confiança do presidente há anos. Franca, engraçada, fala como amiga no zap, discorda quando precisa e percebe quando ele está cansado.'][-i-1],dados:i===-1||i===-5?{prioridades:risks49().slice(0,3).map(r=>[r.title,r.why,r.action]),congresso:s.a[4],oposicao:world().opposition}:i===-2?{prontidao:branches.map((n,j)=>[n,s.dev.readiness[j]]),patrulhas:state49().patrols.length}:i===-3?{empregos:jobCount44()}:intelBrief49()}
+ return {quem:who37(i),papel:papelAux104(i)||['Ministra da Casa Civil. Articuladora fria, bem informada, conhece cada deputado.','Comandante das Forças Armadas. Formal, seco, leal até certo ponto.','Líder empresarial. Simpático, pensa em custo, emprego e imposto.','Diretora da ABIN. Discreta, irônica, desconfia de todo mundo.','Assessora e amiga de confiança do presidente há anos. Franca, engraçada, fala como amiga no zap, discorda quando precisa e percebe quando ele está cansado.'][-i-1],dados:i===-1||i===-5?{prioridades:risks49().slice(0,3).map(r=>[r.title,r.why,r.action]),congresso:s.a[4],oposicao:world().opposition}:i===-2?{prontidao:branches.map((n,j)=>[n,s.dev.readiness[j]]),patrulhas:state49().patrols.length}:i===-3?{empregos:jobCount44()}:intelBrief49()}
 }
 function chat37(i){
  if(creator53(i)&&tab===8&&filter===7)render()
@@ -48,10 +49,12 @@ function decisoes60(i){
  else if(i===-5)b+=meetingButtons46()+btn('Ideias de lei','modal.close();go(9)')+btn('Conselho','panel46()')
  else if(business48(i))b+=companyButtons44(firmIndex44(i))
  else if(gov87(i))b+=s.fora?'':botoesGov87(i)
+ else if(ex104(i))b+=acoesEx104(i)
  else if(ministro62(i))b+=acoesMinistro(i)
  else if(!creator53(i)&&!special49(i)){
-  const op=i>=0?['Visita reservada','Pacto científico · 3 bi','Cobrar concessões']:[['Receber ministra'],['Autorizar exercício · 2 bi'],['Aprovar incentivo · 2 bi'],done(6)?['Solicitar mediação']:[]][-i-1]
+  const op=i>=0?['Visita reservada','Pacto científico · 3 bi','Cobrar concessões']:[[aux104(-1)?'Receber no gabinete':'Receber ministra'],['Autorizar exercício · 2 bi'],['Aprovar incentivo · 2 bi'],done(6)?['Solicitar mediação']:[]][-i-1]
   if(e.last[i]!==s.m)b+=(i>=0&&!blocked(i)&&!(council44().pitches[i]>s.m)?btn('Investir','offerTrade44('+i+')'):'')+op.map((t,k)=>i>=0&&!k?'':btn(t,'answer37('+i+','+k+')')).join('')
+  if(podeCair104(i)&&!s.fora)b+=btn('Demitir','dismiss104('+i+')')
  }
  return h+'<div class="fichas60">'+(i>=0&&!s.fora&&podeIr73(i)?btn(convidado73(i)?'✈ Viajar · convidado':'✈ Viajar','telaViagem('+i+')','impor67'):'')+(podeImpor(i)?btn('Impor condição','telaImpor('+i+')','impor67'):'')+b+'</div>'
 }
@@ -62,7 +65,7 @@ function pintarChat(i){
  const q=expansion().threads[i]||[],escreve=digitando60.has(chave60(i))
  el.innerHTML=(q.map((m,k)=>(m.date!==q[k-1]?.date?'<div class="day38">'+escapeText(m.date)+'</div>':'')+'<div class="bubble38 '+(m.mine?'mine38 ':'')+(q[k-1]?.mine===m.mine&&q[k-1]?.date===m.date?'segue60':'')+(m.apagada?' apagada92':'')+'" onclick="bolha92('+i+','+(m.seq||0)+')">'+(m.voz?'<b class="voz60"><i class="face38">'+retrato89(m.voz,/^gen/i.test(m.voz)?FARDA89:{})+'</i>'+escapeText(m.voz)+'</b>':'')+escapeText(m.t)+'<small>'+(m.time||'')+(m.mine?tique89(i,q,k):'')+'</small></div>').join('')||cartao89(i))+(escreve?'<div id="vivo64">'+vivoHTML64(chave60(i))+'</div>':'')+(escreve&&!aoVivo64.get(chave60(i))?.length?'<div class="bubble38 digita60" aria-label="Digitando"><i></i><i></i><i></i></div>':'')+(business48(i)?proposal44(firmIndex44(i)):'')
  $('.choices38').innerHTML=decisoes60(i)
- $('#estado60').textContent=escreve?'digitando…':vida().semSinal?.[i]?'sem sinal agora':muted49(i)?'Contato bloqueado':familia95(i)?papel89(i):gov87(i)?(uf84(ufGov87(i)).ally?'Base do governo':'Oposição')+' · apoio '+uf84(ufGov87(i)).pop+'%':creator53(i)?shows53[-60-i]:special49(i)?role49(i)[1]:private48(i)?people48[index48(i)][1]:ministro62(i)?(pessoa62(i)?'Lealdade '+pessoa62(i).loyalty+'%':'Cargo vago'):group46(i)?'Grupo presidencial':i>=0?cn(i)+' · '+opiniao70(i)+' · apoio '+s.countries[i][1]+'%':business48(i)?'Empresa':IA.viva()?'online':'modo reserva'
+ $('#estado60').textContent=escreve?'digitando…':vida().semSinal?.[i]?'sem sinal agora':muted49(i)?'Contato bloqueado':ex104(i)?LADO104[exDe104(i).lado]:familia95(i)?papel89(i):gov87(i)?(uf84(ufGov87(i)).ally?'Base do governo':'Oposição')+' · apoio '+uf84(ufGov87(i)).pop+'%':creator53(i)?shows53[-60-i]:special49(i)?role49(i)[1]:private48(i)?people48[index48(i)][1]:ministro62(i)?(pessoa62(i)?'Lealdade '+pessoa62(i).loyalty+'%':'Cargo vago'):group46(i)?'Grupo presidencial':i>=0?cn(i)+' · '+opiniao70(i)+' · apoio '+s.countries[i][1]+'%':business48(i)?'Empresa':IA.viva()?'online':'modo reserva'
  // O rosto no alto muda junto com o papo.
  const av=modal.querySelector('.dono89 .face38'),novo=avatar38(i);if(av&&av.outerHTML!==novo)av.outerHTML=novo
  el.scrollTop=el.scrollHeight
@@ -77,6 +80,7 @@ function send38(i){
   const t=normalize(texto).replace(/[.!]+$/,'').trim(),b=backstage()
   if(!IA.viva()||b.draft?.id===i||/^(aceito|eu aceito|fechado|aceito a proposta|recuso|nao aceito|sem interesse|nao quero|denunciar|denuncio|vou denunciar|confirmo|confirmar|enviar|cancelar)$/.test(t))return reply48(i,null,texto)
  }
+ if(demissaoNoZap104(i,texto))return
  Som.tocar('enviar');note37(i,texto,true)
  if(i===-41||/sigilo|confidencial|segredo/.test(normalize(texto)))strategy46().secret={m:s.m,text:'Mensagem reservada para '+who37(i)+': '+texto.slice(0,130)}
  responder60(i,texto)
@@ -94,7 +98,7 @@ async function responder60(i,texto){
  if(!falas?.length&&IA.tem()){semSinal99(i,texto);digitando60.delete(k);pintarChat(i);return}
  delete vida().semSinal?.[i]
  if(!r&&!livre)printReserva92(i,texto)
- if(!falas?.length)falas=(reservaGov87(i,texto)||reservaFam95(i,texto)||i>=0&&reservaImpor(i)||reservaChat(i,texto)).map(t=>({t}))
+ if(!falas?.length)falas=(reservaEx104(i,texto)||reservaGov87(i,texto)||reservaFam95(i,texto)||i>=0&&reservaImpor(i)||reservaChat(i,texto)).map(t=>({t}))
  for(const [j,f] of falas.entries()){
   if((!(r||livre)||j)&&!visto)await new Promise(ok=>setTimeout(ok,Math.min(2600,450+f.t.length*16)))
   if(!atual()){if(digitando60.get(k)===n)digitando60.delete(k);return}
@@ -103,7 +107,8 @@ async function responder60(i,texto){
   if(f.voz)expansion().threads[i].at(-1).voz=f.voz
   pintarChat(i)
  }
- persist();if(livre)medir99(i,texto)
+ if(ex104(i))delete exDe104(i).novo
+ persist();if(livre&&texto)medir99(i,texto)
 }
 function pedidoChat(i){
  if(familia95(i))return pedidoFam95(i)
@@ -131,6 +136,7 @@ function aplicarChat(i,r,texto){
  if(i>=0){
   s.countries[i][1]=clamp(s.countries[i][1]+entre(r.apoio,-3,3));s.safety.tension[i]=clamp(tension(i)+entre(r.tensao,-3,3))
  }
+ if(ex104(i))depoisEx104(i,entre(r.humor,-3,3))
  if(gov87(i))mexePovo87(ufGov87(i),entre(r.humor,-2,2))
  if(familia95(i))mudarAf95(i,entre(r.humor,-3,3)*3)
  if(creator53(i))shift53(-60-i,entre(r.humor,-3,3)*2)

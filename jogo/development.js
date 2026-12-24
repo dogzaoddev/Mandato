@@ -86,7 +86,7 @@ function advanceDev(){
  const c=d.scandal
  if(c?.due&&s.m>=c.due){
   const guilty=c.proven
-  if(guilty)for(const [k,p] of Object.entries(d.staff))if(p.name===c.subject)delete d.staff[k]
+  if(guilty)for(const [k,p] of Object.entries(d.staff))if(p.name===c.subject){delete d.staff[k];chamarEx104(registrarSaida104(k,p,'escandalo'))}
   const result=c.subject+(guilty?' • Fraude confirmada, contratos revistos':' • Denúncia sem provas')
   respond(result,[guilty?5:0,2,0,0,0,1,1,5,0])
   d.cases.unshift(result);d.scandal=null;d.risk=8
@@ -142,7 +142,7 @@ function foundEnergy(){
 const firstNames=['Ana','Ivo','Rita','Caio','Dora','Breno','Inês','Pedro','Joana','André','Marta','Léo','Iara','Raul','Sara','Davi']
 const families=['Miranda','Menezes','Pontes','Vidal','Vargas','Barros','Sá','Rocha','Farias','Salas','Oliveira']
 function candidate(i,j){
- return {name:firstNames[i]+' '+families[(i+j*3)%11],skill:[92,76,81][j],loyalty:[48,90,72][j],salary:[42,29,35][j],style:['Técnico','Articulador','Gestor'][j]}
+ return {name:nomeNovo104(i*3+j),skill:[92,76,81][j],loyalty:[48,90,72][j],salary:[42,29,35][j],style:['Técnico','Articulador','Gestor'][j]}
 }
 const roleName=k=>(k[0]==='d'?'Diretoria · '+agencyName(+k[1]):'Ministério · '+departments[+k[1]])
 function team(){
@@ -173,14 +173,13 @@ function hire(role){
  const i=+role[1]+(role[0]==='d'?8:0)
  show(roleName(role),[0,1,2].map(j=>{
   const p=candidate(i,j)
-  if(s.dev.staff[role]?.name===p.name)return ''
   return '<article><h3>'+p.name+'</h3><p>'+p.style+' · R$ '+p.salary+' mil/mês<br>Competência '+p.skill+' · Lealdade '+p.loyalty+'</p>'+btn('Nomear '+p.name,'appoint(\''+role+'\','+i+','+j+')')+'</article>'
  }).join(''))
 }
 function appoint(role,i,j){
  const p=candidate(i,j)
- if(s.dev.staff[role]?.name===p.name)return toast('Esta pessoa já ocupa o cargo.')
- s.dev.staff[role]=p
+ const saiu=s.dev.staff[role];s.dev.staff[role]=p
+ if(saiu)chamarEx104(registrarSaida104(role,saiu,'troca'));vigiar104();crachas104()
  log('Nomeação • '+p.name,roleName(role))
  save('Nomeação registrada');focusTeam51(+role[1])
 }

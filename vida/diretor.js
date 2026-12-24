@@ -7,12 +7,13 @@ function prepararVida(){
  authors.length=BASE_AUTORES
  for(const [n,b,g] of v.gente)authors.push([n,b,g])
  for(const [i,a] of Object.entries(v.lideres||{}))if(authors[a])authors[a][0]=world().leaders[i]||presidents[i]
- elenco92();semFarofa95()
+ elenco92();semFarofa95();arrumarEx104()
  Diretor.parar()
 }
 const GRUPOS=['Povo','Política','Imprensa','Exterior']
 function pessoa(nome,bio,grupo){
  nome=limpo(nome,34)||'Ana Prado';bio=limpo(bio,46)||'Brasil'
+ if(s.vida&&s.dev?.staff)bio=cracha104(nome,bio,grupo)
  const chave=normalize(nome).replace(/^(dep|sen)\. /,'')
  // Só a conta oficial fala em nome do presidente.
  if(/^(reino do brasil|republica federativa|presidencia$|@?brasil$)/.test(chave)||chave===normalize(s.name))nome='Observador do Planalto'
@@ -91,7 +92,7 @@ Responda só com JSON neste formato. Omita listas vazias.
 "comentarios":[{"id":0,"nome":"","bio":"","grupo":"","texto":"em uma publicação recente da lista"}],
 "paises":[{"pais":"código de 3 letras","apoio":-6,"tensao":6,"acao":"o que esse governo fez ou decidiu, em 1 frase","fala":"o que o líder publica na Cúpula, a rede só de governos: 1 a 3 frases, voz própria"}],
 "apoio_interno":{"Trabalhadores":0,"Empresários":0,"Estudantes":0,"Forças de segurança":0,"Congresso":0,"Instituições democráticas":0},
-"mensagens":[{"contato":"maya|casa_civil|comando|empresarios|abin|nome exato de um ministro ou governador citado|código do país","textos":["3 ou 4 mensagens curtas em sequência, todas do mesmo assunto"],"proposta":{"titulo":"só se houver oferta concreta","custo_bi":0,"apoio":0,"tensao":0}}],
+"mensagens":[{"contato":"maya|casa_civil|comando|empresarios|abin|nome exato de um ministro, ex-ministro ou governador citado|código do país","textos":["3 ou 4 mensagens curtas em sequência, todas do mesmo assunto"],"proposta":{"titulo":"só se houver oferta concreta","custo_bi":0,"apoio":0,"tensao":0}}],
 "ministros":[{"nome":"nome exato da lista","acao":"vazou|demissao|conspirou|brigou|apoiou","com":"rival, se brigou","texto":"o que ele fez, 1 frase"}],
 "guardar":[{"texto":"promessa, dívida, humilhação ou segredo que deve voltar no futuro, 1 frase","quem":"","meses":6}],
 "influenciadores":[{"nome":"nome exato da lista","titulo":"título do vídeo","texto":"legenda na voz dele, até 240 caracteres","tom":"apoio|critica|zoeira","mudanca":0,"contra":"outro influenciador que ele provoca, ou vazio","resposta":"o que esse outro responde"}],

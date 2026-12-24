@@ -75,7 +75,7 @@ function memory37(){
  return '<h3>Bancadas</h3>'+partiesNames.map((n,i)=>'<p>'+n+' · '+(e.sides[i]||'Independente')+' · '+world().parties[i]+'%</p>').join('')+'<h3>Governos anteriores</h3>'+(r.press.map(h=>'<p>'+escapeText(h.name)+' · '+h.score+'% de aprovação · '+h.laws+' leis</p>').join('')||'<p>Primeiro mandato</p>')+'<h3>Relações pessoais</h3><p>Acordos, ajuda e rupturas pesam nas negociações privadas e no apoio anual.</p>'+Object.keys(e.mem).map(i=>'<article>'+cn(i)+' · '+(world().leaders[i]||presidents[i])+contactButton(+i)+e.mem[i].events.join('<br>')+'</article>').join('')
 }
 const aides37=['Helena Prates · Casa Civil','Gen. Otávio Rangel · Alto Comando','Renato Sá · Empresários','Íris Moura · ABIN']
-const who37=i=>familia95(i)?nomeFam95(i):gov87(i)?nomeGov87(i):ministro62(i)?nomeMinistro(i):creator53(i)?voiceName53(-60-i):special49(i)?role49(i)[0]:private48(i)?people48[index48(i)][0]:group46(i)?groupNames46[-i-6]:i===-5?'Maya · Assessora':i<=-10?firms44[firmIndex44(i)][0]:i<0?aides37[-i-1]:(world().leaders[i]||presidents[i])+' · '+cn(i)
+const who37=i=>ex104(i)?exDe104(i).n+' · Ex-'+curto104(exDe104(i).r):i<=-120&&i>=-179?'Contato antigo · Saiu do governo':familia95(i)?nomeFam95(i):gov87(i)?nomeGov87(i):ministro62(i)?nomeMinistro(i):creator53(i)?voiceName53(-60-i):special49(i)?role49(i)[0]:private48(i)?people48[index48(i)][0]:group46(i)?groupNames46[-i-6]:i===-5?'Maya · Assessora':i<=-10?firms44[firmIndex44(i)][0]:i<0?aides37[-i-1]:(world().leaders[i]||presidents[i])+' · '+cn(i)
 function note37(i,t,mine=false){
  const e=expansion(),q=e.threads[i]??=[]
  e.phoneSeq=(e.phoneSeq||0)+1
@@ -83,6 +83,7 @@ function note37(i,t,mine=false){
  if(q.length>60)q.shift()
 }
 function brief37(i){
+ if(ex104(i))return reservaEx104(i,'')[0]
  if(familia95(i))return 'Quando der, me liga.'
  if(gov87(i)){const x=setores87(ufGov87(i))[0];return 'Aqui o forte é '+x.n.toLowerCase()+'. Quando quiser conversar, estou à disposição.'}
  if(ministro62(i))return pessoa62(i)?.report||'Às ordens. A área de '+departments[+cargo62(i)[1]]+' precisa de uma conversa.'

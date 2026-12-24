@@ -92,7 +92,7 @@ const IA=(()=>{
  }
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)reanimar()})
  addEventListener('online',()=>{if(falhas||pausada()){pausaAte=0;falhas=0}reanimar();mudou()})
- const regras=()=>tratoIA()+(s?.vida?tratoFora()+tratoPotencia()+tratoPosse():'')+LINGUA83
+ const regras=()=>tratoIA()+(s?.vida?tratoFora()+tratoPotencia()+tratoPosse()+tratoEquipe104():'')+LINGUA83
  async function rodar(corpo,papel,limite,aoVivo,saida,ler){
   if(!viva())throw {code:'desligada'}
   const c=new AbortController()
@@ -120,7 +120,7 @@ const IA=(()=>{
   return r
  }
  // Papo de verdade: a pessoa é a instrução, e a conversa vai em turnos.
- const conversa=({sistema,turnos,aoVivo,limite=60000,governo=false})=>rodar({sistema:tratar(sistema)+(governo?regras():tratoIA()+LINGUA83),turnos},'conversa',limite,aoVivo,1200,t=>{t=String(t||'').trim();if(!t)throw {code:'formato'};return t})
+ const conversa=({sistema,turnos,aoVivo,limite=60000,governo=false})=>rodar({sistema:tratar(sistema)+(governo?regras():tratoIA()+LINGUA83+tratoEquipe104()),turnos},'conversa',limite,aoVivo,1200,t=>{t=String(t||'').trim();if(!t)throw {code:'formato'};return t})
  return {noClaude,cfg,json,conversa,ler:extrair,viva,tem:()=>!cfg.desligada&&(noClaude?estado!=='ausente':!!cfg.chave),
   equipe:()=>['conversa','mundo','roteiro'].map(p=>{const l=fila(p),m=l.find(disponivel);return {papel:p,modelo:m||l[0],reserva:!!m&&m!==l[0],parado:!m,feitas:l.slice(0,p==='mundo'?1:2).reduce((n,x)=>n+(usados[x]||0),0)}}),
   rotulo,gravar,mudou,PADRAO,
