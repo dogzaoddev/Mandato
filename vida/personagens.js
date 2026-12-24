@@ -62,7 +62,7 @@ function sistema99(i){
  const af=fam?'carinho por ele '+parente95(i).af+' de 100':HUMOR99(v.humor[i]||0)
  return `Você interpreta um contato do WhatsApp do presidente em um jogo. Seja essa pessoa por inteiro. ${FICCAO99}
 
-VOCÊ É: ${p.quem}. ${p.papel}${i>=0?resultadoImpor(i):''}
+VOCÊ É: ${p.quem}. ${p.papel}${i>=0?resultadoImpor(i)+falaEvento100(i):''}
 ${grupo||semFicha99(i)?'':textoFicha99(i)}
 
 COM QUEM VOCÊ FALA: ${s.name}, ${tituloDe(s).toLowerCase()} de ${country37()}, ${pr.idade} anos, ${pr.sit}. Jeito dele: ${pr.estilo}.${pr.energia<30?' Anda exausto.':''}

@@ -88,6 +88,7 @@ Conte o que aconteceu de forma justa: ideia boa funciona, ideia ruim dá errado,
 }
 function fechar96(x,o,tela){
  if(o[1])transfer(-o[1])
+ efeito100(o[4])
  const ef=mexer92(o[2]);if(x.tipo==='pessoal'&&familia95(x.q))mudarAf95(x.q,Object.values(o[2]).reduce((a,b)=>a+b,0)<-1?-6:4)
  recordNews(x.t,o[3],null,x.tipo==='pessoal'?'Sociedade':'Brasil');fato(x.t+': ele decidiu “'+o[0].slice(0,120)+'”. '+o[3])
  Diretor.notar(x.t+'. '+x.d+' O presidente decidiu: “'+o[0]+'”. Resultado: '+o[3],true);persist();atualizarTopo()
@@ -95,7 +96,7 @@ function fechar96(x,o,tela){
 }
 function ignorou96(){
  const e=estado96(),x=e.aberta;delete e.aberta;e.prox=Date.now()+ritmo96()[1]*1000
- const ef=mexer92(x.ig[0]);if(x.tipo==='pessoal'&&familia95(x.q))mudarAf95(x.q,-10)
+ efeito100(x.ig[2]);const ef=mexer92(x.ig[0]);if(x.tipo==='pessoal'&&familia95(x.q))mudarAf95(x.q,-10)
  recordNews(x.t,x.ig[1],null,x.tipo==='pessoal'?'Sociedade':'Brasil');Diretor.notar(x.t+'. '+x.d+' O presidente não respondeu a tempo. '+x.ig[1],true);persist();atualizarTopo()
  if(modal.dataset.surp&&modal.querySelector('.tempo96'))show(escapeText(x.t),'<p>O tempo acabou. '+escapeText(x.ig[1])+'</p><p><b>'+(ef||'')+'</b></p>'+btn('Entendi','modal.close()','gold wide'));else toast('Tarde demais: '+x.t+(ef?' · '+ef:''))
  faixa96()
