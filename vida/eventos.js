@@ -93,6 +93,7 @@ function historia100(){
 const linha100=(n,v)=>'<div class="lin100"><span>'+n+'</span><b>'+v+'</b></div>'
 function ficha100(e){
  const t=TIPOS100[e.tipo];let h='<div class="capa100">'+cena72(t.cena,'#3056c9')+'<h2>'+t.e+' '+escapeText(e.nome||t.n)+'</h2><p>'+(e.sede!=null?escapeText(sede100(e)):'Sede em disputa')+' · '+estado100(e)+'</p></div>'
+ if(e.fase!=='disputa'||e.br)h+=btn('📍 Ver no mapa','verNoMapa101('+e.id+')','volta100')
  if(e.fase==='disputa')h+=e.br?campanha100(e):disputaFora100(e)
  else if(e.fase==='prep')h+=casa100(e)?obras100(e):antes100(e)
  else if(e.fase==='agora')h+=agora100(e)
@@ -243,6 +244,7 @@ async function urna100(id){
 const novasObras100=(tipo,m)=>TIPOS100[tipo].obras.map(([n,e,c])=>({n,e,c:Math.max(1,Math.round(c*m)),p:0}))
 function aplicarVoto100(e,r){
  const t=TIPOS100[e.tipo],br=r.v==='br',v=vida();e.fase='prep';e.sede=br?'br':r.v;delete e.chamada;v.ev.prox??={};v.ev.prox[e.tipo]=s.m+8
+ if(br||e.br||e.apoio===r.v)comemorar101(r.v,br?'É DO BRASIL!':'Sede da '+t.curto)
  if(br){e.obras=novasObras100(e.tipo,({enxuto:.7,padrao:1,grande:1.4}[e.orc]||1)*(e.co!=null?.65:1));e.corr=12+Object.keys(e.prop||{}).length*8;mexer92({trabalhadores:5,estudantes:4,empresarios:3});recordNews('É DO BRASIL: '+t.n,'O país venceu a votação e será sede em '+date(e.data)+'.',null,'Esporte')}
  else{if(e.br)mexer92({trabalhadores:-2,estudantes:-1});recordNews(cn(r.v)+' vai sediar: '+t.n,(e.br?'O Brasil perdeu na votação. ':'')+'O evento será em '+date(e.data)+'.',null,'Esporte')}
  fato((br?'O Brasil venceu a disputa e vai sediar ':cn(r.v)+' venceu a disputa para sediar ')+t.n)
@@ -343,7 +345,7 @@ function fimJogo100(e,p,quieto=false){
  const ef=mexer92(g),pl='Brasil '+p.a+' x '+p.b+' '+adv+(pen?', '+pen:''),frase=tit?'🏆 O BRASIL É CAMPEÃO DO MUNDO!':fora?'Fim da linha. O Brasil está fora.':v>0?'Vitória! '+(elim||p.f===2?'O Brasil avança.':''):v<0?'Derrota, mas ainda dá.':'Empate.'
  Diretor.notar(TIPOS100[e.tipo].n+', '+FASES100[p.f].toLowerCase()+': '+pl+'. '+frase+(p.meio?' No intervalo, o presidente: '+p.meio:''),tit||fora||p.f>4);recordNews(frase,pl+'.',null,'Esporte')
  if(!elim&&!fora||elim&&!fora&&!tit){persist()}
- if(tit||fora){const camp=tit?'br':pick(neighbors.map((_,i)=>i).filter(i=>!annexed(i)).sort((a,b)=>forcaTime100(e,b)-forcaTime100(e,a)).slice(0,6).concat(p.f>4?[p.i,p.i,p.i,p.i]:[]));e.camp1=camp;encerrar100(e.id,true,tit?'O Brasil foi campeão: '+pl+'.':'O Brasil caiu: '+FASES100[p.f].toLowerCase()+', '+pl+'. Campeão: '+cn(camp)+'.')}
+ if(tit||fora){const camp=tit?'br':pick(neighbors.map((_,i)=>i).filter(i=>!annexed(i)).sort((a,b)=>forcaTime100(e,b)-forcaTime100(e,a)).slice(0,6).concat(p.f>4?[p.i,p.i,p.i,p.i]:[]));e.camp1=camp;comemorar101(camp,'🏆 '+(tit?'BRASIL CAMPEÃO!':'Campeão do mundo'));encerrar100(e.id,true,tit?'O Brasil foi campeão: '+pl+'.':'O Brasil caiu: '+FASES100[p.f].toLowerCase()+', '+pl+'. Campeão: '+cn(camp)+'.')}
  if(!quieto&&modal.querySelector('.jogo100')){$('#ac100').innerHTML='<div class="venceu100"><strong>'+frase+'</strong><p>'+escapeText(pl)+(ef?' · '+ef:'')+'</p></div>'+(tit?btn('🎉 Decretar feriado nacional','feriado100()','gold wide')+btn('📸 Postar com a taça',"postar95('futebol')",'wide'):'')+btn('Continuar','telaEventos100(0'+(tit||fora?'':','+e.id)+')','gold wide');modal.scrollTop=1e6}
  else toast(pl+' · '+frase)
 }
@@ -365,7 +367,7 @@ async function dia100(id){
  for(const [r,t] of lin){await new Promise(k=>setTimeout(k,1100));if(s!==jogo)return;if(el.isConnected){el.insertAdjacentHTML('beforeend','<p class="'+(r===0?'golb100':'')+'">'+escapeText(t)+'</p>');if(!r)Som.tocar('vitoria')}}
  const pos=Object.entries(m.t).sort((a,b)=>peso100(b[1])-peso100(a[1])).findIndex(x=>x[0]==='br')+1
  if(lin.some(l=>l[0]>=0))Diretor.notar((para?'Paralimpíadas':'Olimpíadas')+': '+lin.filter(l=>l[0]>=0).map(l=>l[1]).join(' ')+' O Brasil está em '+pos+'º no quadro.')
- if(fim)encerrar100(id,true,'O Brasil terminou em '+pos+'º no quadro, com '+br[0]+' ouros, '+br[1]+' pratas e '+br[2]+' bronzes.')
+ if(fim){comemorar101('br','🏅 '+(br[0]+br[1]+br[2])+' medalhas');encerrar100(id,true,'O Brasil terminou em '+pos+'º no quadro, com '+br[0]+' ouros, '+br[1]+' pratas e '+br[2]+' bronzes.')}
  if(el.isConnected)$('#ac100').innerHTML='<div class="bloco100">'+quadro100(m)+'</div>'+(ef?'<p><b>'+ef+'</b></p>':'')+(ouro?btn('📞 Ligar para '+ouro,'parabens100(this,\''+ouro+'\')','wide'):'')+(m.dia===5?'<p>A chama das Olimpíadas se apaga. Agora começam as Paralimpíadas.</p>':'')+btn('Continuar','telaEventos100(0'+(fim?'':','+id)+')','gold wide')
 }
 function parabens100(b,n){b.disabled=true;mexer92({trabalhadores:1});b.textContent='“'+pick(['Presidente? Minha mãe não vai acreditar!','Posso pedir uma pista de treino nova?','Tô com a medalha no pescoço comendo miojo!'])+'”';Diretor.notar('O presidente ligou para '+n+' logo depois do ouro. O vídeo da ligação circula.')}

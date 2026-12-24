@@ -39,6 +39,7 @@ Para testar no computador: `python3 -m http.server 3000` e abra http://localhost
 - `vida/pessoal.js` cuida da família, energia, folgas e dos quatro perfis de presidente. `vida/clique.js` é a rede de fotos e a conta pessoal do Pulso. `vida/paquera.js` cuida do direct de quem se interessa pelo presidente solteiro. `vida/forum.js` é o fórum anônimo Sussurro e o escândalo de quem paquera comprometido. `vida/surpresas.js` traz os acontecimentos com relógio e o assunto do dia.
 - `vida/personagens.js` guarda a ficha, a memória longa e a relação de cada pessoa, e faz a conversa livre. `vida/ia.js` reparte o trabalho entre três modelos: conversas, mundo e roteiro.
 - `vida/eventos.js` cuida dos grandes eventos: candidatura, campanha por votos, votação, obras, jogos ao vivo e legado.
+- `vida/festamapa.js` desenha os grandes eventos no mapa, com animação.
 - `vida/escrita.js` guarda o texto que está sendo digitado quando a tela é redesenhada e põe os avisos na frente das janelas.
 - `vida/zap.js` é o WhatsApp (Conversas, Contatos, Ligações e Você). `vida/rostos.js` desenha os retratos a partir do nome. `vida/bandeiras.js` tem as bandeiras, feitas a partir de country-flag-icons (licença MIT, © 2020 @catamphetamine).
 - `vida/producao.js` tem o que cada estado produz e `vida/governadores.js` cuida dos governadores no WhatsApp: pedidos de investimento, subsídio, exportação e socorro, e o app Estados.

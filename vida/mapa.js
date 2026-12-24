@@ -87,6 +87,7 @@ function pintarPontos61(){
    return '<button class="balao61 '+(b.a-b.n<0?'mau61':'bom61')+'" data-x="'+mx+'" data-y="'+my+'" style="--d:'+Math.max(-88,Math.min(88,larg61/2-a>0?Math.max(0,110-a):Math.min(0,larg61-110-a)))+'px" onclick="lerBalao68('+b.i+')"><b>'+bandeira89(b.i)+escapeText(cn(b.i))+'</b>'+escapeText(b.t.length>86?b.t.slice(0,84)+'…':b.t)+'</button>'
   }).join('')
  }
+ if(layer===0)h+=marcas101(usados)
  // Nomes: os maiores primeiro, e só onde cabem.
  const z=escala61(),nomes=[]
  const nome=(mx,my,t,c,dy=0,i=-1)=>{const [a,b,v]=naTela61(mx,my);if(!v||a<-20||a>larg61+20||b<-10||b>alt61+10)return;const l=t.length*7+8;if(!livre(a,b+dy,l,17))return;usados.push([a,b+dy,l,17]);nomes.push(i<0?'<span class="'+c+'" data-x="'+mx+'" data-y="'+my+'" style="--y:'+dy+'px">'+escapeText(t)+'</span>':'<button tabindex="-1" class="'+c+' toca94" data-x="'+mx+'" data-y="'+my+'" style="--y:'+dy+'px" onclick="partner('+i+')">'+escapeText(t)+'</button>')}
@@ -119,7 +120,7 @@ function arcos61(){
  el.innerHTML=layer||Globo61.ligado?'':reagiram61().slice(0,4).map(b=>{
   const [a,c]=capitals[b.i]
   return '<path vector-effect="non-scaling-stroke" class="arco61" stroke="'+(b.a-b.n<0?'#ff8a75':'#8ff0c2')+'" d="M'+a+' '+c+'Q'+(a+u)/2+' '+(Math.min(c,v)-Math.hypot(a-u,c-v)*.22)+' '+u+' '+v+'"/>'
- }).join('')
+ }).join('')+linhas101()
 }
 function abrirGrupo61(n){
  const g=grupos61[n]
