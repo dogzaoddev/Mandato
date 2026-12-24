@@ -1,6 +1,6 @@
 // Retratos desenhados. O mesmo nome gera sempre o mesmo rosto, em qualquer tela.
-const ELAS89=new Set('helena maya iris ana rita dora ines celia sofia livia mari clara vera lucia paula nia maria camille avery valeria elena diana rosa celia irene asha nora kay ada alana marie robin alix nina irina ola thandi sora min ece jess aria andrea dani lia bia mara marina raquel eva joana marta iara sara cris beatriz julia laura carla luiza fernanda patricia renata'.split(' '))
-const ELES89=new Set('zeca luca femi joshua mustafa ilya nikita elias'.split(' '))
+const ELAS89=new Set('liv astrid aino birta elise liis selma grace aline rose diane reine celeste dulce fatou amal aylar ani thida mere leah lagi ruby pema ayan rudo pilar eleni domingas tran lin mutale aisyah meron marie helena maya iris ana rita dora ines celia sofia livia mari clara vera lucia paula nia maria camille avery valeria elena diana rosa celia irene asha nora kay ada alana marie robin alix nina irina ola thandi sora min ece jess aria andrea dani lia bia mara marina raquel eva joana marta iara sara cris beatriz julia laura carla luiza fernanda patricia renata'.split(' '))
+const ELES89=new Set('nikola tevita sokha zeca luca femi joshua mustafa ilya nikita elias'.split(' '))
 const PELES89=['#f6d3b8','#eebf9b','#dba37a','#c48a5f','#a66d45','#804f31','#5d3823']
 const CABELOS89=['#1c1613','#2e2019','#4a3020','#70482a','#a87842','#cfa562','#8d3f22']
 const semente89=t=>{let h=2166136261;for(const c of t)h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>13;h=Math.imul(h,1540483477);return(h^h>>>15)>>>0}
@@ -51,7 +51,8 @@ function retrato89(nome,o={}){
  if(!guarda89.has(k))guarda89.set(k,svgUrl89(desenhar89(n,{ela:ela89(n),...o})))
  return '<img src="'+guarda89.get(k)+'" alt="" draggable="false">'
 }
-const lider89=i=>{const c=neighbors[i][0];return retrato89(world().leaders[i]||presidents[i],{pele:TONS89[c]||[1,4],cabelo:ESCUROS89.has(c)?[0,1]:TONS89[c]?.[1]<2?[1,6]:[0,3],idade:(semente89(c)%100)/100})}
+for(const l of MUNDO94)TONS89[l[1]]=l[7]
+const lider89=i=>{const c=neighbors[i][0];return retrato89(world().leaders[i]||presidents[i],{pele:TONS89[c]||[1,4],cabelo:ESCUROS89.has(c)||neighbors.length>BASE94&&i>=BASE94&&TONS89[c][1]>1?[0,1]:TONS89[c]?.[1]<2?[1,6]:[0,3],idade:(semente89(c)%100)/100})}
 // O jogador escolhe o próprio rosto na aba Você do WhatsApp.
 const meuRosto89=()=>vida().rosto||{n:0,ela:/^(Rainha|Imperatriz|Presidenta|Primeira-ministra)$/.test(tituloDe(s))}
 const eu89=(m=meuRosto89())=>{const k='eu'+m.n+m.ela;if(!guarda89.has(k))guarda89.set(k,svgUrl89(desenhar89('jogador '+m.n,{ela:m.ela,fundo:'#e2c878'})));return '<img src="'+guarda89.get(k)+'" alt="" draggable="false">'}

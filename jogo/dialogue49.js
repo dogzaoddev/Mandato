@@ -238,7 +238,7 @@ function messages49(){
   incoming38(-5,r.title+' '+r.why+' '+r.action)
  }else if(r.n<78)delete g.lastRisk
  if((s.m-g.start)%4===1){
-  const i=s.m%3===1?-5:s.m%3===2?-2:pick(neighbors.map((_,j)=>j).filter(j=>!blocked(j)))
+  const i=s.m%3===1?-5:s.m%3===2?-2:sorteio94(j=>!blocked(j))
   if(i!=null&&!muted49(i)&&podeChamar(i)){g.ringing=i;incoming38(i,'Tentei ligar. Podemos conversar?')}
  }
  if(g.ringing!=null&&!muted49(g.ringing))g.callPending=true

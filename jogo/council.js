@@ -150,7 +150,7 @@ function councilMonth44(){
   if(i!=null){present44(i,true);return}
  }
  if(s.m%3===2){
-  const i=pick(neighbors.map((_,i)=>i).filter(i=>!blocked(i)&&!(c.pitches[i]>s.m)))
+  const i=sorteio94(i=>!blocked(i)&&!(c.pitches[i]>s.m))
   if(i!=null){incoming38(i,'Presidente, podemos negociar um investimento? O apoio ao Brasil está em '+s.countries[i][1]+'%. Que valor pretende propor?');return}
  }
  incoming38(maya44,s.a[6]<45?advice44():mayaReply44(pick(['emprego','segurança','obra','apoio','lei'])))

@@ -89,13 +89,14 @@ function pintarPontos61(){
  }
  // Nomes: os maiores primeiro, e só onde cabem.
  const z=escala61(),nomes=[]
- const nome=(mx,my,t,c,dy=0)=>{const [a,b,v]=naTela61(mx,my);if(!v||a<-20||a>larg61+20||b<-10||b>alt61+10)return;const l=t.length*7+8;if(!livre(a,b+dy,l,17))return;usados.push([a,b+dy,l,17]);nomes.push('<span class="'+c+'" data-x="'+mx+'" data-y="'+my+'" style="--y:'+dy+'px">'+escapeText(t)+'</span>')}
+ const nome=(mx,my,t,c,dy=0,i=-1)=>{const [a,b,v]=naTela61(mx,my);if(!v||a<-20||a>larg61+20||b<-10||b>alt61+10)return;const l=t.length*7+8;if(!livre(a,b+dy,l,17))return;usados.push([a,b+dy,l,17]);nomes.push(i<0?'<span class="'+c+'" data-x="'+mx+'" data-y="'+my+'" style="--y:'+dy+'px">'+escapeText(t)+'</span>':'<button tabindex="-1" class="'+c+' toca94" data-x="'+mx+'" data-y="'+my+'" style="--y:'+dy+'px" onclick="partner('+i+')">'+escapeText(t)+'</button>')}
  nome(465,350,country37().toUpperCase(),'n61 br61',0)
- const ordem=neighbors.map((_,i)=>i).sort((a,b)=>GRANDES61.includes(neighbors[b][0])-GRANDES61.includes(neighbors[a][0]))
+ const largo=i=>tamanho94(i)[2]*(Globo61.ligado?Globo61.porPonto():k61*zoom),ordem=neighbors.map((_,i)=>i).sort((a,b)=>GRANDES61.includes(neighbors[b][0])-GRANDES61.includes(neighbors[a][0])||tamanho94(b)[3]-tamanho94(a)[3])
  for(const i of ordem){
   const g=GRANDES61.includes(neighbors[i][0]),sul=i<southCount
-  if(!(Globo61.ligado?g||z>.8:sul?z>.6:g?z>.18:z>1.25))continue
-  nome(sul?neighbors[i][4]:capitals[i][0],sul?neighbors[i][5]:capitals[i][1],cn(i)+([1,2,8,10,11].includes(layer)?' '+metric44(i):''),'n61',sul?0:12)
+  if(!((Globo61.ligado?g||z>1.3:sul?z>.6:g?z>.18:z>1.6)||largo(i)>cn(i).length*6))continue
+  const dentro=!sul&&largo(i)>46,[tx,ty]=dentro?tamanho94(i):capitals[i]
+  nome(sul?neighbors[i][4]:tx,sul?neighbors[i][5]:ty,cn(i)+([1,2,8,10,11].includes(layer)?' '+metric44(i):''),'n61',sul||dentro?0:12,i)
  }
  if(!Globo61.ligado&&z>1.7)provinces.forEach((u,i)=>nome(...seats[i],CAPITAIS61[u],'n61 cid61',22))
  el.innerHTML=nomes.join('')+h
@@ -156,10 +157,10 @@ function initMap50(){
  $('#atlas').innerHTML='<div id="mapa61"><svg id="world" viewBox="0 0 840 850" aria-label="Mapa mundial"><g id="terrain"><g id="land50"></g><g id="borders50"></g><g id="states50" class="states40" stroke="#6ea78d" stroke-width="1" fill="#a9d8b5" pointer-events="none"></g><g id="light50"></g><g id="air50"></g><g id="names50"></g><g id="signals50"></g><g id="effects50"></g><g id="arcos61" fill="none" pointer-events="none"></g></g></svg><canvas id="globo61" hidden aria-label="Globo. Arraste para girar"></canvas><div id="sobre61"></div></div><div id="tools50"></div><section id="painel86" aria-label="Informações do mapa" hidden></section>'
  caixa61=$('#mapa61')
  const base=$('#land50')
- Object.entries(land).forEach(([id,d])=>{
-  const i=neighbors.findIndex(n=>n[0]===id),p=document.createElementNS('http://www.w3.org/2000/svg','path')
+ terras94().forEach(([id,d])=>{
+  const i=pais94(id),p=document.createElementNS('http://www.w3.org/2000/svg','path')
   p.setAttribute('d',d);p.setAttribute('stroke','#5f7f80');p.setAttribute('stroke-width','1.2')
-  if(i>=0){p.setAttribute('class','country');p.setAttribute('onclick','partner('+i+')')}
+  if(id!=='BRA'){p.setAttribute('class','country');p.setAttribute('onclick',"tocarPais94('"+id+"')")}
   p.country50=i;p.code50=id;base.append(p)
  })
  gestos61(caixa61)
@@ -297,6 +298,7 @@ function gestos61(el){
   if(andou&&e.detail){e.stopPropagation();e.preventDefault();return}
   if(e.target.closest('#sobre61 button'))return
   if(Globo61.ligado)Globo61.tocar(...local(e))
+  else if(layer===0&&!e.target.closest('path,button'))perto94(...local(e))
  },true)
  el.addEventListener('wheel',e=>{e.preventDefault();const f=Math.exp(-e.deltaY*.0016);Globo61.ligado?Globo61.zoom(f):zoomEm61(f,...local(e))},{passive:false})
 }

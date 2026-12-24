@@ -6,6 +6,7 @@ function prepararVida(){
  // Personagens criados pela IA moram no save. Cada partida tem os seus.
  authors.length=BASE_AUTORES
  for(const [n,b,g] of v.gente)authors.push([n,b,g])
+ for(const [i,a] of Object.entries(v.lideres||{}))if(authors[a])authors[a][0]=world().leaders[i]||presidents[i]
  elenco92()
  Diretor.parar()
 }

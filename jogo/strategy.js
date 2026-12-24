@@ -2,7 +2,7 @@
 function strategy46(){
  if(!s.strategy46){
   const countries=neighbors.map((_,i)=>({profile:i%4,regime:'República',phase:0,progress:0,until:0}))
-  const first=pick(countries)
+  const first=pick(countries.slice(0,BASE94))
   first.phase=1;first.until=s.m+3
   s.strategy46={countries,br:{phase:0,progress:0},ledger:[],union:[],visits:[],loyal:s.a[3],command:15,groups:{}}
  }
@@ -92,7 +92,7 @@ function atomicMonth46(){
   }
  }
  if(s.m%6===0){
-  const pool=g.countries.filter((c,i)=>!c.phase&&!annexed(i))
+  const pool=g.countries.filter((c,i)=>i<BASE94&&!c.phase&&!annexed(i))
   if(pool.length){const c=pick(pool);c.phase=1;c.until=s.m+3;headline('Debate nuclear • '+cn(g.countries.indexOf(c)),'Parlamentares discutem um programa militar. A diplomacia brasileira pode intervir.')}
  }
  g.countries.forEach((c,i)=>{

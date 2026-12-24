@@ -67,12 +67,12 @@ function phoneRows(){
  }
  const last=i=>e.threads[i].at(-1),fixo=i=>fixos89().includes(i),todas=phoneContacts().filter(falou89)
  $('.filters38').innerHTML=['Todas','Não lidas','Grupos'].map((n,j)=>btn(n,'filtro89='+j+';phoneRows()',j===filtro89?'sel38':'')).join('')
- $('.filters38').hidden=!todas.length
+ $('.filters38').hidden=!todas.length&&!phoneQuery
  box.innerHTML=todas.filter(i=>[true,e.badges[i],group46(i)||i===-41||i===-42][filtro89]&&(acha(i)||phoneQuery.trim().length>2&&e.threads[i].some(m=>normalize(m.t).includes(normalize(phoneQuery.trim()))))).sort((a,b)=>fixo(b)-fixo(a)||last(b).seq-last(a).seq).map(i=>{
   const m=last(i),q=e.threads[i],n=e.badges[i]
   const linha=digitando60.has(chave60(i))?'<em class="escreve89">digitando…</em>':(m.mine?tique89(i,q,q.length-1)+' ':'')+(m.voz?escapeText(m.voz.split(' ')[0])+': ':'')+escapeText(cru89(m.t).slice(0,90))
   return btn(avatar38(i)+'<div><strong>'+escapeText(who37(i))+'</strong><span>'+linha+'</span></div><small class="'+(n?'novo89':'')+'">'+(m.date===date(s.m)?m.time||'':escapeText(m.date))+'<i>'+(muted49(i)?'🔇':'')+(fixo(i)?'📌':'')+(n?'<b>'+n+'</b>':'')+'</i></small>','chat37('+i+')','contact38" data-c="'+i)
- }).join('')||(todas.length?'<div class="empty38">Nada por aqui.</div>':'<div class="vazio89">'+svg89('conversas',46)+'<strong>Nenhuma conversa ainda</strong><p>Quando alguém chamar, a conversa aparece aqui. Para falar primeiro, escolha um contato.</p>'+btn('Abrir contatos',"irAba89('contatos')",'gold')+'</div>')
+ }).join('')+(phoneQuery.trim().length>1?(l=>l.length?'<h3 class="letra89">Contatos</h3>'+l.slice(0,30).map(i=>btn(avatar38(i)+'<div><strong>'+escapeText(nome89(i))+'</strong><span>'+escapeText(papel89(i))+'</span></div>','chat37('+i+')','contact38')).join(''):'')(agenda89().filter(i=>!falou89(i)&&acha(i))):'')||(todas.length?'<div class="empty38">Nada por aqui.</div>':'<div class="vazio89">'+svg89('conversas',46)+'<strong>Nenhuma conversa ainda</strong><p>Quando alguém chamar, a conversa aparece aqui. Para falar primeiro, escolha um contato.</p>'+btn('Abrir contatos',"irAba89('contatos')",'gold')+'</div>')
  box.scrollTop=y
 }
 function ligacoes89(){

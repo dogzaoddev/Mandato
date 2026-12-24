@@ -39,7 +39,7 @@ const Plano80=(()=>{
  const xy=(lon,lat)=>[(lon+180)*K,(80-lat)*K]
  const geo=(mx,my)=>[mx/16-80,10-my/16]
  function base(){
-  formas??=Object.entries(land).map(([id,d])=>({id,i:neighbors.findIndex(n=>n[0]===id),p:new Path2D(d)}))
+  formas??=terras94().map(([id,d])=>({id,i:pais94(id),p:new Path2D(d)}))
   off=document.createElement('canvas');off.width=LARG*dpr;off.height=ALT*dpr
   const x=off.getContext('2d');x.scale(dpr,dpr)
   x.strokeStyle=o.grade;x.lineWidth=.5

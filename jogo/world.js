@@ -90,7 +90,7 @@ function changeFront(c){
  }
 }
 function foreignNews(){
- const w=world(),i=pick(neighbors.map((_,j)=>j).filter(j=>!annexed(j)))
+ const w=world(),i=sorteio94(j=>!annexed(j))
  if(i==null)return
  w.stability[i]=clamp(w.stability[i]+Math.round(Math.random()*24-16))
  const coup=w.stability[i]<35,kind=coup?0:Math.floor(Math.random()*4)+1
@@ -115,7 +115,7 @@ function foreignNews(){
   s.countries[i][0]=round(Math.max(-6,s.countries[i][0]-1.2));w.stability[i]=clamp(w.stability[i]-25)
   headline('Recessão • '+cn(i),'PIB recua 1,2 ponto. A demanda por importações está em risco.')
  }else{
-  const j=pick(neighbors.map((_,n)=>n).filter(n=>n!==i&&!annexed(n)))
+  const j=sorteio94(n=>n!==i&&!annexed(n)&&regionOf(n)===regionOf(i))??sorteio94(n=>n!==i&&!annexed(n))
   if(j==null)return
   w.foreignPact=[i,j]
   headline('Pacto regional • '+cn(i),cn(i)+' e '+cn(j)+' anunciam cooperação econômica. Estabilidade nos dois países aumenta.')

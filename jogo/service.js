@@ -179,7 +179,7 @@ function serviceMonth(){
  }
  if(!v.emergency&&s.m%3===0){
   const foreign=s.m%6===3
-  const i=foreign?pick(neighbors.map((_,j)=>j).filter(j=>!annexed(j)&&!enemy(j))):pick([3,4,8,12,18,25,26])
+  const i=foreign?sorteio94(j=>!annexed(j)&&!enemy(j)):pick([3,4,8,12,18,25,26])
   if(i!=null){
    const e=v.emergency={i,foreign,due:s.m+2}
    bulletin(dutyName(e)+' · '+placeName(e),'Equipes pedem socorro. Há dois meses para mobilizar uma divisão na Agenda militar.',eventRef(e))

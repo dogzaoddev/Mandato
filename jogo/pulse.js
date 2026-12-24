@@ -127,14 +127,14 @@ function reportPulse(title,body,v,notice){
  const votes=v[5]
  if(votes||v[7])comment(pick([4,5]),title,(v[7]<-6?'Vamos cobrar respeito às instituições. ':votes>0?'A base saiu fortalecida dessa decisão. ':'Vou cobrar explicações do Executivo. ')+'Apoio ao governo no Congresso em '+s.a[4]+'%.')
  if(title.startsWith('Missão • ')||topic==='Missão comercial'||topic==='Proposta da Argentina'){
-  const partner=neighbors.findIndex(n=>title.includes(n[1]))
+  const partner=citado94(title)
   if(partner>=0){
    const id=authors.findIndex(([name])=>name==='Delegação • '+neighbors[partner][1])
-   comment(id,title,v[6]>0?'Recebemos com satisfação a iniciativa brasileira. Nossa equipe já prepara uma rodada de conversas.':'Lamentamos o impasse com Brasília. Vamos reavaliar as condições da parceria.')
+   comment(id<0?leaderID(partner):id,title,v[6]>0?'Recebemos com satisfação a iniciativa brasileira. Nossa equipe já prepara uma rodada de conversas.':'Lamentamos o impasse com Brasília. Vamos reavaliar as condições da parceria.')
   }
  }
  if(v[6]||v[8]||topic==='Missão'){
-  const name=neighbors.find(n=>title.includes(n[1]))?.[1]
+  const name=neighbors[citado94(title)]?.[1]
   comment(name==='Argentina'?8:name==='Uruguai'?11:pick([8,9,11]),title,(v[6]<0?'A decisão de Brasília preocupa parceiros comerciais. ':v[6]>0?'A iniciativa brasileira abre espaço para novas negociações. ':'Mercados regionais acompanham a economia brasileira. ')+'O apoio externo ao Brasil está em '+s.a[5]+'%.')
  }
 }

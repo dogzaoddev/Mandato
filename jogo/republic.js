@@ -377,7 +377,7 @@ presidents.forEach((name,i)=>authors.push([name,'Presidência · '+cn(i),'Exteri
 const commentators=authors.length
 authors.push(['Léo Vieira','Empresário · Curitiba','Povo'],['Mari Reis','Influenciadora governista','Povo'],['Ivo Maia','Influenciador de oposição','Povo'])
 function syncExecutives(){
- presidents.forEach((name,i)=>authors[leaderID(i)][0]=world().leaders[i]||name)
+ presidents.forEach((name,i)=>{const a=leaderIDs[i]??s.vida?.lideres?.[i];if(authors[a])authors[a][0]=world().leaders[i]||name})
 }
 function directory29(){
  show('Perfis do Pulso',authors.map(([name,info],i)=>i===12?'':btn(escapeText(name)+'<br><small>'+escapeText(bio53(i))+'</small>','publicProfile('+i+')','card')).join(''))

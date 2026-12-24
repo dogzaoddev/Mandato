@@ -10,7 +10,7 @@ const texto60=t=>escapeText(t).replace(/(^|\s)([#@][\p{L}\d_]{2,30})/gu,'$1<span
 const cor60=i=>['#e8b04b','#5fc9a4','#7eb2f0','#e78a7c','#b99bea','#e59ac3','#8fd07a'][i%7]
 function rosto60(i){
  const [n]=authors[i]
- const [,bio,g]=authors[i],lider=leaderIDs.indexOf(i),pais=/^Delegação • /.test(n)?neighbors.findIndex(p=>'Delegação • '+p[1]===n):-1
+ const [,bio,g]=authors[i],lider=liderDoAutor94(i),pais=/^Delegação • /.test(n)?neighbors.findIndex(p=>'Delegação • '+p[1]===n):-1
  const dentro=i===12?bandeira89(-1):i===courtAuthor?glifo89('lei','#5b4a7a'):lider>=0?lider89(lider)+bandeira89(lider,'canto89'):pais>=0?bandeira89(pais):g==='Imprensa'||g==='Exterior'?glifo89('jornal',cor60(i)):n===nomeJogador()?eu89():voices53.includes(i)?rosto89(contact53(voices53.indexOf(i))):retrato89(n,g==='Povo'?{roupa:'casual'}:{})
  return '<span class="avatar">'+dentro+'</span>'
 }

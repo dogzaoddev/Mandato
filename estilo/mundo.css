@@ -238,3 +238,6 @@ body:has(>#alert44) #aviso85,#device52:has(>#alert44) #aviso85,dialog:has(>#aler
 .apagada92{font-style:italic;opacity:.7}.bubble38{cursor:pointer}
 /* Resposta longa no palco */
 #palco72 .acoes72 textarea{flex:1;min-width:0;height:46px;margin:0;padding:11px 16px;border-radius:22px;border:1px solid #35596a;background:#0c1c25;color:#fff;font:400 16px/1.4 system-ui;resize:none;box-sizing:border-box}.acoes72 form{align-items:flex-end}.acoes72.longa93 .escolhas72{display:none}#conta93{margin:6px 4px 0;font-size:13px;color:#b9cdd4;text-align:right}
+/* Nome do país também abre o país */
+#sobre61 .toca94{pointer-events:auto;background:none;border:0;box-shadow:none;margin:0;padding:5px 4px;min-height:0;width:auto;height:auto;color:#fff;border-radius:0;letter-spacing:0}
+.contact38,.pais72{content-visibility:auto;contain-intrinsic-size:auto 72px}

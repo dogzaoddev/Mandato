@@ -81,7 +81,7 @@ function national49(){
   headline(tech49[j][0],tech49[j][3])
  }
  const n=s.m-g.start
- if(n%5===2)report49(pick(neighbors.map((_,i)=>i)),true)
+ if(n%5===2)report49(sorteio94(),true)
  if(n%9===3&&done(6)){g.intruder=true;incoming38(-4,'Identificamos um agente estrangeiro. A Central de inteligência aguarda sua decisão.')}
  const h=g.briefs.find(h=>!h.leak)
  if(g.intruder&&h&&Math.random()<.35){h.leak=true;post(6,'Documento vazado',h.claim+' A fonte ainda está sob investigação.');s.a[5]=clamp(s.a[5]-3)}

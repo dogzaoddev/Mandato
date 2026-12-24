@@ -4,7 +4,8 @@ const overseas=[
  [6,'EGY','Egito',31.2,30,'Nour Amir',60],[6,'NGA','Nigéria',7.5,9,'Femi Ade',58],[6,'ZAF','África do Sul',28.2,-25.7,'Thandi Dube',67],[6,'AGO','Angola',13.2,-8.8,'Luís Sá',49],[6,'KEN','Quênia',36.8,-1.3,'Amani Kamau',52],[6,'MAR','Marrocos',-6.8,34,'Ali Karim',56],
  [7,'CHN','China',116.4,39.9,'Li Wen',94],[7,'IND','Índia',77.2,28.6,'Asha Rao',82],[7,'JPN','Japão',139.7,35.7,'Sora Mori',86],[7,'KOR','Coreia do Sul',127,37.5,'Min Seo',81],[7,'IDN','Indonésia',106.8,-6.2,'Budi Putra',65],[7,'SAU','Arábia Saudita',46.7,24.7,'Sami Aziz',74],[7,'TUR','Turquia',32.9,39.9,'Ece Kaya',71],[7,'PAK','Paquistão',73,33.7,'Amir Ali',62],
  [8,'AUS','Austrália',149.1,-35.3,'Jess Lane',78],[8,'NZL','Nova Zelândia',174.8,-41.3,'Aria King',63]]
-const oldCount=neighbors.length,leaderIDs=presidents.map((_,i)=>executiveBase+i),leaderID=i=>leaderIDs[i]
+const oldCount=neighbors.length,leaderIDs=presidents.map((_,i)=>executiveBase+i),leaderID=i=>leaderIDs[i]??lider94(i)
+overseas.push(...MUNDO94)
 areas.push('Europa','África','Ásia','Oceania','Mundo')
 centers.push([1540,-640,1],[1550,170,.56],[2780,-340,.39],[3570,596,.64],[1280,40,.137])
 const inZone=(i,z)=>z===9||z===4&&i<oldCount||z===regionOf(i)
@@ -12,9 +13,12 @@ for(const [zone,code,name,a,b,leader] of overseas){
  const point=[(a+80)*16,(10-b)*16]
  neighbors.push([code,name,2+neighbors.length%4,48+neighbors.length%22,...point])
  capitals.push(point);presidents.push(leader)
+ // Os números dos perfis do Pulso já estão gravados nas partidas. País novo não pode empurrar ninguém.
+ if(neighbors.length>BASE94)continue
  authors.push(['Delegação • '+name,'Diplomacia','Exterior'])
  leaderIDs.push(authors.length);authors.push([leader,'Presidência · '+name,'Exterior'])
 }
+pontosPequenos94()
 flashpoints.push([34,35],[40,41],[42,47],[48,50],[49,55],[56,57])
 function expansion(){
  const w=world()

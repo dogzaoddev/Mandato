@@ -25,11 +25,11 @@ function votos82(k,i,yes,argumento){
 }
 const CORV82=['#3fcf8e','#f0635a','#f1c453']
 function plenario82(v,anima){
- const l=v.map((x,j)=>[x,j]).filter(([x])=>x!=null).sort((a,b)=>[0,2,1][a[0]]-[0,2,1][b[0]]),filas=[62,82,102,122,142],tot=filas.reduce((a,b)=>a+b,0),pts=[]
- let falta=l.length+1;filas.forEach((r,f)=>{const n=f===4?falta:Math.round((l.length+1)*r/tot);falta-=n;for(let k=0;k<n;k++)pts.push([Math.PI*(1-(n>1?k/(n-1):.5)),r])})
+ const l=v.map((x,j)=>[x,j]).filter(([x])=>x!=null).sort((a,b)=>[0,2,1][a[0]]-[0,2,1][b[0]]),filas=l.length>90?[62,73,84,95,106,117,128,139,150]:[62,82,102,122,142],tot=filas.reduce((a,b)=>a+b,0),pts=[]
+ let falta=l.length+1;filas.forEach((r,f)=>{const n=f===filas.length-1?falta:Math.round((l.length+1)*r/tot);falta-=n;for(let k=0;k<n;k++)pts.push([Math.PI*(1-(n>1?k/(n-1):.5)),r])})
  pts.sort((a,b)=>b[0]-a[0]||a[1]-b[1])
  const tudo=[...l];tudo.splice(l.filter(([x])=>x===0).length,0,[mesa82.v===2?2:mesa82.v,-1])
- return '<svg viewBox="0 0 320 172" class="plenario82 '+(anima?'conta82':'')+'" aria-label="Plenário">'+tudo.map(([x,j],k)=>{const [a,r]=pts[k]||[0,142],X=160+Math.cos(a)*r,Y=158-Math.sin(a)*r;return '<circle cx="'+X.toFixed(1)+'" cy="'+Y.toFixed(1)+'" r="'+(j<0?7.5:5.6)+'" fill="'+CORV82[x]+'" '+(j<0?'stroke="#fff" stroke-width="2.5"':'')+' style="animation-delay:'+(k*28)+'ms" onclick="toast(\''+(j<0?'Brasil':escapeText(cn(j)).replaceAll("'",'’'))+' · '+['a favor','contra','em cima do muro'][x]+'\')"/>'}).join('')+'<path d="M128 170V156H192V170Z" fill="#c69a55"/></svg>'
+ return '<svg viewBox="0 0 320 172" class="plenario82 '+(anima?'conta82':'')+'" aria-label="Plenário">'+tudo.map(([x,j],k)=>{const [a,r]=pts[k]||[0,142],X=160+Math.cos(a)*r,Y=158-Math.sin(a)*r;return '<circle cx="'+X.toFixed(1)+'" cy="'+Y.toFixed(1)+'" r="'+(j<0?7.5:l.length>90?4.3:5.6)+'" fill="'+CORV82[x]+'" '+(j<0?'stroke="#fff" stroke-width="2.5"':'')+' style="animation-delay:'+Math.round(k*1600/tudo.length)+'ms" onclick="toast(\''+(j<0?'Brasil':escapeText(cn(j)).replaceAll("'",'’'))+' · '+['a favor','contra','em cima do muro'][x]+'\')"/>'}).join('')+'<path d="M128 170V156H192V170Z" fill="#c69a55"/></svg>'
 }
 function paginaOnu82(){
  const g=state49(),m=device52?.mode||0
@@ -39,16 +39,16 @@ function paginaOnu82(){
  '<p>'+(g.seat?'O Brasil tem cadeira permanente e pode vetar.':'O Brasil ainda disputa uma cadeira permanente.')+' Conselho: '+council49().map(cn).concat(g.seat?['Brasil']:[]).map(escapeText).join(', ')+'.</p>'+
  (livre?'<h3>Proposta</h3><div class="opcoes73">'+resolutions49.map((t,k)=>k===3&&g.seat?'':'<button aria-pressed="'+(mesa82.k===k)+'" onclick="mesa82.k='+k+';mexer82()"><span>'+t+'</span></button>').join('')+'</div>'+(mesa82.k===3?'':chooseCountry())+
  '<h3>Voto do Brasil</h3><div class="opcoes73 tres82">'+['A favor','Contra','Abstenção'].map((t,k)=>'<button aria-pressed="'+(mesa82.v===k)+'" onclick="mesa82.v='+k+';mexer82()"><span>'+t+'</span></button>').join('')+'</div>'+
- btn('🤝 Conquistar votos · 1 bi por país','lobby82()','wide')+'<label>Discurso na tribuna<textarea maxlength="500" id="speech49" placeholder="Falar de paz, diálogo e cooperação convence mais gente."></textarea></label>'+btn('Discursar e abrir a votação','vote49()','gold wide'):'<p>A próxima sessão é em '+date(s.m+1)+'.</p>')
+ btn('🤝 Conquistar votos · 1 bi a cada 3 países','lobby82()','wide')+'<label>Discurso na tribuna<textarea maxlength="500" id="speech49" placeholder="Falar de paz, diálogo e cooperação convence mais gente."></textarea></label>'+btn('Discursar e abrir a votação','vote49()','gold wide'):'<p>A próxima sessão é em '+date(s.m+1)+'.</p>')
 }
 function mexer82(){const t=$('#speech49')?.value||'',el=$('aside'),y=el.scrollTop;render();if($('#speech49'))$('#speech49').value=t;el.scrollTop=y}
 function lobby82(){
  const g=state49(),ja=g.lobby?.m===s.m?g.lobby.ids:[],v=votos82(mesa82.k,counterpart,mesa82.v,0),l=neighbors.map((_,i)=>i).filter(i=>v[i]!=null&&v[i]!==0&&!ja.includes(i)&&!enemy(i)&&!(i===counterpart&&[1,2].includes(mesa82.k))).sort((a,b)=>s.countries[b][1]-s.countries[a][1])
  if(!l.length)return toast('Não há mais votos para conquistar.')
  const fala=$('#speech49')?.value||''
- escolherPaises72({titulo:'Conquistar votos',texto:'Cada país recebe 1 bi em cooperação e fica mais perto de votar com o Brasil neste mês.',lista:l,max:20,detalhe:i=>(v[i]===2?'Indeciso':'Contra')+' · apoio '+s.countries[i][1]+'%',botao:n=>'Negociar com '+n+(n>1?' países · ':' país · ')+n+' bi',ok:ids=>{
-  if(!canPay(ids.length))return toast('Faltam recursos no Tesouro.')
-  transfer(-ids.length);g.lobby={m:s.m,ids:[...ja,...ids]};const d=votos82(mesa82.k,counterpart,mesa82.v,0),n=ids.filter(i=>d[i]===0).length;modal.close();persist();render();if($('#speech49'))$('#speech49').value=fala;toast(n+' de '+ids.length+' passaram para o teu lado.')}})
+ escolherPaises72({titulo:'Conquistar votos',texto:'Cada 3 países dividem 1 bi em cooperação. Quem recebe fica mais perto de votar com o Brasil neste mês.',lista:l,max:90,detalhe:i=>(v[i]===2?'Indeciso':'Contra')+' · apoio '+s.countries[i][1]+'%',botao:n=>'Negociar com '+n+(n>1?' países · ':' país · ')+Math.ceil(n/3)+' bi',ok:ids=>{
+  if(!canPay(Math.ceil(ids.length/3)))return toast('Faltam recursos no Tesouro.')
+  transfer(-Math.ceil(ids.length/3));g.lobby={m:s.m,ids:[...ja,...ids]};const d=votos82(mesa82.k,counterpart,mesa82.v,0),n=ids.filter(i=>d[i]===0).length;modal.close();persist();render();if($('#speech49'))$('#speech49').value=fala;toast(n+' de '+ids.length+' passaram para o teu lado.')}})
 }
 // ---- Laboratório ----
 function paginaLab82(){

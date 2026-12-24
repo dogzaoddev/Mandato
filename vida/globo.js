@@ -4,7 +4,7 @@ const Globo61=(()=>{
  const G=Math.PI/180
  const mundo=(mx,my)=>[mx/16-80,10-my/16]
  function preparar(){
-  formas=Object.entries(land).map(([id,d])=>({id,i:neighbors.findIndex(n=>n[0]===id),path:new Path2D(d),aneis:d.split('M').filter(Boolean).map(r=>(r.match(/-?[\d.]+,-?[\d.]+/g)||[]).map(p=>{const [a,b]=mundo(...p.split(',').map(Number));return [Math.sin(b*G),Math.cos(b*G),a*G]}))}))
+  formas=terras94().map(([id,d])=>({id,i:pais94(id),path:new Path2D(d),aneis:d.split('M').filter(Boolean).map(r=>(r.match(/-?[\d.]+,-?[\d.]+/g)||[]).map(p=>{const [a,b]=mundo(...p.split(',').map(Number));return [Math.sin(b*G),Math.cos(b*G),a*G]}))}))
  }
  const raio=()=>Math.min(w,h*.86)*.45*z
  const centro=()=>[w/2,h*.46]
@@ -56,6 +56,8 @@ const Globo61=(()=>{
  return {
   get ligado(){return ligado},projetar,medir,
   escala:()=>z*.5,
+  // Pontos da tela por unidade do mapa, no centro do globo.
+  porPonto:()=>raio()*G/16,
   girar(dx,dy){const g=57.3/raio();lon-=dx*g;lat=Math.max(-75,Math.min(75,lat+dy*g));lon=((lon+540)%360)-180;pedir();vagar=0},
   zoom(f){
    z=Math.max(.75,Math.min(3.4,z*f));vagar=0;pedir()
@@ -81,9 +83,9 @@ const Globo61=(()=>{
    const la=Math.asin(b*cl+cz*sl)/G,lo=lon+Math.atan2(a,cz*cl-b*sl)/G,mx=(((lo+540)%360)-180+80)*16,my=(10-la)*16
    // O teste acontece no espaço do mapa, sem a escala da tela.
    ctx.save();ctx.setTransform(1,0,0,1,0,0)
-   const f=formas.find(f=>f.i>=0&&ctx.isPointInPath(f.path,mx,my))
+   const f=formas.findLast(f=>f.id!=='BRA'&&ctx.isPointInPath(f.path,mx,my))
    ctx.restore()
-   if(f)partner(f.i)
+   if(f)tocarPais94(f.id);else if(!formas.some(f=>f.id==='BRA'&&ctx.isPointInPath(f.path,mx,my)))perto94(px,py)
   },
   atualizar(){if(ligado){colorir();pedir()}},
   // Gira devagar quando ninguém mexe.

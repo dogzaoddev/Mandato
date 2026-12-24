@@ -43,6 +43,7 @@ function migrateAmericas(){
   s.safety.tension.push(clamp((100-s.countries[s.safety.tension.length][1])*.65))
   changed=true
  }
+ sincronizar94()
  if(changed)persist()
 }
 const areas=['América do Sul','América do Norte','América Central','Caribe','Américas']
