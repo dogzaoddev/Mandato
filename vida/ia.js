@@ -23,7 +23,9 @@ const IA=(()=>{
   return r.text
  }
  // Três papéis, uma chave só. Cada modelo tem a própria cota, e quem cansa passa a vez para o próximo.
- const PAPEIS={conversa:['gemma-4-31b-it','gemma-4-26b-a4b-it','@'],mundo:['@','gemma-4-31b-it','gemma-4-26b-a4b-it'],roteiro:['gemini-3.8-flash','gemini-3.6-flash','@','gemma-4-31b-it']}
+ const PAPEIS={conversa:['gemma-4-31b-it','gemma-4-26b-a4b-it','@'],mundo:['@','gemma-4-31b-it','gemma-4-26b-a4b-it'],roteiro:['gemini-3.8-flash','gemini-3.6-flash','@','gemma-4-31b-it'],lei:['@','gemini-3.6-flash','gemini-3.8-flash','gemma-4-31b-it']}
+ // Quanto esperar pela primeira palavra e quanto silêncio aceitar no meio antes de passar a vez.
+ const PRESSA={conversa:16000,lei:15000},SILENCIO=15000
  const fila=papel=>[...new Set((PAPEIS[papel]||PAPEIS.mundo).map(m=>m==='@'?cfg.modelo||PADRAO:m))]
  const descanso={},mortos=new Set(),simples=new Set(),usados={}
  const disponivel=m=>!mortos.has(m)&&Date.now()>=(descanso[m]||0)
@@ -62,11 +64,12 @@ const IA=(()=>{
  async function pedir(corpo,papel,signal,aoVivo,saida,volta=0){
   const todos=fila(papel),livres=todos.filter(disponivel);let erro={code:'servico'},rede=false
   for(const [k,m] of livres.entries()){
-   const c=new AbortController(),corta=()=>c.abort(),ultimo=k===livres.length-1;let chegou=false,lento=false
+   const c=new AbortController(),corta=()=>c.abort(),ultimo=k===livres.length-1;let lento=false
    signal.addEventListener('abort',corta)
-   const t=ultimo||papel!=='conversa'?0:setTimeout(()=>{if(!chegou){lento=true;c.abort()}},16000)
+   const cansar=()=>{lento=true;c.abort()};let t=!PRESSA[papel]?0:ultimo?papel==='lei'?setTimeout(cansar,35000):0:setTimeout(cansar,PRESSA[papel])
+   const ouvir=x=>{clearTimeout(t);if(papel==='lei')t=setTimeout(cansar,SILENCIO);aoVivo?.(x)}
    try{
-    const r=await gemini(corpo,c.signal,cfg.chave,papel==='conversa'||aoVivo?x=>{chegou=true;aoVivo?.(x)}:undefined,saida,m)
+    const r=await gemini(corpo,c.signal,cfg.chave,PRESSA[papel]||aoVivo?ouvir:undefined,saida,m)
     if(!String(r||'').trim())throw {code:'formato'}
     usados[m]=(usados[m]||0)+1;return r
    }catch(e){
@@ -152,7 +155,7 @@ function telaIA(aviso=''){
  '<p>A IA lê o que acontece no teu governo e decide como o povo, a imprensa, os ministros e os outros países reagem. Ela escreve as conversas e o Pulso, e as reações mudam apoio e tensão na partida.</p>'+
  (IA.noClaude?'<p>Neste link, ela usa os limites da tua conta do Claude. Na primeira vez, aparece um pedido de permissão. Se o limite acabar, a partida continua no modo reserva, com falas simples do próprio jogo.</p>'+(e==='negada'?btn('Pedir permissão de novo','IA.ligar(true);telaIA()','gold wide'):'')
  :cartaoChave()+'<form id="gem60"><label for="chave60">Chave do Gemini</label><input id="chave60" type="password" autocomplete="off" spellcheck="false" autocapitalize="none" placeholder="'+(IA.cfg.chave?'Chave salva. Cole outra para trocar':'Cole a chave do Google AI Studio')+'"><label for="modelo60">Modelo que move o mundo</label><input id="modelo60" value="'+escapeText(IA.cfg.modelo||IA.PADRAO).replaceAll('"','')+'" autocapitalize="none" spellcheck="false"><button class="gold wide">Testar e ligar</button></form>'+(IA.cfg.chave?btn('Remover a chave','removerChave()','danger')+'</details>':'')+'<p><small>Cotas e cobrança seguem a tua conta do Google. Se a cota de todas acabar, as pessoas ficam sem sinal e respondem quando a IA voltar.</small></p>')+
- (IA.noClaude||!IA.cfg.chave?'':'<h3>A equipe de IA</h3><div class="equipe99">'+IA.equipe().map(e=>'<div><i class="'+(e.parado?'off99':e.reserva?'meio99':'')+'"></i><span><strong>'+{conversa:'Atriz · conversas',mundo:'Diretora · o mundo',roteiro:'Roteirista · personagens e leis'}[e.papel]+'</strong><small>'+escapeText(e.modelo)+(e.parado?' · descansando':e.reserva?' · reserva em ação':'')+'</small></span></div>').join('')+'</div><p><small>As três usam a mesma chave. Se a cota grátis de uma acaba, outra assume sozinha.</small></p>')+
+ (IA.noClaude||!IA.cfg.chave?'':'<h3>A equipe de IA</h3><div class="equipe99">'+IA.equipe().map(e=>'<div><i class="'+(e.parado?'off99':e.reserva?'meio99':'')+'"></i><span><strong>'+{conversa:'Atriz · conversas',mundo:'Diretora · o mundo e as leis',roteiro:'Roteirista · personagens'}[e.papel]+'</strong><small>'+escapeText(e.modelo)+(e.parado?' · descansando':e.reserva?' · reserva em ação':'')+'</small></span></div>').join('')+'</div><p><small>As três usam a mesma chave. Se a cota grátis de uma acaba, outra assume sozinha.</small></p>')+
  btn(on?'Desligar a IA':'Ligar a IA','IA.ligar('+!on+');telaIA()','wide')+
  '<h3>Mensagens no WhatsApp</h3><p>Quanto os contatos puxam assunto sozinhos. Quem ficou sem resposta não insiste.</p>'+actions(...RITMO67.map(([n],k)=>btn(((IA.cfg.zap??0)===k?'✓ ':'')+n,'IA.cfg.zap='+k+';IA.gravar();telaIA()')))+
  '<h3>Ritmo do mundo</h3><p>Sem nenhuma decisão tua, de quanto em quanto tempo a IA movimenta o mundo.</p>'+actions(...[['Calmo',300],['Normal',150],['Agitado',80]].map(([n,t])=>btn(((IA.cfg.ritmo||150)===t?'✓ ':'')+n,'IA.cfg.ritmo='+t+';IA.gravar();telaIA()')))+

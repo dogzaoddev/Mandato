@@ -96,23 +96,28 @@ const artigosAoVivo=t=>{
  return a
 }
 function esperaLei(texto,frase,rapido){
- show('Criar lei','<div class="espera61"><i></i><p>'+frase+'</p></div><div id="vivo67" class="law39 pre" hidden></div>'+btn(rapido,'openReview(semIA(this.dataset.t))','link wide')+'<details><summary>Teu texto</summary><p class="pre">'+escapeText(texto)+'</p></details>')
+ show('Criar lei','<div class="espera61"><i></i><p>'+frase+'</p><small id="tempo67"></small></div><div id="vivo67" class="law39 pre" hidden></div>'+btn(rapido,'openReview(semIA(this.dataset.t))','link wide')+'<details><summary>Teu texto</summary><p class="pre">'+escapeText(texto)+'</p></details>')
  modal.querySelector('.link.wide').dataset.t=texto
+ const t0=Date.now(),q=$('#tempo67'),r=setInterval(()=>{if(!q.isConnected)return clearInterval(r);const n=Math.round((Date.now()-t0)/1000);q.textContent=n+' s'+(n>=16&&$('#vivo67')?.hidden?' · demorou, passando para outra IA':'')},1000)
  return modal.querySelector('.espera61')
 }
 async function escreverLei(texto){
  if(!IA.viva()){openReview(semIA(texto));if(textoLongo(texto))toast('Sem IA agora. Mantive o teu texto inteiro.');return}
  const jogo=s,longo=texto.length>1500,b=esperaLei(texto,'A equipe está escrevendo a lei com tudo o que você pediu e calculando quem ganha e quem perde…','Não esperar, usar o meu texto')
- const daqui=()=>s===jogo&&b.isConnected&&modal.open
+ const daqui=()=>s===jogo&&b.isConnected&&modal.open;let feito=[]
  try{
-  const ia=lerLei(await IA.json(pedidoLei('PEDIDO DO PRESIDENTE: '+JSON.stringify(texto)),longo?150000:75000,t=>{
+  const ia=lerLei(await IA.json(pedidoLei('PEDIDO DO PRESIDENTE: '+JSON.stringify(texto)),longo?200000:110000,t=>{
    const a=daqui()&&artigosAoVivo(t),v=$('#vivo67')
+   if(a?.length>1&&a.length>=feito.length)feito=t.includes('"efeitos"')?a:a.slice(0,-1)
    if(a?.length&&v){v.hidden=false;v.textContent=a.map((x,i)=>'Art. '+ordinal39(i+1)+' '+x).join('\n\n');b.querySelector('p').textContent=t.includes('"efeitos"')?'Lei escrita. Calculando o impacto…':'Escrevendo o artigo '+a.length+'…'}
-  },longo?32768:undefined,false,'roteiro'))
+  },longo?32768:undefined,false,'lei'))
   if(!daqui())return
   const {partes,...resto}=ia
   openReview({id:ia.tema,reverse:false,duration:ia.duracao,partes,ementa:ia.ementa,body:corpoDaLei(partes),ideaTitle:ia.titulo,ia:resto,pedido:texto})
- }catch{if(daqui()){openReview(semIA(texto));toast(textoLongo(texto)?'A IA não respondeu. Mantive o teu texto inteiro.':'A IA não respondeu. Usei o modo rápido.')}}
+ }catch{if(daqui()){
+  // Se a IA parou no meio do cálculo, os artigos já escritos continuam valendo.
+  if(feito.length>1){openReview({...leiLiteral(feito.map((x,i)=>'Art. '+(i+1)+'º '+x.replace(/^art(?:igo)?\.?\s*\d+\s?[º°.]?\s*[-–:]?\s*/i,'')).join('\n')),pedido:texto,literal:false});toast('A lei foi escrita, mas o cálculo falhou. Escolha a área de impacto.');return}
+  openReview(semIA(texto));toast(textoLongo(texto)?'A IA não respondeu. Mantive o teu texto inteiro.':'A IA não respondeu. Usei o modo rápido.')}}
 }
 // Mantém o texto do jogador e pede à IA só o impacto.
 async function adotarTexto(texto){
@@ -121,7 +126,7 @@ async function adotarTexto(texto){
  const jogo=s,b=esperaLei(texto,'Teu texto está mantido palavra por palavra. Calculando quem ganha e quem perde…','Não esperar o cálculo')
  modal.querySelector('.link.wide').setAttribute('onclick','openReview(leiLiteral(this.dataset.t))')
  try{
-  const {partes,...ia}=lerLei(await IA.json(pedidoLei('TEXTO DA LEI, escrito pelo presidente: '+JSON.stringify(lei.body),false),75000,null,undefined,false,'roteiro'),false)
+  const {partes,...ia}=lerLei(await IA.json(pedidoLei('TEXTO DA LEI, escrito pelo presidente: '+JSON.stringify(lei.body),false),90000,null,undefined,false,'lei'),false)
   if(s===jogo&&b.isConnected&&modal.open)openReview({...lei,id:ia.tema,reverse:false,duration:lei.duration||ia.duracao,ementa:partesDaLei(texto).ementa||ia.ementa,ideaTitle:ia.titulo,ia})
  }catch{if(s===jogo&&b.isConnected&&modal.open){openReview(lei);toast('A IA não respondeu. Escolha a área de impacto.')}}
 }
@@ -147,7 +152,7 @@ async function recalcularLei(){
  }
  botoes.forEach(b=>b.disabled=true);$('#impact').textContent='O texto mudou. Recalculando o impacto…'
  try{
-  const {partes,...ia}=lerLei(await IA.json(pedidoLei('TEXTO DA LEI, editado pelo presidente: '+JSON.stringify(info.ementa+' '+info.provisions),false),75000,null,undefined,false,'roteiro'),false)
+  const {partes,...ia}=lerLei(await IA.json(pedidoLei('TEXTO DA LEI, editado pelo presidente: '+JSON.stringify(info.ementa+' '+info.provisions),false),90000,null,undefined,false,'lei'),false)
   if(s!==jogo||proposal!==p||!$('#impact'))return
   p.ia=ia;p.id=ia.tema;p.original39=info.provisions;estimarIA();toast('Impacto atualizado. Confira e confirme.')
  }catch{if(proposal===p&&$('#impact')){estimarIA();toast('Não consegui recalcular agora. Tente de novo.')}}
