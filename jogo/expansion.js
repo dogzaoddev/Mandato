@@ -79,7 +79,7 @@ const who37=i=>vicep116(i)?(i===ID116?vice116().n+' · Vice':partido116().pres+'
 function note37(i,t,mine=false){
  const e=expansion(),q=e.threads[i]??=[]
  e.phoneSeq=(e.phoneSeq||0)+1
- q.push({t,mine,seq:e.phoneSeq,time:phoneTime(),date:date(s.m),who:mine?'Presidência':who37(i)})
+ q.push({t,mine,em:Date.now(),seq:e.phoneSeq,time:phoneTime(),date:date(s.m),who:mine?'Presidência':who37(i)})
  if(q.length>60)q.shift()
 }
 function brief37(i){

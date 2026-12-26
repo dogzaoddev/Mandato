@@ -48,7 +48,7 @@ GENTE QUE JÁ POSTOU NO PULSO (use 2 ou 3 delas, com o mesmo nome, jeito e opini
 ÚLTIMA FOTO DELE: ${JSON.stringify(clique95().posts.find(p=>p.q.eu)?.leg?.slice(0,120)||'nenhuma')}
 TIPOS, nesta ordem: ${JSON.stringify(l.map(k=>({hater:'hater xingando, com raiva e deboche',cobra:'cobrança direta de algo concreto',pede:'pedido de ajuda pessoal, com a história em um detalhe',denuncia:'denúncia com medo de se identificar',fa:'apoio sincero',zoeira:'zoeira, pedido absurdo'})[k]))}
 Cada pessoa escreve de um jeito: idade, região, erro de digitação, caixa alta, emoji ou nenhum. Xingamento pode ser forte e engraçado, mas sem preconceito, sem ameaça e nada sexual.
-Responda só com JSON: {"mensagens":[{"nome":"","bio":"ocupação · cidade","textos":["1 a 3 mensagens curtas"],"quer":"o que a pessoa quer de verdade, 1 frase"}]} com ${l.length} itens na ordem dos tipos.`,35000,null,1800,false,'conversa')
+Responda só com JSON: {"mensagens":[{"nome":"","bio":"ocupação · cidade","textos":["2 a 4 mensagens curtas em sequência, ou 1 se for seca"],"quer":"o que a pessoa quer de verdade, 1 frase"}]} com ${l.length} itens na ordem dos tipos.`,35000,null,1800,false,'conversa')
   if(s!==jogo)return
   ;(Array.isArray(r.mensagens)?r.mensagens:[]).slice(0,l.length).forEach((m,j)=>{const t=(Array.isArray(m?.textos)?m.textos:[]).map(t=>limpo(t,280)).filter(t=>t&&!falaDeRombo(t)).slice(0,3),n=limpo(m?.nome,30);if(t.length&&n&&!daFamilia106(n)&&!calada95(n+' '+t.join(' ')))c.povoFila.push({k:l[j],n,b:limpo(m.bio,40)||'Brasil',t,q:limpo(m.quer,160),tema:x.k,uf:x.u.uf})})
   persist()
@@ -93,12 +93,12 @@ simpatia: mudança de -20 a 15.`,30000,null,800,false,'conversa')}catch{}
  if(s!==jogo)return
  // Com IA ligada, ninguém responde frase pronta: espera o sinal voltar.
  if(!r&&IA.tem()){d.esp=0;d.pend=t||'[foto]';persist();if(aberta97===d.id)falas97();return}
- delete d.pend;let ms=(Array.isArray(r?.mensagens)?r.mensagens:[]).map(x=>limpo(x,280)).filter(x=>x&&!falaDeRombo(x)).slice(0,3)
+ delete d.pend;let ms=(Array.isArray(r?.mensagens)?r.mensagens:[]).map(x=>limpo(x,280)).filter(x=>x&&!falaDeRombo(x)).slice(0,4)
  const repetiu=!r&&t&&d.m.filter(m=>m.eu&&normalize(m.t)===normalize(t)).length>1,dito=x=>d.m.some(m=>!m.eu&&m.t===x)
  if(!ms.length){ms=(repetiu?['O senhor já disse isso.']:RES114[d.povo][grosso?'mau':bom?'bom':'meio'].map(x=>gen111(x,d.n)));if(ms.some(dito))ms=[pick((bom?SEGUE114.bom:SEGUE114.meio).filter(x=>!dito(x)))||'Tá.']}
  const n=r&&Number.isFinite(+r.simpatia)?entre(r.simpatia,-20,15):grosso?-18:repetiu?-3:bom?11:2;d.af=clamp(d.af+n)
  await new Promise(k=>setTimeout(k,700+Math.random()*900));if(s!==jogo)return
- delete d.esp;for(const x of ms)d.m.push({t:x});d.at=Date.now()
+ if(!await soltaDm122(d,ms,jogo))return;delete d.esp;d.at=Date.now()
  if(aberta97!==d.id||!$('#fala97')){d.novo=1;toast('💬 '+d.n+' respondeu no direct')}else Som.tocar('msg')
  const pub=limpo(r?.publica,260);if(!d.print&&(pub?n<=-8||n>=8||Math.random()<.25:grosso?Math.random()<.6:bom&&Math.random()<.2))print114(d,t,n,pub)
  if(!d.virou&&d.af>=55&&['hater','cobra'].includes(d.povo)){d.virou=1;d.m.push({t:d.n.split(' ')[0]+' mudou de ideia sobre você.',s:1});mexer92({trabalhadores:1});naFila92({author:pessoa(d.n,d.b,'Povo'),topic:'Direct do presidente',text:pick(['Eu xinguei o presidente e ele me respondeu com educação. Fiquei sem graça, confesso.','Continuo de olho, mas hoje ele me ouviu. Dou o braço a torcer.']),when:date(s.m),ia:1},9000)}
@@ -134,7 +134,7 @@ setInterval(()=>{
  if(!livre96()||!s.vida.pessoal||nivel114()===2)return
  const c=clique95();c.povoProx??=Date.now()+120000
  if(!document.hidden&&Date.now()>c.povoProx-60000)encher114()
- const e=povo114().find(d=>d.pend&&!d.esp);if(e&&IA.viva()&&Date.now()-e.at>15000)return void responder114(e,e.pend,true)
+ const e=povo114().find(d=>d.pend&&!d.esp&&!d.fila);if(e&&IA.viva()&&Date.now()-e.at>15000)return void responder114(e,e.pend,true)
  if(Date.now()<c.povoProx||novosPovo114()>=5)return
  // Quem aparece mais nas redes recebe mais mensagem.
  const post=c.posts.find(p=>p.q.eu),quente=post&&Date.now()-post.at<600000

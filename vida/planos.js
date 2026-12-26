@@ -49,7 +49,7 @@ function aliar64(i,j,nome,contra){
  else if(eixos64().length<5)eixos64().push({nome:limpo(nome,40)||'Pacto '+cn(i)+' e '+cn(j),m:[i,j],contra:!!contra,em:s.m})
 }
 // Uma exigência de cada vez, com folga entre elas. Uma potência é pressionada menos vezes.
-const exigeDemais64=()=>Object.keys(exige64()).length>0||s.m-(vida().exigiu??-9)<(potencia()?5:3)
+const exigeDemais64=()=>meses123()<CALMA123||Object.keys(exige64()).length>0||s.m-(vida().exigiu??-9)<(potencia()?5:3)
 const podeAtacar64=i=>!defense().war&&!s.fora&&!annexed(i)&&!allied(i)&&!(defense().truce[i]>s.m)&&s.m>=4
 // Uma jogada de cada vez. O efeito é do jogo, a história é da IA.
 function jogada64(m){
@@ -62,6 +62,7 @@ function jogada64(m){
  // Ninguém ataca do nada: primeiro vem o ultimato, e só com a relação já ruim.
  if(acao==='guerra')acao=j>=0?'conflito':'ultimato'
  if(acao==='ultimato'&&(tension(i)<50||!podeAtacar64(i)))acao=tension(i)<35?'exercicio':'chantagem'
+ if(['acordo','convite'].includes(acao)&&!chega123(i))acao='publico'
  let publico=true
  if(acao==='alianca'&&j>=0&&j!==i&&!annexed(j)){aliar64(i,j,m.nome_do_bloco,m.contra_brasil===true);if(m.contra_brasil===true)for(const n of [i,j])s.safety.tension[n]=clamp(tension(n)+4)}
  else if(acao==='romper'){const e=eixoDe64(i);if(e){e.m=e.m.filter(n=>n!==i);if(e.m.length<2)eixos64().splice(eixos64().indexOf(e),1)}}

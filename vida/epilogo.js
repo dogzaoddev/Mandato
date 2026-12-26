@@ -167,7 +167,7 @@ function seguirComo115(){
  trans115=true;try{succession('Fim de mandato',su.n)}finally{trans115=false}
  const v=vida();if(su.como==='eleição'){s.reg=0;delete s.mandato;if(monarquia())charter().form=0}
  v.mand={ini:s.m,n:1};delete v.sucessor;delete s.fora;delete s.legado;v.ultimoAntigo=antigo;delete v.rosto;zerarOpinioes70(true);world().challenge=null
- criarPessoal95(Math.floor(Math.random()*PERFIS95.length),{ela:ela89(su.n)});s.dev.staff={};montarEquipe();s.a=s.a.map((n,i)=>clamp(n+(50-n)*(su.seu?.25:.5)));for(const i of [-180,-181])delete expansion().threads[i];delete v.vice;delete v.partido;delete v.cpi;delete v.confM
+ criarPessoal95(Math.floor(Math.random()*PERFIS95.length),{ela:ela89(su.n)});s.dev.staff={};montarEquipe();s.a=s.a.map((n,i)=>clamp(n+(50-n)*(su.seu?.25:.5)));for(const i of [-180,-181])delete expansion().threads[i];delete v.vice;delete v.partido;delete v.cpi;delete v.confM;delete v.boas;delete v.chegou
  if(s.obj)s.obj={id:'livre',nome:'Jogo livre',metas:[],inicio:s.m}
  marco115('posse',su.n+' toma posse no lugar de '+antigo,3);fato(su.n+' assumiu a presidência depois de '+antigo);Diretor.notar(su.n+' tomou posse. O antecessor foi '+antigo+'.',true);persist();modal.close();go(0);setTimeout(boasVindas70,2500);momento103('assinatura','Nova presidência',su.n+' recebe a faixa de '+antigo+'.')
 }

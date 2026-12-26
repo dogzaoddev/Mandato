@@ -69,7 +69,7 @@ function pintarChat(i){
  const q=expansion().threads[i]||[],escreve=digitando60.has(chave60(i))
  el.innerHTML=(q.map((m,k)=>(m.date!==q[k-1]?.date?'<div class="day38">'+escapeText(m.date)+'</div>':'')+'<div class="bubble38 '+(m.mine?'mine38 ':'')+(q[k-1]?.mine===m.mine&&q[k-1]?.date===m.date?'segue60':'')+(m.apagada?' apagada92':'')+'" onclick="bolha92('+i+','+(m.seq||0)+')">'+(m.voz?'<b class="voz60"><i class="face38">'+retrato89(m.voz,/^gen/i.test(m.voz)?FARDA89:{})+'</i>'+escapeText(m.voz)+'</b>':'')+escapeText(m.t)+'<small>'+(m.time||'')+(m.mine?tique89(i,q,k):'')+'</small></div>').join('')||cartao89(i))+(escreve?'<div id="vivo64">'+vivoHTML64(chave60(i))+'</div>':'')+(escreve&&!aoVivo64.get(chave60(i))?.length?'<div class="bubble38 digita60" aria-label="Digitando"><i></i><i></i><i></i></div>':'')+(business48(i)?proposal44(firmIndex44(i)):'')
  $('.choices38').innerHTML=decisoes60(i)
- $('#estado60').textContent=escreve?'digitando…':vida().semSinal?.[i]?'sem sinal agora':muted49(i)?'Contato bloqueado':vicep116(i)?(!apita116()?'Às ordens':i===ID116?'Lealdade '+vice116().af+'%':'Partido contigo '+partido116().af+'%'):dep110(i)?'Confiança '+cam110().d[kDep110(i)].af+'%':ex104(i)?LADO104[exDe104(i).lado]:familia95(i)?papel89(i):gov87(i)?(uf84(ufGov87(i)).ally?'Base do governo':'Oposição')+' · apoio '+uf84(ufGov87(i)).pop+'%':creator53(i)?shows53[-60-i]:special49(i)?role49(i)[1]:private48(i)?people48[index48(i)][1]:ministro62(i)?(pessoa62(i)?'Lealdade '+pessoa62(i).loyalty+'%':'Cargo vago'):group46(i)?'Grupo presidencial':i>=0?cn(i)+' · '+opiniao70(i)+' · apoio '+s.countries[i][1]+'%':business48(i)?'Empresa':IA.viva()?'online':'modo reserva'
+ $('#estado60').textContent=escreve?'digitando…':ocupado122(i)?'visto por último às '+ocupado122(i).h:vida().semSinal?.[i]?'sem sinal agora':muted49(i)?'Contato bloqueado':vicep116(i)?(!apita116()?'Às ordens':i===ID116?'Lealdade '+vice116().af+'%':'Partido contigo '+partido116().af+'%'):dep110(i)?'Confiança '+cam110().d[kDep110(i)].af+'%':ex104(i)?LADO104[exDe104(i).lado]:familia95(i)?papel89(i):gov87(i)?(uf84(ufGov87(i)).ally?'Base do governo':'Oposição')+' · apoio '+uf84(ufGov87(i)).pop+'%':creator53(i)?shows53[-60-i]:special49(i)?role49(i)[1]:private48(i)?people48[index48(i)][1]:ministro62(i)?(pessoa62(i)?'Lealdade '+pessoa62(i).loyalty+'%':'Cargo vago'):group46(i)?'Grupo presidencial':i>=0?cn(i)+' · '+opiniao70(i)+' · apoio '+s.countries[i][1]+'%':business48(i)?'Empresa':IA.viva()?'online':'modo reserva'
  // O rosto no alto muda junto com o papo.
  const av=modal.querySelector('.dono89 .face38'),novo=avatar38(i);if(av&&av.outerHTML!==novo)av.outerHTML=novo
  el.scrollTop=el.scrollHeight
@@ -87,14 +87,15 @@ function send38(i){
  if(demissaoNoZap104(i,texto))return
  Som.tocar('enviar');note37(i,texto,true)
  if(i===-41||/sigilo|confidencial|segredo/.test(normalize(texto)))strategy46().secret={m:s.m,text:'Mensagem reservada para '+who37(i)+': '+texto.slice(0,130)}
- responder60(i,texto)
+ if(modo122()<1)responder60(i,texto);else esperar122(i,texto)
 }
 async function responder60(i,texto){
+ delete vida().espera?.[i]
  const jogo=s,k=chave60(i),n=++vez60
  digitando60.set(k,n);persist();pintarChat(i)
  const atual=()=>s===jogo&&digitando60.get(k)===n&&!muted49(i)
  let falas,r=null,livre=false
- if(IA.viva())try{const x=await falar99(i,l=>{if(atual()){aoVivo64.set(k,l.slice(0,4));pintarVivo64(i)}});r=x.r;falas=x.falas;livre=!!falas?.length}catch{}
+ if(IA.viva())try{const x=await falar99(i,l=>{if(atual()&&modo122()<1){aoVivo64.set(k,l.slice(0,4));pintarVivo64(i)}});r=x.r;falas=x.falas;livre=!!falas?.length}catch{}
  if(!atual()){if(digitando60.get(k)===n)digitando60.delete(k);return}
  const visto=aoVivo64.get(k)?.length>0&&(!!r||livre);aoVivo64.delete(k)
  if(r)falas=aplicarChat(i,r,texto)
@@ -104,7 +105,7 @@ async function responder60(i,texto){
  if(!r&&!livre)printReserva92(i,texto)
  if(!falas?.length)falas=(reservaVice116(i,texto)||reservaDep110(i,texto)||reservaMaya105(i,texto)||reservaEx104(i,texto)||reservaGov87(i,texto)||reservaFam95(i,texto)||i>=0&&reservaImpor(i)||reservaChat(i,texto)).map(t=>({t}))
  for(const [j,f] of falas.entries()){
-  if((!(r||livre)||j)&&!visto)await new Promise(ok=>setTimeout(ok,Math.min(2600,450+f.t.length*16)))
+  if((!(r||livre)||j)&&!visto)await new Promise(ok=>setTimeout(ok,modo122()<1?Math.min(2600,450+f.t.length*16):Math.min(4200,900+f.t.length*28)*(.8+Math.random()*.4)))
   if(!atual()){if(digitando60.get(k)===n)digitando60.delete(k);return}
   if(j===falas.length-1)digitando60.delete(k)
   receber(i,f.t,j===0,'resposta')

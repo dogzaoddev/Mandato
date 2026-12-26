@@ -43,11 +43,11 @@ function falas97(){
  $('#clique95').scrollTop=1e6
 }
 function mandar97(){
- const d=achar97(aberta97),t=limpo($('#txt97')?.value,1000);if(!d||!t||d.esp)return
- $('#txt97').value='';responder97(d,t)
+ const d=achar97(aberta97),t=limpo($('#txt97')?.value,1000);if(!d||!t||d.esp&&modo122()<1)return
+ $('#txt97').value='';if(modo122()<1)responder97(d,t);else esperaDm122(d,t)
 }
 async function responder97(d,t,deNovo=false,extra={}){
- if(d.povo)return responder114(d,t,deNovo,extra)
+ delete d.fila;if(d.povo)return responder114(d,t,deNovo,extra)
  const jogo=s,par=par95();if(!deNovo){d.m.push({t,eu:1,...extra});d.cob=0}if(d.m.length>40)d.m.splice(0,d.m.length-40);d.esp=1;d.at=Date.now();Som.tocar('enviar');falas97()
  let r=null
  if(IA.viva())try{
@@ -60,7 +60,7 @@ O que aparece entre colchetes é foto, áudio ou reação: comente como quem viu
 ${FLERTE97}
 ${FALA99}
 Você pode perder o interesse se ele for chato, grosso ou convencido.
-FORMATO: só o texto das mensagens, uma por linha, no máximo 3 linhas. Sem nome, sem aspas, sem narração.`,turnos:turnos99(d.m.filter(m=>!m.s).map(m=>({eu:m.eu,t:texto111(m)})))})
+FORMATO: só o texto das mensagens, de 2 a 4 mensagens curtas, uma por linha, como quem vai digitando e mandando aos pedaços. Varie a quantidade. Uma só apenas quando a pessoa seria seca ou o papo é só um oi. Sem nome, sem aspas, sem narração.`,turnos:turnos99(d.m.filter(m=>!m.s).map(m=>({eu:m.eu,t:texto111(m)})))})
   if(/^\s*(```json\s*)?\{/.test(txt))r=IA.ler(txt)
   else{
    r={mensagens:linhas99(txt,d.n,false,d.m.filter(m=>!m.eu).map(m=>m.t)).map(m=>m.t)}
@@ -74,11 +74,11 @@ Responda só com JSON: {"interesse":0,"flerte":false,"lembrar":"","foto":"","aud
  if(s===jogo&&!r&&IA.tem()){d.esp=0;d.pend=t;persist();if(aberta97===d.id)falas97();return}
  delete d.pend
  if(s!==jogo)return
- const n=normalize(t),grosso=OFENSA95.test(n)||/nude|pelad|gostosa|transar|sexo/.test(n),ms=(Array.isArray(r?.mensagens)?r.mensagens:[]).map(x=>limpo(x,260)).filter(x=>x&&!falaDeRombo(x)).slice(0,3)
+ const n=normalize(t),grosso=OFENSA95.test(n)||/nude|pelad|gostosa|transar|sexo/.test(n),ms=(Array.isArray(r?.mensagens)?r.mensagens:[]).map(x=>limpo(x,260)).filter(x=>x&&!falaDeRombo(x)).slice(0,4)
  if(!ms.length)ms.push(extra.foto?pick(FOTORES111):grosso?'Opa. Assim não. Achei que você era diferente.':d.m.filter(m=>m.eu).length<3?variar('dm'+d.id,VOLTA97):reservaAmor97('dm'+d.id,t,d.n)[0])
  d.af=clamp(d.af+(r&&r.interesse!=null?entre(r.interesse,-20,12):grosso?-20:5+Math.floor(Math.random()*4)))
  await new Promise(k=>setTimeout(k,700+Math.random()*900));if(s!==jogo)return
- delete d.esp;for(const x of mimos111(d,r,ms))d.m.push(typeof x==='string'?{t:x}:x);d.at=Date.now()
+ if(!await soltaDm122(d,mimos111(d,r,ms),jogo))return;delete d.esp;d.at=Date.now()
  if(aberta97!==d.id||!$('#fala97')){d.novo=1;toast('💌 '+d.n+' respondeu')}else Som.tocar('msg')
  if(d.af<8){d.m.push({t:d.n.split(' ')[0]+' perdeu o interesse e parou de responder.',s:1});d.fim=1}
  // Comprometido, cada resposta que entra no jogo aumenta o risco.
@@ -174,4 +174,4 @@ setInterval(()=>{
  if(Date.now()<c.amorProx||!podeChamar(par[1]))return
  c.amorProx=Date.now()+1200000;puxarAssunto(par[1],variar('ini'+par[0].rel,INICIO97[par[0].rel]))
 },5000)
-setInterval(()=>{if(document.hidden||!IA.viva()||!s?.vida?.clique?.dm)return;const d=s.vida.clique.dm.find(d=>d.pend&&!d.esp);if(d)responder97(d,d.pend,true)},20000)
+setInterval(()=>{if(document.hidden||!IA.viva()||!s?.vida?.clique?.dm)return;const d=s.vida.clique.dm.find(d=>d.pend&&!d.esp&&!d.fila);if(d)responder97(d,d.pend,true)},20000)

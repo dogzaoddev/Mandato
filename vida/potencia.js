@@ -85,6 +85,7 @@ const ritmoZap=()=>RITMO67[IA.cfg.zap??0]||RITMO67[0]
 const negado67=new Map()
 const esperando67=i=>{const m=expansion().threads[i]?.at(-1);return !!m&&!m.mine}
 function podeChamar(i=null){
+ if(i!=null&&!chega123(i))return false
  const z=vida().zap??={g:0,c:{}},[,geral,cheio,contato]=ritmoZap(),agora=Date.now()
  // Mensagens acumuladas de antes não contam: só as novas sem ler seguram o ritmo.
  const lidas=Object.values(phoneState().badges).filter(n=>n>0).length

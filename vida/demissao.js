@@ -27,7 +27,7 @@ function moverConversa104(a,b){
  const v=vida(),e=expansion(),f=ficha99(a),bd=phoneState().badges
  for(const o of [e.threads,bd,v.memoria,v.humor,v.relacao??={},v.fichas??={},v.cara??={}]){delete o[b];if(o[a]!=null)o[b]=o[a];delete o[a]}
  v.fichas[b]=f
- for(const o of [v.propostas,v.semSinal,v.zap?.c,v.ocupantes,state49().memory])if(o)delete o[a]
+ for(const o of [v.propostas,v.espera,v.semSinal,v.zap?.c,v.ocupantes,state49().memory])if(o)delete o[a]
  for(const p of v.prints||[])if(p.i===a)p.i=b
  digitando60.delete(chave60(a));aoVivo64.delete(chave60(a))
 }

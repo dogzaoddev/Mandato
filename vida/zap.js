@@ -125,7 +125,7 @@ function apagar89(i){
  show('Apagar conversa','<p>As mensagens com '+escapeText(nome89(i))+' somem do celular. O contato continua na agenda e lembra do que vocês combinaram.</p>'+btn('Apagar','apagou89('+i+')','danger wide')+btn('Cancelar','perfil89('+i+')','wide'))
 }
 function apagou89(i){
- const e=expansion();digitando60.delete(chave60(i));aoVivo64.delete(chave60(i))
+ const e=expansion();delete vida().espera?.[i];digitando60.delete(chave60(i));aoVivo64.delete(chave60(i))
  e.unread=Math.max(0,e.unread-(e.badges?.[i]||0));delete e.badges?.[i];delete e.threads[i]
  if(e.fixos)e.fixos=e.fixos.filter(k=>k!==i)
  persist();aba89='conversas';phoneList();toast('Conversa apagada')
