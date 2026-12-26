@@ -5,7 +5,7 @@ const MANDATOS=[
  {id:'ditadura',nome:'Ditadura',reg:2,form:0,frase:'O poder vem dos quartéis.',regra:'A votação é controlada e você pode desafiar o STF. Protestos crescem e o apoio militar decide se você fica.',a:[-4,0,-9,12,-8,-14,-24]},
  {id:'ferro',nome:'Ditadura de mão de ferro',reg:3,form:0,frase:'A sua palavra é lei, no mesmo dia.',regra:'Leis impostas na hora. O STF só dá parecer. O mundo observa e julga pelo que você fizer. As instituições perdem 3 pontos por mês.',a:[-8,2,-14,17,-10,-22,-36]},
  {id:'monarquia',nome:'Monarquia absoluta',reg:3,form:2,frase:'O Brasil volta a ter coroa.',regra:'Mesmos poderes da mão de ferro, com um trono no lugar da farda.',a:[2,0,-10,10,-8,-15,-30]},
- {id:'parlamento',nome:'Parlamentarismo',reg:0,form:3,house:2,frase:'Sem maioria, nada anda.',regra:'Cada lei exige 65% de apoio no Congresso. É o modo mais difícil.',a:[0,0,2,0,2,5,8]}
+ {id:'parlamento',nome:'Parlamentarismo',reg:0,form:3,house:2,frase:'Sem maioria, nada anda.',regra:'Cada lei exige 308 dos 513 votos. É o modo mais difícil.',a:[0,0,2,0,2,5,8]}
 ]
 const nomeMandato=a=>a.mandato||regimes[a.reg]||'Democracia'
 const listaPartidas=()=>Object.keys(localStorage).filter(k=>k.startsWith(prefix)&&Conta.visivel(k)).map(k=>{try{return [k,JSON.parse(localStorage.getItem(k))]}catch{return null}}).filter(Boolean).sort((a,b)=>(b[1].saved||0)-(a[1].saved||0))
@@ -122,7 +122,7 @@ async function begin(e){
  s.obj={id:o.id,nome:o.nome,frase:o.frase,abertura:o.abertura,metas:o.metas,prazo:o.prazo,seguidos:o.seguidos,fim:o.fim,inicio:0,...(enredo?{enredo,abertura:enredo}:{})}
  for(const [i,n] of Object.entries(o.inicio?.a||{}))s.a[i]=clamp(Math.max(12,s.a[i]+n))
  zerarOpinioes70()
- prepararVida();aplicarPerfil95(pes)
+ prepararVida();aplicarPerfil95(pes);vida().guia={}
  log('Posse de '+name,report+' Tipo de mandato: '+m.nome+'. Economia '+economies[eco].toLowerCase()+'. '+m.regra)
  fato('Posse de '+name+' em um governo do tipo '+m.nome+', economia '+economies[eco].toLowerCase()+'. Cenário: '+scenario)
  persist()

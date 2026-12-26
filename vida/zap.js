@@ -31,12 +31,12 @@ function papel89(i){
  if(group46(i))return 'Grupo · '+['ministros','governadores','líderes de países'][-i-6]
  return who37(i).split(' · ')[1]||''
 }
-const liga89=i=>!muted49(i)&&(i>=-5||ministro62(i)||ex104(i)||gov87(i)||familia95(i)&&parente95(i).id>3)
+const liga89=i=>!muted49(i)&&(i>=-5||ministro62(i)||ex104(i)||dep110(i)||gov87(i)||familia95(i)&&parente95(i).id>3)
 const falou89=i=>expansion().threads[i]?.length>0
 // Quem o presidente não conhece só entra na agenda depois que chama.
 const agenda89=()=>phoneContacts().filter(i=>i===-40||private48(i)&&i!==-34?falou89(i):true)
 const fixos89=()=>expansion().fixos||[]
-const GRUPOS89=[['Todos',()=>true],['Família',i=>familia95(i)],['Governo',i=>i<0&&i>=-5||ministro62(i)||ex104(i)],['Presidentes',i=>i>=0],['Empresas',i=>business48(i)],['Grupos',i=>group46(i)||i===-41||i===-42],['Bastidores',i=>private48(i)||i===-40],['Influenciadores',i=>creator53(i)],['Governadores',i=>gov87(i)]]
+const GRUPOS89=[['Todos',()=>true],['Família',i=>familia95(i)],['Governo',i=>i<0&&i>=-5||ministro62(i)||ex104(i)||dep110(i)],['Presidentes',i=>i>=0],['Empresas',i=>business48(i)],['Grupos',i=>group46(i)||i===-41||i===-42],['Bastidores',i=>private48(i)||i===-40],['Influenciadores',i=>creator53(i)],['Governadores',i=>gov87(i)]]
 function contatos89(g=0){aba89='contatos';phoneGroup=g;phoneQuery='';phoneList()}
 function irAba89(a){aba89=a;phoneQuery='';if(a==='contatos')phoneGroup=0;phoneList()}
 function phoneList(){
@@ -105,6 +105,7 @@ function perfil89(i){
  if(i>=0)linhas.push(['Apoio ao Brasil',s.countries[i][1]+'%'],['Tensão',tension(i)+'%'],['Posição',opiniao70(i)])
  else if(gov87(i)){const u=uf84(ufGov87(i));linhas.push(['Apoio no estado',u.pop+'%'],['Posição',u.ally?'Base do governo':'Oposição'],['O estado produz',setores87(ufGov87(i)).slice(0,3).map(x=>x.n).join(', ')])}
  else if(ministro62(i)&&pessoa62(i))linhas.push(['Lealdade',pessoa62(i).loyalty+'%'],['Perfil',pessoa62(i).style])
+ else if(dep110(i)){const k=kDep110(i);linhas.push(['Confiança em você',cam110().d[k].af+'%'],['Votos que leva',PESO110(k)],['Quer',DEP110[k][5]])}
  else if(ex104(i))linhas.push(['Consideração por você',exDe104(i).af+'%'],['Hoje',LADO104[exDe104(i).lado]])
  else if(familia95(i))linhas.push(['Carinho por você',parente95(i).af+'%'],['Jeito',parente95(i).j])
  else if(creator53(i))linhas.push(['Seguidores',mil92(fans53(voices53[-60-i]))],['Assunto',CRIADORES92[-60-i].area],['Posição',postura92(-60-i)])

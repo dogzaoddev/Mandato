@@ -18,8 +18,9 @@ const printReserva92=(i,texto)=>{if(GRAVE92.test(normalize(texto)))guardarPrint9
 function risco92(i){
  if(NUNCA92.includes(i))return 0
  let r=12
- if(familia95(i)){const f=parente95(i);r=({ex:16,exn:14,cunhado:14,amigo:8,pretendente:24}[f.rel]||4)+Math.max(0,40-f.af)*.4}
+ if(familia95(i)){const f=parente95(i);r=({ex:16,exn:14,cunhado:14,amigo:8,pretendente:18,ficando:12}[f.rel]||4)+Math.max(0,40-f.af)*.4}
  else if(creator53(i)){const k=-60-i,p=postura92(k);r=(p==='Crítica'?48:p==='Favorável'?8:24)+(CRIADORES92[k].fofoca?26:0)}
+ else if(dep110(i))r=34
  else if(ex104(i))r=exDe104(i).lado==='oposicao'?58:14
  else if(ministro62(i))r=pessoa62(i)?(75-pessoa62(i).loyalty)*.9:20
  else if(gov87(i)){const u=uf84(ufGov87(i));r=(u.ally?5:28)+(55-u.pop)*.4}

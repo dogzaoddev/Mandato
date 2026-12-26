@@ -40,11 +40,11 @@ function meuPerfil95(){
 function bio95(){show('Tua bio','<textarea id="bio95t" rows="3" maxlength="150">'+escapeText(clique95().bio)+'</textarea>'+btn('Salvar',"clique95().bio=limpo($('#bio95t').value,150);persist();telaClique(1)",'gold wide'))}
 const barra95=(n,v,c)=>'<div class="barra95"><span>'+n+'</span><i><b style="width:'+v+'%;background:'+c+'"></b></i><em>'+v+'%</em></div>'
 function minhaVida95(){
- const p=pessoal95(),r=podeFolga95(),par=par95(),pr=par&&{pretendente:'💛 Pedir em namoro',namoro:'💍 Pedir em casamento',conjuge:p.bebe?'🍼 Bebê chega em '+date(p.bebe):'🍼 Planejar um filho'}[par[0].rel]
+ const p=pessoal95(),r=podeFolga95(),par=par95()
  return '<div class="cartao95"><h3>'+escapeText(p.nomePerfil)+'</h3><p>'+p.idade+' anos, '+p.sit+'. '+escapeText(p.estilo[0].toUpperCase()+p.estilo.slice(1))+'.</p>'+barra95('Energia',p.energia,p.energia<25?'#e0564a':'#36b37e')+barra95('Saúde',p.saude,p.saude<35?'#e0564a':'#4c9be8')+(p.energia<25?'<p class="alerta95">Exausto. Entrevistas e lives começam com clima pior.</p>':'')+'</div>'+
  '<div class="cartao95"><h3>Folga · '+r+(r===1?' restante':' restantes')+' neste mês</h3><div class="progs95">'+progsDele95().map(k=>'<button '+(r?'':'disabled')+' onclick="telaFolga95(\''+k+'\')"><b>'+PROGS95[k][1]+'</b><span>'+PROGS95[k][0]+'</span>'+(p.gosta.includes(k)?'<em>favorito</em>':'')+'</button>').join('')+'</div></div>'+
  '<div class="cartao95"><h3>Família e gente próxima</h3>'+vivos95().map(([f,i])=>'<button class="fam95" onclick="chat37('+i+')">'+avatar38(i)+'<span><strong>'+escapeText(f.n)+'</strong><small>'+rotulo95(f)+' · '+(f.id?f.id+(f.id>1?' anos':' ano'):'bebê')+'</small><i><b style="width:'+f.af+'%"></b></i></span></button>').join('')+(p.pet?'<p>'+p.pet.e+' <b>'+escapeText(p.pet.n)+'</b>, '+p.pet.d+'</p>':'')+
- (vida().caso?.aberto?btn('💣 Explicar o caso com '+escapeText(vida().caso.n),'telaCaso98()','wide'):'')+(par?btn(pr,'passoPar95()','wide')+btn('Terminar com '+escapeText(par[0].n.split(' ')[0]),'terminar95()','link wide'):btn('💘 Conhecer alguém','telaPar95()','wide'))+'</div>'+btn('Trocar de perfil','trocarPerfil95()','link wide')
+ (vida().caso?.aberto?btn('💣 Explicar o caso com '+escapeText(vida().caso.n),'telaCaso98()','wide'):'')+(par?btn('💞 '+NOMEFASE111[par[0].rel]+' com '+escapeText(par[0].n.split(' ')[0]),'telaFase111()','wide'):btn('💘 Conhecer alguém','telaPar95()','wide'))+'</div>'+btn('Trocar de perfil','trocarPerfil95()','link wide')
 }
 // ---- Publicar ----
 let nova95={cena:'selfie',com:[]}
@@ -141,7 +141,7 @@ Responda só com JSON: {"posts":[{"nome":"","bio":"","cena":"","legenda":"até 1
  }catch{}
  if(s!==jogo)return
  if(!l.length){
-  const fam=(famLivre106()?semEx95():[]).filter(([f])=>f.id>12&&!['pretendente'].includes(f.rel)).map(([f,i])=>[i,pick(['festa','cozinhar','parque','caminhada','comida']),pick(['Domingo em família. Orgulho desse time.','Aqui em casa a torcida é grande.','Hoje teve comida de verdade.','Guardamos um prato para quem está trabalhando pelo Brasil 💛'])])
+  const fam=(famLivre106()?semEx95():[]).filter(([f])=>f.id>12&&!['pretendente','ficando'].includes(f.rel)&&f.pub!==false).map(([f,i])=>[i,pick(['festa','cozinhar','parque','caminhada','comida']),pick(['Domingo em família. Orgulho desse time.','Aqui em casa a torcida é grande.','Hoje teve comida de verdade.','Guardamos um prato para quem está trabalhando pelo Brasil 💛'])])
   l=[...BANCO95,...fam].filter(b=>!c.posts.some(p=>p.leg===b[2])).sort(()=>Math.random()-.5).slice(0,4).map(([q,cena,leg,pol])=>({q:typeof q==='number'?{i:q}:q,cena,leg,pol}))
  }
  let t=c.posts.length?4000:0;for(const p of l){c.fila.push({post:p,due:Date.now()+t});t+=c.posts.length?26000+Math.random()*50000:500}

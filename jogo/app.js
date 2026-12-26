@@ -125,13 +125,13 @@ function court(i,defy){
  const repercussion=s.log[0][2]
  save('Decisão registrada no diário')
 }
-function laws(){return '<h2>Legislação</h2><p>Escreva uma ideia e revise a minuta antes de decidir.</p>'+actions(btn('＋ Criar lei','createLaw()','gold'),btn('Pronunciamento','speech()'))+btn('WhatsApp presidencial · '+expansion().unread,'hub37(1)','worldLink')+btn('Jornal da República','hub37(0)','link')+advisorLink()+s.laws.map((l,i)=>'<article><span class="eyebrow">'+l.status+'</span><h3>'+escapeText(l.title)+'</h3>'+(l.ementa?'<p>'+escapeText(l.ementa)+'</p><details class="read39"><summary>Texto integral</summary><div class="law39 pre">'+document39(l)+'</div></details>':'<p class="pre">'+escapeText(l.body)+'</p>')+(l.status==='Em vigor'?btn('Revogar','confirmRevoke('+i+')','danger'):'')+'</article>').reverse().join('')}
+function laws(){return '<h2>Legislação</h2><p>Escreva uma ideia e revise a minuta antes de decidir.</p>'+btn('🏛 Congresso'+(charter().house!==1&&pendentes110().length?' · negociar votos':''),'telaCongresso110()','wide')+actions(btn('＋ Criar lei','createLaw()','gold'),btn('Pronunciamento','speech()'))+btn('WhatsApp presidencial · '+expansion().unread,'hub37(1)','worldLink')+btn('Jornal da República','hub37(0)','link')+advisorLink()+s.laws.map((l,i)=>'<article><span class="eyebrow">'+l.status+'</span><h3>'+escapeText(l.title)+'</h3>'+(l.ementa?'<p>'+escapeText(l.ementa)+'</p><details class="read39"><summary>Texto integral</summary><div class="law39 pre">'+document39(l)+'</div></details>':'<p class="pre">'+escapeText(l.body)+'</p>')+extraLei110(l)+(l.status==='Em vigor'?btn('Revogar','confirmRevoke('+i+')','danger'):'')+'</article>').reverse().join('')}
 function confirmRevoke(i){show('Revogar medida?','<p>Os efeitos diretos serão revertidos, exceto despesas e receitas anteriores.</p>'+btn('Revogar','repeal(s.laws['+i+'],\'Revogada\');save(\'Revogada\')','danger'))}
 function estimate(){
  if(proposal.ia)return estimarIA()
  const id=+$('#theme').value,v=themes[id][2].map(x=>$('#reverse').selectedIndex?-x:x)
  Object.assign(proposal,{id,v,reverse:!!$('#reverse').selectedIndex,required:charter().house===2?65:50+Math.max(0,-v[5])})
- $('#impact').textContent=summary(v)+(charter().house===1?'':' • Apoio na Câmara '+s.a[4]+'% de '+proposal.required+'% necessários'+(s.reg>=2&&!charter().house?' (votação controlada)':''))
+ $('#impact').textContent=summary(v)+(charter().house===1?'':previsao110({...proposal,v,ideaTitle:themes[id][0],body:$('#idea')?.value||proposal.body}))
 }
 function submitLaw(decree){
  if(proposal.ia&&textoMudou())return recalcularLei()

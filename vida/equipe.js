@@ -29,7 +29,7 @@ function conferirOcupante(i){
 const retratoEquipe=()=>Object.entries(s.dev.staff).map(([r,p])=>{const x=perfil62(r);return {nome:p.name,cargo:roleName(r),lealdade:p.loyalty,ambicao:x.ambicao,quer:x.desejo,rival:x.rival,segredo:x.segredo}})
 function papelMinistro(i){
  const r=cargo62(i),p=pessoa62(i),x=perfil62(r)
- return {quem:p.name,papel:roleName(r)+'. Estilo '+p.style.toLowerCase()+'. Lealdade '+p.loyalty+' de 100, ambição '+x.ambicao+' de 100. Quer '+x.desejo+'. Não suporta '+x.rival+'. SEGREDO que só escapa por deslize, pressão ou confiança alta: '+x.segredo+'. Fala da própria área, mas também joga o jogo dele.',dados:{area:departments[+r[1]],verba_bi:s.budget[+r[1]],relatorio:p.report}}
+ return {quem:p.name,papel:roleName(r)+'. Estilo '+p.style.toLowerCase()+'. Lealdade '+p.loyalty+' de 100, ambição '+x.ambicao+' de 100. Quer '+x.desejo+'. Não suporta '+x.rival+'. SEGREDO que só escapa por deslize, pressão ou confiança alta: '+x.segredo+'. Fala da própria área, mas também joga o jogo dele.'+papelCaso112(r),dados:{area:departments[+r[1]],verba_bi:s.budget[+r[1]],relatorio:p.report}}
 }
 function agirMinistro(o){
  const n=normalize(String(o?.nome||'')),par=Object.entries(s.dev.staff).find(([,p])=>normalize(p.name)===n)

@@ -263,8 +263,9 @@ function month(){
  archivePendingCopies()
  for(const l of s.laws){
   if(l.status==='Na Câmara'){
-   if((s.expansion?.rules.house===2?s.a[4]>=65:s.a[4]>=l.required||s.reg>=2||s.expansion?.rules.house===1))decideLaw(l)
-   else {l.status='Rejeitada';log(l.title,'A Câmara rejeitou a proposta por falta de apoio.')}
+   const passou=votar110(l)
+   if(passou)decideLaw(l)
+   else if(passou===false){l.status='Rejeitada';log(l.title,'A Câmara rejeitou a proposta por falta de apoio.')}
   }else if(l.status==='Em vigor'&&l.duration&&s.m-l.start>=l.duration)repeal(l,'Prazo encerrado')
  }
  for(const [m,title,v] of s.queue)if(m===s.m)respond(title,v)

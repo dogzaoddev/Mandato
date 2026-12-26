@@ -67,14 +67,14 @@ VOCÊ É: ${p.quem}. ${p.papel}${i>=0?resultadoImpor(i)+falaEvento100(i):''}
 ${grupo||semFicha99(i)?'':textoFicha99(i)}
 
 COM QUEM VOCÊ FALA: ${s.name}, ${tituloDe(s).toLowerCase()} de ${country37()}, ${pr.idade} anos, ${pr.sit}. Jeito dele: ${pr.estilo}.${pr.energia<30?' Anda exausto.':''}
-RELAÇÃO DE VOCÊS: ${v.relacao?.[i]||(i===-5?'amigos há anos, de antes da política':fam&&!['pretendente','cunhado'].includes(parente95(i).rel)?'uma vida inteira juntos':'ainda estão se conhecendo')}. Agora: ${af}.
+RELAÇÃO DE VOCÊS: ${v.relacao?.[i]||(i===-5?'amigos há anos, de antes da política':fam&&!['pretendente','ficando','namoro','noivo','cunhado'].includes(parente95(i).rel)?'uma vida inteira juntos':'ainda estão se conhecendo')}. Agora: ${af}.
 VOCÊ LEMBRA: ${JSON.stringify(lembra99(i,dele))}
 ${fam?'NA FAMÍLIA: '+JSON.stringify(texto95().familia):'NO NOTICIÁRIO, PARA VOCÊ SABER E NÃO PARA CITAR À TOA: '+JSON.stringify({data:date(s.m),aprovacao_dele:approval(),em_guerra:defense().war?cn(defense().war.i):undefined,ultimos_fatos:semRombo(v.fatos.slice(0,5))})}
 ${p.dados&&!fam?'O QUE VOCÊ SABE PELO TEU TRABALHO: '+JSON.stringify(p.dados):''}
 ${pol?'ELE FALOU DE GOVERNO, ENTÃO CONSULTE: '+JSON.stringify(retrato())+'\nCOISAS ANTIGAS LIGADAS AO ASSUNTO: '+JSON.stringify(lembrar62(dele+' '+who37(i),5)):''}
 
 ${FALA99}
-${fam&&amor97(i)?'\nFASE DE VOCÊS: '+({pretendente:'se conhecendo agora, curiosidade e frio na barriga',namoro:'namorando, com saudade, planos e ciúme na medida',conjuge:'casados, com cumplicidade, rotina e cobrança carinhosa'})[parente95(i).rel]+'.\n'+FLERTE97:''}
+${fam&&amor97(i)?'\nFASE DE VOCÊS: '+({pretendente:'se conhecendo agora, curiosidade e frio na barriga',ficando:'ficando, com beijo recente e nada definido',noivo:'noivos, planejando o casamento',namoro:'namorando, com saudade, planos e ciúme na medida',conjuge:'casados, com cumplicidade, rotina e cobrança carinhosa'})[parente95(i).rel]+'.\n'+FLERTE97:''}
 FORMATO: escreva só o texto das mensagens, uma por linha, no máximo 3 linhas. Sem aspas, sem nome na frente, sem narração.${grupo?' EXCEÇÃO: é um GRUPO. De 2 a 4 pessoas falam, cada linha no formato Nome: mensagem, e podem discordar entre si.':''}`
 }
 // Falas seguidas da mesma pessoa viram um turno só.

@@ -57,7 +57,7 @@ Responda só com JSON:
 "paises":[{"pais":"código de 3 letras","apoio":0,"motivo":"1 frase"}],
 "stf_contesta":false,"parecer":"o que a Maya diria ao presidente, em 1 ou 2 frases francas",
 "camara":[{"nome":"deputado inventado","partido":"${parties.join('|')}","voto":"sim|não","fala":"1 frase"}]}
-Grupos de -15 a 12, tesouro de -25 a 20, pib de -0.8 a 0.8, apoio de países de -8 a 8 e só para até 4 países com motivo real. duracao_meses é 0 se for permanente. "camara" com 3 deputados.`
+Grupos de -15 a 12, tesouro de -25 a 20, pib de -0.8 a 0.8, apoio de países de -8 a 8 e só para até 4 países com motivo real. duracao_meses é 0 se for permanente. "camara" com 3 destes deputados, no jeito de cada um: ${DEP110.map((_,k)=>k).sort(()=>Math.random()-.5).slice(0,5).map(k=>DEP110[k][0]+' ('+PARTIDO110[DEP110[k][1]]+', '+DEP110[k][4]+')').join('; ')}.`
 }
 function lerLei(r,escrever=true){
  const artigos=(escrever&&Array.isArray(r.artigos)?r.artigos:[]).map(a=>String(a??'').trim()).filter(Boolean).slice(0,80)
@@ -139,7 +139,7 @@ const textoMudou=()=>refresh39().provisions!==proposal.original39
 function estimarIA(){
  const ia=proposal.ia,l=(t,c,x)=>x.length?'<div class="'+c+'"><b>'+t+'</b>'+x.map(y=>'<span>'+escapeText(y)+'</span>').join('')+'</div>':''
  Object.assign(proposal,{v:ia.v,reverse:false,required:charter().house===2?65:50+Math.max(0,-ia.v[5])})
- $('#impact').textContent=(summary(ia.v)||'Sem efeito direto nos indicadores')+(charter().house===1?'':' • Apoio na Câmara '+s.a[4]+'% de '+proposal.required+'% necessários'+(s.reg>=2&&!charter().house?' (votação controlada)':''))
+ $('#impact').textContent=(summary(ia.v)||'Sem efeito direto nos indicadores')+(charter().house===1?'':previsao110({...proposal,ideaTitle:ia.titulo}))
  $('#parecer61').innerHTML='<div class="parecer61">'+(ia.parecer?'<p><b>Maya</b> '+escapeText(ia.parecer)+'</p>':'')+l('Quem ganha','ganha61',ia.ganham)+l('Quem perde','perde61',ia.perdem)+l('Lá fora','fora61',ia.paises.map(p=>cn(p.i)+' '+signed(p.n)+(p.motivo?': '+p.motivo:'')))+(ia.camara.length?'<div><b>Na Câmara</b>'+ia.camara.map(d=>'<span><u>'+(d.sim?'A favor':'Contra')+'</u> '+escapeText(d.nome)+' ('+escapeText(d.partido)+'): '+escapeText(d.fala)+'</span>').join('')+'</div>':'')+'</div>'
 }
 async function recalcularLei(){

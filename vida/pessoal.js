@@ -62,11 +62,11 @@ function pele95(){
  const m=meuRosto89();if(pele95.k!==m.n+''+m.ela){pele95.k=m.n+''+m.ela;const d=desenhar89('jogador '+m.n,{ela:m.ela,fundo:'#e2c878'});pele95.v=PELES89.findIndex(c=>d.includes('"'+c+'"'))}
  return pele95.v<0?{}:{pele:[pele95.v,Math.min(6,pele95.v+1)]}
 }
-const par95=()=>vivos95().find(([f])=>['conjuge','namoro','pretendente'].includes(f.rel))
+const par95=()=>vivos95().find(([f])=>FASES111.includes(f.rel))
 const texto95=()=>{const p=pessoal95();return {perfil:p.nomePerfil,idade:p.idade,situacao:p.sit,estilo:p.estilo,energia:p.energia,saude:p.saude,familia:semEx95().map(([f])=>f.n+' ('+rotulo95(f).toLowerCase()+', '+f.id+' anos, relação '+f.af+'/100)'),ultimas_fotos:clique95().posts.filter(x=>x.q.eu).slice(0,3).map(x=>PROGS95[x.cena]?.[0]+': '+x.leg.slice(0,120))}}
 function papelFam95(i){
  const f=parente95(i),p=pessoal95(),menor=f.id<18
- return {quem:nomeFam95(i),papel:rotulo95(f)+' do presidente, '+f.id+' anos. Jeito: '+f.j+'. Trata ele pelo nome, "'+s.name.split(' ')[0]+'", ou por apelido de família, nunca como presidente. Fala da vida: casa, saudade, saúde, comida, fofoca, planos. Política só entra se mexer com a família.'+(['ex','exn','pretendente'].includes(f.rel)?'':TRATO106)+(menor?' É menor de idade: escreve como criança ou adolescente dessa idade, e a conversa é sempre de família.':['pretendente','namoro','conjuge'].includes(f.rel)?' Carinho e ciúme na medida, sem nada sexual.':'')+(f.fora?' Hoje estão afastados.':''),dados:{carinho_por_ele:f.af,energia_dele:p.energia,situacao:p.sit,familia:texto95().familia,ultima_folga:p.ultima||'nenhuma'}}
+ return {quem:nomeFam95(i),papel:rotulo95(f)+' do presidente, '+f.id+' anos. Jeito: '+f.j+'. Trata ele pelo nome, "'+s.name.split(' ')[0]+'", ou por apelido de família, nunca como presidente. Fala da vida: casa, saudade, saúde, comida, fofoca, planos. Política só entra se mexer com a família.'+(['ex','exn','pretendente'].includes(f.rel)?'':TRATO106)+(menor?' É menor de idade: escreve como criança ou adolescente dessa idade, e a conversa é sempre de família.':FASES111.includes(f.rel)?' Carinho e ciúme na medida, sem nada sexual.':'')+(f.vp?' NA TUA VIDA AGORA: '+gen111(f.vp.t,f.n)+'.':'')+(FASES111.includes(f.rel)?' Lugar que você adora (dê pista, não entregue): '+LUGARES111[adora111(f.n)][0].toLowerCase()+'.'+(f.pub===false?' O namoro de vocês é SEGREDO, ninguém sabe.':''):'')+(f.bem?' Terminaram bem, com respeito.':'')+(f.fora?' Hoje estão afastados.':''),dados:{carinho_por_ele:f.af,energia_dele:p.energia,situacao:p.sit,familia:texto95().familia,ultima_folga:p.ultima||'nenhuma'}}
 }
 function reservaFam95(i,texto){
  if(!familia95(i))return null
@@ -106,6 +106,7 @@ let folga95=null
 function telaFolga95(k){
  if(s.fora&&!s.fora.tipo)return
  if(podeFolga95()<1)return toast('Você já tirou três folgas neste mês. A agenda não deixa mais.')
+ if(k==='jantar'&&par95())return lugares111({i:par95()[1]})
  const [n,e]=PROGS95[k],par=par95(),l=k==='jantar'?[[par[0],par[1]]]:['dormir'].includes(k)?[]:vivos95().filter(([f])=>!['ex','exn'].includes(f.rel)&&!(f.id<18&&['boteco','show'].includes(k)))
  folga95={k,com:k==='jantar'?[par[1]]:[]}
  show(e+' '+n,foto95(k,[{eu:1}],k==='pet'?pessoal95().pet.e:'')+(crise95()?'<p class="alerta95">⚠️ O país está no meio de uma crise. Se te virem de folga, vai pegar mal.</p>':'')+(l.length&&k!=='jantar'?'<h3>Quem vai junto?</h3><div class="quem95">'+l.map(([f,i])=>'<button aria-pressed="false" onclick="levar95(this,'+i+')">'+avatar38(i)+'<span>'+escapeText(f.n.split(' ')[0])+'</span></button>').join('')+'</div>':'')+btn('Ir agora','fazerFolga95()','gold wide')+btn('Voltar','telaClique(2)','link wide'))
@@ -157,19 +158,6 @@ function conhecer95(k){
  p.fam.push({rel:'pretendente',n,id,af:40,j:b+'. '+j,m:s.m});const i=idFam95(p.fam.length-1);persist();modal.close()
  toast(n+' está nos teus contatos');puxarAssunto(i,['Oi… é estranho mandar mensagem para o presidente.','Me passaram teu número.','Você responde mesmo ou é um assessor?'],null,'urgente')
 }
-function passoPar95(){
- const [f,i]=par95()||[],p=pessoal95();if(!f)return
- const nome=f.n.split(' ')[0]
- if(f.rel==='pretendente'){if(f.af<65)return toast(nome+' ainda está te conhecendo. Converse e saiam mais.');f.rel='namoro';p.sit='namorando';f.m=s.m;anuncio95('Presidente assume namoro com '+f.n,2)}
- else if(f.rel==='namoro'){if(f.af<80||s.m-(f.m||0)<3)return toast('Ainda é cedo. '+(f.af<80?'Fiquem mais próximos primeiro.':'Esperem mais uns meses.'));f.rel='conjuge';p.sit='casado';f.m=s.m;anuncio95('Presidente se casa com '+f.n+' em cerimônia simples',4)}
- else if(f.rel==='conjuge'){if(p.bebe)return toast('O bebê chega em '+date(p.bebe)+'.');if(f.af<70)return toast('Primeiro cuidem um do outro.');if(p.fam.length>=18)return toast('A casa já está cheia.');p.bebe=s.m+9;anuncio95('A família presidencial vai crescer: bebê a caminho',3)}
- mudarAf95(i,8);persist();telaClique(2)
-}
-function terminar95(){
- const [f]=par95()||[];if(!f)return
- show('Terminar com '+escapeText(f.n)+'?','<p>O país vai comentar, e a pessoa pode dar a versão dela.</p>'+btn('Terminar','acabou95()','danger wide')+btn('Voltar','telaClique(2)','wide'))
-}
-function acabou95(){const [f,i]=par95(),p=pessoal95(),era=f.rel;f.rel=era==='conjuge'?'ex':'exn';f.af=clamp(f.af-35);p.sit=era==='conjuge'?'divorciado':'solteiro';vida().humor[i]=-5;if(era!=='pretendente')anuncio95('Fim do relacionamento do presidente com '+f.n,-2);persist();telaClique(2)}
 function anuncio95(t,n){mexer92({trabalhadores:n,estudantes:Math.sign(n)});recordNews(t,'A vida pessoal do presidente virou o assunto do dia.',null,'Sociedade');fato(t);Diretor.notar(t+'. É assunto da vida pessoal: o povo comenta com carinho, fofoca ou deboche.',true);toast(t)}
 // ---- Mês ----
 function mesPessoal95(){

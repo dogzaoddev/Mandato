@@ -133,7 +133,7 @@ function mesForum98(){
 setInterval(()=>{if(livre96()&&s.vida.pessoal&&forum98().visto<4&&Date.now()-(forum98().cheio||0)>420000)encher98()},9000)
 
 // ---- Paquera com ele comprometido ----
-const comprom98=()=>{const p=par95();return p&&['namoro','conjuge'].includes(p[0].rel)?p:null}
+const comprom98=()=>{const p=par95();return p&&['namoro','noivo','conjuge'].includes(p[0].rel)?p:null}
 const ABRE98=[['Eu sei que você é casado.','E eu sei que não devia estar escrevendo isso.'],['Oi… essa mensagem se apaga sozinha?','Não? Que pena kkk'],['Só queria dizer que você fica bem de azul.','Pronto. Falei. Tchau.'],['Tua aliança apareceu na foto.','Eu reparei. E mesmo assim tô aqui.'],['Se alguém perguntar, eu errei de contato.','Mas já que você leu… oi.'],['Você parece sozinho naquela casa enorme.','Tô errada?']]
 const fiel98=t=>/casad|namorand|comprometid|minha (esposa|mulher|namorada)|meu (marido|namorado)|respeit|nao posso|melhor nao|para de|parar por aqui|estou com alguem|tenho alguem/.test(normalize(t))
 // flerte: a última mensagem dele entrou no jogo. Quanto mais conversa, maior o risco.
@@ -180,7 +180,7 @@ function caso98(k){
 // Jantar escondido: o risco é de quase metade.
 function escondido98(d){
  if(podeFolga95()<1)return toast('Você já usou as três folgas do mês.')
- show('🤫 Encontro escondido','<p>Você está com '+escapeText(comprom98()[0].n)+'. Se alguém fotografar o jantar com '+escapeText(d.n)+', vira escândalo.</p>'+btn('Ir mesmo assim','foi98('+d.id+')','danger wide')+btn('Melhor não','abrirDm97('+d.id+')','gold wide'))
+ show('🤫 Encontro escondido','<p>Você está com '+escapeText(comprom98()[0].n)+'. Se alguém fotografar o jantar com '+escapeText(d.n)+', vira escândalo.</p>'+btn('Ir mesmo assim','lugares111({d:'+d.id+'})','danger wide')+btn('Melhor não','abrirDm97('+d.id+')','gold wide'))
 }
 function foi98(id){
  const d=achar97(id),p=pessoal95();if(!d||!comprom98()||podeFolga95()<1)return
