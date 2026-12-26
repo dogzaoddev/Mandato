@@ -234,6 +234,8 @@ function nextEvent(m=s.m){
  }
  for(let n=0;n<catalog.length;n++){
   const item=catalog[(i+n)%catalog.length]
+  // Enchente existe, mas não logo depois da posse.
+  if(item[1]==='Enchentes no Sul'&&m-posse70()<6)continue
   if(skipAgenda(item[1],m,item[2]))continue
   if(!pendingAgenda(item[1]))return structuredClone(item)
  }

@@ -18,7 +18,7 @@ function htmlLinha115(so=0){
 }
 function telaLinha115(){
  const f=(vida().clique?.posts||[]).filter(p=>p.q.eu).slice(0,6)
- show('Linha do tempo',grafico115()+htmlLinha115()+(f.length?'<h3>Teu álbum</h3><div class="cenas111">'+f.map(p=>'<div>'+foto95(p.cena,p.g,p.b)+'<small>'+escapeText(p.d)+'</small></div>').join('')+'</div>':'')+btn('Encerrar mandato','telaEncerrar115()','wide')+btn('Fechar','modal.close()','link wide'))
+ show('Linha do tempo',(vida().capa?btn('📰 Reler o jornal da posse','relerCapa128()','wide'):'')+grafico115()+htmlLinha115()+(f.length?'<h3>Teu álbum</h3><div class="cenas111">'+f.map(p=>'<div>'+foto95(p.cena,p.g,p.b)+'<small>'+escapeText(p.d)+'</small></div>').join('')+'</div>':'')+btn('Encerrar mandato','telaEncerrar115()','wide')+btn('Fechar','modal.close()','link wide'))
 }
 // ---- Encerrar mandato ----
 function telaEncerrar115(){
@@ -169,7 +169,7 @@ function seguirComo115(){
  v.mand={ini:s.m,n:1};delete v.sucessor;delete s.fora;delete s.legado;v.ultimoAntigo=antigo;delete v.rosto;zerarOpinioes70(true);world().challenge=null
  criarPessoal95(Math.floor(Math.random()*PERFIS95.length),{ela:ela89(su.n)});s.dev.staff={};montarEquipe();s.a=s.a.map((n,i)=>clamp(n+(50-n)*(su.seu?.25:.5)));for(const i of [-180,-181])delete expansion().threads[i];delete v.vice;delete v.partido;delete v.cpi;delete v.confM;delete v.boas;delete v.chegou;delete v.porta;delete v.fila126;delete v.passe;delete v.comp;delete v.marcar127
  if(s.obj)s.obj={id:'livre',nome:'Jogo livre',metas:[],inicio:s.m}
- marco115('posse',su.n+' toma posse no lugar de '+antigo,3);fato(su.n+' assumiu a presidência depois de '+antigo);Diretor.notar(su.n+' tomou posse. O antecessor foi '+antigo+'.',true);persist();modal.close();go(0);setTimeout(boasVindas70,2500);momento103('assinatura','Nova presidência',su.n+' recebe a faixa de '+antigo+'.')
+ marco115('posse',su.n+' toma posse no lugar de '+antigo,3);fato(su.n+' assumiu a presidência depois de '+antigo);Diretor.notar(su.n+' tomou posse. O antecessor foi '+antigo+'.',true);persist();modal.close();go(0);setTimeout(boasVindas70,2500);momento103('assinatura','Nova presidência',su.n+' recebe a faixa de '+antigo+'.');delete v.capa;edicao128(antigo)
 }
 function oposicao115(){const su=vida().sucessor;delete vida().sucessor;delete s.legado;cair62('Fim de mandato',su.n);const nome=s.fora.nome;s.name=su.n;s.reg=0;s.fora.nome=nome;modal.close();seguir62('oposicao')}
 const telaAvisos115=()=>show('Avisos recentes',(vida().avisos||[]).slice(0,30).map(a=>'<p><small>'+date(a.m)+'</small> '+escapeText(a.t)+'</p>').join('')||'<p>Nada por aqui.</p>')

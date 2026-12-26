@@ -50,7 +50,7 @@ function enter(t,i){
  syncExecutives()
  startClock()
  go(t)
- if(inauguration)scene40(0,s.name)
+ if(inauguration&&!vida().capa)scene40(0,s.name)
  flushPulse()
  Diretor.comecar()
  offerAddress(()=>{if(i!=null)eventView(i)})

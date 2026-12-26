@@ -22,7 +22,7 @@ const TEMAS105={
 const cap105=u=>CAPITAIS61[u.uf]||u.uf
 function novaQueixa105(i){
  const u=uf84(i),r=sorteio89(semente89('queixa'+u.uf+s.m)),t=tempo103()[u.uf],l=[['saude',u.health],['educacao',u.edu],['emprego',u.jobs],['seguranca',100-u.crime]].sort((a,b)=>a[1]-b[1])
- let k=t==='seca'&&r()<.7?'agua':t==='chuva'&&r()<.55?'enchente':l[r()<.8?0:1][0];if(k===u.ultimaQueixa)k=l.find(([x])=>x!==k)[0]
+ let k=t==='seca'&&r()<.7?'agua':t==='chuva'&&s.m-posse70()>=6&&r()<.55?'enchente':l[r()<.8?0:1][0];if(k==='enchente'&&s.m-posse70()<6)k=l.find(([x])=>x!=='enchente')[0];if(k===u.ultimaQueixa)k=l.find(([x])=>x!==k)[0]
  const T=TEMAS105[k];u.ultimaQueixa=k
  return u.queixa={k,lider:nomeNovo104(Math.floor(r()*64)),org:T.org[Math.floor(r()*T.org.length)],t:T.t[Math.floor(r()*T.t.length)](cap105(u)),pq:T.pq(u),pede:T.pede,lei:T.lei(u),m:s.m,estado:'aberta'}
 }

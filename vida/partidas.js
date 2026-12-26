@@ -88,7 +88,7 @@ function home(){
 const scenarios=[
  ['Recessão','O PIB encolheu. Empresas pedem crédito para manter empregos e o Congresso está dividido.',-1.6,64,[41,33,50,52,43,56,65],[6,8,2]],
  ['Crescimento','O país cresce e há dinheiro em caixa. Deputados disputam recursos para energia limpa e educação.',4.2,245,[72,78,60,66,62,70,82],[0,3,9]],
- ['Crise no Sul','Enchentes atingiram famílias no Sul. Governadores pedem socorro e a população cobra respostas.',.6,105,[38,55,49,43,51,62,70],[4,7,0]],
+ ['Serviços no limite','Hospitais lotados e escolas sem professor. Governadores cobram verba, e a população quer resposta rápida.',.6,105,[38,55,49,43,51,62,70],[3,7,0]],
  ['Tensão comercial','A indústria perdeu mercados. A Argentina e a União Europeia querem renegociar tarifas.',1.3,146,[57,40,61,58,54,38,78],[2,5,6]]
 ]
 let escolha61={}
@@ -104,7 +104,7 @@ function tipoMandato(n){
 function escolherObjetivo(k){
  const m=MANDATOS[escolha61.n],o=OBJETIVOS[k];escolha61.k=k
  const campo=o.id==='historia'?'<label for="enredo61">Qual é a história?</label><textarea id="enredo61" rows="5" maxlength="700" minlength="15" required placeholder="Ex.: Dei um golpe com ajuda do meu irmão general. Quero mandar no continente, mas ele também quer a minha cadeira."></textarea>'+(IA.viva()?'':'<p>A IA está desligada agora. A partida começa com o teu enredo, e os capítulos são criados quando ela voltar.</p>'):''
- opening('<div class="eyebrow">Novo mandato · 3 de 3</div><h2>'+o.nome+'</h2><p>'+m.nome+'. '+o.frase+'</p><form onsubmit="begin(event)">'+campo+'<label for="president">'+(m.form===2?'Nome de quem vai reinar':'Seu nome')+'</label>'+(m.form===2?'<select id="titulo62" aria-label="Título"><option>Rei</option><option>Rainha</option></select>':'')+'<input id="president" maxlength="36" placeholder="Como o país vai te chamar" required pattern=".*[^ ].*" autocomplete="given-name"><label for="eco61">Modelo econômico</label><select id="eco61">'+economies.map((e,i)=>'<option value="'+i+'">'+e+'</option>').join('')+'</select><label for="cen61">Como está o país</label><select id="cen61"><option value="-1">Surpresa</option>'+scenarios.map((c,i)=>'<option value="'+i+'">'+c[0]+'</option>').join('')+'</select>'+camposVice116(m)+camposPessoal95()+camposModo()+'<button class="gold wide">'+(o.id==='historia'?'Criar minha história':'Receber relatório de posse')+'　→</button></form>'+btn('Trocar o objetivo','tipoMandato('+escolha61.n+')','link wide'))
+ opening('<div class="eyebrow">Novo mandato · 3 de 3</div><h2>'+o.nome+'</h2><p>'+m.nome+'. '+o.frase+'</p><form onsubmit="begin(event)">'+campo+'<label for="president">'+(m.form===2?'Nome de quem vai reinar':'Seu nome')+'</label>'+(m.form===2?'<select id="titulo62" aria-label="Título" onchange="document.querySelector(\'[name=sexo95][value=&quot;\'+(this.value===\'Rainha\'?1:0)+\'&quot;]\').checked=true"><option>Rei</option><option>Rainha</option></select>':'')+'<input id="president" maxlength="36" placeholder="Como o país vai te chamar" required pattern=".*[^ ].*" autocomplete="given-name"><label for="eco61">Modelo econômico</label><select id="eco61">'+economies.map((e,i)=>'<option value="'+i+'">'+e+'</option>').join('')+'</select><label for="cen61">Como está o país</label><select id="cen61"><option value="-1">Surpresa</option>'+scenarios.map((c,i)=>'<option value="'+i+'">'+c[0]+'</option>').join('')+'</select>'+camposVice116(m)+camposPessoal95()+camposModo()+'<button class="gold wide">'+(o.id==='historia'?'Criar minha história':'Receber relatório de posse')+'　→</button></form>'+btn('Trocar o objetivo','tipoMandato('+escolha61.n+')','link wide'))
 }
 async function begin(e){
  e.preventDefault()
@@ -115,7 +115,7 @@ async function begin(e){
  // Mesmo peso social que o jogo usa quando o modelo econômico muda no meio da partida.
  const j=[0,-1,1,2][eco],ajuste=[4*j,-4*j,2*j,0,0,0,0]
  s={...initial(),clockV2:true,monthSeconds:ritmo,remaining:ritmo,sem:1,name,scenario,report,gdp,cash,mandato:m.nome,dif,mods:{...initial().mods,money:livre},reg:m.reg,eco,changed:0,a:a.map((x,i)=>clamp(Math.max(12,x+m.a[i]+ajuste[i]))),brief:true,inbox:ids.map(i=>structuredClone(catalog[i]).slice(0,4).concat([catalog[i][4]??null,null,true]))}
- if(ids[0]===4)s.security=34
+ 
  
  Object.assign(charter(),{form:m.form,house:m.house||0})
  if(m.form===2)s.titulo=titulo
@@ -132,5 +132,5 @@ async function begin(e){
   await criarEnredo()
   if(s!==jogo)return
  }
- briefing()
+ await abertura128()
 }

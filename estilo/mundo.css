@@ -424,3 +424,17 @@ article.comp127{margin:8px 0 0;padding:10px}.comp127>div:first-child{display:fle
 .data127{display:grid;grid-template-columns:1.5fr 1fr;gap:10px}.data127 select{width:100%}
 .bots126{display:grid;grid-template-columns:1fr 1fr;gap:6px}.bots126 button{margin:0;width:auto;padding:10px 8px}.bots126 .link{grid-column:1/-1}.fila126 article{padding:12px;margin:8px 0}.fila126 .chama96 small{display:block;opacity:.75}
 .porta126{display:grid;grid-template-columns:1fr 1fr;gap:6px}.porta126 button{margin:0;width:auto}.porta126 .on126{background:#ffda8e;color:#102437;font-weight:700}
+.mesa128{perspective:1200px;margin:0 -6px 16px}
+.jornal128{all:unset;display:block;box-sizing:border-box;padding:16px 16px 20px;background:#f3ecda radial-gradient(circle at 80% 0,#fff8 0,#0000 60%);color:#211d18;border-radius:3px;box-shadow:0 16px 40px #0008;font-family:Georgia,'Times New Roman',serif}
+.mesa128 .jornal128{animation:gira128 .95s cubic-bezier(.2,.8,.3,1) both}@keyframes gira128{from{transform:rotate(-540deg) scale(.05);opacity:0}70%{opacity:1}to{transform:rotate(0) scale(1)}}
+.jornal128 header{all:unset;display:block;border-bottom:4px double #211d18;padding-bottom:6px;margin-bottom:12px}.jornal128 header small{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#51493d;opacity:1}
+.jornal128 header h1{max-width:none;width:auto;padding:0;overflow:visible;text-overflow:clip;white-space:normal;margin:4px 0;font:900 clamp(27px,8.4vw,44px)/1 Georgia,serif;text-align:center;letter-spacing:-.5px;color:#211d18;display:block}
+.jornal128 h2{margin:0 0 8px;font:900 clamp(29px,8.6vw,46px)/1.04 Georgia,serif;letter-spacing:-.6px;color:#16120d;text-wrap:balance;overflow-wrap:anywhere}
+.jornal128 p{margin:0 0 10px;color:#2a251e;font:16px/1.5 Georgia,serif}.jornal128 .linha128{font-size:17px;line-height:1.38;color:#4a4236;font-style:italic}
+.foto128{margin:0 0 12px}.foto128 svg{display:block;width:100%;height:auto;border:1px solid #211d18;filter:sepia(.35) saturate(.72) contrast(1.06)}.foto128 figcaption{font-size:12.5px;line-height:1.35;padding-top:5px;color:#5a5144}
+.texto128 p:first-child:first-letter{float:left;font-size:52px;line-height:.82;padding:4px 7px 0 0;font-weight:900}
+.notas128{display:grid;gap:0;border-top:2px solid #211d18;margin-top:4px}.notas128 section{padding:10px 0;border-bottom:1px solid #211d1855}.jornal128 h3{margin:0 0 3px;font:800 18px/1.2 Georgia,serif;color:#211d18}.notas128 p{margin:0;font-size:15px;line-height:1.4}
+.rua128{padding-top:12px}.rua128 p{margin:4px 0 0;font-size:15px}.rua128 i{color:#5a5144}
+.prelo128{text-align:center;padding:40px 0}.maquina128{display:grid;gap:7px;width:120px;margin:0 auto 22px;overflow:hidden}.maquina128 i{height:15px;border-radius:3px;background:#f3ecda;animation:prelo128 1.1s ease-in-out infinite alternate}.maquina128 i:nth-child(2){animation-delay:.2s}.maquina128 i:nth-child(3){animation-delay:.4s}@keyframes prelo128{from{transform:translateX(-70%)}to{transform:translateX(0)}}
+@media(min-width:700px){.texto128{columns:2;column-gap:22px}.notas128{grid-template-columns:repeat(3,1fr);column-gap:18px}}
+@media(prefers-reduced-motion:reduce){.mesa128 .jornal128,.maquina128 i{animation:none}}
