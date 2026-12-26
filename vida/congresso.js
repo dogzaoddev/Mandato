@@ -42,7 +42,7 @@ function inclina110(k,l){
  const [n,p,uf,tema]=DEP110[k],d=cam110().d[k],v=l.v||[],t=normalize([nomeLei110(l),l.ementa,l.provisions,l.body].filter(Boolean).join(' ')),u=uf84(provinces.indexOf(uf)),req=req110(l)
  const lado=[(v[1]||0)*1.5+(v[3]||0)*.5,(v[5]||0)*1.2+(d.af-50)*.12,(v[2]||0)*1.5+(v[0]||0)*.25][p]
  const pena=req>=60?req-55:Math.max(0,req-50)
- return clamp(s.a[4]-pena+(d.af-50)*.45+Math.max(-18,Math.min(18,lado))+(KW110[tema].test(t)?8:0)+(t.includes(normalize(nomeEst87(provinces.indexOf(uf))))?8:0)+(u.pop-45)*.1+(l.trab?.[k]||0)+bonusPartido116(k)+semente89(n+normalize(nomeLei110(l)))%47-23)
+ return clamp(s.a[4]-pena+(d.af-50)*.45+Math.max(-18,Math.min(18,lado))+(KW110[tema].test(t)?8:0)+(t.includes(normalize(nomeEst87(provinces.indexOf(uf))))?8:0)+(u.pop-45)*.1+(trab125(l)[k]||0)+bonusPartido116(k)+semente89(n+normalize(nomeLei110(l)))%47-23)
 }
 const placarDe110=l=>DEP110.reduce((r,_,k)=>{const c=inclina110(k,l);r[c>=58?'sim':c<=42?'nao':'ind']+=PESO110(k);if(c>=50)r.prev+=PESO110(k);return r},{sim:0,nao:0,ind:0,prev:0})
 const previsao110=l=>controlado110()&&charter().house!==2?(s.reg>=2?' • Votação controlada pelo governo':''):' • Previsão na Câmara: '+placarDe110(l).prev+' votos de '+falta110(l)+' necessários'
@@ -51,10 +51,10 @@ function votar110(l){
  if(!s.vida||charter().house===1||s.reg>=2)return true
  const c=cam110(),q=[],tr=[];let sim=0
  // Presidente da Câmara contrariado pode segurar a pauta uma vez.
- if(!l.gaveta&&c.d[c.pres].af<25&&Math.random()<.4){l.gaveta=1;incoming38(-1,'Dep. '+DEP110[c.pres][0]+' segurou a votação de “'+l.title+'”. Só entra na pauta no mês que vem.');return null}
+ if(!l.gaveta&&c.d[c.pres].af<25&&!l.lote&&Math.random()<.4){l.gaveta=1;incoming38(-1,'Dep. '+DEP110[c.pres][0]+' segurou a votação de “'+l.title+'”. Só entra na pauta no mês que vem.');return null}
  DEP110.forEach(([n],k)=>{let x=inclina110(k,l)+Math.random()*12-6;const f=l.fechou?.includes(k);if(f&&x>=44)x=Math.max(x,60);if(f&&c.d[k].af<30&&Math.random()<.3){x=10;tr.push(k)}const y=x>=50;q.push(+y);if(y)sim+=PESO110(k)})
  l.votos={s:sim,n:513-sim,l:q,tr};for(const k of tr)c.d[k].af=clamp(c.d[k].af-6)
- const ok=sim>=falta110(l);if(!ok)marco115('voto','A Câmara derruba “'+l.title+'” por '+(513-sim)+' a '+sim);vida().placar={i:s.laws.indexOf(l),ok,m:s.m};delete l.trab
+ const ok=sim>=falta110(l);if(l.lote)return ok;if(!ok)marco115('voto','A Câmara derruba “'+l.title+'” por '+(513-sim)+' a '+sim);vida().placar={i:s.laws.indexOf(l),ok,m:s.m};delete l.trab
  Diretor.notar('A Câmara '+(ok?'aprovou':'rejeitou')+' “'+l.title+'” por '+sim+' a '+(513-sim)+'.'+(tr.length?' Dep. '+tr.map(k=>DEP110[k][0]).join(' e ')+' prometeu voto e traiu o governo.':''),true,'A Câmara '+(ok?'aprovou':'rejeitou')+' “'+l.title+'”: '+sim+' a '+(513-sim))
  return ok
 }
@@ -93,7 +93,7 @@ function porque110(k,l){
  if(p===0&&(v[1]||0)<-1)r.push('acha que a lei tira do trabalhador');if(p===0&&(v[1]||0)>1)r.push('vê ganho para o trabalhador')
  if(p===2&&(v[2]||0)<-1)r.push('acha que pesa para as empresas');if(p===2&&(v[2]||0)>1)r.push('gosta do que faz pela economia')
  if(d.af<40)r.push('não confia em você');if(d.af>=60)r.push('confia em você')
- if(uf84(provinces.indexOf(uf)).pop<38)r.push('teu apoio está baixo '+na105({uf}));if((l.trab?.[k]||0)>10)r.push('já conversou contigo sobre isso')
+ if(uf84(provinces.indexOf(uf)).pop<38)r.push('teu apoio está baixo '+na105({uf}));if((trab125(l)[k]||0)>10)r.push('já conversou contigo sobre isso')
  return r.slice(0,3).join(', ')||'espera para ver de que lado sopra o vento'
 }
 function deputado110(k,i=null){
@@ -104,7 +104,7 @@ function deputado110(k,i=null){
  (l&&!fe?'<div class="saidas92">'+btn('<strong>🏗 Emenda para '+escapeText(est)+'</strong><small>Custa 1 bi. Ajuda o estado e ganha a pessoa.</small>','emenda110('+k+','+i+')')+btn('<strong>✍️ Aceitar uma mudança no texto</strong><small>A lei perde um pouco de força.</small>','cede110('+k+','+i+')')+btn('<strong>🪑 Oferecer um cargo</strong><small>Funciona quase sempre. Se vazar, pega mal.</small>','cargo110('+k+','+i+')')+btn('<strong>📣 Pressionar em público</strong><small>Pode dobrar ou virar inimigo.</small>','pressiona110('+k+','+i+')')+'</div>':'')+btn('Voltar','telaCongresso110('+(i??'')+')','link wide'))
 }
 // Soma na lei e fecha o voto quando a pessoa passa do ponto.
-function ganha110(k,l,n,af=0){(l.trab??={})[k]=(l.trab[k]||0)+n;const d=cam110().d[k];d.af=clamp(d.af+af);if(inclina110(k,l)>=62&&!l.fechou?.includes(k))(l.fechou??=[]).push(k);return l.fechou?.includes(k)}
+function ganha110(k,l,n,af=0){const T=trab125(l);T[k]=(T[k]||0)+n;const d=cam110().d[k];d.af=clamp(d.af+af);if(inclina110(k,l)>=62&&!l.fechou?.includes(k))(l.fechou??=[]).push(k);return l.fechou?.includes(k)}
 function depois110(k,i,t){persist();const l=s.laws[i],x=inclina110(k,l);show('Dep. '+escapeText(DEP110[k][0]),'<div class="chama96">'+avatar38(idDep110(k))+'<p>'+escapeText(t)+'</p></div><p><b>'+(l.fechou?.includes(k)?'🤝 Voto fechado':x>=50?'Está mais perto do sim':'Ainda não convenceu')+'</b> · previsão: '+placarDe110(l).prev+' de '+falta110(l)+'</p>'+btn('Seguir articulando','telaCongresso110('+i+')','gold wide')+btn('Falar mais','deputado110('+k+','+i+')','link wide'))}
 function emenda110(k,i){if(!canPay(1))return toast('Falta dinheiro no Tesouro.');if(!gasta110())return;transfer(-1);const u=uf84(provinces.indexOf(DEP110[k][2]));u.jobs=clamp(u.jobs+2);u.pop=clamp(u.pop+2);ganha110(k,s.laws[i],24,6);depois110(k,i,'“Isso eu consigo explicar lá no meu estado. Pode contar comigo.”')}
 function cede110(k,i){if(!gasta110())return;const l=s.laws[i];const m=(l.v||[]).slice(0,8),g=m.indexOf(Math.max(...m));if(m[g]>1)l.v[g]--;(l.mudou??=[]).push(DEP110[k][0]);ganha110(k,l,19,4);depois110(k,i,'“Com essa mudança, meu grupo assina embaixo. Obrigado por ouvir.”')}

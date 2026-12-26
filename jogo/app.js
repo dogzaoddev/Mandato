@@ -81,7 +81,7 @@ function cabinet(){
 function recent(){return s.log.length?'<article><span class="eyebrow">Última repercussão</span><h3>'+escapeText(s.log[0][1])+'</h3><p>'+escapeText(s.log[0][2])+'</p>'+btn('Abrir diário','go(7)','link')+'</article>':''}
 function eventView(i){
  const [src,title,body,v,,idx]=s.inbox[i]
- if(src==='STF')return show('Contestação do STF','<p>'+escapeText(s.laws[idx].body)+'</p><p>Acatar suspende a medida. Insistir reduz o apoio das instituições em 20 pontos, do Congresso em 12 e do exterior em 10.</p>'+actions(btn('Acatar','court('+i+',false)','gold'),s.reg>=2?btn('Desafiar STF','court('+i+',true)','danger'):btn('Ver regime','modal.close();go(5)'))+(s.reg<2?'<p>Desafiar o STF exige um regime ditatorial nesta simulação.</p>':''))
+ if(src==='STF')return show('Contestação do STF','<p>'+(grupoSTF125(s.inbox[i]).length>1?'<b>O STF questiona '+grupoSTF125(s.inbox[i]).length+' leis do pacote.</b> '+escapeText(grupoSTF125(s.inbox[i]).map(l=>l.ideaTitle).join('; ')):escapeText(s.laws[idx].body))+'</p><p>Acatar suspende a medida. Insistir reduz o apoio das instituições em 20 pontos, do Congresso em 12 e do exterior em 10.</p>'+actions(btn('Acatar','court('+i+',false)','gold'),s.reg>=2?btn('Desafiar STF','court('+i+',true)','danger'):btn('Ver regime','modal.close();go(5)'))+(s.reg<2?'<p>Desafiar o STF exige um regime ditatorial nesta simulação.</p>':''))
  show(escapeText(title),'<p>'+escapeText(body)+'</p><small>Se aceitar</small><p>'+summary(v)+'</p><small>'+textoPrazo(s.inbox[i])+'. Sem resposta, o desgaste é seu.</small><br><small>Se recusar</small><p>'+summary(reject(v))+'</p>'+actions(btn(src==='Agenda'?'Confirmar':'Aprovar','resolveEvent('+i+',1)','gold'),btn(src==='Agenda'?'Reagendar':'Alterar','amend('+i+')'),btn(src==='Congresso'?'Vetar':'Recusar','resolveEvent('+i+',0)','danger')))
 }
 function reject(v){return v.map((n,i)=>i===0||i===8?0:-Math.sign(n)*Math.ceil(Math.abs(n)/2))}
@@ -119,14 +119,12 @@ function resolveEvent(i,k){
 }
 function court(i,defy){
  if(defy&&s.reg<2)return
- const l=s.laws[s.inbox.splice(i,1)[0][5]]
- if(defy){l.status='Em vigor';respond('STF desafiado',[0,-6,-4,-7,4,-12,-10,-20,-.4],{text:'Mantemos em vigor a medida “'+l.title+'” apesar da contestação do STF.'})}
- else repeal(l,'Suspensa pelo STF')
- respond(title+(k?' • Aprovada':' • Recusada'),effects,law?{law}:{text:(k?'Aprovamos':'Recusamos')+' a proposta “'+title+'”. '+body})
- const repercussion=s.log[0][2]
+ const g=grupoSTF125(s.inbox.splice(i,1)[0]),l=g[0]
+ if(defy){for(const x of g)x.status='Em vigor';respond('STF desafiado',[0,-6,-4,-7,4,-12,-10,-20,-.4],{text:'Mantemos em vigor a medida “'+l.title+'” apesar da contestação do STF.'})}
+ else{repeal(l,'Suspensa pelo STF');for(const x of g.slice(1)){x.status='Suspensa pelo STF';apply(x.v.map((n,i)=>i?-n:0),'Pacote suspenso');if(x.ia)efeitoExterior(x,-1)}}
  save('Decisão registrada no diário')
 }
-function laws(){return '<h2>Legislação</h2><p>Escreva uma ideia e revise a minuta antes de decidir.</p>'+btn('🏛 Congresso'+(charter().house!==1&&pendentes110().length?' · negociar votos':''),'telaCongresso110()','wide')+actions(btn('＋ Criar lei','createLaw()','gold'),btn('Pronunciamento','speech()'))+btn('WhatsApp presidencial · '+expansion().unread,'hub37(1)','worldLink')+btn('Jornal da República','hub37(0)','link')+advisorLink()+s.laws.map((l,i)=>'<article><span class="eyebrow">'+l.status+'</span><h3>'+escapeText(l.title)+'</h3>'+(l.ementa?'<p>'+escapeText(l.ementa)+'</p><details class="read39"><summary>Texto integral</summary><div class="law39 pre">'+document39(l)+'</div></details>':'<p class="pre">'+escapeText(l.body)+'</p>')+extraLei110(l)+(l.status==='Em vigor'?btn('Revogar','confirmRevoke('+i+')','danger'):'')+'</article>').reverse().join('')}
+function laws(){if(aba125)return paginaPacote125();return '<h2>Legislação</h2>'+abas125()+'<p>Escreva uma ideia e revise a minuta antes de decidir.</p>'+btn('🏛 Congresso'+(charter().house!==1&&pendentes110().length?' · negociar votos':''),'telaCongresso110()','wide')+actions(btn('＋ Criar lei','createLaw()','gold'),btn('Pronunciamento','speech()'))+btn('WhatsApp presidencial · '+expansion().unread,'hub37(1)','worldLink')+btn('Jornal da República','hub37(0)','link')+' '+advisorLink()+faixaLote125()+s.laws.map((l,i)=>i<s.laws.length-30&&!todas125?'':'<article><span class="eyebrow">'+l.status+'</span><h3>'+escapeText(l.title)+'</h3>'+(l.ementa?'<p>'+escapeText(l.ementa)+'</p><details class="read39"><summary>Texto integral</summary><div class="law39 pre">'+document39(l)+'</div></details>':'<p class="pre">'+escapeText(l.body)+'</p>')+extraLei110(l)+(l.status==='Em vigor'?btn('Revogar','confirmRevoke('+i+')','danger'):'')+'</article>').reverse().join('')+(s.laws.length>30&&!todas125?btn('Mostrar as '+s.laws.length+' leis','todas125=1;render()','wide'):'')}
 function confirmRevoke(i){show('Revogar medida?','<p>Os efeitos diretos serão revertidos, exceto despesas e receitas anteriores.</p>'+btn('Revogar','repeal(s.laws['+i+'],\'Revogada\');save(\'Revogada\')','danger'))}
 function estimate(){
  if(proposal.ia)return estimarIA()

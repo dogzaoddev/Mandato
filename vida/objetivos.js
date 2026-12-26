@@ -152,7 +152,7 @@ function vencerPrazos(){
 }
 function fimDoMes(){
  if(!s.vida)return
- vencerPrazos();conferirObjetivo();brotar();planosMes64();mesImperio74();mesEstados87();mesVazamento92();mesPessoal95();mesForum98();mesEventos100();mesPotencia();mesEx104();mesProtesto105();mesRomance111();mesCongresso110();mesPastas112();mesPovo114();mesLinha115();mesVice116();mesCrise117();mesTramas118();mesAgenda121();mesPorta124();foraMes()
+ vencerPrazos();conferirObjetivo();brotar();planosMes64();mesImperio74();mesEstados87();mesVazamento92();mesPessoal95();mesForum98();mesEventos100();mesPotencia();mesEx104();mesProtesto105();mesRomance111();mesCongresso110();mesPastas112();mesPovo114();mesLinha115();mesVice116();mesCrise117();mesTramas118();mesAgenda121();mesPorta124();mesLote125();foraMes()
 }
 // ---------- tempo com o celular aberto ----------
 let meio61=0

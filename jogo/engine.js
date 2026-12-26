@@ -111,8 +111,7 @@ function releaseCourtCases(){
  if(!(typeof advisory==="function"?advisory():s.reg===3)||!s.inbox.some(e=>e[0]==='STF'))return false
  for(const e of s.inbox){
   if(e[0]!=='STF')continue
-  const law=s.laws[e[5]]
-  if(law?.status==='Sob contestação'){
+  for(const law of grupoSTF125(e))if(law.status==='Sob contestação'){
    law.status='Em vigor'
    if(typeof courtComment==='function')courtComment(law)
   }
@@ -121,6 +120,7 @@ function releaseCourtCases(){
  return true
 }
 function decideLaw(l){
+ if(l.lote)return valeLote125(l)
  if(typeof snapshot44==='function')l.before44=snapshot44()
  if(s.dev&&patrolText(l.body))s.dev.override=null
  l.status='Em vigor';l.start=s.m;if(l.ementa)l.signer=s.name;l.address='pending';if(typeof scene40==='function')setTimeout(()=>scene40(1,l.title),50);Som.tocar('lei')
@@ -267,7 +267,7 @@ function month(){
   if(l.status==='Na Câmara'){
    const passou=votar110(l)
    if(passou)decideLaw(l)
-   else if(passou===false){l.status='Rejeitada';log(l.title,'A Câmara rejeitou a proposta por falta de apoio.')}
+   else if(passou===false){l.status='Rejeitada';if(!l.lote)log(l.title,'A Câmara rejeitou a proposta por falta de apoio.')}
   }else if(l.status==='Em vigor'&&l.duration&&s.m-l.start>=l.duration)repeal(l,'Prazo encerrado')
  }
  for(const [m,title,v] of s.queue)if(m===s.m)respond(title,v)
