@@ -16,7 +16,7 @@ const semMotivo70=(i,t)=>abertura70()&&!motivo70(i)&&(ROTULO70.test(String(t||''
 function tratoPosse(){
  if(s.fora?.tipo)return ''
  const n=s.m-posse70(),d=decisoes70()
- return (l=>l.length?'\nA Maya está segurando os contatos destas áreas, então "mensagens" NÃO vem delas: '+l.join(', ')+'.':'')(Object.keys(AREAS124).filter(a=>!aberta124(a)).map(a=>AREAS124[a].n))+(abertura70()?'\nCOMO OUTROS PAÍSES VEEM O GOVERNO, ACIMA DE QUALQUER OUTRA INSTRUÇÃO: este é um governo NOVO, com '+(n?n+(n>1?' meses':' mês'):'dias')+' de vida. Nenhum país tem opinião formada, seja qual for o tipo de governo. Líderes estrangeiros estão CONHECENDO o presidente: dão parabéns, se apresentam, convidam para visita, jantar ou cúpula, contam como andam as coisas no país deles, perguntam o que ele pretende e sondam interesses. O tom é curioso, cordial e às vezes cauteloso. Governo forte ou de exceção gera mais perguntas, nunca condenação, acusação, sanção ou ameaça. '+(d.length?'DECISÕES JÁ TOMADAS, as únicas sobre as quais podem opinar, na medida em que afetam cada um: '+JSON.stringify(d)+'. Quem ganha se aproxima e quem perde pergunta ou reclama daquele ponto, ainda aberto a conversar.':'O governo AINDA NÃO TOMOU NENHUMA DECISÃO, então não há nada para criticar.'):
+ return (l=>l.length?'\nA Maya está segurando os contatos destas áreas, então "mensagens" NÃO vem delas: '+l.join(', ')+'.':'')(areas124().filter(a=>!passa124(a)).map(a=>AREAS124[a].n))+(abertura70()?'\nCOMO OUTROS PAÍSES VEEM O GOVERNO, ACIMA DE QUALQUER OUTRA INSTRUÇÃO: este é um governo NOVO, com '+(n?n+(n>1?' meses':' mês'):'dias')+' de vida. Nenhum país tem opinião formada, seja qual for o tipo de governo. Líderes estrangeiros estão CONHECENDO o presidente: dão parabéns, se apresentam, convidam para visita, jantar ou cúpula, contam como andam as coisas no país deles, perguntam o que ele pretende e sondam interesses. O tom é curioso, cordial e às vezes cauteloso. Governo forte ou de exceção gera mais perguntas, nunca condenação, acusação, sanção ou ameaça. '+(d.length?'DECISÕES JÁ TOMADAS, as únicas sobre as quais podem opinar, na medida em que afetam cada um: '+JSON.stringify(d)+'. Quem ganha se aproxima e quem perde pergunta ou reclama daquele ponto, ainda aberto a conversar.':'O governo AINDA NÃO TOMOU NENHUMA DECISÃO, então não há nada para criticar.'):
  '\nCOMO OUTROS PAÍSES VEEM O GOVERNO, ACIMA DE QUALQUER OUTRA INSTRUÇÃO: a opinião de cada país vem do que este governo FEZ, e muda com cada decisão. Quem foi beneficiado ou bem tratado fica ao lado, defende em público e ajuda. Quem foi prejudicado se afasta e cobra, citando a decisão concreta. Quem não foi afetado segue neutro e aberto. Ninguém critica só pelo tipo de governo ou por hábito, e todos podem mudar de lado. DECISÕES QUE O MUNDO VIU: '+JSON.stringify(d))
 }
 // Ponto de partida igual para todos os tipos de governo, com só um resto de afinidade histórica.
@@ -34,7 +34,7 @@ const SAUDAR70=['ARG','USA','PRY','CHN','URY','FRA','BOL','CHL','COL','IND']
 let recebendo70=false
 async function boasVindas70(){
  const v=vida()
- if(!s.name||v.boas||recebendo70||s.fora||!aberta124('paises'))return
+ if(!s.name||v.boas||recebendo70||s.fora||!passa124('paises'))return
  const quem=SAUDAR70.map(paisDe).filter(i=>i>=0&&!annexed(i)&&!enemy(i)).slice(0,7),jogo=s
  let l=[]
  recebendo70=true
@@ -65,7 +65,7 @@ Responda só com JSON: {"contatos":[{"pais":"código","publicacao":"o que public
 function receberVisitas70(){
  const v=vida(),x=v.boas?.[0]
  if(!x||s.fora||Date.now()<(v.boasEm||0)||chamada61)return
- if(!aberta124('paises'))return
+ if(!passa124('paises'))return
  if(enemy(x.i)){v.boas.shift();return}
  if(Object.entries(phoneState().badges).filter(([i,n])=>+i>=0&&n>0).length>=4)return
  // No máximo dois por mês de jogo.

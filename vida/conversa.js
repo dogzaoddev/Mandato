@@ -43,13 +43,13 @@ function decisoes60(i){
  const e=expansion(),p=vida().propostas[i]
  if(muted49(i))return btn('Desbloquear','block49('+i+')')
  let h=(ministro62(i)&&pessoa62(i)?cartao112(i):'')+(i>=0?cartaoExige64(i):gov87(i)?cartaoPed87(i):'')+(p?'<div class="acordo60"><small>'+(p.convite?'Convite':'Proposta na mesa')+'</small><b>'+escapeText(p.titulo)+'</b><span>'+escapeText(resumoAcordo(p))+'</span><div>'+btn(p.convite?'Aceitar convite':'Fechar acordo','fechar60('+i+')')+btn('Recusar','largar60('+i+')')+'</div></div>':'')
- if(i===-5)h+=cartoes124()
+ if(i===-5)h+=cartoes127()+cartoes124()
  if(i===-5&&vida().vazou?.aberto)h+=btn('💣 Responder ao vazamento','telaVazou92()')
  if(familia95(i))return h+'<div class="fichas60">'+(FASES111.includes(parente95(i).rel)?botoesAmor111(i):btn('❤️ Passar um tempo junto','telaClique(2)'))+btn('📸 Postar foto juntos',"postar95('selfie',["+i+'])')+'</div>'
  let b=creator53(i)?tools53(-60-i):chatTools49(i)
  if(private48(i))b+=info48(i)+controls48(i)
  else if(group46(i))b+=groupButtons46(i)
- else if(i===-5)b=botoes105()+btn('🚪 Quem pode me chamar','telaPorta124()')+b+meetingButtons46()+btn('Ideias de lei','modal.close();go(9)')+btn('Conselho','panel46()')
+ else if(i===-5)b=botoes105()+btn('📋 Pedidos'+(prontos126().length?' · '+prontos126().length:''),'telaFila126()')+btn('🗓 Calendário','telaCal127()')+b+meetingButtons46()+btn('Ideias de lei','modal.close();go(9)')+btn('Conselho','panel46()')
  else if(business48(i))b+=companyButtons44(firmIndex44(i))
  else if(gov87(i))b+=s.fora?'':botoesGov87(i)
  else if(vicep116(i))b+=btn('🤝 Vice e partido','telaVice116()')
@@ -61,7 +61,7 @@ function decisoes60(i){
   if(e.last[i]!==s.m)b+=(i>=0&&!blocked(i)&&!(council44().pitches[i]>s.m)?btn('Investir','offerTrade44('+i+')'):'')+op.map((t,k)=>i>=0&&!k?'':btn(t,'answer37('+i+','+k+')')).join('')
   if(podeCair104(i)&&!s.fora)b+=btn('Demitir','dismiss104('+i+')')
  }
- return h+'<div class="fichas60">'+(i>=0&&!s.fora&&podeIr73(i)?btn(convidado73(i)?'✈ Viajar · convidado':'✈ Viajar','telaViagem('+i+')','impor67'):'')+(podeImpor(i)?btn('Impor condição','telaImpor('+i+')','impor67'):'')+b+'</div>'
+ return h+'<div class="fichas60">'+(i>=0&&!s.fora&&podeIr73(i)?btn(convidado73(i)?'✈ Viajar · convidado':'✈ Viajar','telaViagem('+i+')','impor67')+btn('📅 Marcar viagem','telaMarca127({tipo:\'viagem\',i:'+i+'})'):'')+(podeImpor(i)?btn('Impor condição','telaImpor('+i+')','impor67'):'')+b+'</div>'
 }
 // Redesenha só as mensagens. O campo de texto e o teclado ficam como estão.
 function pintarChat(i){
@@ -88,7 +88,6 @@ function send38(i){
  if(demissaoNoZap104(i,texto))return
  Som.tocar('enviar');note37(i,texto,true)
  if(i===-41||/sigilo|confidencial|segredo/.test(normalize(texto)))strategy46().secret={m:s.m,text:'Mensagem reservada para '+who37(i)+': '+texto.slice(0,130)}
- ouvir124(i,texto)
  if(modo122()<1)responder60(i,texto);else esperar122(i,texto)
 }
 async function responder60(i,texto){
@@ -97,6 +96,7 @@ async function responder60(i,texto){
  digitando60.set(k,n);persist();pintarChat(i)
  const atual=()=>s===jogo&&digitando60.get(k)===n&&!muted49(i)
  let falas,r=null,livre=false
+ if(i===-5&&texto)try{await ouvir124(texto)}catch(e){console.warn(e)}
  if(IA.viva())try{const x=await falar99(i,l=>{if(atual()&&modo122()<1){aoVivo64.set(k,l.slice(0,4));pintarVivo64(i)}});r=x.r;falas=x.falas;livre=!!falas?.length}catch{}
  if(!atual()){if(digitando60.get(k)===n)digitando60.delete(k);return}
  const visto=aoVivo64.get(k)?.length>0&&(!!r||livre);aoVivo64.delete(k)

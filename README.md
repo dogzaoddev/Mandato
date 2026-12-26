@@ -50,7 +50,8 @@ Para testar no computador: `python3 -m http.server 3000` e abra http://localhost
 - `vida/tramas.js` cuida das histórias entre outros países. `vida/conferencia.js` cuida da conferência na Cúpula.
 - `vida/videos.js` é o app Vídeos, a rede de vídeos curtos. `vida/agenda.js` cuida da agenda do mês.
 - `vida/pacote.js` sobe leis em massa: separa por número e título, mede o impacto em blocos e envia tudo junto.
-- `vida/tempo.js` junta mensagens seguidas antes da resposta e cria a demora. `vida/porteira.js` faz a Maya filtrar quem de fora pode chamar.
+- `vida/tempo.js` junta mensagens seguidas antes da resposta e cria a demora. `vida/porteira.js` faz tudo no WhatsApp passar pela Maya, pessoa por pessoa.
+- `vida/calendario.js` cuida das semanas, dos compromissos, dos lembretes e do ritmo do tempo.
 - `vida/escrita.js` guarda o texto que está sendo digitado quando a tela é redesenhada e põe os avisos na frente das janelas.
 - `vida/zap.js` é o WhatsApp (Conversas, Contatos, Ligações e Você). `vida/rostos.js` desenha os retratos a partir do nome. `vida/bandeiras.js` tem as bandeiras, feitas a partir de country-flag-icons (licença MIT, © 2020 @catamphetamine).
 - `vida/producao.js` tem o que cada estado produz e `vida/governadores.js` cuida dos governadores no WhatsApp: pedidos de investimento, subsídio, exportação e socorro, e o app Estados.

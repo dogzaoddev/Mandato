@@ -247,7 +247,10 @@ function messages49(){
 function ring49(){
  const g=state49(),i=g.ringing
  if(!g.callPending||i==null||muted49(i)||$('#alert44'))return
- g.callPending=false
+ if(!chega123(i)){g.callPending=false;return void pede126(i,['Tentei ligar. Dá para a gente conversar?'])}
  alert44(i,'Ligação recebida · Toque para atender ou recusar')
+ // Se outro aviso acabou de aparecer, a ligação espera a vez.
+ if(!$('#alert44'))return
+ g.callPending=false
  $('#alert44 button').onclick=()=>{$('#alert44')?.remove();call49(i,true)}
 }

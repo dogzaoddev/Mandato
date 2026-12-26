@@ -108,13 +108,13 @@ function escolherObjetivo(k){
 }
 async function begin(e){
  e.preventDefault()
- const name=$('#president').value.replace(/[<>]/g,'').trim(),m=MANDATOS[escolha61.n??0],o=OBJETIVOS[escolha61.k??0],enredo=limpo($('#enredo61')?.value,700),titulo=$('#titulo62')?.value,dif=document.querySelector('[name=dif62]:checked')?.value||'normal',livre=!!$('#dinheiro65')?.checked,pes=lerPessoal95(),vp=lerVice116()
+ const name=$('#president').value.replace(/[<>]/g,'').trim(),m=MANDATOS[escolha61.n??0],o=OBJETIVOS[escolha61.k??0],enredo=limpo($('#enredo61')?.value,700),titulo=$('#titulo62')?.value,dif=document.querySelector('[name=dif62]:checked')?.value||'normal',livre=!!$('#dinheiro65')?.checked,pes=lerPessoal95(),vp=lerVice116(),ritmo=+($('#ritmo127')?.value??480)
  if(!name)return
  const c=+$('#cen61').value,eco=+$('#eco61').value,[scenario,report,gdp,cash,a,ids]=scenarios[c<0?Math.floor(Math.random()*scenarios.length):c]
  slot=prefix+(crypto.randomUUID?.()||Date.now());Conta.adotar(slot)
  // Mesmo peso social que o jogo usa quando o modelo econômico muda no meio da partida.
  const j=[0,-1,1,2][eco],ajuste=[4*j,-4*j,2*j,0,0,0,0]
- s={...initial(),clockV2:true,monthSeconds:180,remaining:180,name,scenario,report,gdp,cash,mandato:m.nome,dif,mods:{...initial().mods,money:livre},reg:m.reg,eco,changed:0,a:a.map((x,i)=>clamp(Math.max(12,x+m.a[i]+ajuste[i]))),brief:true,inbox:ids.map(i=>structuredClone(catalog[i]).slice(0,4).concat([catalog[i][4]??null,null,true]))}
+ s={...initial(),clockV2:true,monthSeconds:ritmo,remaining:ritmo,sem:1,name,scenario,report,gdp,cash,mandato:m.nome,dif,mods:{...initial().mods,money:livre},reg:m.reg,eco,changed:0,a:a.map((x,i)=>clamp(Math.max(12,x+m.a[i]+ajuste[i]))),brief:true,inbox:ids.map(i=>structuredClone(catalog[i]).slice(0,4).concat([catalog[i][4]??null,null,true]))}
  if(ids[0]===4)s.security=34
  
  Object.assign(charter(),{form:m.form,house:m.house||0})

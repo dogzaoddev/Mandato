@@ -111,8 +111,15 @@ const contatosQuietos=()=>Object.keys(expansion().threads).map(Number).filter(i=
 const maxFalas=()=>4
 function lerTudo67(){const e=expansion();e.unread=0;e.badges={};$('#alert44')?.remove();persist();phoneList();toast('Tudo marcado como lido.')}
 // Uma pessoa, um assunto, algumas mensagens seguidas com tempo de digitar. Se o jogador responder no meio, ela para.
-async function puxarAssunto(i,falas,proposta,tipo=''){
+// A Maya termina um assunto antes de começar outro.
+let vezMaya=Promise.resolve()
+function puxarAssunto(i,falas,proposta,tipo=''){
+ if(i!==-5)return puxa67(i,falas,proposta,tipo)
+ const jogo=s;return vezMaya=vezMaya.catch(()=>{}).then(()=>s===jogo?puxa67(i,falas,proposta,tipo):null)
+}
+async function puxa67(i,falas,proposta,tipo=''){
  const jogo=s
+ if(tipo!=='resposta'&&!chega123(i))return void pede126(i,falas,proposta,tipo)
  if(!receber(i,falas[0],true,tipo))return
  if(i>-5&&!s.fora?.tipo){guardarProposta(i,proposta);persist()}
  for(const t of falas.slice(1)){

@@ -204,7 +204,8 @@ function guardarAviso(i,t){
 }
 // tipo 'resposta' e 'urgente' passam direto. O resto respeita o ritmo do WhatsApp.
 function receber(i,t,avisar=true,tipo=''){
- if(muted49(i)||tipo!=='resposta'&&!chega123(i))return false
+ if(muted49(i))return false
+ if(tipo!=='resposta'&&!chega123(i)){pede126(i,[t],null,tipo);return false}
  if(!tipo&&!podeChamar(i))return false
  if(tipo!=='resposta'&&familia95(i)&&ehEx95(parente95(i))){if(!exLivre95())return false;gastaEx95()}
  if(tipo!=='resposta')chamou67(i)

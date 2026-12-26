@@ -5,7 +5,7 @@ const PASSOS113=[
  ['Mande construir uma obra','Hospital, escola, estrada: escolha o estado e pronto.',"abrirObras88()",'Obras',()=>vivas85().length>0||vida().prontas?.length>0],
  ['Escreva tua primeira lei','Escreva do teu jeito. A equipe transforma em lei.','createLaw()','Criar lei',()=>s.laws.length>0],
  ['Veja quem vota com você','No Congresso dá para conversar e ganhar voto, um por um.','telaCongresso110()','Congresso',()=>vida().guia?.cam],
- ['Avance o mês','O país reage ao que você fez. Aí começa de verdade.','modal.close();go(0)','Mapa',()=>s.m>0]]
+ ['Avance o tempo','O país reage ao que você fez. Aí começa de verdade.','modal.close();go(0)','Mapa',()=>s.m>0]]
 const feitos113=()=>PASSOS113.map(p=>!!p[4]())
 function telaGuia113(){
  const f=feitos113(),k=f.indexOf(false)

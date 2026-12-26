@@ -152,7 +152,7 @@ function vencerPrazos(){
 }
 function fimDoMes(){
  if(!s.vida)return
- vencerPrazos();conferirObjetivo();brotar();planosMes64();mesImperio74();mesEstados87();mesVazamento92();mesPessoal95();mesForum98();mesEventos100();mesPotencia();mesEx104();mesProtesto105();mesRomance111();mesCongresso110();mesPastas112();mesPovo114();mesLinha115();mesVice116();mesCrise117();mesTramas118();mesAgenda121();mesPorta124();mesLote125();foraMes()
+ vencerPrazos();conferirObjetivo();brotar();planosMes64();mesImperio74();mesEstados87();mesVazamento92();mesPessoal95();mesForum98();mesEventos100();mesPotencia();mesEx104();mesProtesto105();mesRomance111();mesCongresso110();mesPastas112();mesPovo114();mesLinha115();mesVice116();mesCrise117();mesTramas118();mesAgenda121();mesPorta124();novaSemana127();mesLote125();foraMes()
 }
 // ---------- tempo com o celular aberto ----------
 let meio61=0
@@ -162,7 +162,7 @@ function tempoNoCelular(){
  if(!noCelular61()||clockStatus()||(meio61=1-meio61))return
  const f=document.activeElement
  worldTick()
- if(--s.remaining>0)return
+ --s.remaining;relogio127();if(s.remaining>0)return
  if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName)&&f.value&&f.id!=='find38'){s.remaining=3;return}
  s.remaining=monthSeconds();month();persist();atualizarTopo()
  if(device52){const a=$('aside'),y=a.scrollTop;render();a.scrollTop=y}

@@ -18,7 +18,8 @@ function phoneState(){
  return e
 }
 function incoming38(i,t){
- if(muted49(i)||!deIA&&!chega123(i)||guardarAviso(i,t)||!deIA&&!filtrarAviso(i,t))return
+ if(!deIA&&!muted49(i)&&!chega123(i))return void pede126(i,[t])
+ if(muted49(i)||guardarAviso(i,t)||!deIA&&!filtrarAviso(i,t))return
  const e=phoneState()
  note37(i,t);e.badges[i]=(e.badges[i]||0)+1;e.unread++
 }

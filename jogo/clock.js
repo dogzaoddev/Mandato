@@ -23,7 +23,8 @@ function clockStatus(){
 }
 function clockLabel(){
  const n=s.remaining??monthSeconds()
- return clockStatus()||'▶ '+Math.floor(n/60)+':'+String(n%60).padStart(2,'0')
+ const w=monthSeconds()?Math.max(0,n-monthSeconds()*(4-sem127())/4):0
+ return 'sem '+sem127()+' · '+(clockStatus()||Math.floor(w/60)+':'+String(Math.floor(w%60)).padStart(2,'0'))
 }
 function tick(){
  if(document.hidden||document.body.classList.contains('opening'))return
@@ -39,17 +40,18 @@ function tick(){
   worldTick()
   updateLight43()
   s.remaining--
+  relogio127()
   if(s.remaining<=0)return advance(true)
  }
  label.textContent=clockLabel()
 }
 function clockSettings(){
- show('Tempo do jogo','<p>Escolha quanto tempo dura um mês. Avançar manualmente reinicia a contagem.</p>'+
- [30,60,120,300,600,0].map(n=>btn((n===monthSeconds()?'✓　':'')+(n===0?'Manual · pausar relógio':n===30?'30 segundos':n===60?'1 minuto':n/60+' minutos'),'setSpeed('+n+')','card'+(n===monthSeconds()?' gold':''))).join('')+
- '<small>O tempo para em janelas de decisão, durante alterações de orçamento, com pendências do STF ou quando você sai da tela do jogo.</small>')
+ show('Tempo do jogo','<p>Quanto tempo dura cada semana. Quatro semanas fecham o mês, e você sempre pode avançar com um toque.</p>'+
+ RITMOS127.map(([n,t,x])=>btn('<strong>'+(n===monthSeconds()?'✓ ':'')+t+'</strong><br><small>'+x+'</small>','setSpeed('+n+')','card'+(n===monthSeconds()?' gold':''))).join('')+
+ '<small>O tempo para em janelas de decisão, com pendências do STF, quando um compromisso espera por você e quando você sai da tela do jogo.</small>')
 }
 function setSpeed(n){
- if(n!==monthSeconds()){s.monthSeconds=n;s.remaining=n;persist()}
+ if(n!==monthSeconds()){s.monthSeconds=n;s.remaining=Math.round(n*(5-sem127())/4);persist()}
  modal.close()
  $('#countdown').textContent=clockLabel()
 }

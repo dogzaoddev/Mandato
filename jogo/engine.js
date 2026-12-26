@@ -242,7 +242,7 @@ function nextEvent(m=s.m){
 const done=i=>s.progress[i]>=projects[i][2]
 function month(){
  const before=approval(),net=balance(),obras=vivas85(),antes=[...s.a]
- s.m++;transfer(net)
+ s.m++;s.sem=1;transfer(net)
  if(typeof securityMonth==="function"){deliveries();securityMonth();foreignMonth()}
  const [army,police,edu,tech,health,space,intel]=s.budget
  s.security=clamp(s.security+Math.floor((army+2*police+intel-12)/3))

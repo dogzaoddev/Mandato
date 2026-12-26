@@ -9,7 +9,7 @@ let mala73=null
 function telaViagem(i=null){
  if(s.fora)return toast('Só quem governa faz viagem de Estado.')
  const resta=3-viagens73().n
- if(resta<1)return show('Viagem de Estado','<p>Você já fez três visitas neste mês. O avião volta a decolar no mês que vem.</p>')
+ if(resta<1&&!mala73?.comp)return show('Viagem de Estado','<p>Você já fez três visitas neste mês. O avião volta a decolar no mês que vem.</p>')
  const abrir=l=>{mala73={rota:l,meta:'amizade',leva:'',presente:0,presentes:PRESENTES73.slice().sort(()=>Math.random()-.5).slice(0,3)};arrumarMala73()}
  if(i!=null&&podeIr73(i))return abrir([i])
  escolherPaises72({titulo:'Viagem de Estado',texto:'Escolha até '+resta+' '+(resta>1?'países. Com mais de um, vira um giro, um depois do outro.':'país.')+' Quem te convidou paga a viagem.',max:resta,lista:neighbors.map((_,k)=>k).filter(podeIr73).sort((a,b)=>convidado73(b)-convidado73(a)||s.countries[b][1]-s.countries[a][1]),detalhe:k=>(convidado73(k)?'✉ Te convidou · ':'')+opiniao70(k)+' · apoio '+s.countries[k][1]+'%',botao:n=>n>1?'Montar giro por '+n+' países':'Preparar a viagem',ok:abrir})
@@ -17,18 +17,18 @@ function telaViagem(i=null){
 const custo73=()=>mala73.rota.filter(i=>!convidado73(i)).length*2
 function arrumarMala73(){
  const m=mala73,op=(k,v,t,sub='')=>'<button aria-pressed="'+(m[k]===v)+'" onclick="mala73.'+k+'='+JSON.stringify(v).replaceAll('"',"'")+';arrumarMala73()"><span>'+escapeText(t)+'</span>'+(sub?'<small>'+escapeText(sub)+'</small>':'')+'</button>',y=modal.scrollTop
- show('Preparar a viagem','<p><b>'+m.rota.map(i=>escapeText(cn(i))).join(' → ')+'</b>. '+(custo73()?'Custa R$ '+custo73()+' bi.':'Por conta de quem convidou.')+'</p><h3>O que você busca</h3><div class="opcoes73">'+Object.entries(METAS73).filter(([k])=>k!=='bloco'||blocos74().length).map(([k,t])=>op('meta',k,t)).join('')+'</div><h3>Quem vai junto</h3><div class="opcoes73">'+op('leva','','Só a equipe da Maya','Discreta e franca')+Object.entries(s.dev.staff).slice(0,6).map(([r,p])=>op('leva',r,p.name,roleName(r).split(' · ')[1])).join('')+'</div><h3>Presente</h3><div class="opcoes73">'+m.presentes.map((t,k)=>op('presente',k,t)).join('')+'</div>'+btn('Decolar','decolar73()','gold wide'))
+ show('Preparar a viagem','<p><b>'+m.rota.map(i=>escapeText(cn(i))).join(' → ')+'</b>. '+(custo73()?'Custa R$ '+custo73()+' bi.':'Por conta de quem convidou.')+'</p><h3>O que você busca</h3><div class="opcoes73">'+Object.entries(METAS73).filter(([k])=>k!=='bloco'||blocos74().length).map(([k,t])=>op('meta',k,t)).join('')+'</div><h3>Quem vai junto</h3><div class="opcoes73">'+op('leva','','Só a equipe da Maya','Discreta e franca')+Object.entries(s.dev.staff).slice(0,6).map(([r,p])=>op('leva',r,p.name,roleName(r).split(' · ')[1])).join('')+'</div><h3>Presente</h3><div class="opcoes73">'+m.presentes.map((t,k)=>op('presente',k,t)).join('')+'</div>'+(m.guarda?btn('Guardar o preparo','guardaMala127()','gold wide'):btn('✈ Decolar','decolar73()','gold wide')+(m.comp?'':btn('📅 Marcar para outra data','marcaMala127()','wide')))+(m.comp?btn('Voltar','telaCal127()','link wide'):''))
  modal.scrollTop=y
 }
 function decolar73(){
  const m=mala73,c=custo73();if(!m?.rota.length)return
  if(!canPay(c))return toast('Faltam recursos no Tesouro.')
- transfer(-c);viagemEm73(m.rota.shift())
+ transfer(-c);if(m.comp)decolou127();viagemEm73(m.rota.shift())
 }
 function viagemEm73(i){
  const m=mala73,leva=m.leva&&s.dev.staff[m.leva],q=quem68(i)
  viagens73().n++;delete vida().convites?.[i]
- const p=abrirPalco72({tipo:'viagem',i,titulo:cn(i),quem:q.nome,etapas:ETAPAS73,cor:corPais72(i),rotulo:'Clima',clima:clamp(34+s.countries[i][1]*.35-tension(i)*.15+(m.meta==='amizade'?4:0)),meta:m.meta,leva:leva?leva.name+', '+roleName(m.leva):'a equipe da Maya',presente:m.presentes[m.presente],
+ const p=abrirPalco72({tipo:'viagem',i,titulo:cn(i),quem:q.nome,etapas:ETAPAS73,cor:corPais72(i),rotulo:'Clima',clima:clamp(34+s.countries[i][1]*.35-tension(i)*.15+(m.meta==='amizade'?4:0)+(m.comp?6:0)+(m.comp&&comps127().find(c=>c.id===m.comp)?.prep?4:0)),meta:m.meta,leva:leva?leva.name+', '+roleName(m.leva):'a equipe da Maya',presente:m.presentes[m.presente],
   cena:p=>['aeroporto','jantar','rua','sala','assinatura'][Math.min(p.turno,4)],livre:'Ou faça do seu jeito',aviso:'Voltar para casa agora? O anfitrião vai notar.',
   pedido:pedidoViagem73,ler:lerViagem73,reserva:reservaViagem73,acabar:acordoViagem73})
  Som.tocar('mes');falaPalco72('narra72','O avião presidencial pousa em '+cn(i)+'. '+(p.leva[0].toUpperCase()+p.leva.slice(1))+' desce logo atrás de você.')

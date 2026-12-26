@@ -1,7 +1,7 @@
 // Quem ficou sem resposta cobra, uma ou duas vezes, sempre sobre o que pediu. E a família voltou a ser família.
 const PEDE106=/\?|\b(preciso|precisamos|espero|esperando|aguardo|aguardamos|resposta|responde|pode|podemos|consegue|autoriz|decid|proposta|negociar|quero|queremos|solicit|peco|pedimos|urgente|reuniao|liberar|resolver)/
 const GAP106=[240,150,90]
-const podeCobrar106=i=>!group46(i)&&!special49(i)&&!muted49(i)&&!(familia95(i)&&(ehEx95(parente95(i))||parente95(i).fora||parente95(i).id<6))&&!(ministro62(i)&&!pessoa62(i))&&!(i>=0&&(annexed(i)||enemy(i)))
+const podeCobrar106=i=>chega123(i)&&!group46(i)&&!special49(i)&&!muted49(i)&&!(familia95(i)&&(ehEx95(parente95(i))||parente95(i).fora||parente95(i).id<6))&&!(ministro62(i)&&!pessoa62(i))&&!(i>=0&&(annexed(i)||enemy(i)))
 function bloco106(q){const b=[];for(let k=q.length-1;k>=0&&!q[k].mine;k--)b.unshift(q[k]);return b}
 // Só vale o que ainda espera resposta: pedido, pergunta ou proposta. Despedida não é cobrada.
 function espera106(i,q){

@@ -208,7 +208,7 @@ function ferramentas61(){
  '<div class="lado61"><button class="cell40" aria-label="Abrir celular" onclick="phoneHome()"><svg width="20" height="24" viewBox="0 0 20 25" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="1" width="14" height="23" rx="3"/><path d="M8 20h4"/></svg>'+((expansion().unread+(vida().prontasNovas||0))?'<em>'+Math.min(99,expansion().unread+(vida().prontasNovas||0))+'</em>':'')+'</button>'+(s.fora?'':'<button class="cell40 ev101b" aria-label="Grandes Eventos" onclick="telaEventos100(0)">🏆'+(s.vida?.ev?.novo?'<em>'+s.vida.ev.novo+'</em>':'')+'</button>')+
  '<button aria-label="'+(Globo61.ligado?'Voltar ao mapa plano':'Ver o globo')+'" aria-pressed="'+Globo61.ligado+'" class="'+(Globo61.ligado?'on61':'')+'" onclick="Globo61.alternar()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12H21M12 3Q5 12 12 21Q19 12 12 3"/></svg></button>'+
  '<button aria-label="Centralizar no Brasil" onclick="centralizar61()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="6"/><path d="M12 2V6M12 18V22M2 12H6M18 12H22"/></svg></button><button class="nav86 so86 '+(aberto86?'on61':'')+'" aria-label="Informações do mapa" aria-expanded="'+aberto86+'" onclick="alternar86()">'+svg86()+'</button></div>'+
- '<div class="acoes61">'+btn('＋ Criar lei','createLaw()','gold')+btn('Avançar mês ›','advance()')+'</div>'
+ '<div class="acoes61">'+btn('＋ Criar lei','createLaw()','gold')+btn('Avançar ›','telaAvancar127()')+'</div>'
 }
 function verReacao61(i){const [a,b]=capitals[i];Globo61.ligado?Globo61.olhar(a,b):voarPara61(a,b,1.1)}
 function trocarCamada61(n){
