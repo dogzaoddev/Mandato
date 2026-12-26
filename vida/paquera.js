@@ -4,7 +4,7 @@ const ABRE97=[['Eu jurei que não ia mandar mensagem.','Mandei.'],['Presidente, 
 const VOLTA97=['Hahaha gostei. E o que você faz quando ninguém está filmando?','Olha só, ele responde! Já tô contando pras minhas amigas kkk','Hmm, boa. Agora me conta algo que não tá na internet sobre você','Você é mais engraçado aqui do que na TV.','Tá, me convenceu um pouquinho. Só um pouquinho.','E se eu te chamasse para um café, o segurança senta junto?']
 const dm97=()=>clique95().dm??=[]
 const livre97=()=>['solteiro','divorciado','viuvo'].includes(pessoal95().sit)&&!par95()
-const novas97=()=>dm97().reduce((n,d)=>n+(d.novo?1:0),0)
+const novasAmor97=()=>dm97().reduce((n,d)=>n+(d.novo?1:0),0),novas97=()=>novasAmor97()+novosPovo114()
 // Quem procura: 0 mulheres, 1 homens, 2 todos. Muda em "Ajustar".
 const gosto97=()=>clique95().gosto??(souEla95()?1:0)
 function chega97(){
@@ -22,23 +22,24 @@ function pintar97(){const b=$('#dm97');if(b){const n=novas97();b.innerHTML='💌
 let aberta97=null
 const topo97=(t,x,volta)=>'<div class="topo68 topo95">'+btn('‹',volta)+'<div><strong>'+t+'</strong><small>'+x+'</small></div></div>'
 function telaDm97(){aberta97=null;phoneFrame(topo97('Direct','Quem te mandou mensagem','telaClique(0)')+'<div id="clique95"><div id="lista97"></div></div>','clique95');listaDm97()}
+let abaDm114='tudo'
 function listaDm97(){
- const l=[...dm97()].sort((a,b)=>b.at-a.at)
- $('#lista97').innerHTML=l.map(d=>'<button class="fam95 dm97" onclick="abrirDm97('+d.id+')">'+rosto97(d)+'<span><strong>'+escapeText(d.n)+', '+d.idade+(d.novo?'<em>nova</em>':'')+'</strong><small>'+escapeText((d.m.at(-1).eu?'Você: ':'')+resumo111(d.m.at(-1)).slice(0,70))+'</small></span></button>').join('')+(l.length?'':'<p class="vazio95">'+(livre97()?'Nenhuma mensagem ainda. Poste uma foto e espere.':'Você está com alguém, mas isso não impede ninguém de tentar.')+'</p>')+'<details class="ajuste97"><summary>Ajustar quem te procura</summary>'+['Mulheres','Homens','Todos','Ninguém'].map((n,k)=>btn((gosto97()===k?'✓ ':'')+n,'clique95().gosto='+k+';persist();listaDm97()')).join('')+'</details>'
+ const todas=[...dm97(),...povo114()].sort((a,b)=>b.at-a.at),l=todas.filter(d=>daAba114(d,abaDm114))
+ $('#lista97').innerHTML='<div class="abas114">'+ABAS114.map(([k,t])=>{const n=todas.filter(d=>d.novo&&daAba114(d,k)).length;return '<button aria-pressed="'+(abaDm114===k)+'" onclick="abaDm114=\''+k+'\';listaDm97()">'+t+(n&&k!=='tudo'?' <em>'+n+'</em>':'')+'</button>'}).join('')+'</div>'+l.map(d=>'<button class="fam95 dm97" onclick="abrirDm97('+d.id+')">'+rosto97(d)+'<span><strong>'+escapeText(d.n)+(d.povo?' '+TIPO114[d.povo][0]:', '+d.idade)+(d.novo?'<em>nova</em>':'')+'</strong><small>'+escapeText((d.m.at(-1).eu?'Você: ':'')+resumo111(d.m.at(-1)).slice(0,70))+'</small></span></button>').join('')+(l.length?'':'<p class="vazio95">'+(abaDm114!=='tudo'&&abaDm114!=='amor'?'Ninguém por aqui ainda.':livre97()?'Nenhuma mensagem ainda. Poste uma foto e espere.':'Você está com alguém, mas isso não impede ninguém de tentar.')+'</p>')+'<details class="ajuste97"><summary>Ajustar quem te procura</summary><p>Paquera</p>'+['Mulheres','Homens','Todos','Ninguém'].map((n,k)=>btn((gosto97()===k?'✓ ':'')+n,'clique95().gosto='+k+';persist();listaDm97()')).join('')+'<p>População</p>'+NIVEL114.map((n,k)=>btn((nivel114()===k?'✓ ':'')+n,'clique95().nivelPovo='+k+';persist();listaDm97()')).join('')+'</details>'
 }
-const rosto97=d=>'<span class="face38">'+retrato89(d.n,{roupa:'casual',idade:.25})+'</span>'
-const achar97=id=>dm97().find(d=>d.id===id)
+const rosto97=d=>'<span class="face38">'+retrato89(d.n,{roupa:'casual',idade:d.povo?/aposent|vo |dona |seu |avo/.test(normalize(d.n+' '+d.b))?.85:semente89(d.n)%7/10:.25})+'</span>'
+const achar97=id=>dm97().find(d=>d.id===id)||povo114().find(d=>d.id===id)
 function abrirDm97(id){
  const d=achar97(id);if(!d)return telaDm97()
  // Se o jogo fechou no meio de uma resposta, a conversa não fica presa.
  if(d.esp&&Date.now()-d.at>45000)delete d.esp
- aberta97=id;delete d.novo;persist()
- phoneFrame(topo97(escapeText(d.n.split(' ')[0]),escapeText(d.b)+' · '+d.idade+' anos','telaDm97()')+'<div id="clique95" class="conversa97"><div id="fala97"></div></div><div class="op97">'+btn('🕯️ Chamar para sair','sair97()')+(comprom98()?btn('🙅 Cortar: tenho alguém','cortar98()'):btn('📱 Passar meu número','numero97()'))+btn('📷 Foto','mandaFoto111()')+btn('🎤 Áudio','mandaAudio111()')+btn('Bloquear','bloquear97()')+'</div><form class="livre92 manda97" onsubmit="event.preventDefault();mandar97()"><textarea id="txt97" rows="1" maxlength="1000" placeholder="Mensagem" aria-label="Mensagem"></textarea><button aria-label="Enviar">➤</button></form>','clique95')
+ aberta97=id;delete d.novo;if(d.povo)d.visto=1;persist()
+ phoneFrame(topo97(escapeText(/^(v[óo]|dona|seu|professora?|dr\.?a?)$/i.test(d.n.split(' ')[0])?d.n:d.n.split(' ')[0]),escapeText(d.b)+(d.povo?'':' · '+d.idade+' anos'),'telaDm97()')+'<div id="clique95" class="conversa97"><div id="fala97"></div></div><div class="op97">'+(d.povo?opcoes114(d):btn('🕯️ Chamar para sair','sair97()')+(comprom98()?btn('🙅 Cortar: tenho alguém','cortar98()'):btn('📱 Passar meu número','numero97()')))+btn('📷 Foto','mandaFoto111()')+btn('🎤 Áudio','mandaAudio111()')+btn('Bloquear','bloquear97()')+'</div><form class="livre92 manda97" onsubmit="event.preventDefault();mandar97()"><textarea id="txt97" rows="1" maxlength="1000" placeholder="Mensagem" aria-label="Mensagem"></textarea><button aria-label="Enviar">➤</button></form>','clique95')
  falas97()
 }
 function falas97(){
  const d=achar97(aberta97),el=$('#fala97');if(!d||!el)return
- el.innerHTML='<div class="quem97">'+rosto97(d)+'<b>'+escapeText(d.n)+'</b><small>'+escapeText(d.b)+'</small><span title="Interesse">'+'❤️'.repeat(Math.max(1,Math.round(d.af/20)))+'</span></div>'+d.m.map((m,k)=>bolha111(m,k,d)).join('')+(d.esp?'<p class="esp97">digitando…</p>':d.pend?'<p class="sis97">sem sinal · responde quando voltar</p>':'')
+ el.innerHTML='<div class="quem97">'+rosto97(d)+'<b>'+escapeText(d.n)+'</b><small>'+escapeText(d.b)+'</small>'+(d.povo?'<span>'+topoPovo114(d)+'</span>':'<span title="Interesse">'+'❤️'.repeat(Math.max(1,Math.round(d.af/20)))+'</span>')+'</div>'+d.m.map((m,k)=>bolha111(m,k,d)).join('')+(d.esp?'<p class="esp97">digitando…</p>':d.pend?'<p class="sis97">sem sinal · responde quando voltar</p>':'')
  $('#clique95').scrollTop=1e6
 }
 function mandar97(){
@@ -46,6 +47,7 @@ function mandar97(){
  $('#txt97').value='';responder97(d,t)
 }
 async function responder97(d,t,deNovo=false,extra={}){
+ if(d.povo)return responder114(d,t,deNovo,extra)
  const jogo=s,par=par95();if(!deNovo){d.m.push({t,eu:1,...extra});d.cob=0}if(d.m.length>40)d.m.splice(0,d.m.length-40);d.esp=1;d.at=Date.now();Som.tocar('enviar');falas97()
  let r=null
  if(IA.viva())try{
@@ -117,11 +119,11 @@ function numero97(quieto=false){
  if(!quieto){chat37(i);puxarAssunto(i,['Salvei aqui como “Pres. 🙈”','Agora sim, me conta como foi teu dia.'],null,'urgente')}
  return true
 }
-function bloquear97(){const c=clique95(),d=achar97(aberta97);if(d){(c.dmFora??=[]).push(d.n);c.dm=dm97().filter(x=>x!==d);persist()}telaDm97()}
+function bloquear97(){const c=clique95(),d=achar97(aberta97);if(d){if(d.povo)c.povo=povo114().filter(x=>x!==d);else{(c.dmFora??=[]).push(d.n);c.dm=dm97().filter(x=>x!==d)}persist()}telaDm97()}
 setInterval(()=>{
  if(!livre96()||!s.vida.pessoal||gosto97()===3)return
  const c=clique95();c.dmProx??=Date.now()+45000
- if(Date.now()<c.dmProx||novas97()>=3)return
+ if(Date.now()<c.dmProx||novasAmor97()>=3)return
  c.dmProx=Date.now()+(240+Math.random()*300)*(par95()?2.2:1)*1000;chega97()
 },2000)
 // ---- O jeito de falar de quem está interessado ----

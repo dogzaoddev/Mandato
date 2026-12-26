@@ -44,6 +44,7 @@ Para testar no computador: `python3 -m http.server 3000` e abra http://localhost
 - `vida/demissao.js` cuida de quem sai do governo: demissão pelo WhatsApp, lado que a pessoa escolhe e crachá de ex.
 - `vida/protestos.js` dá líder, motivo e saída a cada protesto. `vida/cobranca.js` faz quem ficou sem resposta cobrar e cuida do tom da família. `vida/obrasnovas.js` guarda as obras novas.
 - `vida/romance.js` cuida de fases, encontros e do direct. `vida/congresso.js` tem os deputados e a votação. `vida/pastas.js` traz as decisões dos ministros. `vida/guia.js` guia o primeiro mês.
+- `vida/povo.js` leva a população ao direct do Clique.
 - `vida/escrita.js` guarda o texto que está sendo digitado quando a tela é redesenhada e põe os avisos na frente das janelas.
 - `vida/zap.js` é o WhatsApp (Conversas, Contatos, Ligações e Você). `vida/rostos.js` desenha os retratos a partir do nome. `vida/bandeiras.js` tem as bandeiras, feitas a partir de country-flag-icons (licença MIT, © 2020 @catamphetamine).
 - `vida/producao.js` tem o que cada estado produz e `vida/governadores.js` cuida dos governadores no WhatsApp: pedidos de investimento, subsídio, exportação e socorro, e o app Estados.
