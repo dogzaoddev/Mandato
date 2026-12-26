@@ -95,7 +95,7 @@ function month53(){
   incoming38(contact53(m.invite.k),'Fechei o programa sem você. Até a próxima!')
   m.invite=null
  }
- if(!m.invite&&s.m>=m.nextInvite){
+ if(!m.invite&&s.m>=m.nextInvite&&aberta124('midia')){
   const round=m.round||0
   const host=m.people.map((_,n)=>n).filter(n=>!muted49(contact53(n))&&s.m-(vida().gravou?.[n]??-9)>=3&&n!==m.ultimo).sort(()=>Math.random()-.5)[0]
   if(host==null)return

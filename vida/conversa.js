@@ -43,12 +43,13 @@ function decisoes60(i){
  const e=expansion(),p=vida().propostas[i]
  if(muted49(i))return btn('Desbloquear','block49('+i+')')
  let h=(ministro62(i)&&pessoa62(i)?cartao112(i):'')+(i>=0?cartaoExige64(i):gov87(i)?cartaoPed87(i):'')+(p?'<div class="acordo60"><small>'+(p.convite?'Convite':'Proposta na mesa')+'</small><b>'+escapeText(p.titulo)+'</b><span>'+escapeText(resumoAcordo(p))+'</span><div>'+btn(p.convite?'Aceitar convite':'Fechar acordo','fechar60('+i+')')+btn('Recusar','largar60('+i+')')+'</div></div>':'')
+ if(i===-5)h+=cartoes124()
  if(i===-5&&vida().vazou?.aberto)h+=btn('💣 Responder ao vazamento','telaVazou92()')
  if(familia95(i))return h+'<div class="fichas60">'+(FASES111.includes(parente95(i).rel)?botoesAmor111(i):btn('❤️ Passar um tempo junto','telaClique(2)'))+btn('📸 Postar foto juntos',"postar95('selfie',["+i+'])')+'</div>'
  let b=creator53(i)?tools53(-60-i):chatTools49(i)
  if(private48(i))b+=info48(i)+controls48(i)
  else if(group46(i))b+=groupButtons46(i)
- else if(i===-5)b=botoes105()+b+meetingButtons46()+btn('Ideias de lei','modal.close();go(9)')+btn('Conselho','panel46()')
+ else if(i===-5)b=botoes105()+btn('🚪 Quem pode me chamar','telaPorta124()')+b+meetingButtons46()+btn('Ideias de lei','modal.close();go(9)')+btn('Conselho','panel46()')
  else if(business48(i))b+=companyButtons44(firmIndex44(i))
  else if(gov87(i))b+=s.fora?'':botoesGov87(i)
  else if(vicep116(i))b+=btn('🤝 Vice e partido','telaVice116()')
@@ -87,6 +88,7 @@ function send38(i){
  if(demissaoNoZap104(i,texto))return
  Som.tocar('enviar');note37(i,texto,true)
  if(i===-41||/sigilo|confidencial|segredo/.test(normalize(texto)))strategy46().secret={m:s.m,text:'Mensagem reservada para '+who37(i)+': '+texto.slice(0,130)}
+ ouvir124(i,texto)
  if(modo122()<1)responder60(i,texto);else esperar122(i,texto)
 }
 async function responder60(i,texto){
@@ -103,7 +105,7 @@ async function responder60(i,texto){
  if(!falas?.length&&IA.tem()){semSinal99(i,texto);digitando60.delete(k);pintarChat(i);return}
  delete vida().semSinal?.[i]
  if(!r&&!livre)printReserva92(i,texto)
- if(!falas?.length)falas=(reservaVice116(i,texto)||reservaDep110(i,texto)||reservaMaya105(i,texto)||reservaEx104(i,texto)||reservaGov87(i,texto)||reservaFam95(i,texto)||i>=0&&reservaImpor(i)||reservaChat(i,texto)).map(t=>({t}))
+ if(!falas?.length)falas=(reservaMaya124(i)||reservaVice116(i,texto)||reservaDep110(i,texto)||reservaMaya105(i,texto)||reservaEx104(i,texto)||reservaGov87(i,texto)||reservaFam95(i,texto)||i>=0&&reservaImpor(i)||reservaChat(i,texto)).map(t=>({t}))
  for(const [j,f] of falas.entries()){
   if((!(r||livre)||j)&&!visto)await new Promise(ok=>setTimeout(ok,modo122()<1?Math.min(2600,450+f.t.length*16):Math.min(4200,900+f.t.length*28)*(.8+Math.random()*.4)))
   if(!atual()){if(digitando60.get(k)===n)digitando60.delete(k);return}

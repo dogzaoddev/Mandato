@@ -408,3 +408,6 @@ button.v119,.v119{font-style:normal;font-size:12px;margin-left:auto;padding:3px 
 .agenda121>div{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #ffffff1a}.agenda121 p{flex:1;margin:0}.agenda121 small{display:block;opacity:.75;line-height:1.25}.agenda121 em{font-style:normal;min-width:44px;text-align:center;color:#ffda8e;letter-spacing:1px}
 .agenda121 button{width:44px;min-width:44px;height:44px;margin:0;padding:0;font-size:20px}.agenda121 button:disabled{opacity:.3}
 .handset .acoes120 small,.handset .vis120{color:#fff;opacity:.9}.handset.role120 .novo68{position:absolute;left:50%;transform:translateX(-50%);bottom:28px;width:auto;margin:0;padding:12px 22px;border-radius:26px;background:#ff7a90;color:#1a0d12;font-weight:700;z-index:3;border:0}
+.porta124,.handset .acordo60 .porta124{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.porta124 button,.handset .acordo60 .porta124 button{width:auto;min-width:0;margin:0;white-space:nowrap}
+.porta124 button:first-child:nth-last-child(4),.handset .acordo60 .porta124 button:first-child:nth-last-child(4){grid-column:1/-1}

@@ -56,21 +56,7 @@ function esperaDm122(d,t){
  d.m.push({t,eu:1});d.cob=0;if(d.povo)delete d.cob;if(d.m.length>40)d.m.splice(0,d.m.length-40)
  const x=d.fila??={t:[]};x.t.push(t);x.ate=Date.now()+pausa122(t);d.at=Date.now();Som.tocar('enviar');persist();falas97()
 }
-// ---- A casa primeiro: os outros países começam a chamar a partir do 5º mês, poucos de cada vez ----
-const CALMA123=4
-const meses123=()=>s.m-posse70()
-function chega123(i){
- if(i<0||s.fora||meses123()>=9||enemy(i)||exige64()[i]||motivo70(i))return true
- const q=expansion().threads[i]||[];if(q.some(m=>m.mine))return true
- return meses123()>=CALMA123&&(q.length>0||(vida().chegou||[]).includes(i))
-}
-function mesChegada123(){
- if(s.fora)return
- const v=vida(),n=meses123()
- if(n<CALMA123||n>8)return
- if(n===CALMA123&&v.avisoMundo!==posse70()){v.avisoMundo=posse70();puxarAssunto(-5,['Casa mais ou menos arrumada, né?','Então respira, que agora o mundo quer te conhecer.','Os presidentes vão começar a chamar. Um de cada vez, eu segurei a fila 😅'],null,'urgente')}
- if(!v.boas)boasVindas70()
-}
+const CALMA123=4,meses123=()=>s.m-posse70()
 // Um parágrafo só vira mensagens soltas, do jeito que se manda no celular.
 function picar122(l){
  if(l.length>2)return l
