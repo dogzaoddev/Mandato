@@ -25,7 +25,7 @@ function coletar61(){
  })
  if(e.alert){const [n,a,b]=weather37[e.alert.i];add(a,b,'clima',n,'hub37(6)',5)}
  r.regions.forEach((u,i)=>{
-  if(u.protest)add(...seats[i],'protesto','Protesto em '+CAPITAIS61[u.uf],'regional('+i+')',3)
+  if(u.protest)add(...seats[i],'protesto','Protesto em '+CAPITAIS61[u.uf],'protesto105('+i+')',3)
   if(em84(u).length)add(...seats[i],'obra',em84(u).map(j=>localWorks[j]).join(', ')+' · '+u.uf,'regional('+i+')',1)
   if(r.bases.includes(i))add(...seats[i],'base','Base militar · '+u.uf,'regional('+i+')',1)
  })

@@ -66,7 +66,7 @@ function regional(i){
  show(u.uf+' · '+u.gov,'<small>Governo de '+(u.ally?'base':'oposição')+' · Prefeitura da capital '+(i===9?'integrada ao DF':u.mayor?'aliada':'opositora')+'</small>'+
  meter('Aprovação',u.pop)+meter('Criminalidade',u.crime)+meter('Saúde',u.health)+meter('Educação',u.edu)+meter('Desemprego',100-u.jobs)+
  '<p>Economia local · '+(u.jobs>=60?'aquecida':u.jobs>=40?'estável':'fraca')+' · '+u.growth+' obras entregues</p>'+resumo84(i)+btn('🌾 Produção e governador','telaEstado87('+i+')','gold wide')+actions(btn('Localizar ↗','focusRegion('+i+')'),btn(service().works.some(b=>b.i===i)?bLabel(i):'Construir base','buildBase('+i+')'))+
- (u.protest?btn('Ouvir manifestantes','listenRegion('+i+')','gold wide'):'')+
+ (u.protest?btn('📢 Ouvir manifestantes','protesto105('+i+')','gold wide'):'')+
  (em84(u).length?'<p>🏗 Em obra · '+em84(u).map(j=>localWorks[j]).join(', ')+' · '+(em84(u).length>1?'prontas':'pronta')+' em '+date(s.m+1)+'</p>':'')+(em84(u).length<localWorks.length?'<h3>Investir · 3 bi por obra</h3>':'')+localWorks.map((n,j)=>em84(u).includes(j)?'':btn(n+(feitas84(i,'local'+j)?' <small>✓ já tem'+(feitas84(i,'local'+j)>1?' '+feitas84(i,'local'+j):'')+' · ampliar</small>':''),'perguntar84(\'local\','+j+','+i+')','card')).join(''))
 }
 function paySimple(n){
@@ -91,7 +91,7 @@ function protest(i){
  const u=republic().regions[i]
  if(u.protest||u.heard===s.m)return
  u.protest=true;u.pop=clamp(u.pop-4)
- recordNews(u.uf+' · Manifestação na capital','Moradores pedem '+(u.crime>55?'segurança':u.health<u.edu?'atendimento médico':'melhores escolas')+'.',i,'Ruas')
+ recordNews(u.uf+' · Manifestação na capital',(q=>q.lider+', '+q.org+', lidera o ato. Pedem: '+q.pede.join(', ').toLowerCase()+'.')(novaQueixa105(i)),i,'Ruas')
  post(social+1,'#Mobilização'+u.uf,'Estamos reunidos na capital. Quem do governo vai ouvir nossas reivindicações?')
 }
 function regionalMonth(){
@@ -102,7 +102,8 @@ function regionalMonth(){
    if(j===1)u.edu=clamp(u.edu+14)
    if(j===2)u.crime=clamp(u.crime-15)
    u.jobs=clamp(u.jobs+(j===3?16:3));u.pop=clamp(u.pop+(j===4?15:8))
-   u.growth++;r.projects++;u.protest=false
+   u.growth++;r.projects++;entregaLocal107(u,j)
+   const caso=u.queixa||u.promessa105;if(!caso)u.protest=false;else if(TEMAS105[caso.k].obra===j)resolveu105(i,'a obra ficar pronta')
    recordNews(u.uf+' · '+localWorks[j]+' entregue','Moradores celebram a inauguração.',i)
    s.a[j%4]=clamp(s.a[j%4]+1);marcar84(i,'local'+j)
   }

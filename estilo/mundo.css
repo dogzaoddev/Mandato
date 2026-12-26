@@ -357,3 +357,4 @@ dialog:not(:has(.handset)) .foto95,.folha61 .foto95{border-radius:18px;max-width
 .momento103{animation:entraM103 .45s ease-out}.cine103 svg{animation:zoomM103 6s ease-out both}@keyframes entraM103{from{opacity:0}}@keyframes zoomM103{from{transform:scale(1.18)}to{transform:scale(1)}}
 .sai103{opacity:0;transition:opacity .35s}.voa103n{animation:voaN103 1.9s ease-out both}@keyframes voaN103{0%{opacity:0;transform:translateY(8px)}18%{opacity:1}100%{opacity:0;transform:translateY(-24px)}}
 dialog[open]{animation:abre103 .2s ease-out}@keyframes abre103{from{opacity:0;transform:translateY(12px)}}.face38 img{animation:cara103 .25s ease-out}@keyframes cara103{from{opacity:.3}}}
+.caso105{margin:14px 0;padding:12px 14px;border-radius:14px;background:rgba(127,150,170,.13)}.caso105 h3{margin:10px 0 4px;font-size:14px;opacity:.8}.caso105 h3:first-child{margin-top:0}.caso105 p{margin:0 0 6px}.caso105 ul{margin:0 0 6px;padding-left:20px;line-height:1.55}

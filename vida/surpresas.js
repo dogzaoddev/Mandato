@@ -1,7 +1,7 @@
 // Acontecimentos com relógio e o assunto do dia. O mundo não espera o jogador apertar nada.
-const RITMO96=[['Desligadas',0],['Poucas',600],['Normal',300],['Muitas',140]]
+const RITMO96=[['Desligadas',0],['Poucas',2400],['Normal',1200],['Muitas',480]]
 const ritmo96=()=>RITMO96[IA.cfg.surp??2]||RITMO96[2]
-const estado96=()=>vida().surp??={prox:Date.now()+100000,n:0,usadas:[]}
+const estado96=()=>vida().surp??={prox:Date.now()+600000,n:0,usadas:[]}
 // [tipo, título, texto, contato, [[opção, custo, efeitos, resultado]…], se ignorar [efeitos, resultado], condição]
 const T96='trabalhadores',E96='empresarios',S96='estudantes',C96='congresso',I96='instituicoes'
 const BANCO96=[
@@ -9,50 +9,60 @@ const BANCO96=[
  ['publica','Caminhoneiros fecham a estrada','Quarenta caminhões travam a BR em Minas. Querem falar com você, e só com você.',-2,[['Ligar para o líder deles',0,{[T96]:3,[E96]:1},'Meia hora de conversa e a pista abriu.'],['Mandar liberar a pista',0,{[E96]:2,[T96]:-3},'A pista abriu na marra. A imagem ficou feia.'],['Oferecer auxílio no diesel',5,{[T96]:3,[E96]:2},'Buzinaço de comemoração. Outras categorias já pedem o mesmo.']],[{[E96]:-3,[T96]:-1},'O bloqueio dobrou de tamanho e faltou fruta nos mercados.']],
  ['publica','Ônibus com reféns na ponte','Um homem armado parou um ônibus com 22 pessoas. A polícia pergunta qual é a orientação.',-2,[['Negociar até o fim',0,{[I96]:2,[T96]:2},'Quatro horas depois, todos saíram bem.'],['Dar a ordem de entrar',0,{[I96]:-1,[T96]:Math.random()<.5?3:-4},'A ação durou onze segundos. O país discute o risco até agora.'],['Deixar com o governador',0,{[C96]:-1},'O governador resolveu e fez questão de contar quem não ajudou.']],[{[T96]:-3,[I96]:-2},'Sem orientação de Brasília, a polícia agiu por conta própria.']],
  ['publica','Hackers no sistema do SUS','As consultas sumiram da tela em todo o país. Pedem dinheiro para devolver.',-4,[['Não pagar e reconstruir',2,{[I96]:3,[T96]:-1},'Dois dias de fila, mas ninguém pagou resgate.'],['Pagar em segredo',4,{[T96]:1,[I96]:-2},'O sistema voltou. A desconfiança também.'],['Chamar os nerds das universidades',1,{[S96]:4,[T96]:1},'Uma turma de Campina Grande recuperou tudo em uma noite.']],[{[T96]:-3},'As filas viraram a esquina, e a culpa foi para o governo.']],
- ['publica','Ministro dormiu na reunião','O vídeo do teu ministro roncando em plena reunião internacional já tem 20 milhões de visualizações.',-1,[['Levar na brincadeira',0,{[S96]:2,[I96]:-1},'Virou figurinha. Até ele usa.'],['Dar bronca em público',0,{[T96]:2,[C96]:-2},'O povo gostou. O partido dele, não.'],['Defender: ele virou a noite trabalhando',0,{[C96]:2},'Meia verdade, mas segurou a aliança.']],[{[I96]:-2},'O ronco tocou no rádio a semana inteira.']],
  ['publica','Morro desliza em Petrópolis','Choveu o mês em seis horas. Há casas soterradas e gente procurando parente.',-1,[['Ir pessoalmente agora',1,{[T96]:5},'Você sujou o sapato e ouviu quem precisava falar.'],['Mandar tropa e dinheiro',5,{[T96]:3,[I96]:1},'O socorro chegou antes da noite.'],['Gravar mensagem de apoio',0,{[T96]:-2},'Bonita. Mas lá precisavam de pá.']],[{[T96]:-5},'O silêncio do palácio doeu mais que a chuva.']],
  ['publica','Avião sem trem de pouso','Um voo com 143 pessoas gira sobre Brasília há 40 minutos. O país assiste ao vivo.',-2,[['Acompanhar na torre',0,{[T96]:3},'Pousou de barriga. Você abraçou o piloto.'],['Preparar os hospitais',1,{[I96]:2,[T96]:2},'Ninguém precisou. Todos notaram o cuidado.'],['Seguir a agenda',0,{[T96]:-2},'Pousou bem. Te filmaram rindo em um jantar.']],[{[T96]:-2},'O avião pousou. A pergunta foi onde você estava.']],
- ['publica','Estudantes ocupam o ministério','Duzentos estudantes entraram e pediram pizza. Querem bolsa e bandejão.',-1,[['Descer e sentar no chão com eles',0,{[S96]:5,[C96]:-1},'Conversa de duas horas. Um deles te chamou de tio.'],['Aceitar parte do pedido',3,{[S96]:4},'Saíram cantando e limparam tudo.'],['Pedir reintegração',0,{[S96]:-4,[E96]:2},'Saíram na marra. A foto é ruim.']],[{[S96]:-3},'A ocupação virou acampamento e já tem até biblioteca.']],
- ['publica','Onça na Esplanada','Uma onça-parda foi vista andando entre os ministérios. O país parou para ver.',-5,[['Dar nome a ela por votação',0,{[S96]:3,[T96]:1},'Ganhou “Dona Verba”. Já tem boneco.'],['Chamar os biólogos em silêncio',0,{[I96]:2},'Voltou para o cerrado sem um arranhão.'],['Fazer piada: enfim alguém trabalhando',0,{[T96]:3,[C96]:-2},'O povo riu. O Congresso anotou.']],[{},'Ela foi embora sozinha. Foi o melhor momento do mês.']],
- ['pessoal','Paparazzi na porta','Tem três fotógrafos no portão, e um deles subiu na árvore. Querem uma foto tua de pijama.','*',[['Sair de pijama e acenar',0,{[T96]:3,[I96]:-1},'Virou camiseta em duas horas.'],['Mandar café para eles',0,{[T96]:2},'“Educado”, escreveu o da árvore.'],['Mandar a segurança tirar',0,{[I96]:-2},'Saíram, e publicaram a truculência.']],[{[T96]:-1},'Saiu a foto: você, de meia furada, na janela.']],
- ['pessoal','Teu bicho fugiu','O portão ficou aberto. Já tem gente procurando no bairro inteiro.','*',[['Sair para procurar a pé',0,{[T96]:3},'Achou na padaria, ganhando pão de queijo.'],['Pedir ajuda no Clique',0,{[T96]:2,[S96]:1},'O Brasil inteiro procurou. Voltou em 40 minutos.'],['Deixar com a equipe',0,{},'Acharam. Ele olhou para você com mágoa.']],[{[T96]:-1},'Uma criança achou, e a mãe dela contou tudo na TV.'],()=>!!pessoal95().pet],
+ ['publica','Estudantes ocupam o ministério','Duzentos estudantes tomaram o prédio da Educação. Pedem bolsa e restaurante universitário, e o atendimento parou.',-1,[['Descer e sentar no chão com eles',0,{[S96]:5,[C96]:-1},'Conversa de duas horas. Um deles te chamou de tio.'],['Aceitar parte do pedido',3,{[S96]:4},'Saíram cantando e limparam tudo.'],['Pedir reintegração',0,{[S96]:-4,[E96]:2},'Saíram na marra. A foto é ruim.']],[{[S96]:-3},'A ocupação virou acampamento e já tem até biblioteca.']],
  ['pessoal','O cunhado aprontou','Um empresário diz que teu cunhado prometeu uma reunião contigo em troca de dinheiro.','cunhado',[['Mandar investigar, doa a quem doer',0,{[I96]:4,[T96]:1},'A família ficou sem falar com você. O país respeitou.'],['Resolver em casa, sem barulho',0,{[I96]:-2},'Ele jurou que não faz mais. Pela terceira vez.'],['Dizer que não sabia de nada',0,{[I96]:-1,[T96]:-1},'Era verdade. Quase ninguém acreditou.']],[{[I96]:-4},'O caso foi para o jornal com a tua foto, não a dele.'],()=>vivos95().some(([f])=>f.rel==='cunhado')],
- ['pessoal','Festa que passou do ponto','Vazou vídeo de um filho teu em cima da mesa, cantando, às quatro da manhã.','filhoGrande',[['Defender: quem nunca?',0,{[S96]:3,[I96]:-1},'Os jovens adoraram. As avós, nem tanto.'],['Dar bronca em casa e calar fora',0,{[T96]:1},'Conversa dura na cozinha. Ele pediu desculpa.'],['Pedir desculpas ao país',0,{[I96]:2,[S96]:-1},'Soou exagerado, mas encerrou o assunto.']],[{[I96]:-2},'O refrão que ele cantou está em primeiro lugar nas paradas.'],()=>vivos95().some(([f])=>f.rel==='filho'&&f.id>=18)],
- ['pessoal','Entrevista de quem já te amou','Está no ar agora, em horário nobre: histórias tuas que ninguém sabia.','ex',[['Ligar e conversar',0,{},'A conversa foi melhor do que os últimos dois anos juntos.'],['Responder com humor no Clique',0,{[T96]:2,[S96]:1},'Tua resposta rendeu mais que a entrevista.'],['Processar',0,{[I96]:-1,[T96]:-2},'Deu mais audiência para a história.']],[{[T96]:-2},'O país foi dormir sabendo que você ronca e chora em filme.'],()=>vivos95().some(([f])=>ehEx95(f))&&exLivre95()],
- ['pessoal','Amigo pede um cargo','“Irmão, lembra que tu me devia uma? Aquela diretoria tá vaga.” Ele está na recepção.','amigo',[['Dizer não olhando no olho',0,{[I96]:3},'Ele ficou mudo, depois riu: “eu diria não também”.'],['Arrumar uma vaga pequena',0,{[I96]:-3},'Em uma semana, já tinha apelido nos corredores.'],['Pagar um almoço e mudar de assunto',0,{},'Ele percebeu. E repetiu a sobremesa.']],[{[I96]:-1},'Ele esperou três horas e contou para todo mundo.'],()=>vivos95().some(([f])=>f.rel==='amigo')],
- ['pessoal','Chamaram na escola','Teu filho brigou no recreio porque falaram mal de você. A diretora espera.','filhoMenor',[['Ir na escola agora',0,{[T96]:2},'Você sentou naquela cadeirinha e ouviu tudo.'],['Ligar por vídeo',0,{},'Funcionou mais ou menos. Ele queria abraço.'],['Mandar um assessor',0,{[T96]:-2},'A diretora contou para as outras mães.']],[{[T96]:-1},'Ninguém foi. Ele voltou para casa calado.'],()=>vivos95().some(([f])=>f.rel==='filho'&&f.id>5&&f.id<18)],
- ['pessoal','Tua mãe foi ao programa','Tua mãe está ao vivo na TV, mostrando foto tua de fralda e reclamando que você não liga.','mae',[['Ligar para o programa',0,{[T96]:4},'“Mãe, tô ligando.” O estúdio chorou.'],['Rir e deixar rolar',0,{[T96]:2},'Ela ganhou um quadro fixo.'],['Pedir para tirar do ar',0,{[T96]:-3},'O apresentador leu o teu pedido em voz alta.']],[{[T96]:-1},'Ela terminou com “ele deve estar ocupado”. Doeu.'],()=>vivos95().some(([f])=>f.rel==='mae')],
- ['pessoal','Teu corpo pediu socorro','Você ficou tonto no meio da reunião. Todo mundo viu.',-5,[['Parar tudo e ir ao médico',0,{[T96]:1},'Era cansaço. Receitaram sono e menos café.'],['Fingir que foi o calor',0,{[I96]:-1},'Ninguém acreditou, nem o ar-condicionado.'],['Contar a verdade ao país',0,{[T96]:3},'Muita gente se viu em você.']],[{[T96]:-2},'O boato de doença grave rodou a noite toda.'],()=>pessoal95().energia<30],
- ['pessoal','Áudio no grupo errado','Você mandou um áudio cantando no grupo dos governadores.',-5,[['Assumir e cantar o resto',0,{[T96]:3,[C96]:1},'Pediram bis. Um governador mandou o playback.'],['Apagar para todos',0,{},'Três já tinham salvado.'],['Dizer que foi a Maya',0,{[C96]:-1},'Ela respondeu no grupo: “não canto tão mal”.']],[{[S96]:1},'Virou toque de celular.']]]
+ ['pessoal','Teu corpo pediu socorro','Você ficou tonto no meio da reunião. Todo mundo viu.',-5,[['Parar tudo e ir ao médico',0,{[T96]:1},'Era cansaço. Receitaram sono e menos café.'],['Fingir que foi o calor',0,{[I96]:-1},'Ninguém acreditou, nem o ar-condicionado.'],['Contar a verdade ao país',0,{[T96]:3},'Muita gente se viu em você.']],[{[T96]:-2},'O boato de doença grave rodou a noite toda.'],()=>pessoal95().energia<30]]
 function quem96(q){
  if(typeof q==='number')return q
  const f=c=>vivos95().find(c)?.[1]
  return ({cunhado:()=>f(([x])=>x.rel==='cunhado'),filhoGrande:()=>f(([x])=>x.rel==='filho'&&x.id>=18),filhoMenor:()=>f(([x])=>x.rel==='filho'&&x.id<18&&x.id>5),ex:()=>f(([x])=>['ex','exn'].includes(x.rel)),amigo:()=>f(([x])=>x.rel==='amigo'),mae:()=>f(([x])=>x.rel==='mae'),'*':()=>vivos95()[0]?.[1]})[q]?.()??-5
 }
+// O que está mesmo acontecendo na partida e pede o presidente, do mais grave ao menos grave.
+function fatos107(){
+ if(!s.republic)return []
+ const l=[],R=republic().regions,pior=(k,sinal=1)=>R.reduce((a,b)=>a[k]*sinal<b[k]*sinal?a:b),add=(p,t,d,q,op,ig)=>l.push({p,tipo:'publica',t,d,q,op,ig})
+ const w=defense().war,j=neighbors.map((_,i)=>i).filter(i=>!annexed(i)).sort((a,b)=>tension(b)-tension(a))[0]
+ if(w)add(100,'Civis cercados na guerra','A guerra com '+cn(w.i)+' deixou 3 mil civis sem saída entre as duas tropas. O comando pede a tua ordem.',-2,[['Abrir corredor humanitário',3,{[T96]:3,[I96]:3},'Os ônibus passaram com bandeira branca. O mundo viu.'],['Manter a ofensiva',0,{[E96]:1,[I96]:-3},'A tropa avançou. As imagens dos civis também.'],['Propor trégua de três dias',0,{[T96]:2,[C96]:-2},'Dois dias e meio de silêncio. Deu tempo de tirar quase todos.']],[{[I96]:-4,[T96]:-2},'Sem ordem, ninguém abriu passagem.'])
+ else if(j!=null&&tension(j)>=65)add(80,'Blindados na fronteira · '+cn(j),'A tensão com '+cn(j)+' chegou a '+Math.round(tension(j))+'%. Satélites mostram blindados a 20 km da linha.',-2,[['Ligar para o líder deles',0,{[I96]:2,[C96]:1},'Uma hora de telefone, e os blindados recuaram dez quilômetros.'],['Reforçar a fronteira',4,{[E96]:-1,[C96]:2},'A tropa chegou de madrugada. Ninguém atirou.'],['Denunciar na ONU',0,{[I96]:3,[C96]:-1},'O mundo pediu calma aos dois lados.']],[{[I96]:-3,[T96]:-2},'Sem resposta de Brasília, eles avançaram mais cinco quilômetros.'])
+ const a=expansion().alert;if(a)add(75,'Desabrigados: '+weather37[a.i][0],'O alerta virou emergência. Há 6 mil pessoas em ginásios e falta água potável.',-1,[['Ir até lá agora',1,{[T96]:5},'Você ouviu histórias que nenhum relatório contava.'],['Mandar tropa e dinheiro',5,{[T96]:3,[I96]:1},'A água chegou antes da noite.'],['Deixar com os governadores',0,{[C96]:1,[T96]:-3},'Cada um fez do seu jeito, e alguns não fizeram.']],[{[T96]:-5},'A ajuda chegou tarde demais para muita gente.'])
+ const ab=R.filter(u=>u.protest);if(ab.length>=3)add(70,'Paralisação nacional marcada','Os protestos em '+ab.slice(0,3).map(u=>u.uf).join(', ')+' se uniram. Querem parar o país na sexta.',-1,[['Receber os líderes hoje',0,{[T96]:4,[E96]:-1},'Saíram com uma lista de compromissos e suspenderam a greve.'],['Anunciar um pacote de ajuda',6,{[T96]:4,[E96]:1},'O pacote esvaziou metade dos atos.'],['Manter a posição',0,{[E96]:2,[T96]:-4},'O país parou por um dia. Você não recuou.']],[{[T96]:-5,[E96]:-2},'A greve parou ônibus, escolas e portos.'])
+ const c=pior('crime',-1);if(c.crime>=62)add(60,'Facção ataca em '+c.uf,'Ônibus queimados e comércio fechado em '+c.uf+', onde a criminalidade está em '+Math.round(c.crime)+'%. '+c.gov+' pede ajuda federal.',-2,[['Enviar a Força Nacional',3,{[T96]:3,[I96]:1},'As ruas reabriram em dois dias.'],['Transferir os chefes presos',0,{[I96]:2,[T96]:1},'A ordem dos ataques parou de sair do presídio.'],['Dizer que é tarefa do estado',0,{[C96]:-2,[T96]:-3},'O governador gravou um vídeo com o teu nome.']],[{[T96]:-5},'Foram quatro noites de ataque.'])
+ const h=pior('health');if(h.health<=30)add(55,'Hospitais sem leito em '+h.uf,'A saúde de '+h.uf+' caiu para '+Math.round(h.health)+'%. Há 90 pacientes em macas no corredor e o oxigênio dura dois dias.',-1,[['Montar hospital de campanha',4,{[T96]:4},'Cem leitos em 48 horas. Ninguém ficou sem ar.'],['Mandar pacientes a outros estados',2,{[T96]:2,[C96]:1},'Aviões levaram os casos mais graves.'],['Cobrar o governador',0,{[C96]:-2,[T96]:-2},'A briga rendeu manchete, e a fila continuou.']],[{[T96]:-5},'O oxigênio acabou antes da resposta.'])
+ if(s.dev?.risk>=60)add(50,'Fraude em contrato federal','A Controladoria achou R$ 800 milhões desviados em obras do governo. A imprensa publica amanhã.',-4,[['Contar tudo ao país hoje',0,{[I96]:5,[C96]:-2},'Doeu, mas a notícia saiu com o teu nome do lado certo.'],['Afastar os suspeitos em silêncio',0,{[I96]:1,[C96]:1},'Os nomes vazaram mesmo assim.'],['Pedir mais tempo para apurar',0,{[I96]:-3,[C96]:2},'O jornal publicou: “governo sabia”.']],[{[I96]:-5,[T96]:-2},'O país soube pelo jornal.'])
+ return l.sort((a,b)=>b.p-a.p)
+}
 const livre96=()=>!document.hidden&&!!s?.vida&&!document.body.classList.contains('opening')&&!$('#palco72')&&!s.fora
 let criando96=false
 async function nova96(){
  const e=estado96(),jogo=s;if(e.aberta||criando96)return
- criando96=true;e.n++;const tipo=e.n%5===3?'pessoal':'publica';let x=null
- if(IA.viva()&&Math.random()<.65)try{
-  const r=await IA.json(`Crie UM acontecimento surpresa para o presidente em um jogo, que precisa de resposta em dois minutos. ${REGRAS}
-TIPO: ${tipo==='publica'?'emergência ou situação pública no Brasil (inusitada, tensa ou engraçada)':'situação da VIDA PESSOAL dele, com família, amigos, bicho, imprensa de fofoca ou saúde'}.
-QUEM ELE É: ${JSON.stringify(texto95())}
-ESTADO: ${JSON.stringify({data:date(s.m),aprovacao:approval(),fatos:semRombo(vida().fatos.slice(0,10))})}
-JÁ ACONTECEU (não repita): ${JSON.stringify(e.usadas.slice(-12))}
-Nada de violência explícita nem conteúdo sexual. Crianças da família nunca em situação constrangedora ou de perigo grave. Cada opção tem ganho e perda, sem resposta certa óbvia.
-Responda só com JSON: {"titulo":"até 45 caracteres","texto":"até 220 caracteres, em segunda pessoa","contato":"maya|casa_civil|comando|abin ou nome de alguém da família","opcoes":[{"texto":"até 45 caracteres","custo_bi":0,"grupos":{"trabalhadores":0,"empresarios":0,"estudantes":0,"congresso":0,"instituicoes":0},"resultado":"o que aconteceu, 1 ou 2 frases"}],"ignorar":{"grupos":{},"resultado":"o que aconteceu porque ele não respondeu"}}
+ criando96=true;e.n++;const tipo=e.n%8===5?'pessoal':'publica';let x=null,nada=false
+ if(IA.viva())try{
+  const r=await IA.json(`Você filtra o que chega à mesa do presidente em um jogo. Olhe os FATOS REAIS da partida e escolha a UMA situação mais importante que está acontecendo agora e exige decisão pessoal dele em poucos minutos. ${REGRAS}
+ESTADO DO JOGO: ${JSON.stringify(retrato())}
+SITUAÇÕES EM ABERTO: ${JSON.stringify(fatos107().map(x=>x.t+': '+x.d))}
+JÁ ACONTECEU (não repita nem recicle): ${JSON.stringify(e.usadas.slice(-12))}
+SERVE: guerra e fronteira, crise com outro país, desastre, greve que para o país, crime grave, apagão, epidemia, corrupção no governo, crise econômica, ameaça às instituições, continuação de um fato da lista.
+NÃO SERVE: bicho, fofoca, gafe, piada, celebridade, festa, família, curiosidade, coisa que um ministro resolve sozinho.
+A situação precisa nascer de algo do estado ou dos fatos e dizer onde, quem e quantos. Se nada for grave o bastante, responda só {"nada":true}. É melhor não interromper do que inventar.
+Cada opção tem ganho e perda, sem resposta certa óbvia. Nada de violência explícita.
+Responda só com JSON: {"titulo":"até 45 caracteres","texto":"até 220 caracteres, em segunda pessoa","contato":"maya|casa_civil|comando|abin","opcoes":[{"texto":"até 45 caracteres","custo_bi":0,"grupos":{"trabalhadores":0,"empresarios":0,"estudantes":0,"congresso":0,"instituicoes":0},"resultado":"o que aconteceu, 1 ou 2 frases"}],"ignorar":{"grupos":{},"resultado":"o que aconteceu porque ele não respondeu"}}
 3 opções. grupos de -4 a 4. custo de 0 a 8.`,40000)
+  if(r.nada===true)nada=true
   const g=o=>Object.fromEntries([T96,E96,S96,C96,I96].map(k=>[k,entre(o?.[k],-4,4)])),op=(Array.isArray(r.opcoes)?r.opcoes:[]).filter(o=>limpo(o?.texto)&&limpo(o?.resultado)).slice(0,3).map(o=>[limpo(o.texto,70),entre(o.custo_bi,0,8),g(o.grupos),limpo(o.resultado,260)])
-  if(limpo(r.titulo)&&limpo(r.texto)&&op.length>1&&!falaDeRombo(r.titulo+' '+r.texto))x={tipo,t:limpo(r.titulo,60),d:limpo(r.texto,300),q:({maya:-5,casa_civil:-1,comando:-2,abin:-4})[r.contato]??idPorNomeFam95(r.contato)??-5,op,ig:[g(r.ignorar?.grupos),limpo(r.ignorar?.resultado,260)||'Ninguém esperou por você.']}
+  if(limpo(r.titulo)&&limpo(r.texto)&&op.length>1&&!falaDeRombo(r.titulo+' '+r.texto))x={tipo:'publica',t:limpo(r.titulo,60),d:limpo(r.texto,300),q:({maya:-5,casa_civil:-1,comando:-2,abin:-4})[r.contato]??idPorNomeFam95(r.contato)??-5,op,ig:[g(r.ignorar?.grupos),limpo(r.ignorar?.resultado,260)||'Ninguém esperou por você.']}
  }catch{}
  criando96=false;if(s!==jogo||e.aberta)return
+ // Sem nada grave, o mundo não interrompe. Se a IA falhou, tenta mais tarde.
+ if(!x&&(nada||IA.tem())){e.prox=Date.now()+(nada?ritmo96()[1]:300)*1000;if(nada)e.mes=s.m;persist();return}
+ if(!x&&tipo==='publica'){const l=fatos107().filter(f=>!e.usadas.includes(f.t));if(l.length)x=l[0]}
  if(!x){
   const pode=BANCO96.filter(b=>(b[6]?.()??true)),l=pode.filter(b=>!e.usadas.includes(b[1])),m=(l.length?l:pode).filter(b=>b[0]===tipo),b=pick(m.length?m:l.length?l:pode)
   x={tipo:b[0],t:b[1],d:b[2],q:quem96(b[3]),op:b[4],ig:b[5]}
  }
  if(ehEx95(parente95(x.q)))gastaEx95()
- e.usadas=[...e.usadas,x.t].slice(-14);e.aberta={...x,resta:120,total:120};Som.tocar('alerta');persist();faixa96()
+ e.usadas=[...e.usadas,x.t].slice(-14);e.aberta={...x,resta:240,total:240};e.mes=s.m;Som.tocar('alerta');persist();faixa96()
 }
 function faixa96(){
  const x=vida().surp?.aberta;let el=$('#surp96')
@@ -97,7 +107,7 @@ function fechar96(x,o,tela){
 }
 function ignorou96(){
  const e=estado96(),x=e.aberta;delete e.aberta;e.prox=Date.now()+ritmo96()[1]*1000
- efeito100(x.ig[2]);const ef=mexer92(x.ig[0]);if(x.tipo==='pessoal'&&familia95(x.q))mudarAf95(x.q,-10)
+ efeito100(x.ig[2]);const ef=mexer92(x.ig[0]);if(x.tipo==='pessoal'&&familia95(x.q))mudarAf95(x.q,-3)
  recordNews(x.t,x.ig[1],null,x.tipo==='pessoal'?'Sociedade':'Brasil');Diretor.notar(x.t+'. '+x.d+' O presidente não respondeu a tempo. '+x.ig[1],true);persist();atualizarTopo()
  if(modal.dataset.surp&&modal.querySelector('.tempo96'))show(escapeText(x.t),'<p>O tempo acabou. '+escapeText(x.ig[1])+'</p><p><b>'+(ef||'')+'</b></p>'+btn('Entendi','modal.close()','gold wide'));else toast('Tarde demais: '+x.t+(ef?' · '+ef:''))
  faixa96()
@@ -108,7 +118,7 @@ setInterval(()=>{
  const e=estado96()
  if(e.aberta){if(--e.aberta.resta<=0)return ignorou96();tique96();faixa96();return}
  $('#surp96')?.remove()
- if(ritmo96()[1]&&Date.now()>e.prox&&!modal.open&&!vida().vazou?.aberto&&!s.brief)nova96()
+ if(ritmo96()[1]&&Date.now()>e.prox&&e.mes!==s.m&&!modal.open&&!vida().vazou?.aberto&&!s.brief)nova96()
  const a=vida().assunto;if(!a||Date.now()-a.at>540000)novoAssunto96()
 },1000)
 // ---- Assunto do dia ----

@@ -36,7 +36,7 @@ function devNet(){
  const d=s.dev
  const revenue=d.build.reduce((n,b)=>n+(b.left?0:plans[b.id][4]),0)
  const g=s.strategy46
- return revenue-(s.live49?.alert||0)+(s.live49?.tech[4]?.done?3:0)+(g?g.union.filter(i=>!blocked(i)).length-(g.sanctions||0):0)+(s.expansion?.works[20]?.done?3:0)+receitaEstados87()-securityCost()-d.funds[0]-d.funds[1]-(d.atomic?1:0)-(patrolActive()?1:0)
+ return revenue-(s.live49?.alert||0)+(s.live49?.tech[4]?.done?3:0)+(g?g.union.filter(i=>!blocked(i)).length-(g.sanctions||0):0)+(s.expansion?.works[20]?.done?3:0)+receitaMega107()+receitaEstados87()-securityCost()-d.funds[0]-d.funds[1]-(d.atomic?1:0)-(patrolActive()?1:0)
 }
 function finishBuild(b){
  const id=b.id

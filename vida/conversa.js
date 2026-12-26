@@ -46,7 +46,7 @@ function decisoes60(i){
  let b=creator53(i)?tools53(-60-i):chatTools49(i)
  if(private48(i))b+=info48(i)+controls48(i)
  else if(group46(i))b+=groupButtons46(i)
- else if(i===-5)b+=meetingButtons46()+btn('Ideias de lei','modal.close();go(9)')+btn('Conselho','panel46()')
+ else if(i===-5)b=botoes105()+b+meetingButtons46()+btn('Ideias de lei','modal.close();go(9)')+btn('Conselho','panel46()')
  else if(business48(i))b+=companyButtons44(firmIndex44(i))
  else if(gov87(i))b+=s.fora?'':botoesGov87(i)
  else if(ex104(i))b+=acoesEx104(i)
@@ -98,7 +98,7 @@ async function responder60(i,texto){
  if(!falas?.length&&IA.tem()){semSinal99(i,texto);digitando60.delete(k);pintarChat(i);return}
  delete vida().semSinal?.[i]
  if(!r&&!livre)printReserva92(i,texto)
- if(!falas?.length)falas=(reservaEx104(i,texto)||reservaGov87(i,texto)||reservaFam95(i,texto)||i>=0&&reservaImpor(i)||reservaChat(i,texto)).map(t=>({t}))
+ if(!falas?.length)falas=(reservaMaya105(i,texto)||reservaEx104(i,texto)||reservaGov87(i,texto)||reservaFam95(i,texto)||i>=0&&reservaImpor(i)||reservaChat(i,texto)).map(t=>({t}))
  for(const [j,f] of falas.entries()){
   if((!(r||livre)||j)&&!visto)await new Promise(ok=>setTimeout(ok,Math.min(2600,450+f.t.length*16)))
   if(!atual()){if(digitando60.get(k)===n)digitando60.delete(k);return}

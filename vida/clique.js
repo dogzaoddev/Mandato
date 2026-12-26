@@ -132,16 +132,16 @@ async function encher95(){
  c.encheu=Date.now();let l=[]
  if(IA.viva()&&c.posts.length)try{
   const r=await IA.json(`Escreva 4 posts de uma rede de fotos dentro de um jogo, de pessoas diferentes. ${REGRAS}
-PODEM POSTAR: família e amigos dele (${texto95().familia.join('; ')}), influenciadores (${voices53.map((_,k)=>voiceName53(k)).join(', ')}), líderes de outros países em momento pessoal (${[0,8,12,34,48].map(i=>nome89(i)+', de '+cn(i)).join('; ')}), artistas, atletas e gente comum inventada.
+PODEM POSTAR: ${famLivre106()?'família e amigos dele, no máximo UM post, sempre com carinho e orgulho, sem indireta nem cobrança ('+texto95().familia.join('; ')+')':'ninguém da família dele desta vez'}, influenciadores (${voices53.map((_,k)=>voiceName53(k)).join(', ')}), líderes de outros países em momento pessoal (${[0,8,12,34,48].map(i=>nome89(i)+', de '+cn(i)).join('; ')}), artistas, atletas e gente comum inventada.
 O PRESIDENTE: ${JSON.stringify(texto95())}. FATOS: ${JSON.stringify(semRombo(vida().fatos.slice(0,8)))}. JÁ APARECEU: ${JSON.stringify(c.posts.slice(0,8).map(p=>p.leg.slice(0,60)))}
 Vida real: comida, viagem, treino, indireta, saudade, festa. Um deles pode ser polêmico, do tipo que o presidente não deveria curtir. Um pode citar o presidente.
 "cena" é uma destas: ${Object.keys(CENAS95).join(', ')}.
 Responda só com JSON: {"posts":[{"nome":"","bio":"","cena":"","legenda":"até 180 caracteres","polemico":false,"comentario":{"nome":"","texto":""}}]}`,35000,null,undefined,false,'conversa')
-  l=(Array.isArray(r.posts)?r.posts:[]).filter(p=>limpo(p?.legenda)&&limpo(p?.nome)&&!falaDeRombo(p.legenda)&&!calada95(p.nome+' '+p.legenda)&&normalize(p.nome)!==normalize(s.name)).slice(0,5).map(p=>({q:acharQ95(p.nome)||{n:limpo(p.nome,30),bio:limpo(p.bio,40)},cena:p.cena,leg:limpo(p.legenda,240),pol:p.polemico===true,c:limpo(p.comentario?.texto,160)?{q:acharQ95(p.comentario.nome)||{n:limpo(p.comentario.nome,30)||'Seguidor',bio:''},t:limpo(p.comentario.texto,160)}:null}))
+  l=(Array.isArray(r.posts)?r.posts:[]).filter(p=>limpo(p?.legenda)&&limpo(p?.nome)&&!falaDeRombo(p.legenda)&&!calada95(p.nome+' '+p.legenda)&&!famFora106(p.nome,p.legenda)&&normalize(p.nome)!==normalize(s.name)).slice(0,5).map(p=>({q:acharQ95(p.nome)||{n:limpo(p.nome,30),bio:limpo(p.bio,40)},cena:p.cena,leg:limpo(p.legenda,240),pol:p.polemico===true,c:limpo(p.comentario?.texto,160)?{q:acharQ95(p.comentario.nome)||{n:limpo(p.comentario.nome,30)||'Seguidor',bio:''},t:limpo(p.comentario.texto,160)}:null}))
  }catch{}
  if(s!==jogo)return
  if(!l.length){
-  const fam=semEx95().filter(([f])=>f.id>12&&!['pretendente'].includes(f.rel)).map(([f,i])=>[i,pick(['festa','cozinhar','parque','caminhada','comida']),pick(['Saudade de quem vive ocupado.','Aqui em casa a TV só fala de um certo alguém.','Hoje teve comida de verdade.','Só faltou você.'])])
+  const fam=(famLivre106()?semEx95():[]).filter(([f])=>f.id>12&&!['pretendente'].includes(f.rel)).map(([f,i])=>[i,pick(['festa','cozinhar','parque','caminhada','comida']),pick(['Domingo em família. Orgulho desse time.','Aqui em casa a torcida é grande.','Hoje teve comida de verdade.','Guardamos um prato para quem está trabalhando pelo Brasil 💛'])])
   l=[...BANCO95,...fam].filter(b=>!c.posts.some(p=>p.leg===b[2])).sort(()=>Math.random()-.5).slice(0,4).map(([q,cena,leg,pol])=>({q:typeof q==='number'?{i:q}:q,cena,leg,pol}))
  }
  let t=c.posts.length?4000:0;for(const p of l){c.fila.push({post:p,due:Date.now()+t});t+=c.posts.length?26000+Math.random()*50000:500}

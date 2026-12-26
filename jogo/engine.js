@@ -124,7 +124,7 @@ function decideLaw(l){
  if(typeof snapshot44==='function')l.before44=snapshot44()
  if(s.dev&&patrolText(l.body))s.dev.override=null
  l.status='Em vigor';l.start=s.m;if(l.ementa)l.signer=s.name;l.address='pending';if(typeof scene40==='function')setTimeout(()=>scene40(1,l.title),50);Som.tocar('lei')
- respond(l.title+' • Em vigor',l.v,{law:l})
+ respond(l.title+' • Em vigor',l.v,{law:l});leiProtesto105(l)
  if(l.ia)efeitoExterior(l,1)
  else if(l.id===0)s.countries.forEach(c=>c[1]=clamp(c[1]+l.v[6]))
  if(typeof advisory==="function"?advisory():s.reg===3){

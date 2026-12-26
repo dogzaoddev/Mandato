@@ -7,7 +7,7 @@ function prepararVida(){
  authors.length=BASE_AUTORES
  for(const [n,b,g] of v.gente)authors.push([n,b,g])
  for(const [i,a] of Object.entries(v.lideres||{}))if(authors[a])authors[a][0]=world().leaders[i]||presidents[i]
- elenco92();semFarofa95();arrumarEx104()
+ elenco92();semFarofa95();arrumarEx104();acalmar106()
  Diretor.parar()
 }
 const GRUPOS=['Povo','Política','Imprensa','Exterior']
@@ -34,7 +34,7 @@ function retrato(){
  const r=republic(),tensos=neighbors.map((_,i)=>i).sort((a,b)=>tension(b)-tension(a)).slice(0,6)
  const w=world(),war=defense().war
  return {
-  data:date(s.m),presidente:s.name,grandes_eventos:resumo100(),vida_pessoal:(p=>({situacao:p.sit,estilo:p.estilo,familia:semEx95().slice(0,5).map(([f])=>f.n+' ('+rotulo95(f).toLowerCase()+')')}))(pessoal95()),tratamento:tituloDe(s),tipo_de_mandato:s.mandato||regimes[s.reg],pais:country37(),regime:regimes[s.reg],economia:economies[s.eco],
+  data:date(s.m),presidente:s.name,grandes_eventos:resumo100(),protestos_na_rua:abertos105().slice(0,4).map(([u])=>({uf:u.uf,lider:u.queixa.lider,tema:TEMAS105[u.queixa.k].n,pedem:u.queixa.pede,ignorado:!!u.queixa.ign})),vida_pessoal:(p=>({situacao:p.sit,estilo:p.estilo,familia:famLivre106()?semEx95().slice(0,5).map(([f])=>f.n+' ('+rotulo95(f).toLowerCase()+')'):'fora do noticiário agora: não cite nem escreva como família'}))(pessoal95()),tratamento:tituloDe(s),tipo_de_mandato:s.mandato||regimes[s.reg],pais:country37(),regime:regimes[s.reg],economia:economies[s.eco],
   aprovacao:approval(),apoio:Object.fromEntries(groups.map((g,i)=>[g,s.a[i]])),
   ...(potencia()?{tesouro:'ilimitado',posicao_mundial:'uma das maiores potências econômicas do mundo'}:{tesouro_bi:treasury(),saldo_mensal_bi:balance()}),pib_pct:s.gdp,seguranca:s.security,ciencia:s.science,
   orcamento_bi:Object.fromEntries(sectors.map((n,i)=>[n,s.budget[i]])),
@@ -83,7 +83,7 @@ PLANOS SECRETOS DE OUTROS GOVERNOS (as reações combinam com eles, sem revelar 
 PUBLICAÇÕES RECENTES NA REDE SOCIAL "PULSO":
 ${JSON.stringify(posts)}
 PESSOAS PRÓXIMAS DELE, COM VONTADE PRÓPRIA (fazem coisas, brigam, mudam de lado, e a voz de cada uma não muda): ${JSON.stringify(elenco99())}
-EQUILÍBRIO: o centro é o governo, os países, o poder e a rua. Vida pessoal do presidente aparece no máximo em 1 de cada 5 itens, e só se algo aconteceu. VARIE QUEM AGE: quem já apareceu nas últimas publicações descansa, e ninguém ataca o presidente duas vezes seguidas.
+EQUILÍBRIO: o centro é o governo, os países, o poder e a rua. Vida pessoal do presidente aparece no máximo em 1 de cada 10 itens, e só se algo aconteceu. A FAMÍLIA AMA E APOIA O PRESIDENTE, sabe que a vida dele é corrida, não dá entrevista contra ele, não cobra em público e não expõe nada. VARIE QUEM AGE: quem já apareceu nas últimas publicações descansa, e ninguém ataca o presidente duas vezes seguidas.
 PERSONAGENS QUE JÁ EXISTEM (reaproveite alguns, crie outros): ${authors.filter((a,i)=>i!==12&&(i<12||i>=BASE_AUTORES)).slice(-26).map(a=>a[0]+' ('+a[1]+')').join('; ')}
 
 Responda só com JSON neste formato. Omita listas vazias.
@@ -98,7 +98,7 @@ Responda só com JSON neste formato. Omita listas vazias.
 "influenciadores":[{"nome":"nome exato da lista","titulo":"título do vídeo","texto":"legenda na voz dele, até 240 caracteres","tom":"apoio|critica|zoeira","mudanca":0,"contra":"outro influenciador que ele provoca, ou vazio","resposta":"o que esse outro responde"}],
 "assunto_do_dia":{"titulo":"o que o Brasil inteiro discute hoje, sério ou bobo, até 80 caracteres","texto":""},
 "manchete":{"titulo":"","texto":""},
-"decisao":{"origem":"Itamaraty|Congresso|Ruas|Exterior|Defesa Civil|Ministério","titulo":"","texto":"situação que exige aprovar ou recusar","pais":"código ou vazio","custo_bi":0,"trabalhadores":0,"empresarios":0,"estudantes":0,"seguranca":0,"congresso":0,"exterior":0,"instituicoes":0}}
+"decisao":{"_":"só um fato grave e concreto que nasce da situação do jogo e exige o presidente; na maioria das rodadas, omita","origem":"Itamaraty|Congresso|Ruas|Exterior|Defesa Civil|Ministério","titulo":"","texto":"situação que exige aprovar ou recusar","pais":"código ou vazio","custo_bi":0,"trabalhadores":0,"empresarios":0,"estudantes":0,"seguranca":0,"congresso":0,"exterior":0,"instituicoes":0}}
 Quantidade: ${rates44[pace44()][5]===1?'1 post':rates44[pace44()][5]-1+' a '+rates44[pace44()][5]+' posts'}, cada um com 1 a 4 comentários em que as pessoas conversam entre si; 0 a 3 comentários soltos; 0 a 3 países, só os que teriam motivo real (apoio e tensao de -6 a 6); apoio interno de -2 a 2; no máximo 1 contato em "mensagens", e em muitas rodadas nenhum; "ministros" com 0 ou 1 item, só quando ambição, segredo ou rivalidade pedirem; "guardar" com 0 a 2, só para o que merece voltar em 3 a 18 meses;  "mensagens" também pode vir de alguém da família dele (vida_pessoal), usando o nome da pessoa em "contato" e só assunto de família; "influenciadores" com 0 ou 1 item, de quem teria mais a dizer sobre o assunto, sem repetir sempre o mesmo ("mudanca" de -8 a 8 na opinião dele sobre o presidente); "decisao" só quando a situação pedir, com efeitos de -6 a 6 para o caso de o presidente aprovar.`
  }
  async function pensar(){
@@ -120,15 +120,15 @@ Quantidade: ${rates44[pace44()][5]===1?'1 post':rates44[pace44()][5]-1+' a '+rat
   v.fila=v.fila.filter(q=>q.direto||q===sobra||q.item.thread&&(byId(q.item.thread)||q.item.thread===sobra?.item.uid))
   const agendar=item=>v.fila.push({item})
   if(r.rumo)v.rumo=limpo(r.rumo,400)
-  for(const p of lista((Array.isArray(r.posts)?r.posts:[]).filter(p=>!calada95((p?.nome||'')+' '+(p?.texto||''))),rates44[pace44()][5])){
+  for(const p of lista((Array.isArray(r.posts)?r.posts:[]).filter(p=>!calada95((p?.nome||'')+' '+(p?.texto||''))&&!famFora106(p?.nome,p?.texto)),rates44[pace44()][5])){
    if(!limpo(p.texto)||falaDeRombo(p.texto))continue
    const a=pessoa(p.nome,p.bio,p.grupo),item=stamp({author:a,topic:limpo(p.topico,48)||'Agora',text:limpo(p.texto,300),when:date(s.m),ia:1})
    agendar(item)
-   for(const c of lista(p.comentarios,5))if(limpo(c.texto)&&!falaDeRombo(c.texto))agendar({author:pessoa(c.nome,c.bio,c.grupo),topic:item.topic,text:limpo(c.texto,260),when:date(s.m),thread:item.uid,ia:1})
+   for(const c of lista(p.comentarios,5))if(limpo(c.texto)&&!falaDeRombo(c.texto)&&!famFora106(c.nome,c.texto))agendar({author:pessoa(c.nome,c.bio,c.grupo),topic:item.topic,text:limpo(c.texto,260),when:date(s.m),thread:item.uid,ia:1})
   }
   for(const c of lista(r.comentarios,4)){
    const alvo=byId(+c.id)
-   if(alvo&&limpo(c.texto)&&!falaDeRombo(c.texto))agendar({author:pessoa(c.nome,c.bio,c.grupo),topic:alvo.topic,text:limpo(c.texto,260),when:date(s.m),thread:alvo.thread||alvo.uid,ia:1})
+   if(alvo&&limpo(c.texto)&&!falaDeRombo(c.texto)&&!famFora106(c.nome,c.texto))agendar({author:pessoa(c.nome,c.bio,c.grupo),topic:alvo.topic,text:limpo(c.texto,260),when:date(s.m),thread:alvo.thread||alvo.uid,ia:1})
   }
   for(const p of lista(r.paises,3)){
    const i=paisDe(p.pais),acao=limpo(p.acao,200)
@@ -143,15 +143,16 @@ Quantidade: ${rates44[pace44()][5]===1?'1 post':rates44[pace44()][5]-1+' a '+rat
   if(r.apoio_interno&&typeof r.apoio_interno==='object')groups.forEach((g,i)=>{const n=entre(r.apoio_interno[g],-2,2);if(n&&i!==5)s.a[i]=clamp(s.a[i]+n)})
   if(limpo(r.manchete?.titulo)&&!falaDeRombo(r.manchete.titulo+' '+r.manchete.texto)){recordNews(limpo(r.manchete.titulo,90),limpo(r.manchete.texto,280));world().events.unshift({title:limpo(r.manchete.titulo,90),text:limpo(r.manchete.texto,280),when:date(s.m)});world().events.length=Math.min(30,world().events.length)}
   const d=r.decisao,titulo=limpo(d?.titulo,80)
-  if(titulo&&!s.fora&&limpo(d.texto)&&!falaDeRombo(titulo+' '+d.texto)&&s.inbox.length<7&&!pendingAgenda(titulo)&&!skipAgenda(titulo,s.m,limpo(d.texto,400))){
+  if(titulo&&!s.fora&&limpo(d.texto)&&!falaDeRombo(titulo+' '+d.texto)&&s.inbox.length<4&&v.decMes!==s.m&&!pendingAgenda(titulo)&&!skipAgenda(titulo,s.m,limpo(d.texto,400))){
    const j=paisDe(d.pais),e=n=>entre(n,-6,6)
    const origem=['Itamaraty','Congresso','Ruas','Exterior','Defesa Civil','Ministério'].includes(d.origem)?d.origem:'Ministério'
-   s.inbox.push([origem,titulo,limpo(d.texto,400),[-entre(Math.abs(+d.custo_bi||0),0,12),e(d.trabalhadores),e(d.empresarios),e(d.estudantes),e(d.seguranca),e(d.congresso),e(d.exterior),e(d.instituicoes),0],j>=0?j:null])
+   v.decMes=s.m;s.inbox.push([origem,titulo,limpo(d.texto,400),[-entre(Math.abs(+d.custo_bi||0),0,12),e(d.trabalhadores),e(d.empresarios),e(d.estudantes),e(d.seguranca),e(d.congresso),e(d.exterior),e(d.instituicoes),0],j>=0?j:null])
    if(!modal.open)toast('Gabinete · '+titulo)
   }
   lista(r.mensagens,(IA.cfg.zap??0)===2?2:1).forEach((m,n)=>{
    const id=({maya:-5,casa_civil:-1,comando:-2,empresarios:-3,abin:-4})[m.contato]??idPorNome(m.contato)??paisDe(m.contato)
    if(id===-1&&m.contato!=='casa_civil'||!Array.isArray(m.textos))return
+   if(familia95(id)&&(!famLivre106()||m.textos.some(t=>HATER106.test(normalize(String(t))))))return
    const jogo=s
    const falas=m.textos.map(t=>limpo(t,300)).filter(t=>t&&!falaDeRombo(t)).slice(0,4)
    if(id>=0&&semMotivo70(id,falas.join(' ')))return

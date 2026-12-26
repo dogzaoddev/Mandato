@@ -177,7 +177,8 @@ function complete37(i){
  if(i===3)seats[9]=[475,347]
  if(i===6)republic().equipment[3]+=10
  const a=[0,1,null,4,null,null,null,2,null,null,5,5][i],gain=+b.match(/\d+/)[0]
- if(i===18){s.a[1]=clamp(s.a[1]+8);s.a[5]=clamp(s.a[5]+4)}
+ if(i>=BASE107)entregaMega107(i)
+ else if(i===18){s.a[1]=clamp(s.a[1]+8);s.a[5]=clamp(s.a[5]+4)}
  else if(i===19){s.science=clamp(s.science+10);republic().regions[3].jobs=clamp(republic().regions[3].jobs+15)}
  else if(i===20){s.a[5]=clamp(s.a[5]+8)}
  else if(i>=14){

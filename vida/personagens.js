@@ -135,4 +135,4 @@ setInterval(()=>{
  if(!$('#palco72'))escreverFichas99()
 },5000)
 // Quem conversou por último aparece para a diretora do mundo, com desejo e voz.
-const elenco99=()=>Object.entries(expansion().threads).filter(([i,q])=>q?.length&&!semFicha99(+i)&&!muted49(+i)&&!(familia95(+i)&&ehEx95(parente95(+i))&&!exLivre95())).sort((a,b)=>(b[1].at(-1).seq||0)-(a[1].at(-1).seq||0)).slice(0,6).map(([i])=>{const f=ficha99(+i);return {nome:nome99(+i),quer:f.quer,voz:f.escrita,relacao:vida().relacao?.[i]}})
+const elenco99=()=>Object.entries(expansion().threads).filter(([i,q])=>q?.length&&!semFicha99(+i)&&!muted49(+i)&&!(familia95(+i)&&(ehEx95(parente95(+i))?!exLivre95():!famLivre106()))).sort((a,b)=>(b[1].at(-1).seq||0)-(a[1].at(-1).seq||0)).slice(0,6).map(([i])=>{const f=ficha99(+i);return {nome:nome99(+i),quer:f.quer,voz:f.escrita,relacao:vida().relacao?.[i]}})
