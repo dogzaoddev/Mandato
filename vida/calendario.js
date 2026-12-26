@@ -8,7 +8,7 @@ const abertos127=()=>comps127().filter(c=>c.st==='marcado').sort((a,b)=>abs127(a
 const hoje127=()=>s?.vida&&!s.fora?abertos127().filter(c=>abs127(c.m,c.w)===abs127()):[]
 const aoPais127=i=>({a:'à ',o:'ao ',os:'aos ',as:'às '}[art118(i)]||'a ')+cn(i)
 const nomeC127=c=>c.t||(c.tipo==='viagem'?'Viagem '+aoPais127(c.i):'Reunião com '+who37(c.i).split(' · ')[0])
-const icoC127=c=>({viagem:'✈️',reuniao:'🤝',nota:'📌'})[c.tipo]
+const icoC127=c=>c.ico||({viagem:'✈️',reuniao:'🤝',nota:'📌'})[c.tipo]
 // ---- Relógio das semanas ----
 function relogio127(){
  const S=monthSeconds();if(!S)return
@@ -43,7 +43,7 @@ function perdeu127(c){
  c.st='perdido';if(c.tipo==='nota')return
  const n=nomeC127(c),i=c.i
  if(i>=0){s.countries[i][1]=clamp(s.countries[i][1]-6);s.safety.tension[i]=clamp(tension(i)+5);remember37(i,-2,'Presidente faltou ao encontro marcado');recordNews('Cadeira vazia em '+cn(i),lid118(i)+' esperou, e o presidente do Brasil não apareceu.','country'+i,'Mundo Vivo')}
- else mexeC127(i,-6)
+ else for(const j of c.com||[i])mexeC127(j,-6)
  ;(vida().memoria[i]??=[]).unshift('Ele marcou comigo para '+quando127(c.m,c.w)+' e não apareceu.')
  fato('Faltou: '+n);Diretor.notar('O presidente faltou a um compromisso: '+n+'.',i>=0);puxarAssunto(-5,['Você não foi. '+n+'.','Ficou chato. Falei que surgiu uma emergência, mas ninguém engoliu.'],null,'urgente')
 }
@@ -98,7 +98,7 @@ const cartaoC127=c=>{const h=abs127(c.m,c.w)===abs127();return '<article class="
 const cartoes127=()=>hoje127().filter(c=>c.tipo!=='nota').map(c=>'<div class="acordo60"><small>Nesta semana</small><b>'+icoC127(c)+' '+escapeText(nomeC127(c))+'</b><div>'+btn(c.tipo==='viagem'?'✈ Viajar agora':'Começar','fazer127('+c.id+')')+btn('Remarcar','telaMarca127({id:'+c.id+'})')+'</div></div>').join('')
 const faixa127=()=>{const c=hoje127().find(c=>c.tipo!=='nota');return c?btn('<b>'+icoC127(c)+' '+escapeText(nomeC127(c))+'</b><br><small>É nesta semana. Toque para '+(c.tipo==='viagem'?'viajar':'começar')+'.</small>','fazer127('+c.id+')','card exige64'):''}
 // ---- Marcar ----
-const contatos127=()=>[-1,-2,-3,-4,...contatosMinistros(),...(monarquia()?[]:[ID116]),IP116,...DEP110.map((_,k)=>idDep110(k)),...provinces.map((_,k)=>idGov87(k)),...voices53.map((_,k)=>contact53(k))].filter(i=>!muted49(i))
+const contatos127=()=>[...contatosFam95(),-1,-2,-3,-4,...contatosMinistros(),...(monarquia()?[]:[ID116]),IP116,...DEP110.map((_,k)=>idDep110(k)),...provinces.map((_,k)=>idGov87(k)),...voices53.map((_,k)=>contact53(k))].filter(i=>!muted49(i))
 function telaMarca127(o={}){
  if(s.fora)return toast('Só quem governa tem esta agenda.')
  const c=o.id!=null?comps127().find(x=>x.id===o.id):null,d={tipo:'viagem',m:s.m,w:Math.min(4,sem127()+1),...c,...o};if(!c&&abs127(d.m,d.w)<=abs127()&&!o.w){d.m=s.m+(sem127()>=4?1:0);d.w=sem127()>=4?1:sem127()+1}
@@ -119,7 +119,7 @@ function confirma127(id){
 }
 const ocupada127=o=>o.tipo==='nota'?null:abertos127().find(c=>c.id!==o.id&&c.tipo!=='nota'&&c.m===o.m&&c.w===o.w)
 function marca127(o){
- const v=vida(),igual=abertos127().find(c=>c.tipo===o.tipo&&c.i===o.i&&o.i!=null);if(igual){remarca127(igual.id,o.m,o.w,true);Object.assign(igual,o.meta?{meta:o.meta}:{});return igual}
+ const v=vida(),igual=abertos127().find(c=>c.tipo===o.tipo&&c.i===o.i&&o.i!=null&&c.prog===o.prog);if(igual){remarca127(igual.id,o.m,o.w,true);Object.assign(igual,o.meta?{meta:o.meta}:{});return igual}
  const c={...o,id:v.serieComp=(v.serieComp||0)+1,st:'marcado',em:abs127()};if(o.dobro)pessoal95().energia=clamp(pessoal95().energia-6);comps127().push(c)
  if(abs127(c.m,c.w)===abs127())c.hoje=1;if(abs127(c.m,c.w)===abs127()+1)c.vesp=1
  fato('Marcou: '+nomeC127(c)+', '+quando127(c.m,c.w));if(c.tipo==='viagem'){const n=abs127(c.m,c.w)-abs127();if(n>=2){s.countries[c.i][1]=clamp(s.countries[c.i][1]+1);remember37(c.i,1,'Brasil marcou uma visita')}}
@@ -145,7 +145,9 @@ function fazer127(id){
   if(!podeIr73(c.i)){c.st='cancelado';persist();return show('Viagem cancelada','<p>A relação com '+escapeText(cn(c.i))+' não permite a visita agora. Ninguém te culpa por isso.</p>'+btn('Entendi','modal.close()','gold wide'))}
   prepara127(id);mala73.guarda=0;return arrumarMala73()
  }
- c.st='feito';const i=c.i;passe126()[i]=s.m;if(i>=0){s.countries[i][1]=clamp(s.countries[i][1]+2)}else mexeC127(i,3)
+ if(encontro129(c))return
+ c.st='feito';for(const j of (c.com||[]).slice(1))chamar129([j],{tipo:'chamar',urg:true,sobre:(c.sobre||'a reunião marcada')+' (a reunião começou agora)'})
+ ;const i=c.i;passe126()[i]=s.m;if(i>=0){s.countries[i][1]=clamp(s.countries[i][1]+2)}else mexeC127(i,3)
  fato('Fez a reunião: '+nomeC127(c)+(c.sobre?', sobre '+c.sobre:''));persist()
  if(creator53(i)){modal.open&&modal.close();return telaPodcast92(-60-i)}
  nota122.set(i,'É a REUNIÃO marcada de vocês, '+(i>=0?'por vídeo':'frente a frente no gabinete')+'. Assunto: '+(c.sobre||'livre')+'. Abra a conversa indo ao ponto, como quem se preparou para isso.')
@@ -176,13 +178,13 @@ function data127(n){
 function alvo127(texto,n){
  const i=citado94(texto);if(i>=0)return i
  const f=contatos127().map(k=>{const [a,b='']=normalize(who37(k)).split(' · '),p=a.replace(/^(dep|gen|dr|dra)\.?\s*/,'').split(' ').filter(x=>x.length>3);return [p.filter(x=>new RegExp('\\b'+x.replace(/[^a-z]/g,'')+'\\b').test(n)).length*2+(ministro62(k)&&/ministr/.test(n)&&b.split(' ').some(x=>x.length>4&&n.includes(x))?3:0),k]}).sort((a,b)=>b[0]-a[0])[0]
- return f?.[0]>0?f[1]:null
+ return f?.[0]>0?f[1]:alvos129(n)[0]??null
 }
 // “Marca a China em março, semana 4”, “remarca”, “cancela a viagem”. Devolve o que ficou combinado.
 function ordem127(texto){
  const v=vida(),n=normalize(texto).replace(/\s+/g,' ').trim(),pend=v.marcar127;if(/\?\s*$/.test(texto)&&!/^(pode|consegue|da para|tem como)/.test(n))return null
  const canc=/\b(cancela|cancelar|desmarca|desmarcar)\b/.test(n),rem=/\b(remarca|remarcar|adia|adiar|reagenda|muda a data)\b/.test(n),nova=/\b(marca|marcar|marque|agenda|agendar|agende|combina|me lembra|lembra de|lembrete)\b/.test(n)
- if(canc||rem){const l=abertos127(),i=alvo127(texto,n),c=l.find(c=>c.i===i&&i!=null)||(l.length===1||/viagem/.test(n)?l.find(c=>!/viagem/.test(n)||c.tipo==='viagem'):null);if(!c)return null
+ if(canc||rem){const l=abertos127(),i=alvo127(texto,n),c=l.find(c=>i!=null&&(c.i===i||c.com?.includes(i)))||(l.length===1||/viagem/.test(n)?l.find(c=>!/viagem/.test(n)||c.tipo==='viagem'):null);if(!c)return null
   if(canc){cancela127(c.id,true);return 'CANCELADO no calendário: '+nomeC127(c)}
   const d=data127(n);if(!d){v.marcar127={id:c.id};return 'Ele quer REMARCAR '+nomeC127(c)+', mas não disse para quando. Pergunte o mês e a semana.'}
   remarca127(c.id,d.m,d.w,true);return 'REMARCADO: '+nomeC127(c)+', '+quando127(d.m,d.w)}

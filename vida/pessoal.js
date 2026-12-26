@@ -115,7 +115,7 @@ function levar95(b,i){const l=folga95.com,k=l.indexOf(i);if(k>=0)l.splice(k,1);e
 const HIST95={praia:'O mar estava calmo. Por duas horas ninguém te chamou de presidente.',show:'Você cantou alto demais. Metade da plateia virou o celular para você.',boteco:'Risada, porção de calabresa e um garçom que não aceitou o teu dinheiro.',academia:'Treino pesado. O instrutor pediu selfie antes de corrigir a tua postura.',churrasco:'Carne no ponto, música ruim e gente boa. Alguém queimou o pão de alho.',futebol:'O telão te mostrou no intervalo. Metade aplaudiu, metade nem tanto.',pelada:'Você fez um gol de canela e vai falar disso por seis meses.',parque:'Algodão-doce, roda-gigante e nenhuma ligação atendida.',igreja:'Uma hora de silêncio por dentro. Fazia falta.',cinema:'Você dormiu na metade do filme e acordou descansado.',cozinhar:'O molho passou do ponto, mas todo mundo repetiu.',caminhada:'Uma senhora te parou para reclamar do ônibus e te deu um abraço.',livros:'Você folheou três livros e comprou cinco.',pescaria:'Um peixe só, e pequeno. A história já está aumentando.',fazenda:'Café passado na hora, cheiro de terra e celular sem sinal.',viola:'Cantaram até de madrugada. Você errou a letra com convicção.',pet:'Fez mais sucesso que você na rua.',jantar:'Luz baixa e conversa boa. Só o segurança na mesa ao lado estragou o clima.',dormir:'Doze horas. Você nem lembrava como era.'}
 async function fazerFolga95(){
  const f=folga95,jogo=s;if(!f||podeFolga95()<1)return
- const p=pessoal95(),[n,e,en,sa]=PROGS95[f.k],fav=p.gosta.includes(f.k),ruim=crise95()
+ const p=pessoal95(),[n0,e0,en,sa]=PROGS95[f.k],n=f.n||n0,e=f.e||e0,fav=p.gosta.includes(f.k),ruim=crise95()
  p.folgas++;p.energia=clamp(p.energia+Math.round(en*(fav?1.4:1)));p.saude=clamp(p.saude+sa);p.ultima=n+' em '+date(s.m)
  for(const i of f.com)mudarAf95(i,f.k==='jantar'?14:10)
  const nomes=f.com.map(i=>parente95(i).n.split(' ')[0]),junto=nomes.length?' com '+nomes.join(', '):''
@@ -126,7 +126,7 @@ QUEM ELE É: ${JSON.stringify(texto95())}
 PROGRAMA: ${n}${junto}. ${ruim?'O país está em crise e tem gente reclamando que ele saiu.':''} DATA: ${date(s.m)}. FATOS: ${JSON.stringify(semRombo(vida().fatos.slice(0,5)))}
 Ambiente de família, nada sexual. Responda só com JSON: {"historia":"2 ou 3 frases, em segunda pessoa","legenda":"legenda de foto que ele postaria, no estilo dele, até 120 caracteres"}`,25000,null,undefined,false,'conversa')}catch{}
  if(s!==jogo)return
- const h=limpo(r?.historia,420)||HIST95[f.k],leg=limpo(r?.legenda,160)||{praia:'Recarregando.',churrasco:'Domingo é sagrado.',dormir:'Bom dia para quem dormiu.',jantar:'Boa companhia.'}[f.k]||n+junto+'. Era disso que eu precisava.'
+ const h=limpo(r?.historia,420)||f.h||HIST95[f.k],leg=limpo(r?.legenda,160)||{praia:'Recarregando.',churrasco:'Domingo é sagrado.',dormir:'Bom dia para quem dormiu.',jantar:'Boa companhia.'}[f.k]||n+junto+'. Era disso que eu precisava.'
  fato('Vida pessoal: '+n+junto);persist()
  // Página de flagras vive disso, e em crise ela procura mais.
  const viu=!['dormir','cinema','cozinhar'].includes(f.k)&&Math.random()<(ruim?.6:.22)

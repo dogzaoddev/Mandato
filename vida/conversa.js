@@ -115,6 +115,7 @@ async function responder60(i,texto){
   pintarChat(i)
  }
  if(ex104(i))delete exDe104(i).novo
+ if(i===-5)promessa129(texto,falas)
  persist();if(livre&&texto)medir99(i,texto)
 }
 function pedidoChat(i){
