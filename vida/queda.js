@@ -9,6 +9,8 @@ const quemSou=()=>s.fora?.tipo?'O EX-GOVERNANTE '+JSON.stringify(s.fora.nome)+',
 const nomeJogador=()=>s.fora?.tipo?s.fora.nome:'Presidente '+s.name
 const tratoFora=()=>s.fora?.tipo?'\nSITUAÇÃO DO JOGADOR, ACIMA DE QUALQUER OUTRA INSTRUÇÃO: ele se chama '+s.fora.nome+', FOI TIRADO DO PODER ('+s.fora.motivo+') e agora '+(s.fora.tipo==='exilio'?'vive no exílio em '+cn(s.fora.pais):'lidera a oposição')+'. Quem governa é '+s.name+'. Trate o jogador como ex-governante: ele não assina leis, não manda em ministros nem em tropas. Ele quer voltar ao poder. Não ofereça "proposta", "lei" nem "decisao".':''
 function cair62(motivo,novo){
+ if(trans115)return
+ marco115('crise','Cai do poder: '+motivo+'. '+novo+' assume',3)
  if(s.fora?.tipo){s.fora.forca=clamp(s.fora.forca+10);s.fora.relato='O governo caiu: '+limpo(motivo,60)+'. '+novo+' assumiu no lugar.';fato(s.fora.relato);return}
  s.fora={nome:s.name,titulo:tituloDe(s),motivo:limpo(motivo,60),desde:s.m,forca:Math.round(20+approval()*.35),risco:15,feitas:0,mes:s.m,reg:s.reg,mandato:s.mandato,tipo:null}
  delete s.mandato

@@ -108,7 +108,7 @@ function casar111(k){
  const [f,i]=par95();if(k===1&&!canPay(1))return toast('Falta dinheiro no Tesouro.')
  if(k===1)transfer(-1);f.rel='conjuge';f.m=s.m;pessoal95().sit='casado'
  anuncio95('Presidente se casa com '+f.n+[' em cerimônia simples',' em festa para o país inteiro',' em segredo, no cartório'][k],[4,3,2][k]);if(k===1)mexer92({instituicoes:-3,estudantes:3});mudarAf95(i,[10,8,12][k]);persist()
- momento103?.('jantar','💍 Casados',f.n+' e '+s.name);telaClique(2)
+ telaClique(2)
 }
 function familia111(){
  const [f,i]=par95(),q=vivos95().filter(([x])=>['mae','pai','irma','filho'].includes(x.rel)&&x.id>5).sort((a,b)=>b[0].id-a[0].id)[0]

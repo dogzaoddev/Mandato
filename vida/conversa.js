@@ -5,6 +5,7 @@ const ABRIR60={orcamento:['go(6)','Orçamento'],leis:['go(1)','Leis'],relacoes:[
 function papel60(i){
  if(ex104(i))return papelEx104(i)
  if(dep110(i))return papelDep110(i)
+ if(vicep116(i))return papelVice116(i)
  if(familia95(i))return papelFam95(i)
  if(gov87(i))return papelGov87(i)
  if(ministro62(i))return papelMinistro(i)
@@ -50,6 +51,7 @@ function decisoes60(i){
  else if(i===-5)b=botoes105()+b+meetingButtons46()+btn('Ideias de lei','modal.close();go(9)')+btn('Conselho','panel46()')
  else if(business48(i))b+=companyButtons44(firmIndex44(i))
  else if(gov87(i))b+=s.fora?'':botoesGov87(i)
+ else if(vicep116(i))b+=btn('🤝 Vice e partido','telaVice116()')
  else if(dep110(i))b+=btn('🏛 '+(pendentes110().length?'Votos da lei':'Congresso'),'telaCongresso110()')
  else if(ex104(i))b+=acoesEx104(i)
  else if(ministro62(i))b+=acoesMinistro(i)
@@ -67,7 +69,7 @@ function pintarChat(i){
  const q=expansion().threads[i]||[],escreve=digitando60.has(chave60(i))
  el.innerHTML=(q.map((m,k)=>(m.date!==q[k-1]?.date?'<div class="day38">'+escapeText(m.date)+'</div>':'')+'<div class="bubble38 '+(m.mine?'mine38 ':'')+(q[k-1]?.mine===m.mine&&q[k-1]?.date===m.date?'segue60':'')+(m.apagada?' apagada92':'')+'" onclick="bolha92('+i+','+(m.seq||0)+')">'+(m.voz?'<b class="voz60"><i class="face38">'+retrato89(m.voz,/^gen/i.test(m.voz)?FARDA89:{})+'</i>'+escapeText(m.voz)+'</b>':'')+escapeText(m.t)+'<small>'+(m.time||'')+(m.mine?tique89(i,q,k):'')+'</small></div>').join('')||cartao89(i))+(escreve?'<div id="vivo64">'+vivoHTML64(chave60(i))+'</div>':'')+(escreve&&!aoVivo64.get(chave60(i))?.length?'<div class="bubble38 digita60" aria-label="Digitando"><i></i><i></i><i></i></div>':'')+(business48(i)?proposal44(firmIndex44(i)):'')
  $('.choices38').innerHTML=decisoes60(i)
- $('#estado60').textContent=escreve?'digitando…':vida().semSinal?.[i]?'sem sinal agora':muted49(i)?'Contato bloqueado':dep110(i)?'Confiança '+cam110().d[kDep110(i)].af+'%':ex104(i)?LADO104[exDe104(i).lado]:familia95(i)?papel89(i):gov87(i)?(uf84(ufGov87(i)).ally?'Base do governo':'Oposição')+' · apoio '+uf84(ufGov87(i)).pop+'%':creator53(i)?shows53[-60-i]:special49(i)?role49(i)[1]:private48(i)?people48[index48(i)][1]:ministro62(i)?(pessoa62(i)?'Lealdade '+pessoa62(i).loyalty+'%':'Cargo vago'):group46(i)?'Grupo presidencial':i>=0?cn(i)+' · '+opiniao70(i)+' · apoio '+s.countries[i][1]+'%':business48(i)?'Empresa':IA.viva()?'online':'modo reserva'
+ $('#estado60').textContent=escreve?'digitando…':vida().semSinal?.[i]?'sem sinal agora':muted49(i)?'Contato bloqueado':vicep116(i)?(!apita116()?'Às ordens':i===ID116?'Lealdade '+vice116().af+'%':'Partido contigo '+partido116().af+'%'):dep110(i)?'Confiança '+cam110().d[kDep110(i)].af+'%':ex104(i)?LADO104[exDe104(i).lado]:familia95(i)?papel89(i):gov87(i)?(uf84(ufGov87(i)).ally?'Base do governo':'Oposição')+' · apoio '+uf84(ufGov87(i)).pop+'%':creator53(i)?shows53[-60-i]:special49(i)?role49(i)[1]:private48(i)?people48[index48(i)][1]:ministro62(i)?(pessoa62(i)?'Lealdade '+pessoa62(i).loyalty+'%':'Cargo vago'):group46(i)?'Grupo presidencial':i>=0?cn(i)+' · '+opiniao70(i)+' · apoio '+s.countries[i][1]+'%':business48(i)?'Empresa':IA.viva()?'online':'modo reserva'
  // O rosto no alto muda junto com o papo.
  const av=modal.querySelector('.dono89 .face38'),novo=avatar38(i);if(av&&av.outerHTML!==novo)av.outerHTML=novo
  el.scrollTop=el.scrollHeight
@@ -100,7 +102,7 @@ async function responder60(i,texto){
  if(!falas?.length&&IA.tem()){semSinal99(i,texto);digitando60.delete(k);pintarChat(i);return}
  delete vida().semSinal?.[i]
  if(!r&&!livre)printReserva92(i,texto)
- if(!falas?.length)falas=(reservaDep110(i,texto)||reservaMaya105(i,texto)||reservaEx104(i,texto)||reservaGov87(i,texto)||reservaFam95(i,texto)||i>=0&&reservaImpor(i)||reservaChat(i,texto)).map(t=>({t}))
+ if(!falas?.length)falas=(reservaVice116(i,texto)||reservaDep110(i,texto)||reservaMaya105(i,texto)||reservaEx104(i,texto)||reservaGov87(i,texto)||reservaFam95(i,texto)||i>=0&&reservaImpor(i)||reservaChat(i,texto)).map(t=>({t}))
  for(const [j,f] of falas.entries()){
   if((!(r||livre)||j)&&!visto)await new Promise(ok=>setTimeout(ok,Math.min(2600,450+f.t.length*16)))
   if(!atual()){if(digitando60.get(k)===n)digitando60.delete(k);return}
@@ -140,6 +142,7 @@ function aplicarChat(i,r,texto){
  }
  if(ex104(i))depoisEx104(i,entre(r.humor,-3,3))
  if(dep110(i))depConversa110(i,entre(r.humor,-3,3))
+ if(vicep116(i))mexeVice116(i,entre(r.humor,-3,3))
  if(gov87(i))mexePovo87(ufGov87(i),entre(r.humor,-2,2))
  if(familia95(i))mudarAf95(i,entre(r.humor,-3,3)*3)
  if(creator53(i))shift53(-60-i,entre(r.humor,-3,3)*2)

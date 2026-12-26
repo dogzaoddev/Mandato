@@ -31,7 +31,7 @@ const PARTIDO110=['Frente Popular','União Cívica','Aliança Liberal']
 const idDep110=k=>-300-k,dep110=i=>i<=-300&&i>=-323,kDep110=i=>-300-i
 function cam110(){const v=vida();return v.cam??={d:DEP110.map(([n])=>({af:36+semente89('dep'+n+s.name)%34})),pres:8+semente89('pres'+s.name)%8,ac:{m:-1,n:0}}}
 const contatosDep110=()=>s?.vida?DEP110.map((_,k)=>idDep110(k)).filter(i=>expansion().threads[i]?.length):[]
-const acoes110=()=>{const a=cam110().ac;if(a.m!==s.m){a.m=s.m;a.n=0;delete a.cc}return 5-a.n}
+const acoes110=()=>{const a=cam110().ac;if(a.m!==s.m){a.m=s.m;a.n=0;delete a.cc}return 5+extra121(2)-a.n}
 const gasta110=(n=1)=>{if(acoes110()<n){toast('Tua articulação deste mês acabou. Volta no mês que vem.');return false}cam110().ac.n+=n;return true}
 const controlado110=()=>s.reg>=2||charter().house===1
 const pendentes110=()=>s.laws.filter(l=>l.status==='Na Câmara')
@@ -42,7 +42,7 @@ function inclina110(k,l){
  const [n,p,uf,tema]=DEP110[k],d=cam110().d[k],v=l.v||[],t=normalize([nomeLei110(l),l.ementa,l.provisions,l.body].filter(Boolean).join(' ')),u=uf84(provinces.indexOf(uf)),req=req110(l)
  const lado=[(v[1]||0)*1.5+(v[3]||0)*.5,(v[5]||0)*1.2+(d.af-50)*.12,(v[2]||0)*1.5+(v[0]||0)*.25][p]
  const pena=req>=60?req-55:Math.max(0,req-50)
- return clamp(s.a[4]-pena+(d.af-50)*.45+Math.max(-18,Math.min(18,lado))+(KW110[tema].test(t)?8:0)+(t.includes(normalize(nomeEst87(provinces.indexOf(uf))))?8:0)+(u.pop-45)*.1+(l.trab?.[k]||0)+semente89(n+normalize(nomeLei110(l)))%47-23)
+ return clamp(s.a[4]-pena+(d.af-50)*.45+Math.max(-18,Math.min(18,lado))+(KW110[tema].test(t)?8:0)+(t.includes(normalize(nomeEst87(provinces.indexOf(uf))))?8:0)+(u.pop-45)*.1+(l.trab?.[k]||0)+bonusPartido116(k)+semente89(n+normalize(nomeLei110(l)))%47-23)
 }
 const placarDe110=l=>DEP110.reduce((r,_,k)=>{const c=inclina110(k,l);r[c>=58?'sim':c<=42?'nao':'ind']+=PESO110(k);if(c>=50)r.prev+=PESO110(k);return r},{sim:0,nao:0,ind:0,prev:0})
 const previsao110=l=>controlado110()&&charter().house!==2?(s.reg>=2?' • Votação controlada pelo governo':''):' • Previsão na Câmara: '+placarDe110(l).prev+' votos de '+falta110(l)+' necessários'
@@ -54,7 +54,7 @@ function votar110(l){
  if(!l.gaveta&&c.d[c.pres].af<25&&Math.random()<.4){l.gaveta=1;incoming38(-1,'Dep. '+DEP110[c.pres][0]+' segurou a votação de “'+l.title+'”. Só entra na pauta no mês que vem.');return null}
  DEP110.forEach(([n],k)=>{let x=inclina110(k,l)+Math.random()*12-6;const f=l.fechou?.includes(k);if(f&&x>=44)x=Math.max(x,60);if(f&&c.d[k].af<30&&Math.random()<.3){x=10;tr.push(k)}const y=x>=50;q.push(+y);if(y)sim+=PESO110(k)})
  l.votos={s:sim,n:513-sim,l:q,tr};for(const k of tr)c.d[k].af=clamp(c.d[k].af-6)
- const ok=sim>=falta110(l);vida().placar={i:s.laws.indexOf(l),ok,m:s.m};delete l.trab
+ const ok=sim>=falta110(l);if(!ok)marco115('voto','A Câmara derruba “'+l.title+'” por '+(513-sim)+' a '+sim);vida().placar={i:s.laws.indexOf(l),ok,m:s.m};delete l.trab
  Diretor.notar('A Câmara '+(ok?'aprovou':'rejeitou')+' “'+l.title+'” por '+sim+' a '+(513-sim)+'.'+(tr.length?' Dep. '+tr.map(k=>DEP110[k][0]).join(' e ')+' prometeu voto e traiu o governo.':''),true,'A Câmara '+(ok?'aprovou':'rejeitou')+' “'+l.title+'”: '+sim+' a '+(513-sim))
  return ok
 }

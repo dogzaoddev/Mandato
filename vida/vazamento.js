@@ -20,6 +20,7 @@ function risco92(i){
  let r=12
  if(familia95(i)){const f=parente95(i);r=({ex:16,exn:14,cunhado:14,amigo:8,pretendente:18,ficando:12}[f.rel]||4)+Math.max(0,40-f.af)*.4}
  else if(creator53(i)){const k=-60-i,p=postura92(k);r=(p==='Crítica'?48:p==='Favorável'?8:24)+(CRIADORES92[k].fofoca?26:0)}
+ else if(vicep116(i))r=apita116()?Math.max(4,60-(i===ID116?vice116():partido116()).af):2
  else if(dep110(i))r=34
  else if(ex104(i))r=exDe104(i).lado==='oposicao'?58:14
  else if(ministro62(i))r=pessoa62(i)?(75-pessoa62(i).loyalty)*.9:20

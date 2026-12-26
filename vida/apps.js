@@ -13,10 +13,10 @@ apps51.push(
 apps51[24]=['Clique','#c2418a','M4 7H8L10 4H14L16 7H20V19H4ZM12 9.500A3.500 3.500 0 1 0 12 16.500A3.500 3.500 0 1 0 12 9.500',()=>telaClique()]
 apps51[25]=['Sussurro','#3b3450','M12 4C7 4 3 7 3 11C3 13 4 15 6 16V20L10 17.500C16 18.500 21 15.500 21 11C21 7 17 4 12 4ZM8 10H9.500V12H8ZM14.500 10H16V12H14.500Z',()=>telaForum98()]
 apps51[26]=['Eventos','#3056c9','M7 4H17V9A5 5 0 0 1 7 9ZM7 5H4V7A3 3 0 0 0 7 10M17 5H20V7A3 3 0 0 1 17 10M12 14V18M8 20H16M9 18H15',()=>telaEventos100()]
-schemes52[8]=['#050d0b','#4dffa6'];schemes52[9]=['#070a1f','#9fb4ff']
+schemes52[27]=['#15131c','#ff7a90'];schemes52[8]=['#050d0b','#4dffa6'];schemes52[9]=['#070a1f','#9fb4ff']
 schemes52[16]=['#0c1a2e','#e8c987'];schemes52[17]=['#1c1a2b','#ffd98a']
 schemes52[18]=['#15130a','#ffd21f'];schemes52[19]=['#0d2740','#8fd0ff'];schemes52[20]=['#03201f','#3ff0d8'];schemes52[21]=['#0c3466','#bfe0ff'];schemes52[22]=['#170b12','#ff5f7d'];schemes52[23]=['#efe2c4','#7a3b12']
-const PASTAS80=[['Principais',[0,1,26,24,25,16,14]],['Poder no mundo',[17,13,19,18]],['Defesa e agências',[4,8,10,5]],['Obras e ciência',[11,15,9,20]],['Governo',[12,23,6,7]],['Público e ajustes',[2,22,3]]]
+const PASTAS80=[['Principais',[0,1,26,24,27,25,16,14]],['Poder no mundo',[17,13,19,18]],['Defesa e agências',[4,8,10,5]],['Obras e ciência',[11,15,9,20]],['Governo',[12,23,6,7]],['Público e ajustes',[2,22,3]]]
 let modo80=null
 function ir80(k,modo=0){modal.close();tab=34;filter=k;modo80=modo;render();$('aside').scrollTop=0}
 // Endereços antigos: [aba, filtro] → [app, parte].

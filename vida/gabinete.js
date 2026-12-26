@@ -57,6 +57,7 @@ function vigia103(){
  if(!s?.vida){antes103=null;return}
  const f=s.vida.ev?.festa,a={s,g:defense().war?.i??null,f:!!s.fora,c:s.vida.pessoal?.sit,e:f?.em||0,ap:approval(),pib:s.gdp,t:s.cash},b=antes103;antes103=a
  if(!b||b.s!==s)return
+ if(a.g!=null&&b.g==null)marco115('guerra','Brasil entra em guerra com '+cn(a.g),3);if(a.g==null&&b.g!=null&&!a.f)marco115('paz','Termina a guerra com '+cn(b.g),3)
  if(a.g!=null&&b.g==null)momento103('guerra','GUERRA','Brasil e '+cn(a.g)+' estão em guerra. O país acorda com sirene.')
  if(a.g==null&&b.g!=null&&!a.f)momento103('paz','ACABOU A GUERRA','As armas se calaram entre Brasil e '+cn(b.g)+'.')
  if(a.f&&!b.f)momento103('queda','O FIM DE UM GOVERNO',(s.fora.motivo||'Você deixou o palácio')+'. '+(s.fora.titulo||'')+' '+s.name+' sai pela porta dos fundos.')

@@ -101,7 +101,9 @@ function mostrarPost(p){
    pulse(1,true);botaoNovas();a.scrollTop=y
   }
  }else if(!modal.open&&!s.quiet44&&!device52&&!$('#alert44')&&(!p.thread||[12,EU()].includes(byId(p.thread)?.author))){
-  toast('Pulso')
+  // Post comum só soma no contador. Na tela aparece o que fala do presidente.
+  if(nivel115()[1]&&fundo115.on&&(!/president|planalto|governo/i.test(p.text)||Date.now()-fundo115.ult<nivel115()[1]))return void($('.pulseButton')&&($('.pulseButton').outerHTML=pulseButton()))
+  fundo115.ult=Date.now()
   $('output').innerHTML=btn('◉ '+escapeText(authors[p.author][0])+' · '+escapeText(p.text.slice(0,82))+(p.text.length>82?'…':''),'go(8)','flash')
  }
  const b=$('.pulseButton');if(b)b.outerHTML=pulseButton()

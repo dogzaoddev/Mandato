@@ -105,7 +105,7 @@ function regionalMonth(){
    u.growth++;r.projects++;entregaLocal107(u,j)
    const caso=u.queixa||u.promessa105;if(!caso)u.protest=false;else if(TEMAS105[caso.k].obra===j)resolveu105(i,'a obra ficar pronta')
    recordNews(u.uf+' · '+localWorks[j]+' entregue','Moradores celebram a inauguração.',i)
-   s.a[j%4]=clamp(s.a[j%4]+1);marcar84(i,'local'+j)
+   s.a[j%4]=clamp(s.a[j%4]+2);marcar84(i,'local'+j)
   }
   u.crime=clamp(u.crime+Math.sign(100-s.security-u.crime)+pick([-1,0,1]))
   u.jobs=clamp(u.jobs+pick([-2,0,1,2]))
@@ -120,7 +120,7 @@ function regionalMonth(){
  })
  const unhappy=r.regions.findIndex(u=>!u.protest&&u.pop<(s.reg>=2?55:40))
  if(unhappy>=0)protest(unhappy)
- if(r.regions.filter(u=>u.protest).length>=4)s.a[0]=clamp(s.a[0]-2)
+ if(r.regions.filter(u=>u.protest).length>=6)s.a[0]=clamp(s.a[0]+pesar(-1))
 }
 function statePaths(){
  if(layer!==13)return Object.values(states).map(d=>'<path d="'+d+'"/>').join('')
@@ -317,7 +317,7 @@ function intelligenceMonth(){
   post(social+1,'#Boato · '+i.uf,'Estão dizendo que o governo cancelou todas as obras em '+i.uf+'. Alguém pode confirmar?')
   recordNews('Boato sobre obras · '+i.uf,'Confira o boato no Pulso antes da virada do mês.',provinces.indexOf(i.uf),'Pulso')
  }else if(r.rumor!=null&&s.m>r.rumor){
-  s.a[0]=clamp(s.a[0]-2);delete r.rumor
+  s.a[0]=clamp(s.a[0]+pesar(-1));delete r.rumor
   post(6,'Checagem','É falsa a notícia sobre o cancelamento geral de obras. O silêncio do governo pesou na aprovação.')
  }
 }

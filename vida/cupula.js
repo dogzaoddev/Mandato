@@ -51,7 +51,7 @@ function telaCupula(id=null){
  for(const p of cupula()){p.nova=!p.lida;p.lida=true}
  filtro68=0;aberto68=null;pais68=null;persist()
  $('#alert44')?.remove()
- phoneFrame('<div class="topo68">'+btn('‹','phoneHome()')+'<div><strong>Cúpula</strong><small>A rede dos governos</small></div></div><div class="filtros68"></div><div id="lista68"></div>'+btn('＋ Publicar','escrever68()','novo68'),'cupula68')
+ phoneFrame('<div class="topo68">'+btn('‹','phoneHome()')+'<div><strong>Cúpula</strong><small>A rede dos governos</small></div>'+(s.fora?'':btn('🏛 Conferência','telaConf119()','conf119'))+'</div><div class="filtros68"></div><div id="lista68"></div>'+btn('＋ Publicar','escrever68()','novo68'),'cupula68')
  pintarCupula(true)
  if(id!=null)modal.querySelector('[data-id="'+id+'"]')?.scrollIntoView({block:'start'})
  if(tab===0&&visible50())setTimeout(()=>{if($('#lista68'))map()},0)

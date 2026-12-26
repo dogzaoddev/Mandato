@@ -41,6 +41,7 @@ function reservaColetiva75(p,texto,tom){
  return {clima:c,narracao:!texto?'':c>5?'A sala anota rápido. Alguém concorda com a cabeça.':c>0?'Alguns murmúrios.':'Burburinho. Três braços sobem ao mesmo tempo.',fala:k>=p.etapas.length?'Presidente, só mais uma! Presidente!':pick(P)||P[0]||'E agora, o que vem depois?',quem:j[0],de:j[1],opcoes:OPC75.slice().sort(()=>Math.random()-.5).slice(0,3)}
 }
 async function manchetes75(p){
+ if(cpi117()?.espera!=null)cpi117().col=p.cedo?10:p.clima
  p.pronto=true;pintarPalco72()
  finalPalco72('<p class="pensa72"><i></i><i></i><i></i></p><p>As redações estão fechando a manchete…</p>')
  const resp=p.falas.filter(f=>f[0]==='jogador').map(f=>f[1]);let r=null

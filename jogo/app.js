@@ -6,6 +6,7 @@ const actions=(...buttons)=>'<div class="actions">'+buttons.join('')+'</div>'
 const icon=i=>`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="${icons[i]}"/></svg>`
 const meter=(title,n)=>`<div class="metric">${title}<b>${n}%</b></div><progress value="${n}" max="100"></progress>`
 function toast(msg){
+ if(/^(Pulso|Novo mês)\b/.test(msg)&&fundo115.on||!podeAviso115(msg))return
  if(modal.open||document.getElementById('palco72'))avisoNaFrente91(msg)
  if(device52&&!modal.open){
   const el=device52.host.querySelector('.flash52')
@@ -67,7 +68,7 @@ function paint50(id,html){
 function cabinet(){
  if(s.fora?.tipo)return paginaFora()
  const tabs=['Todas','Agenda','Mensagens']
- return '<div class="row"><h2>Gabinete</h2>'+btn('Diário ›','go(7)','link')+'</div>'+faixaExige64()+faixaImperio74()+(linhaObjetivo()?'<div class="faixa61">'+linhaObjetivo()+'</div>':btn('Objetivo · Jogo livre','telaObjetivo()','link'))+sala103()+'<div class="assessor103">'+advisorLink()+'</div><div class="tabs" id="pautas103">'+tabs.map((v,i)=>btn(v+(i?'':' ('+s.inbox.length+')'),'filter='+i+';render()',filter===i?'active':'')).join('')+'</div>'+
+ return '<div class="row"><h2>Gabinete</h2>'+btn('Diário ›','go(7)','link')+'</div>'+faixaExige64()+faixaImperio74()+(linhaObjetivo()?'<div class="faixa61">'+linhaObjetivo()+'</div>':btn('Objetivo · Jogo livre','telaObjetivo()','link'))+'<div class="par61">'+btn('🕰 Linha do tempo','telaLinha115()')+btn('🏁 Encerrar mandato','telaEncerrar115()')+btn('🤝 Vice e partido','telaVice116()')+btn('🏛 Congresso','telaCongresso110()')+btn('🗓 Agenda'+(temChoque121()?' · escolha':''),'telaAgenda121()')+btn('🎬 Gravar vídeo','gravar120()')+'</div>'+faixaCrise117()+sala103()+'<div class="assessor103">'+advisorLink()+'</div><div class="tabs" id="pautas103">'+tabs.map((v,i)=>btn(v+(i?'':' ('+s.inbox.length+')'),'filter='+i+';render()',filter===i?'active':'')).join('')+'</div>'+
  (s.safety.history.length?btn('Boletim · '+s.safety.history[0].admit+' prisões · '+s.safety.held+' em custódia','go(19)','card'):'')+
  (s.dev.scandal?btn('Denúncia · Controladoria','go(17)','card'):'')+
  (s.dev.invite?btn('Convite · '+neighbors[s.dev.invite.i][1],'go(18)','card'):'')+
@@ -158,7 +159,7 @@ function publish(){
  s.speech=s.m;respond('Pronunciamento • '+t,[0,...[0,1,2,3].map(i=>i===$('dialog select').selectedIndex?3:-1),0,0,0,0]);save('Pronunciamento publicado',7)
 }
 function relations(){
- return '<h2>Relações exteriores</h2>'+(s.fora?'':faixaExige64())+'<div class="par61">'+btn('♛ Império','telaImperio()','gold')+btn('✈ Viajar','telaViagem()','gold')+'</div>'+btn('O que os países querem','telaPlanos()','wide')+btn('Defesa · bases e alianças','foreignList()','card')+btn('Mundo Vivo · Mercado e alianças','go(22)','worldLink')+btn('Espionagem','launch51(8)','link')+btn('Encontros presidenciais','go(18)','link')+meter('Apoio mundial',s.a[5])+'<p>Escolha um país para negociar.</p><select aria-label="Região diplomática" onchange="filter=+this.value;render()">'+areas.map((n,i)=>'<option value="'+i+'" '+(filter===i?'selected':'')+'>'+n+'</option>').join('')+'</select>'+neighbors.map(([,n],i)=>!inZone(i,filter)?'':btn('<div class="row">'+n+'<b>PIB '+signed(s.countries[i][0])+'%</b></div>'+meter('Apoio',s.countries[i][1]),'partner('+i+')','card')).join('')
+ return '<h2>Relações exteriores</h2>'+(s.fora?'':faixaExige64())+'<div class="par61">'+btn('♛ Império','telaImperio()','gold')+btn('✈ Viajar','telaViagem()','gold')+'</div>'+'<div class="par61">'+btn('🌍 Histórias do mundo'+(tramas118().some(t=>t.achou&&!t.agiu)?' · 1 segredo':''),'telaTramas118()')+btn('🏛 Convocar conferência','telaConf119()')+'</div>'+btn('O que os países querem','telaPlanos()','wide')+btn('Defesa · bases e alianças','foreignList()','card')+btn('Mundo Vivo · Mercado e alianças','go(22)','worldLink')+btn('Espionagem','launch51(8)','link')+btn('Encontros presidenciais','go(18)','link')+meter('Apoio mundial',s.a[5])+'<p>Escolha um país para negociar.</p><select aria-label="Região diplomática" onchange="filter=+this.value;render()">'+areas.map((n,i)=>'<option value="'+i+'" '+(filter===i?'selected':'')+'>'+n+'</option>').join('')+'</select>'+neighbors.map(([,n],i)=>!inZone(i,filter)?'':btn('<div class="row">'+n+'<b>PIB '+signed(s.countries[i][0])+'%</b></div>'+meter('Apoio',s.countries[i][1]),'partner('+i+')','card')).join('')
 }
 function partner(i){
  if(annexed(i))return forceDetail(i)

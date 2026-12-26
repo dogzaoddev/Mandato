@@ -43,10 +43,23 @@ function telaObjetivo(){
  o.metas.map(m=>'<div class="meta61 '+(avancoMeta(m)===1?'ok61':'')+'"><span>'+(avancoMeta(m)===1?'✓ ':'')+metaTexto(m)+'</span><b>'+(SIM61.includes(m[0])?(avancoMeta(m)===1?'Sim':'Não'):'Hoje: '+String(INDICES61[m[0]][1]()).replace('.',',')+INDICES61[m[0]][2])+'</b><progress max="100" value="'+Math.round(avancoMeta(m)*100)+'"></progress></div>').join('')+
  (o.seguidos&&!o.acabou?'<p>Precisa manter por '+o.seguidos+' meses seguidos. Você está no '+(o.ok||0)+'º.</p>':'')+(o.fim&&!o.acabou?'<p>As metas contam no fim do prazo. Até lá, você precisa continuar no cargo.</p>':'')+
  (o.prazo&&!o.acabou?'<p>Prazo até <b>'+date(o.inicio+o.prazo)+'</b>.</p>':'')+cap+
- (o.id!=='livre'&&!o.acabou?btn('Continuar em modo livre','largarObjetivo()','wide'):'')+btn('Encerrar o mandato e ver meu legado','confirmarFim()','link wide'))
+ (o.id==='livre'&&!s.fora?btn('📖 Transformar em história','virarHistoria61()','wide'):'')+(o.id!=='livre'&&!o.acabou?btn('Continuar em modo livre','largarObjetivo()','wide'):'')+btn('🕰 Linha do tempo','telaLinha115()','wide')+btn('🏁 Encerrar mandato','telaEncerrar115()','link wide'))
+}
+// O jogo livre vira uma história com capítulos, sem mexer no que já foi construído.
+function virarHistoria61(){
+ if(!IA.viva())return toast('Precisa da inteligência artificial ligada para escrever os capítulos.')
+ show('Transformar em história','<p>A IA lê a tua linha do tempo e cria capítulos a partir dela. Nada do que você construiu muda. Dá para voltar ao jogo livre quando quiser.</p><label for="hist61">Quer dar um rumo? (opcional)</label><textarea id="hist61" rows="4" maxlength="700" placeholder="Ex.: Meu vice quer a minha cadeira e eu descobri tarde demais."></textarea>'+btn('Criar os capítulos','fazerHistoria61()','gold wide')+btn('Voltar','telaObjetivo()','link wide'))
+}
+async function fazerHistoria61(){
+ const t=limpo($('#hist61').value,700),jogo=s,antes=s.obj,l=(vida().linha||[]).slice(-14).map(x=>date(x.m)+': '+x.t)
+ s.obj={id:'historia',nome:'Minha história',metas:[],inicio:s.m,meio:1,enredo:(t?'RUMO PEDIDO: '+t+' ':'')+'O QUE JÁ ACONTECEU NESTE GOVERNO: '+(l.join(' | ')||'começo de mandato')}
+ show('Escrevendo…','<div class="espera61"><i></i><p>A IA está lendo o teu governo e montando os capítulos.</p></div>')
+ await criarEnredo();if(s!==jogo)return
+ if(!s.obj?.capitulos?.length){s.obj=antes;persist();return show('Não deu agora','<p>A IA não respondeu. Teu jogo livre continua igual.</p>'+btn('Fechar','modal.close()','wide'))}
+ persist();telaObjetivo()
 }
 function largarObjetivo(){s.obj={id:'livre',nome:'Jogo livre',metas:[],inicio:s.m};persist();modal.close();map();toast('Agora é jogo livre.')}
-function confirmarFim(){show('Encerrar o mandato?','<p>A história deste governo será contada pela imprensa e pelos livros. Depois dela, você ainda pode continuar jogando esta partida.</p>'+actions(btn('Voltar','telaObjetivo()'),btn('Ver meu legado','telaLegado(\'encerrado\')','gold')))}
+function confirmarFim(){telaEncerrar115()}
 // Chamado na virada de cada mês.
 function conferirObjetivo(){
  const o=objetivo()
@@ -76,24 +89,6 @@ function legadoLocal(r){
   texto:s.name+' governou por '+s.m+' meses. Saiu com '+a+'% de aprovação, PIB em '+signed(s.gdp)+'% e R$ '+s.cash+' bi no Tesouro. Deixou '+leis+' leis em vigor e '+rec.projects+' obras nos estados.',
   marcos:vida().fatos.slice(0,5),mundo:'No exterior, o apoio ao Brasil ficou em '+s.a[5]+'%.',frase:a>=60?'Quem viveu, conta com orgulho.':'A história ainda discute o que aconteceu.'}
 }
-async function telaLegado(r,motivo=''){
- const jogo=s,o=objetivo()
- show('O teu legado','<div class="espera61"><i></i><p>Os historiadores estão escrevendo…</p></div>')
- const marca=modal.querySelector('.espera61')
- let l=null
- if(IA.viva())try{
-  const x=await IA.json(`Você é um historiador escrevendo, décadas depois, sobre um governo em um jogo. ${REGRAS}
-RESULTADO: ${r==='vitoria'?'cumpriu o objetivo':r==='derrota'?'não cumpriu o objetivo. '+motivo:'o mandato foi encerrado pelo próprio governante'}
-OBJETIVO: ${JSON.stringify(o?{nome:o.nome,enredo:o.enredo||'',capitulos:o.capitulos||[]}:'jogo livre')}
-FATOS EM ORDEM INVERSA: ${JSON.stringify(vida().fatos.slice(0,45))}
-ESTADO FINAL: ${JSON.stringify(retrato())}
-Conte a história deste governo pelo que realmente aconteceu, com nomes e viradas, sem bajular e sem lição de moral. Responda só com JSON: {"titulo":"como ficou conhecido","texto":"3 parágrafos curtos","marcos":["4 a 6 momentos decisivos"],"povo":"o que o povo dizia, em 1 frase","mundo":"como os outros países lembram, em 1 ou 2 frases","frase":"frase final de livro de história"}`,60000,t=>{const p=marca.querySelector('p'),x=campoAoVivo(t,'texto');if(p&&x)p.textContent=x})
-  if(limpo(x.texto,20))l={titulo:limpo(x.titulo,90),texto:limpar61(x.texto,1800),marcos:(Array.isArray(x.marcos)?x.marcos:[]).map(t=>limpo(t,180)).filter(Boolean).slice(0,6),povo:limpo(x.povo,200),mundo:limpo(x.mundo,320),frase:limpo(x.frase,200)}
- }catch{}
- if(s!==jogo||!marca.isConnected||!modal.open)return
- l=l||legadoLocal(r);s.legado={...l,m:s.m};persist()
- show(escapeText(l.titulo||'O teu legado'),'<div class="legado61 '+(r==='vitoria'?'venceu61':'')+'"><small>'+(r==='vitoria'?'Objetivo cumprido':r==='derrota'?'Objetivo não cumprido':'Fim do mandato')+' · '+escapeText(nomeMandato(s))+'</small><p class="pre">'+escapeText(l.texto)+'</p>'+(l.marcos.length?'<h3>Momentos decisivos</h3><ul>'+l.marcos.map(t=>'<li>'+escapeText(t)+'</li>').join('')+'</ul>':'')+(l.povo?'<h3>O povo</h3><p>'+escapeText(l.povo)+'</p>':'')+'<h3>O mundo</h3><p>'+escapeText(l.mundo)+'</p><blockquote>'+escapeText(l.frase)+'</blockquote></div>'+btn('Continuar jogando livre','s.obj={id:\'livre\',nome:\'Jogo livre\',metas:[],inicio:s.m};persist();modal.close();map()','gold wide')+btn('Começar outro mandato','persist();modal.close();newGame()','wide'))
-}
 const limpar61=(t,n)=>String(t??'').split(/\n+/).map(p=>limpo(p,n)).filter(Boolean).join('\n\n').slice(0,n)
 // A história do jogador vira começo, capítulos e metas.
 async function criarEnredo(){
@@ -113,6 +108,7 @@ Responda só com JSON: {"titulo":"nome curto da história","abertura":"2 parágr
   o.capitulos=(Array.isArray(r.capitulos)?r.capitulos:[]).map(c=>({titulo:limpo(c?.titulo,60),gancho:limpo(c?.gancho,200)})).filter(c=>c.titulo).slice(0,5);o.cap=0
   o.metas=(Array.isArray(r.metas)?r.metas:[]).filter(m=>Object.hasOwn(INDICES61,m?.indicador)&&Number.isFinite(+m.alvo)).map(m=>[m.indicador,m.operador==='max'?'max':'min',SIM61.includes(m.indicador)?1:m.indicador==='tesouro'?entre(m.alvo,0,900):m.indicador==='pib'?entre(m.alvo,-2,9):['aliados','anexados'].includes(m.indicador)?entre(m.alvo,1,10):entre(m.alvo,5,92)]).slice(0,4)
   const prazo=entre(r.prazo_meses,0,96);o.prazo=prazo&&prazo<12?12:prazo;o.fim=o.metas.length&&o.metas.every(m=>avancoMeta(m)===1)&&o.prazo?1:0
+  if(o.meio)r.comeco=r.paises=null
   const c=r.comeco||{};['trabalhadores','empresarios','estudantes','militares','congresso','exterior','instituicoes'].forEach((k,i)=>s.a[i]=clamp(Math.max(10,s.a[i]+entre(c[k],-25,20))))
   s.cash=Math.max(10,s.cash+entre(c.tesouro_bi,-100,150))
   for(const p of (Array.isArray(r.paises)?r.paises:[]).slice(0,5)){const i=paisDe(p?.pais);if(i>=0){const n=entre(p.apoio,-30,25);s.countries[i][1]=clamp(s.countries[i][1]+n);if(limpo(p.motivo))remember37(i,Math.sign(n),limpo(p.motivo,160))}}
@@ -156,7 +152,7 @@ function vencerPrazos(){
 }
 function fimDoMes(){
  if(!s.vida)return
- vencerPrazos();conferirObjetivo();brotar();planosMes64();mesImperio74();mesEstados87();mesVazamento92();mesPessoal95();mesForum98();mesEventos100();mesPotencia();mesEx104();mesProtesto105();mesRomance111();mesCongresso110();mesPastas112();mesPovo114();foraMes()
+ vencerPrazos();conferirObjetivo();brotar();planosMes64();mesImperio74();mesEstados87();mesVazamento92();mesPessoal95();mesForum98();mesEventos100();mesPotencia();mesEx104();mesProtesto105();mesRomance111();mesCongresso110();mesPastas112();mesPovo114();mesLinha115();mesVice116();mesCrise117();mesTramas118();mesAgenda121();foraMes()
 }
 // ---------- tempo com o celular aberto ----------
 let meio61=0

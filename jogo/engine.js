@@ -124,7 +124,7 @@ function decideLaw(l){
  if(typeof snapshot44==='function')l.before44=snapshot44()
  if(s.dev&&patrolText(l.body))s.dev.override=null
  l.status='Em vigor';l.start=s.m;if(l.ementa)l.signer=s.name;l.address='pending';if(typeof scene40==='function')setTimeout(()=>scene40(1,l.title),50);Som.tocar('lei')
- respond(l.title+' • Em vigor',l.v,{law:l});leiProtesto105(l)
+ respond(l.title+' • Em vigor',l.v,{law:l});leiProtesto105(l);marco115('lei','Entra em vigor: '+l.title,2)
  if(l.ia)efeitoExterior(l,1)
  else if(l.id===0)s.countries.forEach(c=>c[1]=clamp(c[1]+l.v[6]))
  if(typeof advisory==="function"?advisory():s.reg===3){
@@ -241,7 +241,7 @@ function nextEvent(m=s.m){
 }
 const done=i=>s.progress[i]>=projects[i][2]
 function month(){
- const before=approval(),net=balance(),obras=vivas85()
+ const before=approval(),net=balance(),obras=vivas85(),antes=[...s.a]
  s.m++;transfer(net)
  if(typeof securityMonth==="function"){deliveries();securityMonth();foreignMonth()}
  const [army,police,edu,tech,health,space,intel]=s.budget
@@ -249,6 +249,8 @@ function month(){
  s.science=clamp(s.science+Math.floor((tech*2+edu+space-14)/4))
  const trend=n=>Math.max(-3,Math.min(3,Math.round(n/3)))
  apply([0,trend(health-8)+(s.security<35?-3:0)+(!canPay(0)?-4:0),trend(tech-4),trend(edu-7),trend(army+police-9),!canPay(0)?-3:0,0,-s.reg,round((s.science-45)/150+(!canPay(0)?-.4:0)+(s.security-60)/200+(2-s.gdp)*.08)],'Efeito mensal · '+regimes[s.reg])
+ // O país esquece parte da raiva com o tempo: quem está muito embaixo recupera devagar.
+ s.a=s.a.map((n,i)=>i>5?n:n<20?n+2:n<42?n+1:n)
  for(const i of s.running){
   const [title,,need,min]=projects[i]
   if(done(i)||s.budget[i]<min)continue
@@ -290,6 +292,8 @@ function month(){
  if(typeof month53==='function')month53()
  if(s.safety?.history[0])s.safety.history[0].end=s.security
  if(typeof fimDoMes==='function')fimDoMes()
+ // Vários problemas no mesmo mês não somam uma queda sem fim: cada grupo perde no máximo um tanto por virada.
+ if(!s.fora){const p=typeof modo62==='function'?modo62().perda:1;s.a=s.a.map((n,i)=>i>6?n:Math.max(n,antes[i]-Math.max(1,Math.round((antes[i]>=40?4:antes[i]>=25?2:1)*p))))}
  conferir85(obras)
  log('Balanço mensal','Aprovação '+approval()+'% ('+signed(approval()-before)+' p.p.)'+(unlimited()?'. ':' · Saldo mensal '+signed(net)+' bi. ')+(!canPay(0)?'Dívida pública pressiona a economia. ':'')+(s.republic?.result||''))
 }

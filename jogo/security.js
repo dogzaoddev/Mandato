@@ -31,7 +31,7 @@ function securityMonth(){
  q.gangs=clamp(old+3-Math.floor(pressure/2)-prevention+(full?4:0))
  const change=old-q.gangs
  s.security=clamp(s.security+Math.sign(change)*2-(full?3:0))
- const mood=Math.sign(change)*2-(full?3:0)
+ const mood=change>0?2:change<0?-1:0
  s.a[0]=clamp(s.a[0]+mood)
  const laws=s.laws.filter(l=>activeLaw(l)&&tagsOf(l).length).map(l=>l.title)
  const result={date:date(s.m),admit,release,held:q.held,capacity:q.capacity,old,now:q.gangs,level,end:s.security,full,laws,support,mood}

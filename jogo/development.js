@@ -65,7 +65,7 @@ function advanceDev(){
  if(d.readiness[2]>=65)s.science=clamp(s.science+1)
  for(const [role,p] of Object.entries(d.staff)){
   const i=+role[1],low=i===7?false:s.budget[i]<projects[i][3]
-  p.loyalty=clamp(p.loyalty+(low?-6:1))
+  p.loyalty=clamp(p.loyalty+(low?-3:1))
   if(!low&&p.skill>=80){
    if([0,1,6].includes(i))s.security=clamp(s.security+1)
    else s.science=clamp(s.science+1)
@@ -78,10 +78,10 @@ function advanceDev(){
  }
  const contracts=d.build.filter(b=>b.left).length
  d.risk=clamp(d.risk+3+contracts*3+people.filter(p=>p.loyalty<50).length*4)
- if(!d.scandal&&d.risk>=35){
+ if(!d.scandal&&d.risk>=35&&s.m>=5&&!vida().cpi&&s.m-(vida().cpiFim??-20)>=9){
   const person=people.sort((a,b)=>a.loyalty-b.loyalty)[0]
   d.scandal={subject:person?.name||'Comissão de contratos',date:s.m}
-  log('Denúncia de corrupção','A Controladoria recebeu uma denúncia sobre contratos. Aguardando decisão do governo.')
+  log('Denúncia de corrupção','A Controladoria recebeu uma denúncia sobre contratos. Aguardando decisão do governo.');avisaDenuncia115(d.scandal.subject)
  }
  const c=d.scandal
  if(c?.due&&s.m>=c.due){
@@ -89,9 +89,10 @@ function advanceDev(){
   if(guilty)for(const [k,p] of Object.entries(d.staff))if(p.name===c.subject){delete d.staff[k];chamarEx104(registrarSaida104(k,p,'escandalo'))}
   const result=c.subject+(guilty?' • Fraude confirmada, contratos revistos':' • Denúncia sem provas')
   respond(result,[guilty?5:0,2,0,0,0,1,1,5,0])
-  d.cases.unshift(result);d.scandal=null;d.risk=8
- }else if(c&&!c.due&&s.m>c.date){
-  respond('Denúncia sem resposta • '+c.subject,[0,-3,-1,-2,0,-3,-1,-3,0])
+  d.cases.unshift(result);d.scandal=null;d.risk=8;vida().cpiFim=s.m
+ }else if(c&&!c.due&&s.m>c.date&&!c.pesou){
+  // Pesa uma vez. Se continuar sem resposta, a crise segue pelo caminho dela.
+  c.pesou=1;respond('Denúncia sem resposta • '+c.subject,[0,-2,-1,-1,0,-2,0,-2,0])
  }
  if(!d.invite&&(s.m-d.cycle)%3===0)newInvite()
 }

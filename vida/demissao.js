@@ -47,6 +47,7 @@ function registrarSaida104(r,p,motivo='demitido',o={}){
  if(expansion().threads[a]?.length&&(r[0]==='a'||!dono||dono===p.name))moverConversa104(a,id);else{(v.fichas??={})[id]=ficha99(a).n===p.name?ficha99(a):{n:p.name,...fichaSeca99(p.name)}}
  v.exs.push(e);if(v.ministros)delete v.ministros[p.name]
  delete (v.quadro??={})[r];crachas104()
+ if(!o.calado||r[0]==='a')marco115('equipe',p.name+' deixa o governo ('+cargo104(r)+')')
  if(o.calado)return e
  const como={demitido:'foi demitido pelo presidente',troca:'foi tirado do cargo e trocado por outra pessoa',escandalo:'perdeu o cargo depois de uma investigação que confirmou fraude',pediu:'pediu demissão'}[motivo],seco=p.name+' '+como+' e deixou: '+cargo104(r)+'.'
  v.memoria[id]=['Em '+date(s.m)+' eu '+({demitido:'fui demitido',troca:'fui trocado por outra pessoa',escandalo:'caí por causa da investigação',pediu:'pedi demissão'})[motivo]+'. Cargo que eu tinha: '+cargo104(r)+'.',...(v.memoria[id]||[])].slice(0,30)

@@ -92,6 +92,7 @@ function ignora105(i){
 const indice105=(u,k)=>({saude:u.health,educacao:u.edu,emprego:u.jobs,seguranca:100-u.crime})[k]??u.health
 function resolveu105(i,como){
  const u=uf84(i),q=u.queixa||u.promessa105;if(!q)return
+ marco115('rua','Fim do protesto em '+u.uf+' depois de '+como)
  u.protest=false;u.heard=s.m;delete u.queixa;delete u.promessa105;u.pop=clamp(u.pop+6)
  naFila92({author:pessoa(q.lider,q.org+' · '+u.uf,'Povo'),topic:u.uf+' · Protesto',text:pick(['Saímos da rua. Dessa vez ouviram a gente.','A luta valeu. Agora é fiscalizar para ver se funciona.']),when:date(s.m),ia:1},6000)
  recordNews(u.uf+' · Fim do protesto',q.lider+' encerrou a manifestação depois de '+como+'.',i,'Ruas')

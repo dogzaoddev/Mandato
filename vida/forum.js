@@ -153,7 +153,7 @@ function printFiel98(d,t){
 function escandalo98(d,encontro=false){
  const c=comprom98();if(!c||vida().caso?.aberto)return
  const [f,i]=c,frase=encontro?'jantar escondido, fotografado pela janela':d.frase||d.m.findLast(m=>m.eu)?.t||'',casado=f.rel==='conjuge'
- d.print=1;const ef=mexer92({trabalhadores:casado?-4:-2,instituicoes:-2,estudantes:-1});mudarAf95(i,encontro?-38:-28)
+ marco115('escandalo','Vaza a paquera com '+d.n,2);d.print=1;const ef=mexer92({trabalhadores:casado?-4:-2,instituicoes:-2,estudantes:-1});mudarAf95(i,encontro?-38:-28)
  vida().caso={aberto:1,n:d.n,frase:limpo(frase,240),par:i,m:s.m,encontro};d.m.push({t:encontro?'O encontro foi fotografado.':'Um print desta conversa vazou.',s:1})
  recordNews('Presidente '+(casado?'casado':'comprometido')+' é flagrado com '+d.n,encontro?'As fotos do jantar rodam o país.':'“'+frase.slice(0,180)+'”, dizia uma das mensagens.',null,'Sociedade')
  naFila92({author:pessoa('Flagra Brasil','Página de flagras','Imprensa'),topic:'Direct do presidente',text:'💣 '+(casado?'CASADO':'COMPROMETIDO')+' e no direct de '+d.n+'. '+(encontro?'Temos as fotos do jantar.':'Olha isso: “'+frase.slice(0,150)+'”')+' #E'+(souEla95()?'OMarido':'AEsposa'),when:date(s.m),ia:1,viral:true},700)

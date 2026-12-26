@@ -57,7 +57,7 @@ Devolva uma única mensagem com o que você diz agora, em 1 a 3 frases faladas, 
   fala=aplicarChat(c.i,r,t||'').map(f=>f.t).join(' ')
  }catch{}
  if(chamada61!==c||c.vez!==n)return
- fala=fala||(t?(reservaDep110(c.i,t)||reservaEx104(c.i,t)||reservaGov87(c.i,t)||reservaFam95(c.i,t)||reservaChat(c.i,t)).join(' '):c.i>=0?'Presidente, aqui é '+who37(c.i)+'. '+(tension(c.i)>50?'A tensão entre nós está em '+tension(c.i)+' por cento. Precisamos conversar.':'Podemos conversar um minuto?'):brief37(c.i))
+ fala=fala||(t?(reservaVice116(c.i,t)||reservaDep110(c.i,t)||reservaEx104(c.i,t)||reservaGov87(c.i,t)||reservaFam95(c.i,t)||reservaChat(c.i,t)).join(' '):c.i>=0?'Presidente, aqui é '+who37(c.i)+'. '+(tension(c.i)>50?'A tensão entre nós está em '+tension(c.i)+' por cento. Precisamos conversar.':'Podemos conversar um minuto?'):brief37(c.i))
  c.falas.push(['Você',fala]);legenda61(false,fala);$('#tempo61').textContent='Em ligação';voz61(fala)
 }
 function desligar61(){

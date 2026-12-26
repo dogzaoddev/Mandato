@@ -97,7 +97,7 @@ function foreignNews(){
  w.bulletin={i,kind,at:w.seconds}
  if(kind<=1){
   if(coup)scene40(5,cn(i))
-  w.leaders[i]=pick(['Alex','Dani','Sam','Andrea'])+' '+pick(['Costa','Silva','Mora','West'])
+  w.leaders[i]=pick(['Alex','Dani','Andrea','Noa','Elena','Marta','Tomas','Viktor','Leila','Omar','Irina','Lucas','Hana','Karim','Sofia','Adam','Mira','Joana','Emil','Nadia','Felix','Rosa','Ivan','Clara'])+' '+pick(['Costa','Mora','West','Adler','Novak','Salazar','Haddad','Okoro','Lindt','Peralta','Duarte','Kovac','Marin','Bauer','Tanaka','Rahman','Santoro','Vega','Holm','Petrov','Nasser','Quintana','Moreau','Osei'])
   if(expansion().mem[i]){
    expansion().mem[i].score=Math.trunc(bond37(i)/2)
    remember37(i,0,'Posse de '+w.leaders[i])
@@ -186,7 +186,7 @@ function worldMonth(){
  }
  if(w.loan){transfer(-w.loan.amount);if(!--w.loan.left)w.loan=null}
  if(republic().shield>=s.m)w.intrusion=false
- if(w.intrusion){s.a[0]=clamp(s.a[0]-3);w.intrusion=false;headline('Desinformação','A confiança dos trabalhadores caiu três pontos.')}
+ if(w.intrusion){s.a[0]=clamp(s.a[0]-1);w.intrusion=false;headline('Desinformação','A confiança dos trabalhadores caiu um ponto.')}
  if(done(6)&&w.turn%4===2){w.intrusion=true;headline('ABIN • Possível interferência','Um alerta aguarda verificação na central de inteligência.')}
  if(w.turn%2===0)foreignNews()
  if(w.turn%3===0)priorityEvent()
@@ -315,14 +315,14 @@ function domesticMonth(){
  w.parties=[s.a[0],s.a[4],s.a[1]].map((n,i)=>clamp((n+w.parties[i])/2+Math.round(Math.random()*6-3)))
  w.opposition=clamp(80-(approval()+s.a[4])/2+dissent*8+(s.dev.scandal?15:0)+s.reg*6)
  if(w.opposition>=45)priorityEvent(4)
- if(w.opposition>=60&&!w.challenge&&!imune()&&!s.fora){
+ if(w.opposition>=60&&!w.challenge&&!imune()&&!s.fora&&s.m-posse70()>=12){
   Som.tocar('alerta')
   if(s.reg>=2)scene40(5,country37())
   w.challenge=s.m+2;headline(s.reg<2?'Pedido de impeachment':'Dissidência no governo','A oposição tenta destituir a presidência em dois meses.')
  }
  if(w.challenge&&s.m>=w.challenge){
   const lost=!imune()&&(s.reg>=2?s.a[3]:s.a[4])<40&&approval()<45
-  if(lost){succession('Destituição',republic().rival);s.reg=0;s.a[4]=50;s.dev.staff={}}
+  if(lost){succession('Destituição',s.reg<2&&nomeVice116()||republic().rival);s.reg=0;s.a[4]=50;s.dev.staff={}}
   headline(lost?'Presidência destituída':'Tentativa de destituição rejeitada',lost?'Novo gabinete assume na simulação. A equipe foi dissolvida.':'O governo manteve apoio suficiente.')
   w.challenge=null
  }

@@ -181,6 +181,9 @@ function proposal44(i){
 }
 function alert44(id,preview){
  if(muted49(id)||Date.now()-(negado67.get(id)||0)<500)return
+ // Um cartão por vez: os outros ficam só no número do celular.
+ if(fundo115.on&&Date.now()-fundo115.zap<nivel115()[2]){const c=$('.cell40');if(c){if(!c.querySelector('em'))c.append(document.createElement('em'));c.querySelector('em').textContent=Math.min(99,expansion().unread)}return}
+ fundo115.zap=Date.now()
  Som.tocar('msg');$('#alert44')?.remove()
  const box=document.createElement('div')
  box.id='alert44'

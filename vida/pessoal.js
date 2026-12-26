@@ -158,7 +158,7 @@ function conhecer95(k){
  p.fam.push({rel:'pretendente',n,id,af:40,j:b+'. '+j,m:s.m});const i=idFam95(p.fam.length-1);persist();modal.close()
  toast(n+' está nos teus contatos');puxarAssunto(i,['Oi… é estranho mandar mensagem para o presidente.','Me passaram teu número.','Você responde mesmo ou é um assessor?'],null,'urgente')
 }
-function anuncio95(t,n){mexer92({trabalhadores:n,estudantes:Math.sign(n)});recordNews(t,'A vida pessoal do presidente virou o assunto do dia.',null,'Sociedade');fato(t);Diretor.notar(t+'. É assunto da vida pessoal: o povo comenta com carinho, fofoca ou deboche.',true);toast(t)}
+function anuncio95(t,n){marco115('amor',t,2);mexer92({trabalhadores:n,estudantes:Math.sign(n)});recordNews(t,'A vida pessoal do presidente virou o assunto do dia.',null,'Sociedade');fato(t);Diretor.notar(t+'. É assunto da vida pessoal: o povo comenta com carinho, fofoca ou deboche.',true);toast(t)}
 // ---- Mês ----
 function mesPessoal95(){
  const p=pessoal95(),g=vida().gravou||{}

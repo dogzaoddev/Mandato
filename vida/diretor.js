@@ -34,7 +34,7 @@ function retrato(){
  const r=republic(),tensos=neighbors.map((_,i)=>i).sort((a,b)=>tension(b)-tension(a)).slice(0,6)
  const w=world(),war=defense().war
  return {
-  data:date(s.m),presidente:s.name,grandes_eventos:resumo100(),congresso:retrato110(),protestos_na_rua:abertos105().slice(0,4).map(([u])=>({uf:u.uf,lider:u.queixa.lider,tema:TEMAS105[u.queixa.k].n,pedem:u.queixa.pede,ignorado:!!u.queixa.ign})),vida_pessoal:(p=>({situacao:p.sit,estilo:p.estilo,familia:famLivre106()?semEx95().slice(0,5).map(([f])=>f.n+' ('+rotulo95(f).toLowerCase()+')'):'fora do noticiário agora: não cite nem escreva como família'}))(pessoal95()),tratamento:tituloDe(s),tipo_de_mandato:s.mandato||regimes[s.reg],pais:country37(),regime:regimes[s.reg],economia:economies[s.eco],
+  data:date(s.m),presidente:s.name,grandes_eventos:resumo100(),congresso:retrato110(),...retratoVice116(),...retratoTramas118(),protestos_na_rua:abertos105().slice(0,4).map(([u])=>({uf:u.uf,lider:u.queixa.lider,tema:TEMAS105[u.queixa.k].n,pedem:u.queixa.pede,ignorado:!!u.queixa.ign})),vida_pessoal:(p=>({situacao:p.sit,estilo:p.estilo,familia:famLivre106()?semEx95().slice(0,5).map(([f])=>f.n+' ('+rotulo95(f).toLowerCase()+')'):'fora do noticiário agora: não cite nem escreva como família'}))(pessoal95()),tratamento:tituloDe(s),tipo_de_mandato:s.mandato||regimes[s.reg],pais:country37(),regime:regimes[s.reg],economia:economies[s.eco],
   aprovacao:approval(),apoio:Object.fromEntries(groups.map((g,i)=>[g,s.a[i]])),
   ...(potencia()?{tesouro:'ilimitado',posicao_mundial:'uma das maiores potências econômicas do mundo'}:{tesouro_bi:treasury(),saldo_mensal_bi:balance()}),pib_pct:s.gdp,seguranca:s.security,ciencia:s.science,
   orcamento_bi:Object.fromEntries(sectors.map((n,i)=>[n,s.budget[i]])),

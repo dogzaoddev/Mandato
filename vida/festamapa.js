@@ -27,7 +27,7 @@ function noMapa101(){
  return l.sort((a,b)=>b[5]-a[5])
 }
 const festa101=()=>{const f=s?.vida?.ev?.festa;return f&&!s.fora&&Date.now()-f.em<480000?f:null}
-function comemorar101(quem,texto){const E=ev100();E.festa={i:quem,t:limpo(texto,60),em:Date.now()}}
+function comemorar101(quem,texto){const E=ev100();E.festa={i:quem,t:limpo(texto,60),em:Date.now()};if(quem==='br')marco115('festa',texto,3)}
 // Devolve o HTML dos marcadores e reserva o espaço deles.
 function marcas101(usados){
  let h='';const postos=[]
