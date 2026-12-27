@@ -127,11 +127,11 @@ cara: a expressão da pessoa agora, vazia se estiver normal. humor: mudança de 
 }
 // ---- Sem sinal: quando a IA cai, ninguém responde com frase pronta ----
 const espera99=()=>vida().semSinal??={}
-function semSinal99(i,texto){const e=espera99(),x=e[i]||{n:0};e[i]={t:texto,n:x.n+1,prox:Date.now()+Math.min(180000,15000*2**x.n)};persist()}
+function semSinal99(i,texto){const e=espera99(),x=e[i]||{n:0};e[i]={...(x.avisou?{avisou:1}:{}),t:texto,n:x.n+1,prox:Date.now()+Math.min(180000,15000*2**x.n)};persist()}
 setInterval(()=>{
  if(document.hidden||!s?.vida||document.body.classList.contains('opening'))return
  if(!IA.viva())return
- const e=s.vida.semSinal;if(e)for(const [i,x] of Object.entries(e))if(x.prox<=Date.now()&&!digitando60.has(chave60(+i))){x.prox=Date.now()+60000;responder60(+i,x.t);return}
+ const e=s.vida.semSinal;if(e)for(const [i,x] of Object.entries(e))if(x.prox<=Date.now()&&!digitando60.has(chave60(+i))){x.prox=Date.now()+60000;responder60(+i,x.t,true);return}
  if(!$('#palco72'))escreverFichas99()
 },5000)
 // Quem conversou por último aparece para a diretora do mundo, com desejo e voz.

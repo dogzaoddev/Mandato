@@ -443,3 +443,5 @@ article.comp127{margin:8px 0 0;padding:10px}.comp127>div:first-child{display:fle
 .barra130{height:7px;border-radius:4px;background:#ffffff1c;margin:8px 0 2px;overflow:hidden}.barra130 i{display:block;height:100%;background:#7dffb0;border-radius:4px;transition:width .6s}
 #device52 .modo130 .on130{background:var(--accent);color:var(--surface);border-color:var(--accent)}.achado130 em{font-style:normal;font-size:12px;padding:2px 8px;border-radius:9px;background:#ff6b5e;color:#1a0503;margin-left:6px}
 .lista130{display:grid;gap:2px;margin:10px 0;max-height:56vh;overflow:auto}.lista130 button{display:block;width:100%;margin:0;padding:10px 4px;text-align:left;background:none;border:0;border-bottom:1px solid #ffffff1c;border-radius:0;height:auto}.lista130 button[hidden]{display:none}.lista130 small{display:block;opacity:.8;margin-top:2px}
+
+.reserva132{padding:14px;border-radius:14px;border:1px solid var(--line);margin:12px 0}.reserva132 ol{margin:8px 0;padding-left:20px;line-height:1.5}.reserva132 .tem132{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0}.reserva132 .tem132 button{width:auto}

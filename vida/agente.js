@@ -143,6 +143,7 @@ async function entra129(x){
   if(x.tipo==='recado'&&pega131(i))try{await manda131(i,x.texto)}catch(e){console.warn(e)}
   if(IA.viva()){const antes=nota122.get(i);nota122.set(i,nota129(x));try{const r=await falar99(i,()=>{});falas=r.falas;if(r.r)falas=aplicarChat(i,r.r,'')}catch{}finally{antes==null?nota122.delete(i):nota122.set(i,antes)}}
   if(!atual())return
+  if(!falas?.length&&dito132.has(i)){notas131.set(i,dito132.get(i));dito132.delete(i)}
   if(!falas?.length)falas=reserva131(i)?.map(t=>({t}))||reserva129(x)
   let foi=false
   for(const [j,f] of falas.slice(0,5).entries()){

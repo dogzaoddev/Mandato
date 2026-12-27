@@ -1,10 +1,10 @@
 {
- "v": 57,
+ "v": 58,
  "notas": [
-  "Mande ordem direto no WhatsApp do ministro e ele faz: \"cria um batalhão para cada estado e coloca nas bases\"",
-  "Vale para todas as áreas: escola, creche, hospital, saneamento, delegacia, estrada, parque solar e verba da pasta",
-  "Se for caro, ele diz o preço e espera o teu \"pode fazer\". Se o dinheiro não der, faz o que cabe",
-  "O arsenal pode ser dividido entre os estados, e cada guarnição mostra as armas que tem",
-  "O satélite Sentinela agora pode vigiar o mundo todo, coletando informações de cada país ao vivo"
+  "Corrigido: quando uma parte da IA ficava sem cota, o WhatsApp inteiro parava de responder",
+  "Novo modelo grátis do próprio Gemini na fila, com a mesma chave",
+  "Dá para ligar uma IA reserva grátis de outra empresa (Groq ou OpenRouter), que assume quando o Gemini cansa",
+  "Se todas cansarem, a pessoa avisa que está ocupada, o jogo mostra a hora da volta e ela responde depois",
+  "Ordem dada a ministro ou à Maya sempre tem resposta, mesmo sem IA"
  ]
 }

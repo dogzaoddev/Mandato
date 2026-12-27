@@ -163,7 +163,7 @@ Responda só com JSON: {"acoes":[{"acao":"local0","estados":["SP"],"todos":false
 }
 function nota131(i){
  const f=notas131.get(i);if(!pega131(i))return ''
- notas131.delete(i)
+ notas131.delete(i);if(f?.length)dito132.set(i,f);else dito132.delete(i)
  return f?.length?'\nELE TE DEU UMA ORDEM, E O JOGO JÁ RESOLVEU ASSIM (é a verdade, use os números e estados daqui): '+f.join('. ')+'. Responda como quem executou: conte o que foi feito e o prazo em 2 ou 3 mensagens curtas, do teu jeito, com um detalhe da tua área. Não prometa nada além disso.':'\nVocê pode cumprir ordens diretas dele, como construir na tua área, mandar tropa ou mudar verba. Nesta mensagem nenhuma ordem foi executada: não diga que fez, criou ou enviou nada. Se ele quis mandar e não ficou claro, pergunte o quê e em quais estados.'
 }
 function reserva131(i){

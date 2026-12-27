@@ -70,7 +70,7 @@ const Conta=(()=>{
   async guardarChave(){
    if(!sessao||!IA.cfg.chave||IA.noClaude)return false
    const chave=IA.cfg.chave,id=sessao.id
-   await api('/rest/v1/chaves_ia?on_conflict=dono',{metodo:'POST',corpo:{chave,modelo:IA.cfg.modelo||null,atualizado:new Date().toISOString()},cab:{Prefer:'resolution=merge-duplicates,return=minimal'}})
+   await api('/rest/v1/chaves_ia?on_conflict=dono',{metodo:'POST',corpo:{chave,modelo:IA.cfg.modelo||null,reservas:IA.reservas(),atualizado:new Date().toISOString()},cab:{Prefer:'resolution=merge-duplicates,return=minimal'}})
    if(IA.cfg.chave===chave&&sessao?.id===id){IA.cfg.dono=id;IA.gravar();IA.mudou()}
    return true
   },
@@ -81,9 +81,9 @@ const Conta=(()=>{
    if(IA.cfg.dono&&IA.cfg.dono!==id)IA.esquecer()
    // Trocada neste aparelho enquanto estava sem internet: a nova sobe.
    if(!entrando&&IA.cfg.chave&&!IA.cfg.dono)return this.guardarChave()
-   const r=await api('/rest/v1/chaves_ia?select=chave,modelo')
+   const r=await api('/rest/v1/chaves_ia?select=chave,modelo,reservas')
    if(sessao?.id!==id)return
-   if(r?.[0])IA.receber(r[0].chave,r[0].modelo,id)
+   if(r?.[0]){IA.receber(r[0].chave,r[0].modelo,id);if(Object.keys(r[0].reservas||{}).length)IA.receberReservas(r[0].reservas);else if(Object.keys(IA.reservas()).length)await this.guardarChave()}
    else if(IA.cfg.dono===id)IA.esquecer()
    else await this.guardarChave()
   },

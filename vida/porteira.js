@@ -182,7 +182,7 @@ async function ouvir124(texto){
 }
 function nota124(i){
  if(i!==-5||s.fora)return ''
- const f=fatos126,L=prontos126(),A=areas124().filter(a=>porta124()[a].st!=='pede'),c=abertos127().slice(0,4);fatos126=[];feito126=f
+ const f=fatos126,L=prontos126(),A=areas124().filter(a=>porta124()[a].st!=='pede'),c=abertos127().slice(0,4);fatos126=[];feito126=f;ditoMaya132=f
  return '\nVOCÊ FILTRA TODO MUNDO QUE QUER CHAMAR O PRESIDENTE E CUIDA DO CALENDÁRIO DELE. Hoje é '+quando127(s.m,sem127())+'.'+(L.length?' ESPERANDO A DECISÃO DELE: '+L.slice(0,6).map(x=>nome126(x.i)+' ('+cargo126(x.i)+'): '+resumo126(x.falas)).join(' | ')+'.':' Ninguém na fila agora.')+(A.length?' GRUPOS: '+A.map(a=>AREAS124[a].n+' '+(porta124()[a].st==='aberta'?'falam direto':'segurados até '+date(porta124()[a].ate))).join('; ')+'.':'')+(c.length?' CALENDÁRIO: '+c.map(c=>nomeC127(c)+' na '+quando127(c.m,c.w)).join('; ')+'.':'')+(f.length?' ELE ACABOU DE DECIDIR, E JÁ ESTÁ FEITO: '+f.join('. ')+'. Confirme do teu jeito, citando os nomes, em 1 a 3 mensagens curtas.':' Nunca diga que passou contato ou marcou algo: nada foi decidido nesta mensagem. Também não diga que avisou ou chamou alguém: se ele quer isso e o nome não ficou claro, pergunte quem. Só fale da fila se ele tocar no assunto.')
 }
 let feito126=[]
