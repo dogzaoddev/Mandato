@@ -6,7 +6,8 @@ function extras80(){const o=orbit();o.fotos??=[];o.pesquisa??=s.operations?.[5]?
 function sats80(){
  const o=extras80(),l=[],w=world()
  for(let k=0;k<Math.ceil(o.covered.length/9);k++)for(let n=0;n<3;n++)l.push({id:'c'+k+n,nome:'Cruzeiro '+(k*3+n+1),dono:'Brasil',cor:'#7fe0ff',P:84,inc:34+k*4,lon0:-120*k-20,fase:n*2.09+k*.7,giro:22,alt:550,papel:'Leva internet a '+o.covered.length+' estados. Cada ponto representa 12 satélites.'})
- if(o.observer){const i=o.observer.i,[lo,la]=onde80(i),inc=Math.max(Math.abs(la)+7,32),u=Math.asin(Math.sin(la*RAD80)/Math.sin(inc*RAD80));l.push({id:'s',nome:'Sentinela',dono:'Brasil',cor:'#ffd35c',P:70,inc,lon0:lo-Math.atan2(Math.cos(inc*RAD80)*Math.sin(u),Math.cos(u))/RAD80,fase:0,giro:0,alt:480,alvo:i,u,papel:'Vigia '+cn(i)+' e passa por cima a cada volta.'})}
+ if(o.observer?.mundo)l.push({id:'s',nome:'Sentinela',dono:'Brasil',cor:'#ffd35c',P:70,inc:74,lon0:o.observer.lon??-60,fase:o.observer.f||0,giro:27,alt:480,papel:'Dá a volta ao mundo e coleta o que vê em cada país.'})
+ else if(o.observer){const i=o.observer.i,[lo,la]=onde80(i),inc=Math.max(Math.abs(la)+7,32),u=Math.asin(Math.sin(la*RAD80)/Math.sin(inc*RAD80));l.push({id:'s',nome:'Sentinela',dono:'Brasil',cor:'#ffd35c',P:70,inc,lon0:lo-Math.atan2(Math.cos(inc*RAD80)*Math.sin(u),Math.cos(u))/RAD80,fase:0,giro:0,alt:480,alvo:i,u,papel:'Vigia '+cn(i)+' e passa por cima a cada volta.'})}
  for(let k=0;k<Math.min(3,o.pesquisa);k++)l.push({id:'p'+k,nome:'Tamoio '+(k+1),dono:'Brasil',cor:'#a7f5b5',P:96,inc:62,lon0:40+k*70,fase:k*2,giro:22,alt:700,papel:'Satélite de pesquisa científica.'})
  if(o.ambiente)l.push({id:'a',nome:'Olho da Mata',dono:'Brasil',cor:'#5fe08d',P:90,inc:80,lon0:-75,fase:1,giro:16,alt:750,papel:'Monitora florestas, rios e queimadas.'})
  if(built37(9))l.push({id:'e',nome:'Estação orbital brasileira',dono:'Brasil',cor:'#ffffff',P:78,inc:51,lon0:10,fase:3,giro:22,alt:410,grande:1,papel:'Tripulada. Faz experiências e recebe missões para a Lua.'})
@@ -33,9 +34,9 @@ function paginaSat80(){
   '<div class="mapa80"><canvas id="plano80" aria-label="Mapa com as órbitas"></canvas><small>Arraste para girar · toque em um satélite</small></div><div class="ficha80" id="ficha80"></div>'+
   '<div class="chips80">'+l.map(a=>'<button data-id="'+a.id+'" onclick="focarSat80(\''+a.id+'\')"><i style="background:'+a.cor+'"></i>'+a.nome+'</button>').join('')+'</div>'+
   (nosso?'':'<p>O Brasil ainda não tem satélites. Estes são de outros países.</p>')+
-  (!spaceReady(5)||!spaceReady(6)?'<h3>Para lançar a Sentinela</h3>'+spaceAccess(5)+spaceAccess(6):btn(o.observer?'Mudar o alvo da Sentinela · 1 bi':'Lançar a Sentinela · 5 bi','chooseOrbit()',o.observer?'wide':'gold wide'))+
+  (!spaceReady(5)||!spaceReady(6)?'<h3>Para lançar a Sentinela</h3>'+spaceAccess(5)+spaceAccess(6):painel130()+(noMundo130()?'':btn(o.observer?'Trocar o país observado · 1 bi':'Lançar a Sentinela · 5 bi','chooseOrbit()',o.observer?'wide':'gold wide')))+
   (o.observer?btn('Encerrar a observação','endOrbit()','link wide'):'')+
-  '<h3>Fotos tiradas</h3>'+(o.fotos.length?'<div class="fotos80">'+o.fotos.map((f,k)=>'<button onclick="verFoto80('+k+')" aria-label="Foto de '+escapeText(cn(f.i))+'">'+arteFoto80(f)+'<span>'+escapeText(cn(f.i))+' · '+date(f.m)+'</span></button>').join('')+'</div>':'<p>Nenhuma foto ainda. A Sentinela fotografa quando passa em cima do alvo.</p>'),
+  '<h3>Fotos tiradas</h3>'+(o.fotos.length?'<div class="fotos80">'+o.fotos.map((f,k)=>'<button onclick="verFoto80('+k+')" aria-label="Foto de '+escapeText(cn(f.i))+'">'+arteFoto80(f)+'<span>'+escapeText(cn(f.i))+' · '+date(f.m)+'</span></button>').join('')+'</div>':'<p>Nenhuma foto ainda. '+(noMundo130()?'Toque em um achado para ver a foto.':'A Sentinela fotografa quando passa em cima do alvo.')+'</p>'),
  ()=>rota80()+(done(5)?'<h3>Missões da '+agencies[5][0]+'</h3>'+operations(5):'')+works37(true)+sede80(5),
  ()=>geo52('space')+networkPanel()][m]()
 }
@@ -57,6 +58,7 @@ function montarSat80(el){
     c.stroke();c.setLineDash([])
    }
    if(obs!=null){const [x,y]=tela(...onde80(obs)),r=9+Math.sin(t*3)*3;c.strokeStyle='#ffd35c';c.lineWidth=1.5;c.beginPath();c.arc(x,y,r,0,7);c.moveTo(x-14,y);c.lineTo(x+14,y);c.moveTo(x,y-14);c.lineTo(x,y+14);c.stroke()}
+   desenha130(c,t,tela)
    for(const a of l){
     const [x,y]=tela(...posSat80(a,t)),on=a.id===f?.id
     if(on){const g=c.createRadialGradient(x,y,2,x,y,28);g.addColorStop(0,a.cor+'88');g.addColorStop(1,a.cor+'00');c.fillStyle=g;c.beginPath();c.arc(x,y,28,0,7);c.fill()}
@@ -74,10 +76,10 @@ function fichaSat80(a,t){
  document.querySelectorAll('.chips80 button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===a.id))
  const [lon,lat]=posSat80(a,t),f=Plano80.em(lon,lat),sobre=f?(f.id==='BRA'?'Brasil':f.i>=0?cn(f.i):'terra firme'):'oceano',[bl,ba]=[-52,-11]
  const proxima=a.alvo!=null?['Passa em '+cn(a.alvo),(d=>d<0?0:d)((((a.u-2*Math.PI*t/a.P-a.fase)/(2*Math.PI)%1+1)%1)*a.P)]:['Passa no Brasil',passa80(a,bl,ba,15)],o=extras80()
- const chave=a.id+(tiro80?'t':'')+o.fotos.length
+ const chave=a.id+(o.observer?.mundo?'m':'')+(tiro80?'t':'')+o.fotos.length
  if(el.dataset.k!==chave){el.dataset.k=chave
   el.innerHTML='<div class="row"><strong>'+a.nome+'</strong><small>'+escapeText(a.dono)+'</small></div><p>'+escapeText(a.papel)+'</p><dl><div><dt>Sobre</dt><dd id="s80a"></dd></div><div><dt>'+proxima[0]+'</dt><dd id="s80b"></dd></div><div><dt>Altitude</dt><dd>'+a.alt+' km</dd></div></dl>'+
-  (a.id==='s'?!o.observer.arrived?'<p>Em trânsito. As fotos começam em '+date(s.m+1)+'.</p>':tiro80?'<p class="mira80">📷 Câmera pronta. Esperando passar em cima…</p>':fotosMes80()>=3?'<p>As 3 fotos deste mês já foram tiradas.</p>':btn('📷 Fotografar na próxima passagem','armar80()','gold wide'):a.i!=null&&a.cor==='#ff6b5e'?btn('Protestar contra '+escapeText(a.dono),'protestar80('+a.i+')','wide'):'')}
+  (a.id==='s'?o.observer?.mundo?'<p class="mira80">📡 Coletando dados de cada país por onde passa.</p>':!o.observer?.arrived?'<p>Em trânsito. As fotos começam em '+date(s.m+1)+'.</p>':tiro80?'<p class="mira80">📷 Câmera pronta. Esperando passar em cima…</p>':fotosMes80()>=3?'<p>As 3 fotos deste mês já foram tiradas.</p>':btn('📷 Fotografar na próxima passagem','armar80()','gold wide'):a.i!=null&&a.cor==='#ff6b5e'?btn('Protestar contra '+escapeText(a.dono),'protestar80('+a.i+')','wide'):'')}
  $('#s80a').textContent=sobre;$('#s80b').textContent=tempo80(proxima[1])
 }
 const fotosMes80=()=>extras80().fotos.filter(f=>f.m===s.m).length

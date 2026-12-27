@@ -27,7 +27,7 @@ function expandOrbit(){
 function chooseOrbit(){
  const a=orbit().observer
  const countries=neighbors.map((n,i)=>[i,n[1]]).filter(([i])=>!annexed(i)&&i!==a?.i)
- show('Missão Sentinela','<label>País observado</label><select id="observed">'+optionsOf(countries)+'</select><p>Relatório previsto para '+date(s.m+1)+'.</p>'+actions(btn('Cancelar','modal.close()'),btn(a?'Redirecionar · 1 bi':'Confirmar lançamento · 5 bi','sendObserver()','gold')))
+ show('Missão Sentinela',(a?.mundo?'':btn('<strong>🌍 O mundo todo · '+(a?'1 bi':'5 bi')+'</strong><br><small>Ela fica dando a volta, coleta o que vê em cada país e avisa do que importa.</small>','mundo130()','card'))+'<h3>🎯 Ou um país só</h3><p>Relatório mais detalhado e fotos quando você quiser.</p><label for="observed">País observado</label><select id="observed">'+optionsOf(countries)+'</select><p>Relatório previsto para '+date(s.m+1)+'.</p>'+actions(btn('Cancelar','modal.close()'),btn(a?'Redirecionar · 1 bi':'Confirmar lançamento · 5 bi','sendObserver()','gold')))
 }
 function sendObserver(){
  const o=orbit(),i=+$('#observed').value
@@ -60,6 +60,7 @@ function orbitalMonth(){
   }
  }
  if(!a||!spaceReady(6)||!spaceReady(5))return
+ if(a.mundo)return mesRonda130()
  const i=a.i
  if(annexed(i)){o.observer=null;return}
  a.arrived=true
@@ -91,7 +92,8 @@ function orbitalArt(){
    out+='<path pointer-events="none" fill="none" stroke="#126799" stroke-width="2" stroke-dasharray="6 6" d="'+path+'"/>'+orbitalSprite(path,460,y-115,13+j*2)
   }
  }
- if(o.observer){
+ if(o.observer?.mundo)out+=arte130()
+ else if(o.observer){
   const [a,b]=capitals[o.observer.i]
   const path='M'+(a-86)+' '+b+'a86 48 0 1 1 172 0a86 48 0 1 1 -172 0'
   out+='<ellipse pointer-events="none" cx="'+a+'" cy="'+b+'" rx="86" ry="48" fill="none" stroke="#305b81" stroke-width="2" stroke-dasharray="6 5"/>'+orbitalSprite(path,a,b-48,12)

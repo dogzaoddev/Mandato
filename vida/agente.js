@@ -140,9 +140,10 @@ async function entra129(x){
  digitando60.set(k,n);pintarChat(i);if(familia95(i)&&ehEx95(parente95(i)))vida().exVez={m:s.m,ate:Date.now()+600000}
  let falas=null
  try{
+  if(x.tipo==='recado'&&pega131(i))try{await manda131(i,x.texto)}catch(e){console.warn(e)}
   if(IA.viva()){const antes=nota122.get(i);nota122.set(i,nota129(x));try{const r=await falar99(i,()=>{});falas=r.falas;if(r.r)falas=aplicarChat(i,r.r,'')}catch{}finally{antes==null?nota122.delete(i):nota122.set(i,antes)}}
   if(!atual())return
-  if(!falas?.length)falas=reserva129(x)
+  if(!falas?.length)falas=reserva131(i)?.map(t=>({t}))||reserva129(x)
   let foi=false
   for(const [j,f] of falas.slice(0,5).entries()){
    if(j)await new Promise(ok=>setTimeout(ok,Math.min(4000,900+f.t.length*28)));if(!atual())return

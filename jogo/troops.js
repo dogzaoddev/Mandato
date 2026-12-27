@@ -14,7 +14,7 @@ function troopStations(){
 }
 function garrisonInfo(i){
  const units=troopStations().get(i)||[]
- show('Guarnição · '+provinces[i],'<p>'+men(units.reduce((s,u)=>s+u.size,0))+' militares em treinamento. O exercício não consome equipamentos.</p>'+
+ show('Guarnição · '+provinces[i],'<p>'+men(units.reduce((s,u)=>s+u.size,0))+' militares em treinamento. O exercício não consome equipamentos.</p>'+guarda131(i)+
  units.map(u=>'<article><b>'+divisionName(u)+'</b><p>'+(u.gear==null?'Infantaria':arsenal[u.gear])+(u.size<500?' · Em recuperação':'')+'</p>'+
  actions(btn('Equipar','gearMenu('+u.id+')'),btn('Transferir','homeTransfer('+u.id+')'),btn('Mobilizar','dispatchMenu('+u.id+')'))+'</article>').join('')+btn('Todas as divisões','barracks()','link'))
 }

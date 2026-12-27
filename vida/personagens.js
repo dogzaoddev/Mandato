@@ -98,7 +98,7 @@ function linhas99(texto,nome,grupo=false,antes=[]){
 }
 async function falar99(i,vivo){
  const q=expansion().threads[i]||[],g=!!papel60(i).grupo,antes=q.filter(m=>!m.mine).slice(-14).map(m=>m.t)
- const t=await IA.conversa({sistema:sistema99(i)+nota124(i)+(nota122.get(i)?'\nAGORA: '+nota122.get(i):''),turnos:turnos99(q),governo:i>=0||!familia95(i)&&POLITICA99.test(normalize(q.filter(m=>m.mine).slice(-4).map(m=>m.t).join(' '))),aoVivo:x=>vivo(/^\s*[{`]/.test(x)?falasAoVivo(x):linhas99(x,nome99(i),g))})
+ const t=await IA.conversa({sistema:sistema99(i)+nota124(i)+nota131(i)+(nota122.get(i)?'\nAGORA: '+nota122.get(i):''),turnos:turnos99(q),governo:i>=0||!familia95(i)&&POLITICA99.test(normalize(q.filter(m=>m.mine).slice(-4).map(m=>m.t).join(' '))),aoVivo:x=>vivo(/^\s*[{`]/.test(x)?falasAoVivo(x):linhas99(x,nome99(i),g))})
  // Algum modelo pode insistir em JSON: aproveita a fala e os efeitos.
  if(/^\s*(```json\s*)?\{/.test(t))return {r:IA.ler(t)}
  const falas=linhas99(t,nome99(i),g,antes);const fora=falas.filter(f=>estrangeiro83(f.t));if(fora.length)await traduzir83(fora.map(f=>[f,'t'])).catch(()=>{})

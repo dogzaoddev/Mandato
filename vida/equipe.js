@@ -49,7 +49,7 @@ function agirMinistro(o){
 }
 function acoesMinistro(i){
  const r=cargo62(i)
- return pessoa62(i)?btn('Prometer verba','agradar62('+i+')')+btn('Cobrar lealdade','cobrar62('+i+')')+btn('Demitir',"dismiss51('"+r+"')"):btn('Nomear alguém',"hire('"+r+"')")
+ return pessoa62(i)?btn('📋 Dar uma ordem','telaOrdem131('+i+')')+btn('Prometer verba','agradar62('+i+')')+btn('Cobrar lealdade','cobrar62('+i+')')+btn('Demitir',"dismiss51('"+r+"')"):btn('Nomear alguém',"hire('"+r+"')")
 }
 function agradar62(i){const p=pessoa62(i);p.loyalty=clamp(p.loyalty+4);semear('Você prometeu mais verba para a área de '+departments[+cargo62(i)[1]]+' a '+p.name,4,p.name);const t='Tua área vai receber mais verba. Conta comigo.';note37(i,t,true);responder60(i,t)}
 function cobrar62(i){const p=pessoa62(i),x=perfil62(cargo62(i));p.loyalty=clamp(p.loyalty+(x.ambicao>60?-6:5));const t='Preciso saber de que lado você está.';note37(i,t,true);responder60(i,t)}

@@ -50,7 +50,7 @@ function verify49(j){
  const g=state49(),h=g.briefs[j]
  if(!h||h.result)return
  if(!done(6))return toast('Ative a ABIN para verificar.')
- const orbiting=orbit().observer?.i===h.i&&orbit().observer.arrived
+ const orbiting=orbit().observer?.i===h.i&&orbit().observer.arrived||noMundo130()&&ronda130().c[h.i]?.m>=s.m-1
  if(!orbiting&&!(g.double>s.m)&&!paySimple(1))return
  h.result=(orbiting?'Sentinela':g.double>s.m?'Agente duplo':'ABIN')+' · '+(h.truth?'Confirmado.':'Desinformação identificada.')+' Na data do informe a tensão era '+(h.actual?'alta.':'baixa.')
  incoming38(-41,h.result);persist();render()

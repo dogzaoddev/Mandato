@@ -42,7 +42,7 @@ function chat37(i){
 function decisoes60(i){
  const e=expansion(),p=vida().propostas[i]
  if(muted49(i))return btn('Desbloquear','block49('+i+')')
- let h=(ministro62(i)&&pessoa62(i)?cartao112(i):'')+(i>=0?cartaoExige64(i):gov87(i)?cartaoPed87(i):'')+(p?'<div class="acordo60"><small>'+(p.convite?'Convite':'Proposta na mesa')+'</small><b>'+escapeText(p.titulo)+'</b><span>'+escapeText(resumoAcordo(p))+'</span><div>'+btn(p.convite?'Aceitar convite':'Fechar acordo','fechar60('+i+')')+btn('Recusar','largar60('+i+')')+'</div></div>':'')
+ let h=(pega131(i)?cartao131(i):'')+(ministro62(i)&&pessoa62(i)?cartao112(i):'')+(i>=0?cartaoExige64(i):gov87(i)?cartaoPed87(i):'')+(p?'<div class="acordo60"><small>'+(p.convite?'Convite':'Proposta na mesa')+'</small><b>'+escapeText(p.titulo)+'</b><span>'+escapeText(resumoAcordo(p))+'</span><div>'+btn(p.convite?'Aceitar convite':'Fechar acordo','fechar60('+i+')')+btn('Recusar','largar60('+i+')')+'</div></div>':'')
  if(i===-5)h+=cartoes127()+cartoes124()
  if(i===-5&&vida().vazou?.aberto)h+=btn('💣 Responder ao vazamento','telaVazou92()')
  if(familia95(i))return h+'<div class="fichas60">'+(FASES111.includes(parente95(i).rel)?botoesAmor111(i):btn('❤️ Passar um tempo junto','telaClique(2)'))+btn('📸 Postar foto juntos',"postar95('selfie',["+i+'])')+'</div>'
@@ -59,6 +59,7 @@ function decisoes60(i){
  else if(!creator53(i)&&!special49(i)){
   const op=i>=0?['Visita reservada','Pacto científico · 3 bi','Cobrar concessões']:[[aux104(-1)?'Receber no gabinete':'Receber ministra'],['Autorizar exercício · 2 bi'],['Aprovar incentivo · 2 bi'],done(6)?['Solicitar mediação']:[]][-i-1]
   if(e.last[i]!==s.m)b+=(i>=0&&!blocked(i)&&!(council44().pitches[i]>s.m)?btn('Investir','offerTrade44('+i+')'):'')+op.map((t,k)=>i>=0&&!k?'':btn(t,'answer37('+i+','+k+')')).join('')
+  if(pega131(i)&&!s.fora)b+=btn('📋 Dar uma ordem','telaOrdem131('+i+')')
   if(podeCair104(i)&&!s.fora)b+=btn('Demitir','dismiss104('+i+')')
  }
  return h+'<div class="fichas60">'+(i>=0&&!s.fora&&podeIr73(i)?btn(convidado73(i)?'✈ Viajar · convidado':'✈ Viajar','telaViagem('+i+')','impor67')+btn('📅 Marcar viagem','telaMarca127({tipo:\'viagem\',i:'+i+'})'):'')+(podeImpor(i)?btn('Impor condição','telaImpor('+i+')','impor67'):'')+b+'</div>'
@@ -97,6 +98,7 @@ async function responder60(i,texto){
  const atual=()=>s===jogo&&digitando60.get(k)===n&&!muted49(i)
  let falas,r=null,livre=false
  if(i===-5&&texto)try{await ouvir124(texto)}catch(e){console.warn(e)}
+ if(texto&&pega131(i))try{await manda131(i,texto);if(!atual()){if(digitando60.get(k)===n)digitando60.delete(k);return}pintarChat(i)}catch(e){console.warn(e)}
  if(IA.viva())try{const x=await falar99(i,l=>{if(atual()&&modo122()<1){aoVivo64.set(k,l.slice(0,4));pintarVivo64(i)}});r=x.r;falas=x.falas;livre=!!falas?.length}catch{}
  if(!atual()){if(digitando60.get(k)===n)digitando60.delete(k);return}
  const visto=aoVivo64.get(k)?.length>0&&(!!r||livre);aoVivo64.delete(k)
@@ -105,7 +107,7 @@ async function responder60(i,texto){
  if(!falas?.length&&IA.tem()){semSinal99(i,texto);digitando60.delete(k);pintarChat(i);return}
  delete vida().semSinal?.[i]
  if(!r&&!livre)printReserva92(i,texto)
- if(!falas?.length)falas=(reservaMaya124(i)||reservaVice116(i,texto)||reservaDep110(i,texto)||reservaMaya105(i,texto)||reservaEx104(i,texto)||reservaGov87(i,texto)||reservaFam95(i,texto)||i>=0&&reservaImpor(i)||reservaChat(i,texto)).map(t=>({t}))
+ if(!falas?.length)falas=(reservaMaya124(i)||reserva131(i)||reservaVice116(i,texto)||reservaDep110(i,texto)||reservaMaya105(i,texto)||reservaEx104(i,texto)||reservaGov87(i,texto)||reservaFam95(i,texto)||i>=0&&reservaImpor(i)||reservaChat(i,texto)).map(t=>({t}))
  for(const [j,f] of falas.entries()){
   if((!(r||livre)||j)&&!visto)await new Promise(ok=>setTimeout(ok,modo122()<1?Math.min(2600,450+f.t.length*16):Math.min(4200,900+f.t.length*28)*(.8+Math.random()*.4)))
   if(!atual()){if(digitando60.get(k)===n)digitando60.delete(k);return}
